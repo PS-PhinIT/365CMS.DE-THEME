@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('TECHNEXUS_THEME_VERSION')) {
-    define('TECHNEXUS_THEME_VERSION', '2.1.0');
+    define('TECHNEXUS_THEME_VERSION', '2.1.1');
 }
 
 if (!defined('TECHNEXUS_THEME_SLUG')) {

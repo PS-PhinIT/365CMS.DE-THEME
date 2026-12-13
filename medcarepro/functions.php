@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('MEDCAREPRO_THEME_VERSION')) {
-    define('MEDCAREPRO_THEME_VERSION', '2.1.0');
+    define('MEDCAREPRO_THEME_VERSION', '2.1.1');
 }
 
 if (!defined('MEDCAREPRO_THEME_SLUG')) {
