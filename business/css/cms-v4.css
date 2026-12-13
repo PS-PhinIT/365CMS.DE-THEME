@@ -1,5 +1,5 @@
 /*
- * 365CMS 4.0.0 / 4.1.0 / 4.2.0 – gemeinsame Integrationsstile der öffentlichen Themes (Version 1.1.0)
+ * 365CMS 4.0.0 / 4.1.0 / 4.2.x – gemeinsame Integrationsstile der öffentlichen Themes (Version 1.2.0)
  *
  * Die Datei ist in allen Public Themes identisch. Sie setzt keine eigenen Farben, sondern liest die
  * Token-Brücke des Themes (`--tv4-*`, definiert in style.css, Abschnitt „365CMS 4.x Token-Brücke“)
@@ -15,6 +15,8 @@
  *   Community (4.2.0, CMS/views/community) --community-* und die Rückfallnamen --accent, --ink, --surface …
  *                                        nur innerhalb .cms-community/.theme-v4-module--community (nicht global:
  *                                        Themes dürfen gleichnamige Variablen selbst nutzen)
+ *   Zeitleiste (4.2.21, timeline.css)    --cms-tl-*               auf .cms-timeline
+ *   Vorfallsanzeige (4.2.23, incidents.css) --cms-inc-*           auf .cms-incidents
  *
  * Dazu: Medien-Credits, Editor.js-Blöcke (Bild, Medien-Text, Zitat, Button), Inhaltsverzeichnis,
  * wiederverwendbare Blöcke, Kontaktseite, Login-Showcase (Legacy-Modus), Fokus-Punkt, Vorschau-Hinweis
@@ -139,6 +141,52 @@ body .theme-v4-module--community {
 .cms-community :is(h1, h2, h3),
 .theme-v4-module--community :is(h1, h2, h3) {
     font-family: var(--community-font-heading);
+}
+
+/* Zeitleiste (365CMS 4.2.21, css/timeline.css) und Vorfallsanzeige (4.2.23, css/incidents.css):
+   Die Blöcke lesen --cms-tl-* bzw. --cms-inc-* mit Rückfall auf --color-*, --accent, --surface und feste Werte.
+   Ohne Brücke erschienen Akzent und Flächen in den Core-Standardfarben (Blau, Weiß), im Dunkelmodus als helle Karten.
+   `body` davor, damit die Brücke unabhängig von der Ladereihenfolge gilt (die Block-Stile kommen über den Hook head). */
+body .cms-timeline,
+body .cms-timeline-notice {
+    --cms-tl-text: var(--tv4-text, inherit);
+    --cms-tl-muted: var(--tv4-muted, #5f6368);
+    --cms-tl-border: var(--tv4-border, #d8dee6);
+    --cms-tl-surface: var(--tv4-surface, #fff);
+    --cms-tl-surface-alt: var(--tv4-surface-alt, #f6f8fa);
+    --cms-tl-on-accent: var(--tv4-on-primary, #fff);
+    --cms-tl-radius: var(--tv4-radius, 8px);
+}
+
+/* Akzent „Theme“ (Standard) folgt der Primärfarbe. Bei fest gewählter Blockfarbe (blau, grün …) bleibt der Akzent,
+   die Schrift in Akzentfarbe wird mit der Textfarbe gemischt und bleibt so auch im Dunkelmodus lesbar. */
+body .cms-timeline--accent-theme,
+body .cms-timeline-notice {
+    --cms-tl-accent: var(--tv4-primary, #1d4ed8);
+    --cms-tl-accent-text: var(--tv4-link, var(--tv4-primary, #1d4ed8));
+}
+
+body .cms-timeline:not(.cms-timeline--accent-theme) {
+    --cms-tl-accent-text: color-mix(in srgb, var(--cms-tl-accent) 60%, var(--tv4-text, #1f2328));
+}
+
+/* Schweregrade behalten ihre Signalfarben. Die Schriftfarben dazu (im Core dunkel für helle Flächen) entstehen aus
+   Signalfarbe und Textfarbe des Themes: hell dunkler, im Dunkelmodus heller. */
+body .cms-incidents,
+body .cms-incidents-notice {
+    --cms-inc-accent: var(--tv4-primary, #1d4ed8);
+    --cms-inc-text: var(--tv4-text, inherit);
+    --cms-inc-muted: var(--tv4-muted, #5f6368);
+    --cms-inc-border: var(--tv4-border, #d8dee6);
+    --cms-inc-surface: var(--tv4-surface, #fff);
+    --cms-inc-surface-alt: var(--tv4-surface-alt, #f6f8fa);
+    --cms-inc-radius: var(--tv4-radius, 8px);
+    --cms-inc-critical-text: color-mix(in srgb, var(--cms-inc-critical) 50%, var(--tv4-text, #1f2328));
+    --cms-inc-high-text: color-mix(in srgb, var(--cms-inc-high) 50%, var(--tv4-text, #1f2328));
+    --cms-inc-medium-text: color-mix(in srgb, var(--cms-inc-medium) 50%, var(--tv4-text, #1f2328));
+    --cms-inc-low-text: color-mix(in srgb, var(--cms-inc-low) 50%, var(--tv4-text, #1f2328));
+    --cms-inc-info-text: color-mix(in srgb, var(--cms-inc-info) 50%, var(--tv4-text, #1f2328));
+    --cms-inc-ok-text: color-mix(in srgb, var(--cms-inc-ok) 50%, var(--tv4-text, #1f2328));
 }
 
 /* Download-Block „button“ (views/partials/download/button.php) */

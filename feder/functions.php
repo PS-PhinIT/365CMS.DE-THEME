@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('FEDER_THEME_VERSION')) {
-    define('FEDER_THEME_VERSION', '2.1.1');
+    define('FEDER_THEME_VERSION', '2.1.2');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.

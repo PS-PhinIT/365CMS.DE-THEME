@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('LOGILINK_THEME_VERSION')) {
-    define('LOGILINK_THEME_VERSION', '2.1.0');
+    define('LOGILINK_THEME_VERSION', '2.1.1');
 }
 
 if (!defined('LOGILINK_THEME_SLUG')) {
