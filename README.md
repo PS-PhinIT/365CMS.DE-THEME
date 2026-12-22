@@ -25,19 +25,19 @@ Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis 
 
 | Theme | Slug | Version | Für | Dunkelmodus |
 |---|---|---|---|---|
-| [Academy365](academy365/) | `academy365` | 4.2.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
-| [BuildBase](buildbase/) | `buildbase` | 4.2.0 | Bauunternehmen, Architekten, Handwerk | nein |
-| [Business Presentation](business/) | `business` | 4.2.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
-| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.2.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
-| [Feder](feder/) | `feder` | 2.2.0 | Autor:innen, Essays, persönliche Blogs | ja |
-| [Kompass](kompass/) | `kompass` | 2.2.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
-| [Kontor](kontor/) | `kontor` | 2.2.0 | Mittelstand, Kanzleien, Beratungen | nein |
-| [LogiLink](logilink/) | `logilink` | 2.2.0 | Speditionen, Kurierdienste, Logistik | nein |
-| [MedCare Pro](medcarepro/) | `medcarepro` | 2.2.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
-| [PersonalFlow](personalflow/) | `personalflow` | 2.2.0 | Personalagenturen, Recruiting, Karriereportale | nein |
-| [PTC](PTC/) | `PTC` | 4.2.0 | Personalvermittlung und berufliche Weiterbildung | nein |
-| [Rundschau](rundschau/) | `rundschau` | 2.2.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
-| [TechNexus](technexus/) | `technexus` | 2.2.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
+| [Academy365](academy365/) | `academy365` | 4.3.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
+| [BuildBase](buildbase/) | `buildbase` | 4.3.0 | Bauunternehmen, Architekten, Handwerk | nein |
+| [Business Presentation](business/) | `business` | 4.3.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
+| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.3.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
+| [Feder](feder/) | `feder` | 2.3.0 | Autor:innen, Essays, persönliche Blogs | ja |
+| [Kompass](kompass/) | `kompass` | 2.3.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
+| [Kontor](kontor/) | `kontor` | 2.3.0 | Mittelstand, Kanzleien, Beratungen | nein |
+| [LogiLink](logilink/) | `logilink` | 2.3.0 | Speditionen, Kurierdienste, Logistik | nein |
+| [MedCare Pro](medcarepro/) | `medcarepro` | 2.3.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
+| [PersonalFlow](personalflow/) | `personalflow` | 2.3.0 | Personalagenturen, Recruiting, Karriereportale | nein |
+| [PTC](PTC/) | `PTC` | 4.3.0 | Personalvermittlung und berufliche Weiterbildung | nein |
+| [Rundschau](rundschau/) | `rundschau` | 2.3.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
+| [TechNexus](technexus/) | `technexus` | 2.3.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
 
 Der Ordner `newspaper/` installiert sich unter dem Slug `cms-newspaper`. Maßgeblich für Core, Katalog und Updater ist der Slug.
 
@@ -154,9 +154,9 @@ Jedes Theme bringt eine `update.json` mit Version, Voraussetzungen und Änderung
 
 ## Entwicklung
 
-**Gemeinsame Schicht.** `css/cms-v4.css` (Version 1.3.0) ist in allen Themes byte-gleich. Die Datei setzt keine eigenen Farben, sondern liest die Token-Brücke `--tv4-*` aus der `style.css` des Themes und reicht sie an die Variablen der Core-Module weiter. Wer ein Theme umfärbt, ändert die `--tv4-*`-Werte im Abschnitt „365CMS 4.x Token-Brücke“ der `style.css`.
+**Gemeinsame Schicht.** `css/cms-v4.css` (Version 1.4.0) ist in allen Themes byte-gleich. Die Datei setzt keine eigenen Farben, sondern liest die Token-Brücke `--tv4-*` aus der `style.css` des Themes und reicht sie an die Variablen der Core-Module weiter. Wer ein Theme umfärbt, ändert die `--tv4-*`-Werte im Abschnitt „365CMS 4.x Token-Brücke“ der `style.css`.
 
-`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen, Seitenübersicht und Kommentare (standardmäßig aus). Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.3.0).
+`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen, Seitenübersicht und Kommentare (standardmäßig aus). Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.4.0).
 
 **Regeln für Änderungen**
 

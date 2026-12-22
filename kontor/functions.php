@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KONTOR_THEME_VERSION')) {
-    define('KONTOR_THEME_VERSION', '2.2.0');
+    define('KONTOR_THEME_VERSION', '2.3.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.

@@ -1,6 +1,6 @@
 # Kompass – Informations-Theme für 365CMS
 
-**Version:** 2.2.0
+**Version:** 2.3.0
 **Ziel:** 365CMS 4.0.0 – 4.3.1 · PHP 8.4.1+
 **Slug:** `kompass`
 **Kategorie:** Information / Service-Portal / Wissensdatenbank

@@ -1,6 +1,6 @@
 # Business Presentation Theme
 
-**Version:** 4.2.0
+**Version:** 4.3.0
 **Ziel:** 365CMS 4.0.0 – 4.3.1 · PHP 8.4.1+
 **Slug:** `business`
 **Text-Domain:** `biz-theme`

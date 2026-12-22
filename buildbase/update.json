@@ -3,7 +3,7 @@
   "name": "BuildBase",
   "type": "theme",
   "license": "free",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "min_cms_version": "4.0.0",
   "min_php": "8.4.1",
   "requires_php": "8.4.1",
@@ -11,7 +11,8 @@
   "download_url": "",
   "checksum_sha256": "",
   "changelog": {
-    "4.2.0": "Audit 365CMS 4.3.1. Neu: Kommentare unter Beiträgen, standardmäßig aus, einschaltbar im Theme-Editor. Theme-Editor: Unter Design › Theme-Editor erscheinen jetzt alle 65 Einstellungen des Themes. Bisher fehlte admin/customizer.php, der Core zeigte nur einen Hinweis und die Einstellungen aus theme.json waren nicht erreichbar. Footer und 404-Seite auf Englisch. „Profil anlegen“ im Footer ohne Weiterleitung. theme.json nennt „portfolio“ und „before-after-slider“ nicht mehr als Funktionen; das Theme hatte keine Umsetzung dafür. Einstellungen ohne Wirkung entfernt. Gemeinsame Schicht 1.3.0: Listen für /autoren und /sitemap, Browsertitel für Archive, Suche und Seitenzahlen, Permalinks und englische Fassungen in Listen, keine Registrierungslinks bei abgeschalteter Registrierung. tested_up_to 4.3.1.",
+    "4.3.0": "Kommentare unter Beiträgen, standardmäßig aus. Einschalten im Theme-Editor unter Beiträge. Kommentare müssen außerdem in den Einstellungen und am Beitrag erlaubt sein; neue erscheinen erst nach Freigabe. Gemeinsame Schicht 1.4.0.",
+    "4.2.0": "Audit 365CMS 4.3.1. Theme-Editor: Unter Design › Theme-Editor erscheinen jetzt alle 64 Einstellungen des Themes. Bisher fehlte admin/customizer.php, der Core zeigte nur einen Hinweis und die Einstellungen aus theme.json waren nicht erreichbar. Footer und 404-Seite auf Englisch. „Profil anlegen“ im Footer ohne Weiterleitung. theme.json nennt „portfolio“ und „before-after-slider“ nicht mehr als Funktionen; das Theme hatte keine Umsetzung dafür. Einstellungen ohne Wirkung entfernt. Gemeinsame Schicht 1.3.0: Listen für /autoren und /sitemap, Browsertitel für Archive, Suche und Seitenzahlen, Permalinks und englische Fassungen in Listen, keine Registrierungslinks bei abgeschalteter Registrierung. tested_up_to 4.3.1.",
     "4.1.2": "Kompatibilität mit 365CMS 4.2.24: Die Editor.js-Blöcke Zeitleiste und Vorfallsanzeige übernehmen Primärfarbe, Text-, Rahmen- und Flächenfarben sowie den Radius des Themes statt der Core-Standardfarben. Schriftfarben der Schweregrade und fest gewählter Zeitleisten-Farben mit mindestens 5:1 Kontrast. Integrationsstile css/cms-v4.css 1.2.0, tested_up_to 4.2.24.",
     "4.1.1": "Folgeaudit 365CMS 4.2.0: Mobil verdrängten die Konto-Buttons den Menüknopf aus dem Bild und Anmelden war nicht erreichbar (jetzt im Menüpanel). Wartungsseite ohne horizontalen Überlauf. Erfundene Hero-Kennzahlen (800+ Handwerker, 2.400+ Projekte, 4,8★) sind keine Standardwerte mehr, die Leiste ist standardmäßig aus. Standardlink-Prüfung braucht eine Abfrage statt 5 (Kit 1.2.0). Seitensprache (/en/) für Header, Archiv, Beitrag, Suche, Seite, Fußzeile und Startseite, Datum je Sprache.",
     "4.1.0": "Audit 365CMS 4.2.0: Backslash-Adressen (/\\host) in Menüs und Customizer-URLs werden abgelehnt (Browser lasen sie als fremde Adresse), theme_route_url() ohne ungeprüften Rückfall. Kit 1.1.0 mit 4.2.0-Helfern (Community-Modul fail-closed, Capabilities/Rolle moderator, Slugs wie CMS\\Slug, Token-Brücke --community-*), Community-Link in der Fußzeile, WCAG 2.2 Fokus unter festem Header. tested_up_to 4.2.0.",

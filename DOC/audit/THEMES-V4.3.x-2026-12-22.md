@@ -89,9 +89,9 @@ Zum Vergleich: `cms-default` braucht für die Startseite 21 Abfragen. Bei feder 
 - Wiederholte Listen- und Kategorieabfragen je Aufruf entfallen (kompass, kontor, rundschau).
 - newspaper lädt das erste Bild der Startseite mit Vorrang.
 
-## Kommentare
+## Kommentare (Nachtrag, Versionen 4.3.0 und 2.3.0)
 
-Der Core speichert, prüft und moderiert Kommentare (`CommentService`, `/admin/comments`), bisher zeigte sie nur `cms-default`. `theme_v4_comments()` in `includes/cms-v4-content.php` gibt jetzt in allen 13 Themes freigegebene Kommentare und das Formular aus.
+Der Core speichert, prüft und moderiert Kommentare (`CommentService`, `/admin/comments`), bisher zeigte sie nur `cms-default`. `theme_v4_comments()` in `includes/cms-v4-content.php` (gemeinsame Schicht 1.4.0) gibt jetzt in allen 13 Themes freigegebene Kommentare und das Formular aus.
 
 - **Standardmäßig aus.** Ein Update bringt keine öffentlichen Formulare auf bestehende Websites. Schalter: `blog.blog_single_show_comments` (PTC), `feder_article.show_comments` (feder), `rs_article.show_comments` (rundschau), sonst `article.show_comments`.
 - Das Formular erscheint nur, wenn Kommentare auch global und am Beitrag erlaubt sind, und nie in der Vorschau.

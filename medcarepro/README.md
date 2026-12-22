@@ -1,6 +1,6 @@
 # MedCare Pro – Theme für 365 CMS
 
-**Version:** 2.2.0
+**Version:** 2.3.0
 **Autor:** PHINIT.DE / Andreas Hepp
 **Lizenz:** GPL-2.0-or-later
 **Requires PHP:** 8.4.1

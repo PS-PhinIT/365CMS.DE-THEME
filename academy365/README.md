@@ -1,6 +1,6 @@
 # academy365 Theme
 
-Version: 4.2.0
+Version: 4.3.0
 Target: 365CMS 4.0.0 – 4.3.1, PHP 8.4.1+
 
 ## Focus
