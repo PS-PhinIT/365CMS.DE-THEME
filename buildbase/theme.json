@@ -1,7 +1,7 @@
 {
   "name": "BuildBase",
   "slug": "buildbase",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
   "tested_up_to": "4.3.1",
@@ -484,6 +484,18 @@
           "type": "text",
           "default": "Jetzt Betrieb registrieren",
           "description": "Beschriftung des Registrierungs-Buttons im CTA-Bereich"
+        }
+      }
+    },
+    "article": {
+      "label": "Beiträge",
+      "description": "Darstellung einzelner Blogbeiträge.",
+      "settings": {
+        "show_comments": {
+          "label": "Kommentare unter Beiträgen anzeigen",
+          "type": "checkbox",
+          "default": false,
+          "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe."
         }
       }
     },

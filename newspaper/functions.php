@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('CMSNEWSPAPER_THEME_VERSION')) {
-    define('CMSNEWSPAPER_THEME_VERSION', '2.2.0');
+    define('CMSNEWSPAPER_THEME_VERSION', '2.3.0');
 }
 
 // Marketplace-Slug (index.json); der Theme-Ordner heißt `newspaper`. URLs/Pfade daher immer über das aktive Theme.

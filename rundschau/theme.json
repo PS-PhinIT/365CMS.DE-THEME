@@ -1,7 +1,7 @@
 {
     "name": "Rundschau",
     "slug": "rundschau",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
     "tested_up_to": "4.3.1",
@@ -172,7 +172,8 @@
                 "show_updated": { "label": "Aktualisierungszeitpunkt anzeigen", "type": "checkbox", "default": true },
                 "show_share": { "label": "Teilen-Leiste anzeigen", "type": "checkbox", "default": true },
                 "show_related": { "label": "„Mehr zum Thema“ anzeigen", "type": "checkbox", "default": true },
-                "related_heading": { "label": "Überschrift „Mehr zum Thema“", "type": "text", "default": "Mehr zum Thema" }
+                "related_heading": { "label": "Überschrift „Mehr zum Thema“", "type": "text", "default": "Mehr zum Thema" },
+                "show_comments": { "label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe." }
             }
         },
         "footer": {

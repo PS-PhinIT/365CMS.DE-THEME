@@ -2043,6 +2043,12 @@ $config = [
                 'type'        => 'checkbox',
                 'default'     => '1',
             ],
+            'blog_single_show_comments' => [
+                'label'       => 'Kommentare unter Beiträgen anzeigen',
+                'description' => 'Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe.',
+                'type'        => 'checkbox',
+                'default'     => '0',
+            ],
             'blog_single_show_reading_time' => [
                 'label'       => 'Lesezeit anzeigen',
                 'description' => 'Geschätzte Lesezeit im Artikelkopf.',
@@ -2556,7 +2562,7 @@ if (!$embedInAdminLayout) :
                             'blog' => [
                                 '📰 Blog-Übersicht'       => ['blog_layout', 'blog_columns', 'blog_show_sidebar', 'blog_hero_title', 'blog_hero_subtitle'],
                                 '🖼️ Blog-Karten'          => ['blog_show_featured_image', 'blog_show_excerpt', 'blog_show_date', 'blog_show_author', 'blog_show_category'],
-                                '📄 Einzelbeitrag'        => ['blog_single_show_featured', 'blog_single_show_author', 'blog_single_show_date', 'blog_single_show_tags', 'blog_single_show_reading_time', 'blog_single_show_related', 'blog_single_max_width'],
+                                '📄 Einzelbeitrag'        => ['blog_single_show_featured', 'blog_single_show_author', 'blog_single_show_date', 'blog_single_show_tags', 'blog_single_show_reading_time', 'blog_single_show_related', 'blog_single_show_comments', 'blog_single_max_width'],
                                 '📃 Seiten-Einstellungen' => ['page_show_title', 'page_show_updated', 'page_show_featured_image', 'page_max_width'],
                             ],
                         ];

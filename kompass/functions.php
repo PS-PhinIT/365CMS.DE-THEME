@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KOMPASS_THEME_VERSION')) {
-    define('KOMPASS_THEME_VERSION', '2.2.0');
+    define('KOMPASS_THEME_VERSION', '2.3.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.

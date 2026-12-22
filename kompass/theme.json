@@ -1,7 +1,7 @@
 {
     "name": "Kompass",
     "slug": "kompass",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
     "tested_up_to": "4.3.1",
@@ -216,6 +216,13 @@
                 "footer_tagline": { "label": "Kurzbeschreibung", "type": "textarea", "default": "Informationen, Service und Ansprechpersonen – verständlich und barrierearm." },
                 "accessibility_url": { "label": "Link zur Erklärung zur Barrierefreiheit", "type": "text", "default": "/barrierefreiheit" },
                 "footer_copyright": { "label": "Copyright-Text", "type": "text", "default": "© {year} {site_title}", "description": "Platzhalter: {year}, {site_title}" }
+            }
+        },
+        "article": {
+            "label": "Beiträge",
+            "description": "Darstellung einzelner Blogbeiträge.",
+            "settings": {
+                "show_comments": { "label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe." }
             }
         },
         "advanced": {

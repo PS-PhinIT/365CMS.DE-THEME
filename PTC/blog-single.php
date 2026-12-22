@@ -169,6 +169,7 @@ if ($showRelated) {
             <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/blog"
                class="ptc-btn ptc-btn--outline">← Zurück zum Blog</a>
         </div>
+        <?php echo theme_v4_comments($post, theme_v4_flag('blog', 'blog_single_show_comments')); // Kommentare, maskiert ?>
 
     </div>
 </article>

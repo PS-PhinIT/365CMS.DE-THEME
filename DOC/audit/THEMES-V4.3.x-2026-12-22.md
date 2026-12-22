@@ -89,6 +89,15 @@ Zum Vergleich: `cms-default` braucht für die Startseite 21 Abfragen. Bei feder 
 - Wiederholte Listen- und Kategorieabfragen je Aufruf entfallen (kompass, kontor, rundschau).
 - newspaper lädt das erste Bild der Startseite mit Vorrang.
 
+## Kommentare (Nachtrag, Versionen 4.3.0 und 2.3.0)
+
+Der Core speichert, prüft und moderiert Kommentare (`CommentService`, `/admin/comments`), bisher zeigte sie nur `cms-default`. `theme_v4_comments()` in `includes/cms-v4-content.php` (gemeinsame Schicht 1.4.0) gibt jetzt in allen 13 Themes freigegebene Kommentare und das Formular aus.
+
+- **Standardmäßig aus.** Ein Update bringt keine öffentlichen Formulare auf bestehende Websites. Schalter: `blog.blog_single_show_comments` (PTC), `feder_article.show_comments` (feder), `rs_article.show_comments` (rundschau), sonst `article.show_comments`.
+- Das Formular erscheint nur, wenn Kommentare auch global und am Beitrag erlaubt sind, und nie in der Vorschau.
+- Gäste erhalten das signierte Token des Cores, der Aufruf startet keine Sitzung.
+- Geprüft je Theme mit 19 Schritten: Schalter, Token, Lockfeld, Fehlermeldung mit erhaltenen Eingaben, Freigabe, Maskierung, angemeldete und anonyme Kommentare, englische Fassung, globale und einzelne Abschaltung. Dazu axe-core bei 1280 und 360 px ohne Befund.
+
 ## Gemeinsame Schicht 1.3.0
 
 `includes/cms-v4-content.php` ist neu und bündelt Permalinks, Sprachfassungen, Auszüge, Suchtreffer, Paginierung, Kategorien, Autor:innen und Seitenübersicht. `includes/cms-v4-compat.php` lädt die Datei. Beide und `css/cms-v4.css` sind in allen Themes byte-gleich. Vorher nutzten vier Themes Version 1.2.0 und neun Version 1.1.0 der PHP-Schicht.
@@ -97,7 +106,6 @@ Zum Vergleich: `cms-default` braucht für die Startseite 21 Abfragen. Bei feder 
 
 | Punkt | Themes | Warum nicht umgesetzt |
 |---|---|---|
-| Kommentare unter Beiträgen fehlen. Der Core stellt sie bereit, `cms-default` zeigt sie | alle | Ein Update würde auf laufenden Websites ohne Zutun öffentliche Formulare zeigen. Entscheidung des Betreibers nötig |
 | Untermenüs werden flach ausgegeben | alle | Neue Funktion mit eigener Bedienung je Theme |
 | Feste Oberflächentexte teils nur deutsch (z. B. Startseiten, Suche in der Kopfzeile, kompass, kontor, rundschau) | alle | Umfangreiche Übersetzung |
 | Beispielinhalte standardmäßig an | academy365, logilink, personalflow | Abschaltbar im Theme-Editor; ein neuer Standard würde bestehende Startseiten verändern |
@@ -105,6 +113,7 @@ Zum Vergleich: `cms-default` braucht für die Startseite 21 Abfragen. Bei feder 
 
 ### Im Core zu klären
 
+- Kommentare verlieren Zeilenumbrüche: `PublicRouter::requestString()` entfernt Steuerzeichen einschließlich `\n` ersatzlos. Aus „Zeile 1“ und „Zeile 2“ wird „Zeile 1Zeile 2“. Betrifft auch `cms-default`.
 - Forum: `/forum` gibt Canonical doppelt aus, alle Forenseiten `robots` doppelt.
 - Wissensdatenbank: `aside` liegt innerhalb von `main` (axe `landmark-complementary-is-top-level`). Das ist der eine verbleibende Browserbefund aller Themes.
 - Autorenseiten lesen nur `page`, alle übrigen Listen `p`.

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('BUSINESS_THEME_VERSION')) {
-    define('BUSINESS_THEME_VERSION', '4.2.0');
+    define('BUSINESS_THEME_VERSION', '4.3.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">, footer.php schließt es.

@@ -62,6 +62,7 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                 <?php endif; ?>
                 <?php echo theme_v4_post_terms($post); // Kategorie und Schlagwörter, maskiert ?>
                 <p><a href="<?php echo $safe($blogUrl); ?>" class="btn btn-outline"><span aria-hidden="true">←</span> <?php echo $safe(theme_v4_t('Alle Beiträge', 'All posts')); ?></a></p>
+                <?php echo theme_v4_comments($post, theme_v4_flag('article', 'show_comments')); // Kommentare, maskiert ?>
             </article>
         <?php else : ?>
             <div class="tech-card tech-card--placeholder">

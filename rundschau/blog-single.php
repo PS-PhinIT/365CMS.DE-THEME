@@ -134,6 +134,7 @@ $shareLinks = [
                     </ul>
                 </div>
             <?php endif; ?>
+            <?php echo theme_v4_comments($post, theme_v4_flag('rs_article', 'show_comments')); // Kommentare, maskiert ?>
         </div>
 
         <?php if ($showSidebar) : ?>

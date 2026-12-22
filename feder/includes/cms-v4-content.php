@@ -1,6 +1,6 @@
 <?php
 /**
- * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.3.0, Ergänzung zu cms-v4-compat.php).
+ * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.4.0, Ergänzung zu cms-v4-compat.php).
  *
  * Die Datei ist in allen Public Themes identisch und wird von cms-v4-compat.php geladen. Sie setzt den Datenvertrag des
  * Core-ThemeRouters für Listen, Suche und Beiträge einmal um, statt ihn in jedem Theme einzeln nachzubauen:
@@ -10,7 +10,7 @@
  *  - Text:       theme_v4_plain_text() (Editor.js-JSON und HTML), theme_v4_excerpt()
  *  - Listen:     theme_v4_listing() (Titel, Beschreibung, Art), theme_v4_listing_index() (Kategorie-/Schlagwort-Übersicht,
  *                Autorenliste, Seitenübersicht), theme_v4_page_url(), theme_v4_pagination()
- *  - Beitrag:    theme_v4_post_tags(), theme_v4_post_terms()
+ *  - Beitrag:    theme_v4_post_tags(), theme_v4_post_terms(), theme_v4_comments() (freigegebene Kommentare und Formular)
  *  - Suche:      theme_v4_search_notice() (HTTP 429)
  *  - Konto:      theme_v4_registration_enabled()
  *  - Legacy:     theme_v4_register_auth_fallback() leitet /login, /register, /forgot-password auf die Core-Seiten um, wenn
@@ -459,6 +459,176 @@ if (!function_exists('theme_v4_post_terms')) {
         }
 
         return $links === [] ? '' : '<ul class="theme-v4-terms" aria-label="' . theme_v4_e(theme_v4_t('Themen dieses Beitrags', 'Topics of this post', $contentLocale)) . '">' . implode('', $links) . '</ul>';
+    }
+}
+
+// ── Einstellungen ────────────────────────────────────────────────────────────
+
+if (!function_exists('theme_v4_flag')) {
+    /**
+     * Liest einen Schalter aus dem Customizer des aktiven Themes.
+     */
+    function theme_v4_flag(string $section, string $key, bool $default = false): bool
+    {
+        try {
+            return filter_var(\CMS\Services\ThemeCustomizer::instance()->get($section, $key, $default), FILTER_VALIDATE_BOOLEAN);
+        } catch (\Throwable) {
+            return $default;
+        }
+    }
+}
+
+// ── Beitrag: Kommentare ──────────────────────────────────────────────────────
+
+if (!function_exists('theme_v4_comments')) {
+    /**
+     * Kommentarbereich eines Beitrags: freigegebene Kommentare und Formular (fertiges HTML).
+     *
+     * Speichern, Spamschutz und Moderation übernimmt der Core (`POST /comments/post`, CommentService). Leer, wenn der
+     * Schalter des Themes aus ist oder es nichts zu zeigen gibt. Das Formular fehlt, wenn Kommentare global oder am
+     * Beitrag abgeschaltet sind, und in der Vorschau unveröffentlichter Beiträge.
+     *
+     * Gäste erhalten statt eines Sitzungs-Tokens das signierte Token des Cores; die Seite bleibt so zwischenspeicherbar.
+     *
+     * @param bool $enabled Schalter aus dem Theme-Customizer
+     */
+    function theme_v4_comments(mixed $post, bool $enabled, mixed $contentLocale = null): string
+    {
+        $service = '\CMS\Services\CommentService';
+        $data = is_array($post) ? $post : (is_object($post) ? get_object_vars($post) : []);
+        $postId = (int) ($data['id'] ?? 0);
+        if (!$enabled || $postId <= 0 || !class_exists($service)) {
+            return '';
+        }
+
+        try {
+            $comments = $service::getInstance()->getApprovedForPost($postId);
+            $open = (int) ($data['allow_comments'] ?? 1) === 1
+                && (!method_exists($service, 'areCommentsEnabledGlobally') || $service::getInstance()->areCommentsEnabledGlobally());
+        } catch (\Throwable) {
+            return '';
+        }
+        $isPreview = theme_v4_is_preview(['post' => $post]);
+        if ($comments === [] && (!$open || $isPreview)) {
+            return '';
+        }
+
+        $locale = theme_v4_locale($contentLocale);
+        $t = static fn(string $de, string $en): string => theme_v4_e(theme_v4_t($de, $en, $locale));
+        $count = count($comments);
+
+        $html = '<section id="comments" class="theme-v4-comments" aria-labelledby="comments-heading">'
+            . '<h2 id="comments-heading" class="theme-v4-comments__title">' . $t('Kommentare', 'Comments') . ($count > 0 ? ' (' . $count . ')' : '') . '</h2>';
+
+        if ($count > 0) {
+            $html .= '<ol class="theme-v4-comments__list">';
+            foreach ($comments as $comment) {
+                $author = trim((string) ($comment->author ?? ''));
+                $author = !empty($comment->is_anonymous)
+                    ? theme_v4_t('Anonym', 'Anonymous', $locale)
+                    : ($author !== '' ? $author : theme_v4_t('Gast', 'Guest', $locale));
+                $timestamp = strtotime((string) ($comment->post_date ?? ''));
+                // Der Core speichert bereinigten, bereits maskierten Text; ohne Rückwandlung erschiene „&amp;“.
+                $text = html_entity_decode(strip_tags((string) ($comment->content ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+                $html .= '<li><article class="theme-v4-comments__item" id="comment-' . (int) ($comment->id ?? 0) . '">'
+                    . '<p class="theme-v4-comments__meta"><strong class="theme-v4-comments__author">' . theme_v4_e($author) . '</strong>'
+                    . ($timestamp !== false
+                        ? ' <time datetime="' . theme_v4_e(date(DATE_ATOM, $timestamp)) . '">' . theme_v4_e(date($locale === 'en' ? 'Y-m-d' : 'd.m.Y', $timestamp)) . '</time>'
+                        : '')
+                    . '</p><div class="theme-v4-comments__text">' . nl2br(theme_v4_e(trim($text))) . '</div>'
+                    . (!empty($comment->edited_at) ? '<p class="theme-v4-comments__note">' . $t('Von der Redaktion bearbeitet', 'Edited by the editors') . '</p>' : '')
+                    . '</article></li>';
+            }
+            $html .= '</ol>';
+        } else {
+            $html .= '<p class="theme-v4-comments__note">' . $t('Noch keine Kommentare.', 'No comments yet.') . '</p>';
+        }
+
+        if ($isPreview) {
+            return $html . '</section>';
+        }
+        if (!$open) {
+            return $html . '<p class="theme-v4-comments__note">' . $t('Zu diesem Beitrag sind keine weiteren Kommentare möglich.', 'Comments are closed for this post.') . '</p></section>';
+        }
+
+        return $html . theme_v4_comment_form($postId, $locale) . '</section>';
+    }
+}
+
+if (!function_exists('theme_v4_comment_form')) {
+    /**
+     * Formular zu theme_v4_comments(). Zeigt nach dem Absenden die Rückmeldung des Cores und bei Fehlern die Eingaben.
+     */
+    function theme_v4_comment_form(int $postId, string $locale): string
+    {
+        $t = static fn(string $de, string $en): string => theme_v4_e(theme_v4_t($de, $en, $locale));
+
+        $user = class_exists('\CMS\Auth') ? \CMS\Auth::getCurrentUser() : null;
+        $isMember = is_object($user) && (int) ($user->id ?? 0) > 0;
+
+        $state = $_SESSION['comment_form_state'][$postId] ?? null;
+        if ($state !== null) {
+            unset($_SESSION['comment_form_state'][$postId]);
+        }
+        $state = is_array($state) ? $state : [];
+        $sent = is_array($state['values'] ?? null) ? $state['values'] : [];
+        $value = static fn(string $key): string => theme_v4_e(is_scalar($sent[$key] ?? null) ? (string) $sent[$key] : '');
+
+        $notice = '';
+        if (($state['message'] ?? '') !== '') {
+            $notice = ($state['type'] ?? '') === 'success'
+                ? '<p class="theme-v4-comments__notice theme-v4-comments__notice--success" role="status">'
+                    . $t('Danke! Der Kommentar wurde gespeichert und erscheint nach der Prüfung.', 'Thank you! Your comment was saved and will appear after review.') . '</p>'
+                : '<p class="theme-v4-comments__notice theme-v4-comments__notice--error" role="alert">'
+                    . $t('Der Kommentar konnte nicht gespeichert werden. Bitte die Eingaben prüfen und nach kurzer Zeit erneut absenden.', 'Your comment could not be saved. Please check your input and try again in a moment.') . '</p>';
+        }
+
+        // Signierte Startzeit: Ohne sie weist der Spamschutz des Cores den Kommentar ab.
+        $startedAt = class_exists('\CMS\Services\Forms\FormSpamGuard') && method_exists('\CMS\Services\Forms\FormSpamGuard', 'timestampToken')
+            ? (string) \CMS\Services\Forms\FormSpamGuard::timestampToken('comment-post|' . $postId)
+            : '';
+        $token = !$isMember && $startedAt !== ''
+            ? $startedAt
+            : (string) \CMS\Security::instance()->generateToken('comment_' . $postId);
+
+        $required = ' <span aria-hidden="true">*</span>';
+        $html = $notice
+            . '<form class="theme-v4-comments__form" method="post" action="' . theme_v4_e(theme_v4_site_url('/comments/post')) . '" aria-labelledby="comment-form-heading">'
+            . '<h3 id="comment-form-heading" class="theme-v4-comments__subtitle">' . $t('Kommentar schreiben', 'Leave a comment') . '</h3>'
+            . '<input type="hidden" name="post_id" value="' . $postId . '">'
+            . '<input type="hidden" name="csrf_token" value="' . theme_v4_e($token) . '">'
+            . '<input type="hidden" name="comment_started_at" value="' . theme_v4_e($startedAt) . '">'
+            // Lockfelder: Nur Bots füllen sie aus.
+            . '<div class="theme-v4-sr-only" aria-hidden="true">'
+            . '<input type="text" name="comment_hp" value="" tabindex="-1" autocomplete="off">'
+            . '<input type="text" name="url" value="" tabindex="-1" autocomplete="off"></div>';
+
+        if ($isMember) {
+            $name = trim((string) ($user->display_name ?? ''));
+            $name = $name !== '' ? $name : trim((string) ($user->username ?? ''));
+            $html .= '<p class="theme-v4-comments__note">' . $t('Angemeldet als', 'Signed in as') . ' <strong>' . theme_v4_e($name) . '</strong></p>';
+        } else {
+            $html .= '<div class="theme-v4-comments__row">'
+                . '<p class="theme-v4-comments__field"><label for="comment-author">' . $t('Name', 'Name') . $required . '</label>'
+                . '<input type="text" id="comment-author" name="author" required maxlength="100" autocomplete="name" value="' . $value('author') . '"></p>'
+                . '<p class="theme-v4-comments__field"><label for="comment-email">' . $t('E-Mail', 'Email') . $required . '</label>'
+                . '<input type="email" id="comment-email" name="email" required maxlength="150" autocomplete="email" aria-describedby="comment-hint" value="' . $value('email') . '"></p>'
+                . '</div>';
+        }
+
+        return $html
+            . '<p class="theme-v4-comments__field"><label for="comment-text">' . $t('Kommentar', 'Comment') . $required . '</label>'
+            . '<textarea id="comment-text" name="comment" rows="6" required maxlength="5000">' . $value('comment') . '</textarea></p>'
+            . ($isMember
+                ? '<p class="theme-v4-comments__check"><label><input type="checkbox" name="comment_anonymous" value="1"' . (!empty($sent['comment_anonymous']) ? ' checked' : '') . '> '
+                    . $t('Ohne meinen Namen veröffentlichen', 'Publish without my name') . '</label></p>'
+                : '')
+            . '<p class="theme-v4-comments__note" id="comment-hint">'
+            . ($isMember ? '' : $t('Die E-Mail-Adresse wird nicht veröffentlicht.', 'Your email address will not be published.') . ' ')
+            . $t('Kommentare erscheinen nach einer Prüfung.', 'Comments appear after review.') . '</p>'
+            . '<button type="submit" class="theme-v4-comments__submit">' . $t('Kommentar absenden', 'Submit comment') . '</button>'
+            . '</form>';
     }
 }
 

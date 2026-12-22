@@ -122,6 +122,7 @@ if (count($related) < 3) {
 
         <?php kompass_page_tools($showUpdated ? $updated : $published); ?>
         <?php kompass_feedback($title); ?>
+        <?php echo theme_v4_comments($post, theme_v4_flag('article', 'show_comments')); // Kommentare, maskiert ?>
     </article>
 </div>
 

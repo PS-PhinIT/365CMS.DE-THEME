@@ -158,6 +158,7 @@ $shareLinks = [
                 <?php endif; ?>
             </nav>
         <?php endif; ?>
+        <?php echo theme_v4_comments($post, theme_v4_flag('feder_article', 'show_comments')); // Kommentare, maskiert ?>
     </footer>
 </article>
 
