@@ -156,7 +156,7 @@ Jedes Theme bringt eine `update.json` mit Version, Voraussetzungen und Änderung
 
 **Gemeinsame Schicht.** `css/cms-v4.css` (Version 1.3.0) ist in allen Themes byte-gleich. Die Datei setzt keine eigenen Farben, sondern liest die Token-Brücke `--tv4-*` aus der `style.css` des Themes und reicht sie an die Variablen der Core-Module weiter. Wer ein Theme umfärbt, ändert die `--tv4-*`-Werte im Abschnitt „365CMS 4.x Token-Brücke“ der `style.css`.
 
-`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen und Seitenübersicht. Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.3.0).
+`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen, Seitenübersicht und Kommentare (standardmäßig aus). Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.3.0).
 
 **Regeln für Änderungen**
 

@@ -94,6 +94,7 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
             <?php if ($privacyNote !== '') : ?>
             <p class="mc-dsgvo-note mc-blog-single__privacy"><?php echo $safe($privacyNote); ?></p>
             <?php endif; ?>
+            <?php echo theme_v4_comments($post, theme_v4_flag('article', 'show_comments')); // Kommentare, maskiert ?>
         </article>
 
         <nav class="mc-blog-single__nav" aria-label="Beitragsnavigation">

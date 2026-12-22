@@ -94,6 +94,7 @@ $recent = $showSidebar ? kontor_get_posts(['limit' => 4, 'exclude' => [$postId]]
                 <a href="<?php echo kontor_e('mailto:?subject=' . rawurlencode($title) . '&body=' . rawurlencode($permalink)); ?>"><?php echo kontor_icon('mail'); ?><span class="kt-visually-hidden">Per E-Mail teilen</span></a>
             </p>
         </footer>
+        <?php echo theme_v4_comments($post, theme_v4_flag('article', 'show_comments')); // Kommentare, maskiert ?>
     </article>
 
     <?php if ($showSidebar) : ?>

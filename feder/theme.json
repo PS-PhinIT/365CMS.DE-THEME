@@ -186,7 +186,8 @@
                 "show_author_box": { "label": "Autorenbox unter Beiträgen", "type": "checkbox", "default": true },
                 "show_post_navigation": { "label": "Vorheriger/nächster Beitrag", "type": "checkbox", "default": true },
                 "show_related": { "label": "Verwandte Beiträge anzeigen", "type": "checkbox", "default": true },
-                "related_heading": { "label": "Überschrift verwandte Beiträge", "type": "text", "default": "Weiterlesen" }
+                "related_heading": { "label": "Überschrift verwandte Beiträge", "type": "text", "default": "Weiterlesen" },
+                "show_comments": { "label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe." }
             }
         },
         "footer": {

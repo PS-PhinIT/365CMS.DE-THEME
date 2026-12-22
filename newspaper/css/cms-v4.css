@@ -17,7 +17,7 @@
  *   Zeitleiste (4.2.21, timeline.css)    --cms-tl-*               auf .cms-timeline
  *   Vorfallsanzeige (4.2.23, incidents.css) --cms-inc-*           auf .cms-incidents
  *
- * Dazu: Übersichten, Blättern und Schlagwortlisten des Kits (includes/cms-v4-content.php), Medien-Credits, Editor.js-Blöcke (Bild, Medien-Text, Zitat, Button), Inhaltsverzeichnis,
+ * Dazu: Übersichten, Blättern, Schlagwortlisten und Kommentare des Kits (includes/cms-v4-content.php), Medien-Credits, Editor.js-Blöcke (Bild, Medien-Text, Zitat, Button), Inhaltsverzeichnis,
  * wiederverwendbare Blöcke, Kontaktseite, Login-Showcase (Legacy-Modus), Fokus-Punkt, Vorschau-Hinweis
  * und eigenständige Fehlerseiten. Keine externen Ressourcen.
  */
@@ -733,6 +733,155 @@ body.error-standalone {
 nav[class*="breadcrumb"] a {
     text-decoration: underline;
     text-underline-offset: 2px;
+}
+
+/* ── Kommentare (theme_v4_comments) ──────────────────────────────────────── */
+
+.theme-v4-comments {
+    max-width: 48rem;
+    margin: 3rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--tv4-border, #e2e8f0);
+    color: var(--tv4-text, #1f2937);
+    scroll-margin-top: 6rem;
+}
+
+.theme-v4-comments .theme-v4-comments__title {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+}
+
+.theme-v4-comments .theme-v4-comments__subtitle {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+}
+
+.theme-v4-comments .theme-v4-comments__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.theme-v4-comments .theme-v4-comments__list > li {
+    margin: 0;
+    padding: 0;
+}
+
+.theme-v4-comments__item {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--tv4-border, #e2e8f0);
+    border-radius: var(--tv4-radius, 10px);
+    background: var(--tv4-surface, #fff);
+    overflow-wrap: anywhere;
+    scroll-margin-top: 6rem;
+}
+
+.theme-v4-comments .theme-v4-comments__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    align-items: baseline;
+    margin: 0 0 .5rem;
+}
+
+.theme-v4-comments__meta time,
+.theme-v4-comments .theme-v4-comments__note {
+    color: var(--tv4-muted, #5b6472);
+    font-size: .9rem;
+}
+
+.theme-v4-comments .theme-v4-comments__note {
+    margin: .5rem 0 1rem;
+}
+
+.theme-v4-comments__item .theme-v4-comments__note {
+    margin-bottom: 0;
+}
+
+.theme-v4-comments__form {
+    margin: 2rem 0 0;
+}
+
+.theme-v4-comments__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0 1rem;
+}
+
+.theme-v4-comments .theme-v4-comments__field {
+    margin: 0 0 1rem;
+}
+
+.theme-v4-comments__field label {
+    display: block;
+    margin: 0 0 .35rem;
+    font-weight: 600;
+}
+
+.theme-v4-comments__field input,
+.theme-v4-comments__field textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: .6rem .75rem;
+    border: 1px solid var(--tv4-muted, #5b6472);
+    border-radius: min(var(--tv4-btn-radius, 8px), 10px);
+    background: var(--tv4-surface, #fff);
+    color: var(--tv4-text, #1f2937);
+    font: inherit;
+}
+
+.theme-v4-comments__field textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.theme-v4-comments__check input {
+    margin-right: .4rem;
+}
+
+.theme-v4-comments__submit {
+    min-height: 44px;
+    padding: .65rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: var(--tv4-btn-radius, 8px);
+    background: var(--tv4-primary, #2563eb);
+    color: var(--tv4-on-primary, #fff);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-v4-comments__submit:hover {
+    background: var(--tv4-primary-hover, var(--tv4-primary, #1d4ed8));
+}
+
+.theme-v4-comments :is(input, textarea, button):focus-visible {
+    outline: 3px solid var(--tv4-focus, #2563eb);
+    outline-offset: 2px;
+}
+
+.theme-v4-comments .theme-v4-comments__notice {
+    margin: 1.5rem 0 0;
+    padding: .85rem 1rem;
+    border: 1px solid var(--tv4-border, #e2e8f0);
+    border-left: 4px solid #15803d;
+    border-radius: var(--tv4-radius, 10px);
+    background: var(--tv4-surface-alt, #f8fafc);
+    color: var(--tv4-text, #1f2937);
+}
+
+.theme-v4-comments .theme-v4-comments__notice--error {
+    border-left-color: #dc2626;
+}
+
+@media print {
+    .theme-v4-comments__form {
+        display: none;
+    }
 }
 
 .theme-v4-sr-only {

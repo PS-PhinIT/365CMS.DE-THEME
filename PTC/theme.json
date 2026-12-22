@@ -1723,6 +1723,12 @@
                     "label": "Beitragsbild auf Seiten",
                     "type": "checkbox",
                     "default": "1"
+                },
+                "blog_single_show_comments": {
+                    "label": "Kommentare unter Beiträgen anzeigen",
+                    "type": "checkbox",
+                    "default": "0",
+                    "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe."
                 }
             }
         },

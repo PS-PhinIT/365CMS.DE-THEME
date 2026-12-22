@@ -218,6 +218,13 @@
                 "footer_copyright": { "label": "Copyright-Text", "type": "text", "default": "© {year} {site_title}", "description": "Platzhalter: {year}, {site_title}" }
             }
         },
+        "article": {
+            "label": "Beiträge",
+            "description": "Darstellung einzelner Blogbeiträge.",
+            "settings": {
+                "show_comments": { "label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe." }
+            }
+        },
         "advanced": {
             "label": "Erweitert",
             "settings": {
