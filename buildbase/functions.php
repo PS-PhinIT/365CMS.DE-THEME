@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('BUILDBASE_THEME_VERSION')) {
-    define('BUILDBASE_THEME_VERSION', '4.1.2');
+    define('BUILDBASE_THEME_VERSION', '4.2.0');
 }
 if (!defined('BUILDBASE_THEME_SLUG')) {
     define('BUILDBASE_THEME_SLUG', 'buildbase');
@@ -183,8 +183,6 @@ final class BuildBase_Theme {
         echo '--muted-color:'       . $color('colors', 'muted_color',      '#6b645f') . ';';
         echo '--border-color:'      . $color('colors', 'border_color',     '#d6d3d1') . ';';
         echo '--link-color:'        . $color('colors', 'link_color',       '#b45309') . ';';
-        echo '--success-color:'     . $color('colors', 'success_color',    '#16a34a') . ';';
-        echo '--error-color:'       . $color('colors', 'error_color',      '#dc2626') . ';';
         // Fokusrahmen auf hellen Flächen in Dunkelbraun (6,8:1 auf --bg-primary; Akzent-Gold nur 3,1:1),
         // auf dunklen Flächen in Sicherheits-Amber (--focus-ring-on-dark, style.css).
         echo '--focus-ring:'        . $color('colors', 'secondary_color',  '#92400e') . ';';
@@ -203,7 +201,6 @@ final class BuildBase_Theme {
 
         // Layout
         echo '--container-max:'     . $num('layout', 'container_width',  '1200', 800, 1920) . 'px;';
-        echo '--content-padding:'   . $num('layout', 'content_padding',  '2', 0.5, 6)    . 'rem;';
         echo '--radius-sm:'         . $num('layout', 'border_radius',    '4', 0, 16)    . 'px;';
         echo '--section-spacing:'   . $num('layout', 'section_spacing',  '4', 1, 12)    . 'rem;';
 
@@ -335,15 +332,14 @@ if (!function_exists('theme_route_url')) {
         $path = match ($name) {
             'home'       => '/',
             'search'     => '/search',
-            'login'      => '/login',
-            'register'   => '/register',
             'member'     => '/member',
             'handwerker' => '/handwerker',
             'projekte'   => '/projekte',
             'angebot'    => '/angebot',
             default      => '/' . ltrim($name, '/'),
         };
-        $url = $base . ($path === '/' ? '/' : $path);
+        // Anmeldung und Registrierung: Adresse des Cores (Slug-Modus, Sprache) statt des Umwegs über /login.
+        $url = in_array($name, ['login', 'register'], true) ? theme_v4_auth_url($name) : $base . $path;
         $allQuery = array_merge($params, $query);
         if ($allQuery !== []) {
             $url .= (str_contains($url, '?') ? '&' : '?') . http_build_query($allQuery, '', '&', PHP_QUERY_RFC3986);
@@ -478,15 +474,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -494,12 +482,6 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }

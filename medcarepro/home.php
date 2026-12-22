@@ -189,24 +189,10 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
                 <h2 id="doctors-heading"><?php echo $safe($doctorsTitle); ?></h2>
                 <p>Qualifizierte Experten für Ihre Gesundheit – geprüft und zertifiziert</p>
             </div>
-            <div class="mc-insurance-filter" role="group" aria-label="Nach Versicherungstyp filtern">
-                <button type="button"
-                        class="mc-insurance-btn is-active"
-                        data-insurance="all"
-                        aria-pressed="true">Alle</button>
-                <button type="button"
-                        class="mc-insurance-btn"
-                        data-insurance="gkv"
-                        aria-pressed="false">
-                    <span class="mc-insurance-badge mc-insurance--gkv"><?php echo $safe($gkvLabel); ?></span>
-                </button>
-                <button type="button"
-                        class="mc-insurance-btn"
-                        data-insurance="pkv"
-                        aria-pressed="false">
-                    <span class="mc-insurance-badge mc-insurance--pkv"><?php echo $safe($pkvLabel); ?></span>
-                </button>
-            </div>
+            <p class="mc-insurance-filter">
+                <span class="mc-insurance-badge mc-insurance--gkv"><?php echo $safe($gkvLabel); ?></span>
+                <span class="mc-insurance-badge mc-insurance--pkv"><?php echo $safe($pkvLabel); ?></span>
+            </p>
             <div class="mc-doctor-cta-card">
                 <div class="mc-doctor-cta-glyph" aria-hidden="true">
                     <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"

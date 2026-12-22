@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$posts = isset($posts) && is_array($posts) ? $posts : [];
+$posts = isset($posts) && is_array($posts) ? theme_v4_localize_posts($posts, $contentLocale ?? null) : [];
 $currentPage = max(1, (int) ($currentPage ?? 1));
 $totalPages = max(1, (int) ($totalPages ?? 1));
 $total = (int) ($total ?? count($posts));
@@ -31,7 +31,6 @@ $title = kompass_text('kp_home', 'latest_heading', 'Aktuelle Informationen');
 $description = 'Neuigkeiten, Hinweise und Änderungen im Überblick.';
 $eyebrow = '';
 $icon = 'calendar';
-$pageParam = 'p';
 $activeSlug = '';
 $crumbs = [];
 $topicContext = ['parent' => null, 'children' => []];
@@ -41,8 +40,7 @@ if ($isAuthor) {
     $title = trim((string) ($author['display_name'] ?? 'Autor:in'));
     $description = trim((string) ($author['bio'] ?? ''));
     $icon = 'people';
-    $pageParam = 'page';
-    $crumbs[] = ['label' => 'Aktuelles', 'url' => kompass_url('/blog')];
+    $crumbs[] = ['label' => 'Aktuelles', 'url' => theme_v4_localized_url('/blog')];
 } elseif ($isCategory && $isOverview) {
     $title = 'Themenbereiche';
     $description = trim((string) ($category['description'] ?? '')) ?: 'Alle Themen im Überblick.';
@@ -191,7 +189,7 @@ if ($isOverview && ($isTag || ($isCategory && $topics === []))) {
         <?php elseif ($posts === []) : ?>
             <div class="kp-empty">
                 <p><?php echo $archiveQuery !== '' ? 'Zu „' . kompass_e($archiveQuery) . '“ gibt es hier keine Einträge.' : 'Hier sind noch keine Informationen veröffentlicht.'; ?></p>
-                <a class="kp-more" href="<?php echo kompass_e(kompass_url('/blog')); ?>"><span>Alle aktuellen Informationen</span><?php echo kompass_icon('arrow'); ?></a>
+                <a class="kp-more" href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><span>Alle aktuellen Informationen</span><?php echo kompass_icon('arrow'); ?></a>
             </div>
         <?php else : ?>
             <p class="kp-archive__count">
@@ -207,7 +205,8 @@ if ($isOverview && ($isTag || ($isCategory && $topics === []))) {
             </ul>
         <?php endif; ?>
 
-        <?php kompass_pagination($currentPage, $totalPages, $pageParam); ?>
+        <?php // Die Themenübersicht zeigt immer alle Themen; Blättern führte auf dieselbe Seite. ?>
+        <?php kompass_pagination($currentPage, $isOverview && $topics !== [] ? 1 : $totalPages); ?>
     </div>
 
     <?php if ($showSidebar) : ?>

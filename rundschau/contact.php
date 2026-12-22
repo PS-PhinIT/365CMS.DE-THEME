@@ -92,9 +92,9 @@ $rsPhoneHref = isset($rsContact['contact_phone']) ? rundschau_safe_url('tel:' . 
                 <dt><?php echo rundschau_e(theme_v4_t('Erreichbarkeit', 'Availability', $rsLocale)); ?></dt>
                 <dd><?php echo nl2br(rundschau_e($rsContact['contact_hours'])); ?></dd>
             <?php endif; ?>
-            <?php if ($rsEmail === '' && $rsContact === []) : ?>
-                <dd class="theme-v4-contact__empty"><?php echo rundschau_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer (Bereich „Kontakt“) hinterlegt.', 'Contact details are maintained in the theme customizer (section “Contact”).', $rsLocale)); ?></dd>
-            <?php endif; ?>
         </dl>
+            <?php if ($rsEmail === '' && $rsContact === []) : ?>
+                <p class="theme-v4-contact__empty"><?php echo rundschau_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer (Bereich „Kontakt“) hinterlegt.', 'Contact details are maintained in the theme customizer (section “Contact”).', $rsLocale)); ?></p>
+            <?php endif; ?>
     </aside>
 </div>

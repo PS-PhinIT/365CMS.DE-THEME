@@ -36,7 +36,7 @@ $routeUrl = static function (string $route, string $fallbackPath) use ($buildUrl
     return academy365_safe_url($buildUrl($fallbackPath), $buildUrl($fallbackPath));
 };
 $coursesUrl  = $linkIf($routeUrl('courses',  'courses'));
-$registerUrl = $routeUrl('register', 'register');
+$registerUrl = theme_v4_registration_enabled() ? $routeUrl('register', 'cms-register') : ''; // leer blendet die Buttons aus
 $tutorsUrl   = $linkIf($routeUrl('tutors',   'tutors'));
 try {
     $c = \CMS\Services\ThemeCustomizer::instance();

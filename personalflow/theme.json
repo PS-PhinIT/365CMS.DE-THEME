@@ -1,10 +1,10 @@
 {
   "name": "PersonalFlow",
   "slug": "personalflow",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.2.24",
+  "tested_up_to": "4.3.1",
   "author": "PHINIT.DE / Andreas Hepp",
   "description": "HR- & Personalvermittlungs-Theme – warmes Amber-Anker-System, redaktionelle Klarheit, semantische Pipeline-Status-Tokens. Für Personalagenturen, Recruiting-Plattformen und Karriere-Portale.",
   "textdomain": "personalflow",
@@ -91,12 +91,6 @@
           "default": "#0f766e",
           "description": "Komplementärer Wachstums-Akzent für aktive Pipeline-Stage und Highlight-Punkte."
         },
-        "accent_soft": {
-          "label": "Akzent-Soft (Teal 100)",
-          "type": "color",
-          "default": "#ccfbf1",
-          "description": "Dekoratives Soft-Teal."
-        },
         "bg_color": {
           "label": "Hintergrund (Paper)",
           "type": "color",
@@ -144,18 +138,6 @@
           "type": "color",
           "default": "#92400e",
           "description": "Standard-Linkfarbe."
-        },
-        "success_color": {
-          "label": "Erfolgsfarbe",
-          "type": "color",
-          "default": "#15803d",
-          "description": "Bestätigung / Status Eingestellt."
-        },
-        "warning_color": {
-          "label": "Warnung",
-          "type": "color",
-          "default": "#b45309",
-          "description": "Warnung / Status Screening."
         },
         "error_color": {
           "label": "Fehlerfarbe",
@@ -308,14 +290,6 @@
           "default": 1200,
           "min": 960,
           "max": 1600
-        },
-        "content_padding": {
-          "label": "Content-Padding (rem)",
-          "type": "number",
-          "default": 2,
-          "min": 0.5,
-          "max": 4,
-          "step": 0.25
         },
         "border_radius": {
           "label": "Eckenradius (px)",

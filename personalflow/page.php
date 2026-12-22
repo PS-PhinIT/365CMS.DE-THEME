@@ -25,7 +25,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
                     <h1><?php echo $safe((string) $page->title); ?></h1>
                 <?php endif; ?>
                 <?php if (!empty($page->content)) : ?>
-                    <div class="pf-prose">
+                    <div class="pf-prose" data-photoswipe>
                         <?php echo (string) $page->content; ?>
                     </div>
                 <?php endif; ?>

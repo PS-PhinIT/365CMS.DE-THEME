@@ -20,11 +20,24 @@ if (isset($posts) && is_array($posts)) {
     return;
 }
 
+// `/autoren` und `/sitemap`: Der Core übergibt keine Daten; Liste und Seitenübersicht kommen aus dem Kit.
+$listing = theme_v4_listing(get_defined_vars());
+if (in_array($listing['kind'], ['authors', 'sitemap'], true)) {
+    ?>
+    <header class="kp-pagehead">
+        <div class="kp-container">
+            <h1 class="kp-pagehead__title"><?php echo kompass_e($listing['title']); ?></h1>
+        </div>
+    </header>
+    <div class="kp-container kp-sitemap"><?php echo theme_v4_listing_index(get_defined_vars()); ?></div>
+    <?php
+    return;
+}
+
 $topics = kompass_categories();
 $quickLinks = kompass_quick_links();
 $recent = kompass_get_posts(['limit' => 8]);
-$path = strtolower(trim((string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?? '/'), '/'));
-$title = str_ends_with($path, 'sitemap') ? 'Seitenübersicht' : 'Übersicht';
+$title = 'Übersicht';
 ?>
 
 <header class="kp-pagehead">
@@ -82,7 +95,7 @@ $title = str_ends_with($path, 'sitemap') ? 'Seitenübersicht' : 'Übersicht';
                 <?php foreach ($recent as $item) : ?>
                     <li><a href="<?php echo kompass_e(kompass_post_link($item)); ?>"><?php echo kompass_e((string) ($item->title ?? '')); ?></a></li>
                 <?php endforeach; ?>
-                <li><a href="<?php echo kompass_e(kompass_url('/blog')); ?>">Alle Meldungen</a></li>
+                <li><a href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>">Alle Meldungen</a></li>
             </ul>
         </section>
     <?php endif; ?>

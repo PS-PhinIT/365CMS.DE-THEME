@@ -19,6 +19,21 @@ if (isset($posts) && is_array($posts)) {
     return;
 }
 
+// `/autoren` und `/sitemap`: Der Core übergibt keine Daten; Liste und Seitenübersicht kommen aus dem Kit.
+$listing = theme_v4_listing(get_defined_vars());
+if (in_array($listing['kind'], ['authors', 'sitemap'], true)) {
+    ?>
+    <header class="kt-pagehero">
+        <div class="kt-container">
+            <p class="kt-eyebrow"><?php echo kontor_e(theme_v4_t('Übersicht', 'Overview')); ?></p>
+            <h1 class="kt-pagehero__title"><?php echo kontor_e($listing['title']); ?></h1>
+        </div>
+    </header>
+    <div class="kt-container kt-archive"><?php echo theme_v4_listing_index(get_defined_vars()); ?></div>
+    <?php
+    return;
+}
+
 $services = kontor_services();
 $recent = kontor_get_posts(['limit' => 6]);
 ?>

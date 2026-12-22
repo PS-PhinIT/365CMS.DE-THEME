@@ -19,6 +19,10 @@ $heroHeadline    = (string) pf_get_setting('hr_hero', 'hero_headline',  'Vom Leb
 $heroSubline     = (string) pf_get_setting('hr_hero', 'hero_subline',   'Strukturierte Bewerbungs-Pipelines, transparente Status-Updates, faire Match-Scores.');
 $ctaSeekerLabel  = (string) pf_get_setting('hr_hero', 'cta_jobseeker_label', 'Profil anlegen');
 $ctaSeekerUrl    = (string) pf_get_setting('hr_hero', 'cta_jobseeker_url',   '/register?type=candidate');
+if ($ctaSeekerUrl === '/register?type=candidate') {
+    // Standardziel: Registrierungsadresse aus den Core-Einstellungen, ohne Umweg über eine Weiterleitung.
+    $ctaSeekerUrl = theme_v4_registration_enabled() ? theme_v4_auth_url('register') . '?type=candidate' : '';
+}
 $ctaEmpLabel     = (string) pf_get_setting('hr_hero', 'cta_employer_label', 'Talente finden');
 $ctaEmpUrl       = (string) pf_get_setting('hr_hero', 'cta_employer_url',   '/arbeitgeber');
 $heroAsideTitle  = (string) pf_get_setting('hr_hero', 'hero_aside_title',   'Aktuelle Pipeline');
@@ -65,10 +69,10 @@ $ctaText       = (string) pf_get_setting('hr_content', 'cta_section_text',   'Er
 $ctaRegLabel   = (string) pf_get_setting('hr_content', 'cta_register_label', 'Kostenlos registrieren');
 
 $isLoggedIn  = theme_is_logged_in();
-$registerUrl = pf_href('/register');
+$registerUrl = theme_route_url('register');
 
 // Theme-Ziele ohne Core-Route (/arbeitgeber, /kandidaten, /jobs/…) nur verlinken, wenn Seite/Route existiert.
-$ctaSeekerHref  = theme_v4_link_available(pf_href($ctaSeekerUrl)) ? pf_href($ctaSeekerUrl) : '';
+$ctaSeekerHref  = $ctaSeekerUrl !== '' && theme_v4_link_available(pf_href($ctaSeekerUrl)) ? pf_href($ctaSeekerUrl) : '';
 $ctaEmpHref     = theme_v4_link_available(pf_href($ctaEmpUrl)) ? pf_href($ctaEmpUrl) : '';
 $candidatesHref = theme_v4_link_available(theme_route_url('candidates')) ? theme_route_url('candidates') : '';
 
@@ -167,12 +171,12 @@ $jobs = [
                     </div>
                 </div>
 
-                <aside class="pf-hero-aside" aria-label="<?php echo $safe($heroAsideTitle); ?>">
+                <div class="pf-hero-aside" role="group" aria-label="<?php echo $safe($heroAsideTitle); ?>">
                     <p class="pf-hero-aside-title"><?php echo $safe($heroAsideTitle); ?></p>
                     <?php foreach (array_slice($talents, 0, 2) as $candidate) : ?>
                         <?php include __DIR__ . '/partials/candidate-card.php'; ?>
                     <?php endforeach; ?>
-                </aside>
+                </div>
             </div>
 
             <?php if ($showRibbon) : ?>
@@ -289,7 +293,7 @@ $jobs = [
     </section>
 
     <!-- ── CTA ─────────────────────────────────────────────────────────── -->
-    <?php if (!$isLoggedIn) : ?>
+    <?php if (!$isLoggedIn && theme_v4_registration_enabled()) : ?>
         <section class="pf-cta-section" aria-label="Call to Action">
             <div class="pf-container">
                 <h2><?php echo $safe($ctaTitle); ?></h2>

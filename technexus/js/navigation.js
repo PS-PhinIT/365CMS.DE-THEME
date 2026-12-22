@@ -99,11 +99,12 @@
         });
     }
 
-    const closeSearch = () => {
+    // Fokus nur bei Escape und Schließen-Knopf zurückgeben: Nach einem Klick daneben sprang er sonst vom angeklickten Feld weg.
+    const closeSearch = (restoreFocus = true) => {
         if (!srchPnl || !srchBtn) return;
         srchPnl.setAttribute('hidden', '');
         srchBtn.setAttribute('aria-expanded', 'false');
-        if (searchTrigger && typeof searchTrigger.focus === 'function') {
+        if (restoreFocus && searchTrigger && typeof searchTrigger.focus === 'function') {
             searchTrigger.focus();
         }
         searchTrigger = null;
@@ -134,7 +135,7 @@
             }
         });
 
-        srchCls?.addEventListener('click', closeSearch);
+        srchCls?.addEventListener('click', () => closeSearch());
 
         document.addEventListener('click', (e) => {
             if (
@@ -143,7 +144,7 @@
                 e.target !== srchBtn &&
                 !srchBtn.contains(e.target)
             ) {
-                closeSearch();
+                closeSearch(false);
             }
         });
 
@@ -151,24 +152,6 @@
             if (e.key === 'Escape') {
                 closeSearch();
             }
-        });
-    }
-
-    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        revealObserver.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
-        );
-
-        document.querySelectorAll('.tech-card').forEach((el) => {
-            revealObserver.observe(el);
         });
     }
 })();

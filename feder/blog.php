@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$posts = isset($posts) && is_array($posts) ? $posts : [];
+$posts = isset($posts) && is_array($posts) ? theme_v4_localize_posts($posts, $contentLocale ?? null) : [];
 $currentPage = max(1, (int) ($currentPage ?? 1));
 $totalPages = max(1, (int) ($totalPages ?? 1));
 $total = (int) ($total ?? count($posts));
@@ -27,14 +27,12 @@ $showReadingTime = feder_flag('feder_article', 'show_reading_time', true);
 $kicker = feder_t('Archiv', 'Archive');
 $title = feder_t('Alle Texte', 'All posts');
 $description = '';
-$pageParam = 'p';
 $searchable = false;
 
 if (isset($author) && is_array($author)) {
     $kicker = feder_t('Autor:in', 'Author');
     $title = trim((string) ($author['display_name'] ?? feder_t('Autor:in', 'Author')));
     $description = trim((string) ($author['bio'] ?? ''));
-    $pageParam = 'page';
 } elseif (isset($category) && is_array($category)) {
     $kicker = $isOverview ? feder_t('Übersicht', 'Overview') : feder_t('Thema', 'Topic');
     $title = trim((string) ($category['name'] ?? feder_t('Thema', 'Topic')));
@@ -107,7 +105,7 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
         <?php if ($posts === []) : ?>
             <div class="fdr-empty">
                 <p><?php echo $archiveQuery !== '' ? feder_e(sprintf(feder_t('Keine Beiträge passen zu „%s“.', 'No posts match “%s”.'), $archiveQuery)) : feder_e(feder_t('Hier ist noch nichts erschienen.', 'Nothing has been published here yet.')); ?></p>
-                <p><a class="fdr-link-arrow" href="<?php echo feder_e(feder_url('/blog')); ?>"><?php echo feder_e(feder_t('Zu allen Texten', 'Go to all posts')); ?><?php echo feder_icon('arrow'); ?></a></p>
+                <p><a class="fdr-link-arrow" href="<?php echo feder_e(theme_v4_localized_url('/blog')); ?>"><?php echo feder_e(feder_t('Zu allen Texten', 'Go to all posts')); ?><?php echo feder_icon('arrow'); ?></a></p>
             </div>
         <?php else : ?>
             <ol class="fdr-cards">
@@ -153,4 +151,4 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
     </section>
 <?php endif; ?>
 
-<?php feder_pagination($currentPage, $totalPages, $pageParam); ?>
+<?php feder_pagination($currentPage, $totalPages); ?>

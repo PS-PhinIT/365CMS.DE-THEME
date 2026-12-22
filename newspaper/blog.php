@@ -31,44 +31,32 @@ $formatDate = static function (mixed $value): string {
     return $ts !== false ? date('d.m.Y', $ts) : '';
 };
 
-$posts       = isset($posts) && is_array($posts) ? $posts : [];
-$currentPage = max(1, (int) ($currentPage ?? 1));
-$totalPages  = max(1, (int) ($totalPages ?? 1));
-$archiveTitle = 'Beiträge';
-if (isset($category) && is_array($category) && trim((string) ($category['name'] ?? '')) !== '') {
-    $archiveTitle = (string) $category['name'];
-} elseif (isset($tag) && is_array($tag) && trim((string) ($tag['name'] ?? '')) !== '') {
-    $archiveTitle = '#' . (string) $tag['name'];
-}
-// Normalisierter Pfad statt REQUEST_URI: `/\host` o. Ä. darf nicht als Link-Basis zurückgespiegelt werden.
-$requestPath = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PHP_URL_PATH) ?? '/');
-$pageUrl = static function (int $number) use ($requestPath): string {
-    $params = array_filter($_GET, 'is_scalar');
-    unset($params['p']);
-    if ($number > 1) {
-        $params['p'] = $number;
-    }
-    $queryString = http_build_query($params, '', '&', PHP_QUERY_RFC3986);
-
-    return $requestPath . ($queryString !== '' ? '?' . $queryString : '');
-};
+// Kit 1.3.0: Überschrift, Beschreibung und Übersichten (/kategorie, /tag, /autoren, /sitemap) aus dem Datenvertrag des Cores.
+$listing     = theme_v4_listing(get_defined_vars());
+$listingHtml = theme_v4_listing_index(get_defined_vars());
+$pagination  = theme_v4_pagination(get_defined_vars(), 'news-btn news-btn-ghost');
+$posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_t('Beiträge', 'Posts');
 ?>
 <section class="news-page-hero">
     <div class="news-container">
-        <span class="news-kicker">Übersicht</span>
+        <span class="news-kicker"><?php echo $safe(theme_v4_t('Übersicht', 'Overview')); ?></span>
         <h1><?php echo $safe($archiveTitle); ?></h1>
+        <?php if ($listing['description'] !== '') : ?><p><?php echo $safe($listing['description']); ?></p><?php endif; ?>
     </div>
 </section>
 
 <div class="news-page-content">
     <div class="news-container">
-        <?php if ($posts !== []) : ?>
+        <?php if ($listingHtml !== '') : ?>
+            <?php echo $listingHtml; // maskiert ?>
+        <?php elseif ($posts !== []) : ?>
         <div class="news-grid">
             <?php foreach ($posts as $item) :
                 $item    = is_array($item) ? (object) $item : $item;
                 $itemUrl = $safeUrl(theme_post_url($item), $siteUrl . '/blog');
                 $itemTitle = (string) ($item->title ?? '');
-                $itemText  = trim(strip_tags((string) ($item->excerpt ?? '')));
+                $itemText  = theme_v4_excerpt($item);
                 $itemMeta  = $formatDate($item->published_at ?? $item->created_at ?? '');
             ?>
                 <article class="news-card">
@@ -77,24 +65,14 @@ $pageUrl = static function (int $number) use ($requestPath): string {
                     <?php endif; ?>
                     <h2 class="news-card-title"><a href="<?php echo $safe($itemUrl); ?>"><?php echo $safe($itemTitle); ?></a></h2>
                     <?php if ($itemText !== '') : ?>
-                        <p class="news-card-excerpt"><?php echo $safe(function_exists('mb_substr') ? mb_substr($itemText, 0, 220) : substr($itemText, 0, 220)); ?></p>
+                        <p class="news-card-excerpt"><?php echo $safe($itemText); ?></p>
                     <?php endif; ?>
                 </article>
             <?php endforeach; ?>
         </div>
-        <?php if ($totalPages > 1) : ?>
-            <nav class="cms-pagination" aria-label="Seitennavigation">
-                <?php if ($currentPage > 1) : ?>
-                    <a href="<?php echo $safe($pageUrl($currentPage - 1)); ?>" class="news-btn news-btn-ghost" rel="prev">← Zurück</a>
-                <?php endif; ?>
-                <span>Seite <?php echo $currentPage; ?> von <?php echo $totalPages; ?></span>
-                <?php if ($currentPage < $totalPages) : ?>
-                    <a href="<?php echo $safe($pageUrl($currentPage + 1)); ?>" class="news-btn news-btn-ghost" rel="next">Weiter →</a>
-                <?php endif; ?>
-            </nav>
-        <?php endif; ?>
+        <?php echo $pagination; // maskiert ?>
         <?php else : ?>
-            <p class="news-prose-empty">Noch keine Beiträge vorhanden.</p>
+            <p class="news-prose-empty"><?php echo $safe(theme_v4_t('Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
         <?php endif; ?>
     </div>
 </div>

@@ -27,7 +27,7 @@ $homeUrl = htmlspecialchars(theme_route_url('home'), ENT_QUOTES, 'UTF-8');
                 <?php endif; ?>
 
                 <?php if (!empty($page->content)) : ?>
-                    <div class="ll-prose">
+                    <div class="ll-prose" data-photoswipe>
                         <?php echo (string) $page->content; ?>
                     </div>
                 <?php endif; ?>

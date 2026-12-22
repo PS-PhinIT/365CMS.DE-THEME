@@ -19,7 +19,8 @@ $heroCtaUrl    = tn_href((string) tn_get_setting('tech_hero', 'hero_cta_url', '/
 // /it-experts kommt aus einem Plugin: Ziele ohne Route/Seite nicht verlinken (365CMS 4.0.0).
 $heroCtaUrl    = theme_v4_link_available($heroCtaUrl) ? $heroCtaUrl : '';
 $heroSecCta    = (string) tn_get_setting('tech_hero', 'hero_secondary_cta_label', 'Profil anlegen');
-$heroSecCtaUrl = tn_href((string) tn_get_setting('tech_hero', 'hero_secondary_cta_url', '/register'));
+$heroSecCtaUrl = (string) tn_get_setting('tech_hero', 'hero_secondary_cta_url', '/register');
+$heroSecCtaUrl = $heroSecCtaUrl === '/register' ? theme_route_url('register') : tn_href($heroSecCtaUrl);
 $heroSecCtaUrl = theme_v4_link_available($heroSecCtaUrl) ? $heroSecCtaUrl : '';
 $expertsUrl    = theme_v4_link_available(theme_route_url('experts')) ? theme_route_url('experts') : '';
 $showStats     = filter_var(tn_get_setting('tech_hero', 'show_stats_bar', true), FILTER_VALIDATE_BOOLEAN);
@@ -154,7 +155,7 @@ try {
     </section>
     <?php endif; ?>
 
-    <?php if (!$isLoggedIn) : ?>
+    <?php if (!$isLoggedIn && theme_v4_registration_enabled()) : ?>
         <section class="cta-section tn-section" aria-label="Registrierung">
             <div class="container cta-section__inner">
                 <h2><?php echo tn_html_attr($ctaTitle); ?></h2>

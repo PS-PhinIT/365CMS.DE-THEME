@@ -113,7 +113,7 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
                 <section class="kp-split__main" aria-labelledby="kp-latest-title">
                     <header class="kp-section__head">
                         <h2 class="kp-section__title" id="kp-latest-title"><?php echo kompass_e(kompass_text('kp_home', 'latest_heading', 'Aktuelle Informationen')); ?></h2>
-                        <a class="kp-more" href="<?php echo kompass_e(kompass_url('/blog')); ?>"><span>Alle Meldungen</span><?php echo kompass_icon('arrow'); ?></a>
+                        <a class="kp-more" href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><span>Alle Meldungen</span><?php echo kompass_icon('arrow'); ?></a>
                     </header>
                     <ul class="kp-newslist">
                         <?php foreach ($latest as $item) : ?>

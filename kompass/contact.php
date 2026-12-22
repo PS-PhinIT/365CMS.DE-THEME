@@ -37,9 +37,7 @@ $kpIntro = $isContactPage
 
 $kpService = kompass_service();
 $kpEmail = $kpService['email'];
-if ($kpEmail === '' && defined('ADMIN_EMAIL')) {
-    $kpEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+// Kein Rückfall auf ADMIN_EMAIL: Die Anmeldeadresse des Administrators gehört nicht ungefragt auf eine öffentliche Seite.
 ?>
 
 <header class="kp-pagehead">
@@ -86,10 +84,10 @@ if ($kpEmail === '' && defined('ADMIN_EMAIL')) {
                     <dt><?php echo kompass_e(theme_v4_t('Anschrift', 'Address', $kpLocale)); ?></dt>
                     <dd><?php echo kompass_e(kompass_organisation()); ?><br><?php echo implode('<br>', array_map('kompass_e', $kpService['address'])); ?></dd>
                 <?php endif; ?>
-                <?php if ($kpEmail === '' && $kpService['phone_href'] === '' && $kpService['hours'] === [] && $kpService['address'] === []) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo kompass_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer unter „Service & Kontakt“ hinterlegt.', 'Contact details are maintained in the theme customizer under “Service & Kontakt”.', $kpLocale)); ?></dd>
-                <?php endif; ?>
             </dl>
+                <?php if ($kpEmail === '' && $kpService['phone_href'] === '' && $kpService['hours'] === [] && $kpService['address'] === []) : ?>
+                    <p class="theme-v4-contact__empty"><?php echo kompass_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer unter „Service & Kontakt“ hinterlegt.', 'Contact details are maintained in the theme customizer under “Service & Kontakt”.', $kpLocale)); ?></p>
+                <?php endif; ?>
         </aside>
     </div>
 </div>

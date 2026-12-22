@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('BUSINESS_THEME_VERSION')) {
-    define('BUSINESS_THEME_VERSION', '4.1.2');
+    define('BUSINESS_THEME_VERSION', '4.2.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">, footer.php schließt es.
@@ -539,12 +539,8 @@ if (!function_exists('biz_config')) {
 
         try {
             $val = \CMS\Services\ThemeCustomizer::instance()->get($group, $key, null);
-            if (is_string($val)) {
-                if ($val !== '') {
-                    return $val;
-                }
-            } elseif ($val !== null) {
-                return $val;
+            if ($val !== null) {
+                return $val; // auch leer: Ein geleertes Feld blendet den Text aus, statt den Beispieltext zurückzuholen
             }
         } catch (\Throwable) {
             // Customizer nicht verfügbar – fällt unten auf theme.json zurück.
@@ -630,15 +626,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -646,12 +634,6 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }

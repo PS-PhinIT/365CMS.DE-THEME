@@ -24,6 +24,17 @@ $heroSubline  = (string) ll_get_setting('logistics_hero', 'hero_subline',       
 $heroCtaLabel = (string) ll_get_setting('logistics_hero', 'hero_cta_label',          'Kapazitäten buchen');
 $heroSecLabel = (string) ll_get_setting('logistics_hero', 'hero_tracking_cta_label', 'Sendung verfolgen');
 
+// Eckdaten: Bis 2.1.1 fest im Code und im Backend nicht änderbar. Jetzt pflegbar; leere Werte entfallen.
+$heroStats = [];
+// Beispielroute, Beispielsendungen, Kennzahlen und Partnerzeile sind Demo-Inhalte des Themes, keine echten Daten.
+$showDemo  = filter_var(ll_get_setting('logistics_content', 'show_demo_content', true), FILTER_VALIDATE_BOOLEAN);
+foreach ([1 => ['4.800+', 'Sendungen / Tag'], 2 => ['220+', 'Partner'], 3 => ['98%', 'Liefertreue']] as $statNo => [$statDefault, $statLabel]) {
+    $statValue = trim((string) ll_get_setting('logistics_hero', 'hero_stat_' . $statNo . '_value', $statDefault));
+    if ($statValue !== '') {
+        $heroStats[] = ['value' => $statValue, 'label' => (string) ll_get_setting('logistics_hero', 'hero_stat_' . $statNo . '_label', $statLabel)];
+    }
+}
+
 // Tracking-System (logistics_tracking)
 $trackingTitle = (string) ll_get_setting('logistics_tracking', 'tracking_section_title', 'Sendungsverfolgung');
 $statusLabels  = [
@@ -46,10 +57,11 @@ $networkTitle     = (string) ll_get_setting('logistics_content', 'network_sectio
 $ctaTitle         = (string) ll_get_setting('logistics_content', 'cta_section_title',      'Werde Teil des Netzwerks');
 $ctaText          = (string) ll_get_setting('logistics_content', 'cta_section_text',       'Registriere dein Logistik-Unternehmen und erhalte Zugang zu tausenden Buchungsanfragen täglich.');
 
-$heroCtaUrl = $safe(theme_route_url('register'));
+// Ohne offene Registrierung entfallen Haupt-CTA, Anfrage-Skizze und Netzwerk-Button.
+$heroCtaUrl = theme_v4_registration_enabled() ? $safe(theme_route_url('register')) : '';
 // /tracking ist keine Core-Route: Zweit-CTA nur, wenn es die Seite gibt.
 $heroSecUrl = theme_v4_link_available(theme_route_url('tracking')) ? $safe(theme_route_url('tracking')) : '';
-$regUrl     = $safe(theme_route_url('register'));
+$regUrl     = $heroCtaUrl;
 $isLoggedIn = theme_is_logged_in();
 
 // Demo-Datensatz für Status-/Card-Beispiele.
@@ -139,31 +151,30 @@ $serviceIcon = static function (string $key): string {
                         <p class="ll-hero-sub"><?php echo $safe($heroSubline); ?></p>
                     <?php endif; ?>
                     <div class="ll-cta-group">
+                        <?php if ($heroCtaUrl !== '' && $heroCtaLabel !== '') : ?>
                         <a href="<?php echo $heroCtaUrl; ?>" class="ll-btn ll-btn-accent ll-btn-lg">
                             <?php echo $safe($heroCtaLabel); ?>
                         </a>
+                        <?php endif; ?>
                         <?php if ($heroSecUrl !== '' && $heroSecLabel !== '') : ?>
                         <a href="<?php echo $heroSecUrl; ?>" class="ll-btn ll-btn-outline ll-btn-lg">
                             <?php echo $safe($heroSecLabel); ?>
                         </a>
                         <?php endif; ?>
                     </div>
+                    <?php if ($heroStats !== []) : ?>
                     <div class="ll-stats-row" role="group" aria-label="Plattform-Eckdaten">
+                        <?php foreach ($heroStats as $heroStat) : ?>
                         <div class="ll-stat">
-                            <span class="ll-stat-number">4.800+</span>
-                            <span class="ll-stat-label">Sendungen / Tag</span>
+                            <span class="ll-stat-number"><?php echo $safe($heroStat['value']); ?></span>
+                            <span class="ll-stat-label"><?php echo $safe($heroStat['label']); ?></span>
                         </div>
-                        <div class="ll-stat">
-                            <span class="ll-stat-number">220+</span>
-                            <span class="ll-stat-label">Partner</span>
-                        </div>
-                        <div class="ll-stat">
-                            <span class="ll-stat-number">98%</span>
-                            <span class="ll-stat-label">Liefertreue</span>
-                        </div>
+                        <?php endforeach; ?>
                     </div>
+                    <?php endif; ?>
                 </div>
 
+                <?php if ($showDemo) : ?>
                 <!-- Route-Line Visual (signaturhaftes Logistik-Element) -->
                 <div class="ll-route" role="img" aria-label="Live-Route: Hamburg via Frankfurt nach München, aktuell im Hauptlauf.">
                     <div class="ll-route-meta">
@@ -185,6 +196,7 @@ $serviceIcon = static function (string $key): string {
                         </div>
                     </div>
                 </div>
+                <?php endif; ?>
 
             </div>
         </div>
@@ -236,6 +248,7 @@ $serviceIcon = static function (string $key): string {
         </div>
     </section>
 
+    <?php if ($showDemo) : ?>
     <!-- ════════════════════════════════════════════════════
          Demo-Sendungen — Card-Pattern (links-anchored Status)
          ════════════════════════════════════════════════════ -->
@@ -270,7 +283,9 @@ $serviceIcon = static function (string $key): string {
             </div>
         </div>
     </section>
+    <?php endif; ?>
 
+    <?php if ($showDemo) : ?>
     <!-- ════════════════════════════════════════════════════
          KPI Dashboard
          ════════════════════════════════════════════════════ -->
@@ -310,6 +325,7 @@ $serviceIcon = static function (string $key): string {
             </div>
         </div>
     </section>
+    <?php endif; ?>
 
     <!-- ════════════════════════════════════════════════════
          Services
@@ -340,6 +356,7 @@ $serviceIcon = static function (string $key): string {
         </div>
     </section>
 
+    <?php if ($regUrl !== '') : ?>
     <!-- ════════════════════════════════════════════════════
          Capacity Booking (Skizze)
          ════════════════════════════════════════════════════ -->
@@ -375,7 +392,9 @@ $serviceIcon = static function (string $key): string {
             </form>
         </div>
     </section>
+    <?php endif; ?>
 
+    <?php if ($showDemo) : ?>
     <!-- ════════════════════════════════════════════════════
          Partner Netzwerk
          ════════════════════════════════════════════════════ -->
@@ -397,11 +416,12 @@ $serviceIcon = static function (string $key): string {
             </div>
         </div>
     </section>
+    <?php endif; ?>
 
     <!-- ════════════════════════════════════════════════════
          CTA – Registrierung
          ════════════════════════════════════════════════════ -->
-    <?php if (!$isLoggedIn && $ctaTitle !== '') : ?>
+    <?php if (!$isLoggedIn && $regUrl !== '' && $ctaTitle !== '') : ?>
         <section class="ll-section--network-cta" aria-label="Registrierungsaufruf">
             <div class="ll-container">
                 <h2 class="ll-network-cta-title"><?php echo $safe($ctaTitle); ?></h2>

@@ -19,6 +19,21 @@ if (isset($posts) && is_array($posts)) {
     return;
 }
 
+// `/autoren` und `/sitemap`: Der Core übergibt keine Daten; Liste und Seitenübersicht kommen aus dem Kit.
+$listing = theme_v4_listing(get_defined_vars());
+if (in_array($listing['kind'], ['authors', 'sitemap'], true)) {
+    ?>
+    <header class="rs-pagehead">
+        <div class="rs-container">
+            <p class="rs-pagehead__kicker"><?php echo rundschau_e(theme_v4_t('Übersicht', 'Overview')); ?></p>
+            <h1 class="rs-pagehead__title"><?php echo rundschau_e($listing['title']); ?></h1>
+        </div>
+    </header>
+    <div class="rs-container"><?php echo theme_v4_listing_index(get_defined_vars()); ?></div>
+    <?php
+    return;
+}
+
 $latest = rundschau_get_posts(['limit' => 12]);
 $ressorts = array_values(array_filter(rundschau_categories(), static fn(array $c): bool => $c['total'] > 0));
 ?>

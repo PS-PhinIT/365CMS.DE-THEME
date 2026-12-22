@@ -50,6 +50,10 @@ $boxName = feder_text('feder_author', 'author_name') ?: ($authorName !== '' ? $a
 $boxBio = feder_text('feder_author', 'author_bio');
 $boxImage = feder_media_url(feder_text('feder_author', 'author_image'));
 $boxUrl = feder_safe_url(feder_text('feder_author', 'author_url', '/ueber-uns'));
+if ($authorName !== '' && strcasecmp($boxName, $authorName) !== 0) {
+    // Gastbeitrag: nicht die hinterlegte Person (Name, Bild, Kurzvita) unter fremde Texte setzen.
+    [$boxName, $boxBio, $boxImage, $boxUrl] = [$authorName, '', '', $authorUrl];
+}
 
 $shareLinks = [
     ['label' => feder_t('Per E-Mail teilen', 'Share by email'), 'icon' => 'mail', 'url' => 'mailto:?subject=' . rawurlencode($title) . '&body=' . rawurlencode($permalink)],

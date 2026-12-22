@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://365cms.de
 Description: Bildung & Weiterbildung Theme. Violett als Lern-Identität, Gold als Zertifikat-Akzent, dunkles Indigo als Wissenstiefe.
-Version: 4.1.2
+Version: 4.2.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.2.24
+Tested up to: 4.3.1
 License: GNU General Public License v2 or later
 */
 
@@ -185,6 +185,7 @@ ul  { list-style: none; }
 }
 .ac-branding { min-width: 0; }
 .ac-branding a { display: inline-flex; align-items: center; min-height: 2.75rem; max-width: 100%; }
+.ac-site-header .ac-logo-text { color: var(--header-text); }
 .ac-logo-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .main-navigation ul { display: flex; gap: .15rem; }
@@ -248,7 +249,8 @@ ul  { list-style: none; }
 .ac-btn-outline:hover  { background: var(--primary-color); color: #fff; }
 .ac-btn-outline-light { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.7); }
 .ac-btn-outline-light:hover { background: rgb(255 255 255 / 0.15); color: #fff; border-color: #fff; }
-.ac-btn-ghost    { background: transparent; color: var(--header-text); border-color: transparent; }
+.ac-btn-ghost    { background: transparent; color: var(--primary-color); border-color: transparent; }
+.ac-site-header .ac-btn-ghost:not(:hover) { color: var(--header-text); }
 .ac-btn-ghost:hover { background: var(--bg-secondary); color: var(--primary-color); }
 .ac-btn-sm { padding: .4rem .9rem; font-size: var(--font-xs); }
 .ac-btn-lg { padding: .9rem 2rem; font-size: var(--font-md); }

@@ -264,7 +264,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
                     <p class="kt-eyebrow">Blog</p>
                     <h2 class="kt-section__title" id="kt-news-title"><?php echo kontor_highlight(kontor_text('kt_news', 'news_heading', 'Aktuelles')); ?></h2>
                 </div>
-                <a class="kt-link-arrow" href="<?php echo kontor_e(kontor_url('/blog')); ?>">Alle Beiträge<?php echo kontor_icon('arrow'); ?></a>
+                <a class="kt-link-arrow" href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>">Alle Beiträge<?php echo kontor_icon('arrow'); ?></a>
             </header>
             <div class="kt-postgrid">
                 <?php foreach ($news as $item) : ?>

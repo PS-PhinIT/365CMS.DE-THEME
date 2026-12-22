@@ -32,7 +32,6 @@ $showDate        = ptc_customizer_get('blog', 'blog_single_show_date',         '
 $showTags        = ptc_customizer_get('blog', 'blog_single_show_tags',         '1');
 $showRelated     = ptc_customizer_get('blog', 'blog_single_show_related',      '1');
 $showReadingTime = ptc_customizer_get('blog', 'blog_single_show_reading_time', '1');
-$maxWidth        = (int) ptc_customizer_get('blog', 'blog_single_max_width',   '820');
 
 /* ─── Post-Daten aufbereiten ─── */
 $pTitleRaw = (string) ($post->title ?? '');
@@ -49,11 +48,7 @@ $pCatSlug  = (string) ($post->category_slug ?? '');
 $pViews    = (int) ($post->views ?? 0);
 $pImage    = ptc_safe_url((string) ($post->featured_image ?? ''));
 $pImage    = str_starts_with($pImage, '#') ? '' : $pImage;
-$pTags     = $post->tags ?? [];
-if (is_string($pTags)) {
-    $pTags = array_filter(array_map('trim', explode(',', $pTags)));
-}
-$pTags     = is_array($pTags) ? array_values(array_filter($pTags, 'is_string')) : [];
+$pTags     = theme_v4_post_tags($post); // Slugs des Cores: /tag/<Name> endete bei Umlauten und Leerzeichen auf 404
 
 /* ─── Lesezeit ─── */
 $wordCount = str_word_count(strip_tags($pContent));
@@ -71,16 +66,16 @@ if ($showRelated) {
             // Ein Query mit JOIN (keine N+1-Schleife), nur öffentlich sichtbare Beiträge: Core-Filter, damit geplante
             // Beiträge (published_at in der Zukunft) nicht vorzeitig als „verwandt“ mit Titel und Auszug erscheinen.
             $stmt = $db->execute(
-                "SELECT p.id, p.title, p.slug, p.excerpt, p.published_at, p.featured_image,
+                "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.published_at, p.created_at, p.featured_image,
                         c.name AS category_name
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
-                 WHERE p.category_id = ? AND p.id != ? AND " . (function_exists('cms_post_publication_where') ? cms_post_publication_where('p') : "p.status = 'published'") . "
+                 WHERE p.category_id = ? AND p.id != ? AND " . (function_exists('cms_post_publication_where') ? cms_post_publication_where('p') : "p.status = 'published'") . " AND " . theme_v4_post_locale_sql('p', theme_v4_locale($contentLocale ?? null)) . "
                  ORDER BY p.published_at DESC
                  LIMIT 3",
                 [$catId, $postId]
             );
-            $relatedPosts = $stmt->fetchAll() ?: [];
+            $relatedPosts = theme_v4_localize_posts($stmt->fetchAll() ?: []);
         }
     } catch (\Throwable $e) {
         // Keine verwandten Beiträge bei Fehler
@@ -161,9 +156,9 @@ if ($showRelated) {
         <div class="ptc-article__tags">
             <span><span aria-hidden="true">🏷️</span> Tags:</span>
             <?php foreach ($pTags as $tag) :
-                $tEsc = htmlspecialchars($tag, ENT_QUOTES, 'UTF-8');
+                $tEsc = htmlspecialchars($tag['name'], ENT_QUOTES, 'UTF-8');
             ?>
-            <a href="<?php echo htmlspecialchars(ptc_archive_url('tag', $tag), ENT_QUOTES, 'UTF-8'); ?>"
+            <a href="<?php echo htmlspecialchars($tag['url'], ENT_QUOTES, 'UTF-8'); ?>"
                class="ptc-tag"><?php echo $tEsc; ?></a>
             <?php endforeach; ?>
         </div>

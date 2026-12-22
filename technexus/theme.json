@@ -1,10 +1,10 @@
 {
   "name": "TechNexus",
   "slug": "technexus",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.2.24",
+  "tested_up_to": "4.3.1",
   "author": "PHINIT.DE / Andreas Hepp",
   "description": "IT & Tech Hub Theme – Präzise, technisch, vertrauenswürdig. Für IT-Dienstleister, Softwarehäuser und Tech-Hubs.",
   "tags": [
@@ -20,7 +20,6 @@
     "custom-logo",
     "sticky-header",
     "custom-css",
-    "mega-menu",
     "code-blocks"
   ],
   "templates": {
@@ -129,18 +128,6 @@
           "type": "color",
           "default": "#22c55e",
           "description": "Verfügbarkeits-Status, Online-Badge"
-        },
-        "error_color": {
-          "label": "Fehlerfarbe",
-          "type": "color",
-          "default": "#ef4444",
-          "description": "Fehlermeldungen und kritische Status"
-        },
-        "warning_color": {
-          "label": "Warnfarbe",
-          "type": "color",
-          "default": "#f59e0b",
-          "description": "Warnmeldungen und Beschäftigt-Status"
         }
       }
     },
@@ -491,12 +478,6 @@
           "default": "#1e3a5f",
           "description": "Endfarbe des Hero-Hintergrundverlaufs"
         },
-        "show_particle_bg": {
-          "label": "Partikel-Hintergrund aktivieren",
-          "type": "checkbox",
-          "default": false,
-          "description": "Animiertes Netzwerk-Partikel-Hintergrundbild (Performance-Hinweis)"
-        },
         "show_stats_bar": {
           "label": "Statistiken-Leiste anzeigen",
           "type": "checkbox",
@@ -509,32 +490,6 @@
       "label": "Expert-Card Anzeige",
       "description": "Einstellungen für die Darstellung von Experten-Profil-Karten.",
       "settings": {
-        "show_tech_stack": {
-          "label": "Tech-Stack-Badges anzeigen",
-          "type": "checkbox",
-          "default": true,
-          "description": "Technologie-Badges auf Expert-Cards (z.B. PHP, React, AWS)"
-        },
-        "show_skill_meter": {
-          "label": "Skill-Level-Balken anzeigen",
-          "type": "checkbox",
-          "default": true,
-          "description": "Visuelle Skill-Balken auf Profil-Detail-Seiten"
-        },
-        "show_availability_status": {
-          "label": "Verfügbarkeits-Status anzeigen",
-          "type": "checkbox",
-          "default": true,
-          "description": "Online/Verfügbar/Beschäftigt-Status-Badge"
-        },
-        "tech_stack_max_badges": {
-          "label": "Max. Tech-Stack-Badges",
-          "type": "number",
-          "default": 5,
-          "min": 1,
-          "max": 15,
-          "description": "Maximale Anzahl Tech-Badges pro Card"
-        },
         "card_hover_effect": {
           "label": "Card Hover-Effekt",
           "type": "select",
@@ -564,24 +519,6 @@
           "type": "text",
           "default": "Spezialisierte Fachkräfte für jedes Tech-Projekt",
           "description": "Beschreibungstext unter der Experten-Überschrift"
-        },
-        "companies_section_title": {
-          "label": "Firmen-Sektion Titel",
-          "type": "text",
-          "default": "Führende Tech-Unternehmen",
-          "description": "Überschrift der Firmen-Sektion"
-        },
-        "events_section_title": {
-          "label": "Events-Sektion Titel",
-          "type": "text",
-          "default": "Tech Events & Meetups",
-          "description": "Überschrift der Events-Sektion"
-        },
-        "jobs_section_title": {
-          "label": "Jobs-Sektion Titel",
-          "type": "text",
-          "default": "IT-Jobs & Remote-Positionen",
-          "description": "Überschrift der Job-Board-Sektion"
         },
         "cta_section_title": {
           "label": "CTA-Sektion Titel",

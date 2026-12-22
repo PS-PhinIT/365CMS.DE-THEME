@@ -32,7 +32,7 @@ $year          = date('Y');
 $copyrightLine = str_replace(
     ['{year}', '{site_title}'],
     [$year, $siteTitle],
-    (string) $copyrightText
+    html_entity_decode((string) $copyrightText, ENT_QUOTES | ENT_HTML5, 'UTF-8') // Standardwert enthält &copy;, ausgegeben wird escaped
 );
 ?>
 </div><!-- #content .ac-site-content -->
@@ -101,6 +101,7 @@ $copyrightLine = str_replace(
                     &copy; <?php echo $year; ?> <?php echo $safe($siteTitle); ?>. <?php echo $safe(theme_v4_t('Alle Rechte vorbehalten.', 'All rights reserved.', $acLocale)); ?>
                 <?php endif; ?>
             </p>
+            <?php theme_nav_menu('footer-nav'); // „Fußzeilen-Navigation“ war registriert, wurde aber nie ausgegeben ?>
             <?php theme_nav_menu('footer-legal'); ?>
         </div>
     </div>

@@ -18,6 +18,7 @@ $results = isset($results) && is_array($results) ? $results : [];
 $searchQuery = trim(strip_tags((string) ($query ?? '')));
 $searchQuery = mb_substr($searchQuery, 0, 120, 'UTF-8');
 $count = count($results);
+$searchNotice = theme_v4_search_notice(get_defined_vars()); // z. B. Suchlimit (HTTP 429) statt „nichts gefunden“
 $topics = $count === 0 ? feder_get_categories(8) : [];
 ?>
 
@@ -42,9 +43,9 @@ $topics = $count === 0 ? feder_get_categories(8) : [];
                     continue;
                 }
                 $resultUrl = feder_safe_url(theme_search_result_url($result), feder_url('/'));
-                $resultTitle = trim((string) ($result['title'] ?? $result['name'] ?? ''));
+                $resultTitle = theme_v4_result_title($result);
                 $resultText = feder_excerpt($result, 220, false);
-                $resultType = trim((string) ($result['_type_label'] ?? ''));
+                $resultType = theme_v4_result_label($result);
                 $resultDate = (string) ($result['published_at'] ?? '');
                 ?>
                 <li class="fdr-results__item">
@@ -61,6 +62,8 @@ $topics = $count === 0 ? feder_get_categories(8) : [];
                 </li>
             <?php endforeach; ?>
         </ol>
+    <?php elseif ($searchNotice !== '') : ?>
+        <p class="theme-v4-notice" role="status"><?php echo feder_e($searchNotice); ?></p>
     <?php elseif ($searchQuery !== '') : ?>
         <div class="fdr-empty">
             <p><?php echo feder_e(sprintf(feder_t('Zu „%s“ wurde nichts gefunden. Versuchen Sie einen anderen Begriff oder stöbern Sie in den Themen.', 'Nothing found for “%s”. Try a different term or browse the topics.'), $searchQuery)); ?></p>

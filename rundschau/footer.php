@@ -40,7 +40,7 @@ $ressorts = rundschau_flag('footer', 'show_ressorts', true)
         </div>
 
         <?php if ($ressorts !== []) : ?>
-            <nav class="rs-footer__col" aria-label="Ressorts">
+            <nav class="rs-footer__col" aria-label="Ressorts (Fußbereich)">
                 <h2 class="rs-footer__title">Ressorts</h2>
                 <ul class="rs-footer__list">
                     <?php foreach (array_slice($ressorts, 0, 10) as $ressort) : ?>

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('CMSNEWSPAPER_THEME_VERSION')) {
-    define('CMSNEWSPAPER_THEME_VERSION', '2.1.1');
+    define('CMSNEWSPAPER_THEME_VERSION', '2.2.0');
 }
 
 // Marketplace-Slug (index.json); der Theme-Ordner heißt `newspaper`. URLs/Pfade daher immer über das aktive Theme.
@@ -363,8 +363,8 @@ if (!function_exists('theme_route_url')) {
         return match ($name) {
             'home'     => $base . '/',
             'search'   => $base . '/search',
-            'login'    => $base . '/login',
-            'register' => $base . '/register',
+            'login'    => theme_v4_auth_url('login'),
+            'register' => theme_v4_auth_url('register'),
             'archive'  => $base . '/blog', // Beitragsarchiv des Cores (bisher /archiv, eine Route, die es nicht gibt)
             default    => $base . '/' . ltrim($name, '/'),
         };
@@ -497,8 +497,10 @@ if (!function_exists('news_get_flash')) {
      */
     function news_get_flash(): ?array
     {
+        // Keine Sitzung nur zum Nachsehen starten: Das setzte auf jeder Seite ein Cookie, sperrte parallele Anfragen
+        // und machte die Seiten für Caches unbrauchbar. Ohne Sitzungs-Cookie gibt es keine Meldung.
         if (session_status() !== PHP_SESSION_ACTIVE) {
-            @session_start();
+            return null;
         }
         if (!empty($_SESSION['news_flash']) && is_array($_SESSION['news_flash'])) {
             $flash = $_SESSION['news_flash'];
@@ -536,12 +538,8 @@ if (!function_exists('news_config')) {
         $group = isset($heroKeys[$key]) ? 'news_hero' : 'news_content';
 
         $val = news_get_setting($group, $key, null);
-        if (is_string($val)) {
-            if ($val !== '') {
-                return $val;
-            }
-        } elseif ($val !== null) {
-            return $val;
+        if ($val !== null) {
+            return $val; // auch leer: Ein geleertes Feld blendet den Text aus, statt den Beispieltext zurückzuholen
         }
 
         return CmsNewspaper_Theme::instance()->getConfig($key, $default);
@@ -580,7 +578,7 @@ if (!function_exists('news_site_title')) {
         try {
             return (string) \CMS\ThemeManager::instance()->getSiteTitle();
         } catch (\Throwable) {
-            return 'PHINIT.DE';
+            return defined('SITE_NAME') ? (string) SITE_NAME : '';
         }
     }
 }
@@ -616,6 +614,16 @@ if (!function_exists('news_body_class')) {
     }
 }
 
+if (!function_exists('news_brand')) {
+    /** Wortmarke: Einstellung „Header → Wortmarke“, sonst der Website-Titel (bis 2.1.1 fest „PHINIT.DE“). */
+    function news_brand(): string
+    {
+        $brand = trim((string) news_get_setting('header', 'masthead_brand', ''));
+
+        return $brand !== '' ? $brand : news_site_title();
+    }
+}
+
 if (!function_exists('news_brand_html')) {
     /**
      * Render the wordmark allowing only the inner `<span>` highlight
@@ -625,7 +633,7 @@ if (!function_exists('news_brand_html')) {
     {
         $escaped = htmlspecialchars($raw, ENT_QUOTES, 'UTF-8');
         return str_replace(
-            ['&lt;span&gt;', '&lt;/span&gt;'],
+            ['[', ']'],
             ['<span class="news-wordmark-accent">', '</span>'],
             $escaped
         );
@@ -706,15 +714,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -722,13 +722,7 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }
 
@@ -737,8 +731,8 @@ if (!function_exists('news_document_title')) {
      * Dokumenttitel: `$title` der Core-Module/Fehlerseiten, sonst Beitrag/Seite über das Core-SEO, sonst Site-Titel
      * (bisher stand auf jeder Seite nur der Site-Titel im <title>).
      */
-    function news_document_title(mixed $title = null): string
+    function news_document_title(mixed $title = null, array $vars = []): string
     {
-        return theme_v4_document_title(is_string($title) ? $title : null);
+        return theme_v4_document_title(is_string($title) ? $title : null, $vars);
     }
 }

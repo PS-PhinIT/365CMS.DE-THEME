@@ -59,7 +59,7 @@ if ($bbIsPreview)  { $bodyClasses[] = 'is-preview'; }
     <meta charset="UTF-8">
     <?= function_exists('cms_csp_runtime_tags') ? cms_csp_runtime_tags(true) : '' ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $safe(theme_v4_document_title($title ?? null)); ?></title>
+    <title><?php echo $safe(theme_v4_document_title($title ?? null, get_defined_vars())); ?></title>
     <?php echo theme_v4_head_tags($bbIsPreview, $siteDesc); ?>
     <?php echo theme_v4_favicon_tag(); ?>
     <?php \CMS\Hooks::doAction('head'); ?>
@@ -102,7 +102,9 @@ if ($bbIsPreview)  { $bodyClasses[] = 'is-preview'; }
                         <a href="<?php echo $safe($memberUrl); ?>" class="bb-btn bb-btn-primary">Dashboard</a>
                     <?php else : ?>
                         <a href="<?php echo $safe($loginUrl); ?>" class="bb-btn bb-btn-outline"><?php echo $safe(theme_v4_t('Anmelden', 'Sign in', $bbLocale)); ?></a>
+                        <?php if (theme_v4_registration_enabled()) : ?>
                         <a href="<?php echo $safe($registerUrl); ?>" class="bb-btn bb-btn-primary"><?php echo $safe(theme_v4_t('Profil anlegen', 'Create profile', $bbLocale)); ?></a>
+                        <?php endif; ?>
                     <?php endif; ?>
                 </div>
             </nav>
@@ -121,7 +123,9 @@ if ($bbIsPreview)  { $bodyClasses[] = 'is-preview'; }
                     <a href="<?php echo $safe($memberUrl); ?>" class="bb-btn bb-btn-primary bb-header-auth">Dashboard</a>
                 <?php else : ?>
                     <a href="<?php echo $safe($loginUrl); ?>"    class="bb-btn bb-btn-ghost bb-header-auth"><?php echo $safe(theme_v4_t('Anmelden', 'Sign in', $bbLocale)); ?></a>
+                    <?php if (theme_v4_registration_enabled()) : ?>
                     <a href="<?php echo $safe($registerUrl); ?>" class="bb-btn bb-btn-primary bb-header-auth"><?php echo $safe(theme_v4_t('Profil anlegen', 'Create profile', $bbLocale)); ?></a>
+                    <?php endif; ?>
                 <?php endif; ?>
 
                 <button id="mobileMenuToggle" type="button" class="bb-mobile-toggle" aria-label="<?php echo $safe(theme_v4_t('Menü öffnen', 'Open menu', $bbLocale)); ?>" data-label-open="<?php echo $safe(theme_v4_t('Menü öffnen', 'Open menu', $bbLocale)); ?>" data-label-close="<?php echo $safe(theme_v4_t('Menü schließen', 'Close menu', $bbLocale)); ?>" aria-expanded="false" aria-controls="site-navigation">

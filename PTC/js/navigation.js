@@ -139,7 +139,13 @@
             link.addEventListener('click', function (e) {
                 var href  = link.getAttribute('href');
                 var hash  = href.indexOf('#') !== -1 ? '#' + href.split('#')[1] : href;
-                var target = hash.length > 1 ? document.querySelector(hash) : null;
+                // getElementById statt querySelector: Hashes wie `#1-schritt` oder `#/pfad` sind keine gültigen Selektoren
+                // und brachen das Skript mit einem SyntaxError ab. Fremde Seiten und Strg-/Mittelklick bleiben unberührt.
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                if (link.origin !== window.location.origin || link.pathname !== window.location.pathname) return;
+                var id = hash.slice(1);
+                try { id = decodeURIComponent(id); } catch (_) {}
+                var target = id !== '' ? document.getElementById(id) : null;
                 if (target) {
                     e.preventDefault();
                     var delay = isMenuOpen() ? 350 : 0;

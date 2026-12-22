@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://phinit.de
 Description: Business-Theme für Mittelstand, Kanzleien, Beratungen und Dienstleister – Tannengrün mit Mint-Akzent, Manrope-Typografie, vollständig pflegbare Startseite (Hero, Leistungen, Über uns, Kennzahlen, Ablauf, Referenz, FAQ, Aktuelles, Kontakt-CTA) und seriöse Unterseiten mit Kontaktkarte.
-Version: 2.1.1
+Version: 2.2.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.2.24
+Tested up to: 4.3.1
 License: GPL-2.0-or-later
 Text Domain: kontor
 Tags: business, unternehmen, mittelstand, beratung, kanzlei, dienstleister, corporate, responsive
@@ -1573,6 +1573,7 @@ address {
     position: sticky;
     top: 7rem;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
 }
 
@@ -1631,7 +1632,9 @@ address {
 }
 
 .kt-sidebox__list li {
+    overflow-wrap: anywhere;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.15rem;
     padding-block: 0.7rem;
     border-top: 1px solid var(--kt-border);

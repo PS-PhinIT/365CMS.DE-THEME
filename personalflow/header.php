@@ -42,7 +42,7 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
     <meta charset="UTF-8">
     <?= function_exists('cms_csp_runtime_tags') ? cms_csp_runtime_tags(true) : '' ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo theme_v4_e(theme_v4_document_title($title ?? null)); ?></title>
+    <title><?php echo theme_v4_e(theme_v4_document_title($title ?? null, get_defined_vars())); ?></title>
     <?php echo theme_v4_head_tags($pfIsPreview, \CMS\ThemeManager::instance()->getSiteDescription()); ?>
     <?php echo theme_v4_favicon_tag(); ?>
     <?php \CMS\Hooks::doAction('head'); ?>
@@ -66,7 +66,7 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
                 <?php else : ?>
                     <span class="pf-logo-text">
                         <span class="pf-logo-mark" aria-hidden="true">P</span>
-                        <?php echo $pfTitleEsc; ?>
+                        <span class="pf-logo-name"><?php echo $pfTitleEsc; ?></span>
                     </span>
                 <?php endif; ?>
             </a>
@@ -96,7 +96,9 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
                 <a href="<?php echo $pfMemberUrl; ?>" class="pf-btn pf-btn-primary pf-focus-shadow">Mein Bereich</a>
             <?php else : ?>
                 <a href="<?php echo $pfLoginUrl; ?>"    class="pf-btn pf-btn-ghost pf-focus-shadow">Anmelden</a>
+                <?php if (theme_v4_registration_enabled()) : ?>
                 <a href="<?php echo $pfRegisterUrl; ?>" class="pf-btn pf-btn-primary pf-focus-shadow">Kostenlos starten</a>
+                <?php endif; ?>
             <?php endif; ?>
 
             <button id="pfMobileToggle"
@@ -146,7 +148,13 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
     <?php if (!$pfIsLoggedIn) : ?>
         <div class="pf-cta-group pf-mobile-drawer-cta">
             <a href="<?php echo $pfLoginUrl; ?>"    class="pf-btn pf-btn-ghost">Anmelden</a>
+            <?php if (theme_v4_registration_enabled()) : ?>
             <a href="<?php echo $pfRegisterUrl; ?>" class="pf-btn pf-btn-primary">Kostenlos starten</a>
+            <?php endif; ?>
+        </div>
+    <?php else : ?>
+        <div class="pf-cta-group pf-mobile-drawer-cta">
+            <a href="<?php echo $pfMemberUrl; ?>" class="pf-btn pf-btn-primary">Mein Bereich</a>
         </div>
     <?php endif; ?>
 </nav>

@@ -19,7 +19,7 @@ define('CMS_THEME_FOOTER_RENDERED', true);
 
 $safe       = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $siteTitle  = news_site_title();
-$brandRaw   = (string) CmsNewspaper_Theme::instance()->getConfig('masthead_brand', 'PHIN<span>IT</span>.DE');
+$brandRaw   = news_brand();
 
 $tagline    = (string) news_get_setting(
     'footer',

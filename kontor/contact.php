@@ -32,14 +32,12 @@ $ktHeading = $isContactPage
     ? theme_v4_t('Sprechen Sie mit uns', 'Talk to us', $ktLocale)
     : trim((string) ($title ?? ($contactForm['title'] ?? theme_v4_t('Kontakt', 'Contact', $ktLocale))));
 $ktIntro = $isContactPage
-    ? theme_v4_t('Schildern Sie uns kurz Ihr Anliegen – wir melden uns in der Regel innerhalb eines Werktags.', 'Tell us briefly what you need – we usually reply within one business day.', $ktLocale)
+    ? theme_v4_t('Schildern Sie uns kurz Ihr Anliegen – wir melden uns bei Ihnen.', 'Tell us briefly what you need – we will get back to you.', $ktLocale)
     : '';
 
 $ktContact = kontor_contact();
 $ktEmail = $ktContact['email'];
-if ($ktEmail === '' && defined('ADMIN_EMAIL')) {
-    $ktEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+// Kein Rückfall auf ADMIN_EMAIL: Die Anmeldeadresse des Administrators gehört nicht ungefragt auf eine öffentliche Seite.
 ?>
 
 <header class="kt-pagehero">
@@ -86,10 +84,10 @@ if ($ktEmail === '' && defined('ADMIN_EMAIL')) {
                     <dt><?php echo kontor_e(theme_v4_t('Erreichbarkeit', 'Availability', $ktLocale)); ?></dt>
                     <dd><?php echo implode('<br>', array_map('kontor_e', $ktContact['hours'])); ?></dd>
                 <?php endif; ?>
-                <?php if ($ktEmail === '' && $ktContact['phone_href'] === '' && $ktContact['address'] === [] && $ktContact['hours'] === []) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo kontor_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer hinterlegt.', 'Contact details are maintained in the theme customizer.', $ktLocale)); ?></dd>
-                <?php endif; ?>
             </dl>
+                <?php if ($ktEmail === '' && $ktContact['phone_href'] === '' && $ktContact['address'] === [] && $ktContact['hours'] === []) : ?>
+                    <p class="theme-v4-contact__empty"><?php echo kontor_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer hinterlegt.', 'Contact details are maintained in the theme customizer.', $ktLocale)); ?></p>
+                <?php endif; ?>
         </aside>
     </div>
 </div>

@@ -13,24 +13,32 @@ if (!defined('ABSPATH')) {
 
 
 // Der Core übergibt die Beiträge ($posts, Objekte) samt Pagination-Daten an das Template.
-$posts = isset($posts) && is_array($posts) ? $posts : [];
+// Kit 1.3.0: Überschrift, Beschreibung und Übersichten (/kategorie, /tag, /autoren, /sitemap) aus dem Datenvertrag des Cores.
+$listing     = theme_v4_listing(get_defined_vars());
+$listingHtml = theme_v4_listing_index(get_defined_vars());
+$pagination  = theme_v4_pagination(get_defined_vars(), 'pf-btn pf-btn-ghost');
+$posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_t('Beiträge', 'Posts');
 
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 ?>
 <main id="main" class="pf-main pf-page-shell">
     <div class="pf-container">
         <div class="pf-section-header">
-            <span class="pf-section-eyebrow">Magazin</span>
-            <h1>Beiträge</h1>
+            <span class="pf-section-eyebrow"><?php echo $safe(theme_v4_t('Magazin', 'Magazine')); ?></span>
+            <h1><?php echo $safe($archiveTitle); ?></h1>
+            <?php if ($listing['description'] !== '') : ?><p class="theme-v4-lead"><?php echo $safe($listing['description']); ?></p><?php endif; ?>
         </div>
 
-        <?php if (!empty($posts)) : ?>
+        <?php if ($listingHtml !== '') : ?>
+            <?php echo $listingHtml; // maskiert ?>
+        <?php elseif ($posts !== []) : ?>
             <div class="pf-grid-3">
                 <?php foreach ($posts as $post) :
                     $title   = (string) ($post->title   ?? '');
-                    $excerpt = (string) ($post->excerpt ?? '');
+                    $excerpt = theme_v4_excerpt($post);
                     $url     = theme_post_url($post);
-                    $created = (string) ($post->created_at ?? '');
+                    $created = (string) ($post->published_at ?? $post->created_at ?? '');
                     $dateStr = '';
                     if ($created !== '') {
                         $ts = strtotime($created);
@@ -52,9 +60,10 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
                     </article>
                 <?php endforeach; ?>
             </div>
+            <?php echo $pagination; // maskiert ?>
         <?php else : ?>
             <div class="pf-card pf-prose-wrap">
-                <p>Noch keine Beiträge vorhanden.</p>
+                <p><?php echo $safe(theme_v4_t('Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
             </div>
         <?php endif; ?>
     </div>

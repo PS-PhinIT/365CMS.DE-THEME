@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$posts = isset($posts) && is_array($posts) ? $posts : [];
+$posts = isset($posts) && is_array($posts) ? theme_v4_localize_posts($posts, $contentLocale ?? null) : [];
 $currentPage = max(1, (int) ($currentPage ?? 1));
 $totalPages = max(1, (int) ($totalPages ?? 1));
 $total = (int) ($total ?? count($posts));
@@ -27,14 +27,12 @@ $eyebrow = 'Blog';
 $title = kontor_text('kt_news', 'news_heading', 'Aktuelles & Insights');
 $title = str_replace('*', '', $title);
 $description = 'Neuigkeiten, Praxistipps und Hintergründe aus unserer Arbeit.';
-$pageParam = 'p';
 $activeSlug = '';
 
 if (isset($author) && is_array($author)) {
     $eyebrow = 'Autor:in';
     $title = trim((string) ($author['display_name'] ?? 'Autor:in'));
     $description = trim((string) ($author['bio'] ?? ''));
-    $pageParam = 'page';
 } elseif (isset($category) && is_array($category)) {
     $eyebrow = $isOverview ? 'Übersicht' : 'Kategorie';
     $title = trim((string) ($category['name'] ?? 'Kategorie'));
@@ -57,7 +55,7 @@ $searchable = isset($category) || isset($tag);
             <ol>
                 <li><a href="<?php echo kontor_e(kontor_url('/')); ?>">Start</a></li>
                 <?php if (isset($category) || isset($tag) || isset($author)) : ?>
-                    <li><a href="<?php echo kontor_e(kontor_url('/blog')); ?>">Aktuelles</a></li>
+                    <li><a href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>">Aktuelles</a></li>
                 <?php endif; ?>
                 <li><span aria-current="page"><?php echo kontor_e($title); ?></span></li>
             </ol>
@@ -71,7 +69,7 @@ $searchable = isset($category) || isset($tag);
             <form class="kt-searchform kt-searchform--inline" method="get" action="<?php echo kontor_e($formAction); ?>" role="search">
                 <label for="kt-archive-q" class="kt-visually-hidden">In „<?php echo kontor_e($title); ?>“ suchen</label>
                 <input id="kt-archive-q" type="search" name="q" value="<?php echo kontor_e($archiveQuery); ?>" placeholder="In „<?php echo kontor_e($title); ?>“ suchen …" maxlength="120">
-                <button type="submit" class="kt-button kt-button--primary"><?php echo kontor_icon('search'); ?><span>Filtern</span></button>
+                <button type="submit" class="kt-button kt-button--primary" aria-label="Filtern"><?php echo kontor_icon('search'); ?><span>Filtern</span></button>
             </form>
         <?php endif; ?>
     </div>
@@ -81,7 +79,7 @@ $searchable = isset($category) || isset($tag);
     <?php if ($categories !== []) : ?>
         <nav class="kt-filter" aria-label="Kategorien">
             <ul>
-                <li><a href="<?php echo kontor_e(kontor_url('/blog')); ?>"<?php echo $activeSlug === '' && !isset($tag) ? ' aria-current="page"' : ''; ?>>Alle</a></li>
+                <li><a href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>"<?php echo $activeSlug === '' && !isset($tag) ? ' aria-current="page"' : ''; ?>>Alle</a></li>
                 <?php foreach ($categories as $item) : ?>
                     <li><a href="<?php echo kontor_e($item['url']); ?>"<?php echo $item['slug'] === $activeSlug ? ' aria-current="page"' : ''; ?>><?php echo kontor_e($item['name']); ?></a></li>
                 <?php endforeach; ?>
@@ -116,7 +114,7 @@ $searchable = isset($category) || isset($tag);
     <?php elseif ($posts === []) : ?>
         <div class="kt-empty">
             <p><?php echo $archiveQuery !== '' ? 'Keine Beiträge zu „' . kontor_e($archiveQuery) . '“ gefunden.' : 'Hier sind noch keine Beiträge erschienen.'; ?></p>
-            <a class="kt-link-arrow" href="<?php echo kontor_e(kontor_url('/blog')); ?>">Alle Beiträge<?php echo kontor_icon('arrow'); ?></a>
+            <a class="kt-link-arrow" href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>">Alle Beiträge<?php echo kontor_icon('arrow'); ?></a>
         </div>
     <?php else : ?>
         <p class="kt-archive__count"><?php echo (int) $total; ?> <?php echo $total === 1 ? 'Beitrag' : 'Beiträge'; ?><?php if ($totalPages > 1) : ?> · Seite <?php echo $currentPage; ?> von <?php echo $totalPages; ?><?php endif; ?></p>
@@ -130,5 +128,5 @@ $searchable = isset($category) || isset($tag);
         </div>
     <?php endif; ?>
 
-    <?php kontor_pagination($currentPage, $totalPages, $pageParam); ?>
+    <?php kontor_pagination($currentPage, $totalPages); ?>
 </div>

@@ -17,6 +17,7 @@ if (!defined('ABSPATH')) {
 $results = isset($results) && is_array($results) ? $results : [];
 $searchQuery = mb_substr(trim(strip_tags((string) ($query ?? ''))), 0, 120, 'UTF-8');
 $count = count($results);
+$searchNotice = theme_v4_search_notice(get_defined_vars()); // z. B. Suchlimit (HTTP 429) statt „nichts gefunden“
 $services = $count === 0 ? kontor_services() : [];
 ?>
 
@@ -46,9 +47,9 @@ $services = $count === 0 ? kontor_services() : [];
                         continue;
                     }
                     $url = kontor_safe_url(theme_search_result_url($result), kontor_url('/'));
-                    $resultTitle = trim((string) ($result['title'] ?? $result['name'] ?? ''));
+                    $resultTitle = theme_v4_result_title($result);
                     $text = kontor_excerpt($result, 220, false);
-                    $type = trim((string) ($result['_type_label'] ?? ''));
+                    $type = theme_v4_result_label($result);
                     ?>
                     <li class="kt-results__item">
                         <?php if ($type !== '') : ?><span class="kt-tag"><?php echo kontor_e($type); ?></span><?php endif; ?>
@@ -59,6 +60,8 @@ $services = $count === 0 ? kontor_services() : [];
                     </li>
                 <?php endforeach; ?>
             </ol>
+        <?php elseif ($searchNotice !== '') : ?>
+            <p class="theme-v4-notice" role="status"><?php echo kontor_e($searchNotice); ?></p>
         <?php elseif ($searchQuery !== '') : ?>
             <div class="kt-empty">
                 <p>Zu „<?php echo kontor_e($searchQuery); ?>“ haben wir nichts gefunden. Vielleicht hilft Ihnen einer unserer Leistungsbereiche weiter – oder Sie fragen uns direkt.</p>

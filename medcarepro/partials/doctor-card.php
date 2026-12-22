@@ -43,7 +43,7 @@ $bookingUrl = theme_v4_link_available(mc_href('/termin')) ? $safe(mc_href('/term
 $hasGkv     = !empty($d['insurance']['gkv']) || !empty($d['gkv']);
 $hasPkv     = !empty($d['insurance']['pkv']) || !empty($d['pkv']);
 $verified   = !empty($d['verified']);
-$ratingRnd  = (int) round($rating);
+$ratingRnd  = max(0, min(5, (int) round($rating))); // str_repeat() bricht bei negativer Anzahl ab
 ?>
 <article class="mc-card mc-doctor-card" aria-labelledby="doctor-<?php echo $id; ?>">
     <div class="mc-doctor-card__head">

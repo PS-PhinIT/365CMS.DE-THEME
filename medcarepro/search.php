@@ -21,9 +21,10 @@ $rawQuery = trim(is_string($query ?? null) ? $query : (is_string($_GET['q'] ?? n
 $query    = strip_tags($rawQuery);
 $query    = function_exists('mb_substr') ? mb_substr($query, 0, 120) : substr($query, 0, 120);
 $queryEsc = $safe($query);
-$page     = max(1, (int) (is_scalar($_GET['page'] ?? null) ? $_GET['page'] : ($currentPage ?? 1)));
 
-$searchUrl  = $safe(theme_route_url('search'));
+$searchUrl  = $safe(theme_v4_localized_url('/search'));
+// Suchlimit des Cores (HTTP 429): Hinweis zeigen statt „Kein Ergebnis gefunden“.
+$notice     = theme_v4_search_notice(get_defined_vars());
 $doctorsUrl = theme_v4_link_available(theme_route_url('doctors')) ? $safe(theme_route_url('doctors')) : ''; // nur, wenn /aerzte existiert
 
 // Nur Pfade, Anker, http(s), mailto:, tel: – die bisherige Prüfung ließ fremde Schemata wie `data://` durch.
@@ -33,7 +34,6 @@ $normalizeResultUrl = static fn(mixed $value, string $fallback): string
 // Der Core übergibt die Treffer ($results, Arrays mit _type/slug/title/meta_description).
 $results    = isset($results) && is_array($results) ? $results : [];
 $total      = (int) ($total ?? count($results));
-$totalPages = max(1, (int) ($totalPages ?? 1));
 ?>
 <main id="main" class="mc-main mc-search-page" role="main">
     <div class="mc-container">
@@ -47,7 +47,7 @@ $totalPages = max(1, (int) ($totalPages ?? 1));
                        value="<?php echo $queryEsc; ?>"
                        placeholder="Arzt, Fachgebiet, Diagnose …"
                        class="mc-input mc-search-form__input"
-                       autofocus>
+                       maxlength="120"<?php echo $query === '' ? ' autofocus' : ''; ?>>
                 <button type="submit" class="mc-btn mc-btn-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                          focusable="false" aria-hidden="true">
@@ -68,16 +68,18 @@ $totalPages = max(1, (int) ($totalPages ?? 1));
             <?php endif; ?>
         </h1>
 
-        <?php if (!empty($results)) : ?>
+        <?php if ($notice !== '') : ?>
+        <p class="theme-v4-notice" role="status"><?php echo $safe($notice); ?></p>
+        <?php elseif (!empty($results)) : ?>
         <div class="mc-search-results__list" aria-live="polite">
             <?php foreach ($results as $r) :
                 $r = is_array($r) ? (object) $r : $r;
                 $fallbackUrl = mc_href('/' . rawurlencode((string) ($r->slug ?? $r->id ?? '')));
                 $url     = $normalizeResultUrl(theme_search_result_url($r), $fallbackUrl);
-                $title   = $safe((string) ($r->title ?? ''));
-                $excerpt = $safe((string) ($r->excerpt ?? $r->meta_description ?? ''));
+                $title   = $safe(theme_v4_result_title($r));
+                $excerpt = $safe(theme_v4_result_excerpt($r));
                 $type    = (string) ($r->_type ?? $r->type ?? '');
-                $typeEsc = $safe($type);
+                $label   = $type === 'doctor' ? theme_v4_t('Arzt', 'Doctor') : theme_v4_result_label($r);
                 $date    = mc_format_date((string) ($r->published_at ?? $r->created_at ?? ''));
                 $imgUrl  = $safe(mc_media_url($r->thumbnail_url ?? ''));
             ?>
@@ -97,8 +99,8 @@ $totalPages = max(1, (int) ($totalPages ?? 1));
                     <p class="mc-search-result__excerpt"><?php echo $excerpt; ?></p>
                     <?php endif; ?>
                     <div class="mc-search-result__meta">
-                        <?php if ($typeEsc !== '') : ?>
-                        <span class="mc-specialty-badge"><?php echo $type === 'doctor' ? 'Arzt' : 'Artikel'; ?></span>
+                        <?php if ($label !== '') : ?>
+                        <span class="mc-specialty-badge"><?php echo $safe($label); ?></span>
                         <?php endif; ?>
                         <?php if ($date !== '') : ?>
                         <span class="mc-search-result__date"><?php echo $safe($date); ?></span>
@@ -121,18 +123,6 @@ $totalPages = max(1, (int) ($totalPages ?? 1));
             </p>
             <?php if ($doctorsUrl !== '') : ?><a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-primary mc-empty-state__action">Arzt suchen</a><?php endif; ?>
         </div>
-        <?php endif; ?>
-
-        <?php if (($totalPages ?? 1) > 1) : ?>
-        <nav class="mc-pagination" aria-label="Seitennavigation">
-            <?php if ($page > 1) : ?>
-            <a href="<?php echo $searchUrl; ?>?q=<?php echo rawurlencode($query); ?>&amp;page=<?php echo $page - 1; ?>" class="mc-btn mc-btn-outline mc-btn-sm" rel="prev">← Zurück</a>
-            <?php endif; ?>
-            <span class="mc-pagination__status">Seite <?php echo (int) $page; ?> von <?php echo (int) $totalPages; ?></span>
-            <?php if ($page < $totalPages) : ?>
-            <a href="<?php echo $searchUrl; ?>?q=<?php echo rawurlencode($query); ?>&amp;page=<?php echo $page + 1; ?>" class="mc-btn mc-btn-outline mc-btn-sm" rel="next">Weiter →</a>
-            <?php endif; ?>
-        </nav>
         <?php endif; ?>
 
         <?php else : ?>

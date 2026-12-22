@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 
 
 $safe    = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
-$blogUrl    = $safe(theme_route_url('blog'));
+$blogUrl    = $safe(theme_v4_localized_url('/blog'));
 $homeUrl    = $safe(theme_route_url('home'));
 $doctorsUrl = theme_v4_link_available(theme_route_url('doctors')) ? $safe(theme_route_url('doctors')) : ''; // nur, wenn /aerzte existiert
 
@@ -74,10 +74,12 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
             <?php endif; ?>
 
             <?php if ($content !== '') : ?>
-            <div class="mc-card mc-blog-single__content prose">
+            <div class="mc-card mc-blog-single__content prose" data-photoswipe>
                 <?php echo $content; // vom Core gerendertes, sanitiertes HTML – unverändert ?>
             </div>
             <?php endif; ?>
+
+            <?php echo theme_v4_post_terms($post); // Kategorie und Schlagwörter, maskiert ?>
 
             <div class="mc-medical-disclaimer" role="note">
                 <strong class="mc-medical-disclaimer__tag">

@@ -1,10 +1,10 @@
 {
   "name": "CMS Newspaper",
   "slug": "cms-newspaper",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.2.24",
+  "tested_up_to": "4.3.1",
   "author": "PHINIT.DE / Andreas Hepp",
   "description": "Editoriales News-Portal-Theme – Broadsheet-Typografie (Playfair Display + Source Sans 3 + IBM Plex Mono), Ink-Schwarz mit Signal-Rot, Rule-Lines statt Card-Shadows. Für Tech-/IT-News, Magazine und redaktionelle Portale.",
   "textdomain": "cms-newspaper",
@@ -47,8 +47,6 @@
   },
 
   "settings": {
-    "masthead_kicker":   "SERVER_NODE: DE_WEST // STATUS: OPTIMAL",
-    "masthead_brand":    "PHIN<span>IT</span>.DE",
     "hero_kicker":       "[ V5.0 DEPLOYED ]",
     "hero_headline":     "PhinIT Script-Repository",
     "hero_lead":         "Holen Sie sich 150+ validierte, code-signierte PowerShell-Module für Ihre Microsoft 365 Administration. Open-Source und Enterprise-Ready.",
@@ -231,6 +229,12 @@
           "type": "checkbox",
           "default": true,
           "description": "Schmale Statuszeile mit Server-Status und Social-Icons."
+        },
+        "masthead_brand": {
+          "label": "Wortmarke (ohne Logo)",
+          "type": "text",
+          "default": "",
+          "description": "Leer = Website-Titel. Mit dem Platzhalter [IT] erscheinen die Zeichen in Klammern in der Akzentfarbe, z. B. PHIN[IT].DE"
         },
         "show_topics_bar": {
           "label": "Themen-Schnellleiste anzeigen",

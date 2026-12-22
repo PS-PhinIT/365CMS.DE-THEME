@@ -1,10 +1,10 @@
 {
     "name": "Kontor",
     "slug": "kontor",
-    "version": "2.1.1",
+    "version": "2.2.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
-    "tested_up_to": "4.2.24",
+    "tested_up_to": "4.3.1",
     "author": "PHINIT.DE / Andreas Hepp",
     "description": "Business-Theme für Mittelstand, Kanzleien, Beratungen und Dienstleister – Tannengrün mit Mint-Akzent, Manrope-Typografie, vollständig pflegbare Startseite (Hero, Leistungen, Über uns, Kennzahlen, Ablauf, Referenz, FAQ, Aktuelles, Kontakt-CTA) und seriöse Unterseiten mit Kontaktkarte.",
     "textdomain": "kontor",
@@ -108,7 +108,7 @@
                 "logo_url": { "label": "Logo (optional)", "type": "image", "default": "", "description": "Ohne Logo erscheint ein Monogramm mit dem Seitentitel." },
                 "enable_sticky_header": { "label": "Header beim Scrollen fixieren", "type": "checkbox", "default": true },
                 "show_contact_bar": { "label": "Kontaktleiste über dem Header", "type": "checkbox", "default": true },
-                "contact_bar_text": { "label": "Text in der Kontaktleiste", "type": "text", "default": "Mo–Fr 8–18 Uhr persönlich erreichbar" },
+                "contact_bar_text": { "label": "Text in der Kontaktleiste", "type": "text", "default": "" },
                 "header_cta_label": { "label": "Header-Button: Text", "type": "text", "default": "Beratung anfragen" },
                 "header_cta_url": { "label": "Header-Button: Link", "type": "text", "default": "/kontakt" }
             }
@@ -119,23 +119,23 @@
             "settings": {
                 "eyebrow": { "label": "Kicker über der Überschrift", "type": "text", "default": "Beratung für den Mittelstand" },
                 "headline": { "label": "Überschrift", "type": "text", "default": "Wir machen Ihr Unternehmen *zukunftssicher*." },
-                "text": { "label": "Einleitung", "type": "textarea", "default": "Strategie, Digitalisierung und Finanzierung aus einer Hand – mit festen Ansprechpartnern, klaren Festpreisen und Ergebnissen, die im Alltag funktionieren." },
-                "cta_primary_label": { "label": "Button 1: Text", "type": "text", "default": "Kostenloses Erstgespräch" },
+                "text": { "label": "Einleitung", "type": "textarea", "default": "Strategie, Digitalisierung und Finanzierung aus einer Hand – mit festen Ansprechpersonen und Ergebnissen, die im Alltag funktionieren." },
+                "cta_primary_label": { "label": "Button 1: Text", "type": "text", "default": "Erstgespräch vereinbaren" },
                 "cta_primary_url": { "label": "Button 1: Link", "type": "text", "default": "/kontakt" },
                 "cta_secondary_label": { "label": "Button 2: Text", "type": "text", "default": "Unsere Leistungen" },
                 "cta_secondary_url": { "label": "Button 2: Link", "type": "text", "default": "#leistungen" },
                 "image_url": { "label": "Hero-Bild (optional)", "type": "image", "default": "" },
-                "trust_points": { "label": "Vertrauenspunkte (eine Zeile je Punkt)", "type": "textarea", "default": "Über 25 Jahre Erfahrung\nFeste Ansprechpartner\nTransparente Festpreise" },
-                "badge_value": { "label": "Plakette: Wert", "type": "text", "default": "4,9 / 5" },
-                "badge_label": { "label": "Plakette: Beschriftung", "type": "text", "default": "Kundenzufriedenheit aus 180 Bewertungen" }
+                "trust_points": { "label": "Vertrauenspunkte (eine Zeile je Punkt)", "type": "textarea", "default": "" },
+                "badge_value": { "label": "Plakette: Wert", "type": "text", "default": "" },
+                "badge_label": { "label": "Plakette: Beschriftung", "type": "text", "default": "" }
             }
         },
         "kt_trust": {
             "label": "Startseite: Kundenleiste",
             "settings": {
-                "show_trust": { "label": "Kundenleiste anzeigen", "type": "checkbox", "default": true },
-                "trust_heading": { "label": "Überschrift", "type": "text", "default": "Unternehmen aus der Region vertrauen uns" },
-                "trust_names": { "label": "Kundennamen (kommagetrennt)", "type": "textarea", "default": "Nordholz Logistik, Brandt & Söhne, Hafenwerk, Lindner Bau, Mareval, Kessler Medizintechnik" }
+                "show_trust": { "label": "Kundenleiste anzeigen", "type": "checkbox", "default": false},
+                "trust_heading": { "label": "Überschrift", "type": "text", "default": "Diese Unternehmen vertrauen uns" },
+                "trust_names": { "label": "Kundennamen (kommagetrennt)", "type": "textarea", "default": "" }
             }
         },
         "kt_services": {
@@ -156,7 +156,7 @@
                 "service_3_icon": { "label": "Leistung 3: Symbol", "type": "select", "options": { "compass": "Kompass", "chart": "Diagramm", "shield": "Schild", "cloud": "Cloud", "people": "Team", "gear": "Zahnrad", "handshake": "Handschlag", "document": "Dokument", "leaf": "Blatt", "bolt": "Blitz", "euro": "Euro", "target": "Zielscheibe" }, "default": "euro" },
                 "service_3_url": { "label": "Leistung 3: Link (optional)", "type": "text", "default": "" },
                 "service_4_title": { "label": "Leistung 4: Titel", "type": "text", "default": "IT-Sicherheit & Datenschutz" },
-                "service_4_text": { "label": "Leistung 4: Text", "type": "textarea", "default": "Schutzkonzepte, Schulungen und Dokumentation – prüfsicher nach DSGVO und NIS2." },
+                "service_4_text": { "label": "Leistung 4: Text", "type": "textarea", "default": "Schutzkonzepte, Schulungen und Dokumentation rund um DSGVO und NIS2." },
                 "service_4_icon": { "label": "Leistung 4: Symbol", "type": "select", "options": { "compass": "Kompass", "chart": "Diagramm", "shield": "Schild", "cloud": "Cloud", "people": "Team", "gear": "Zahnrad", "handshake": "Handschlag", "document": "Dokument", "leaf": "Blatt", "bolt": "Blitz", "euro": "Euro", "target": "Zielscheibe" }, "default": "shield" },
                 "service_4_url": { "label": "Leistung 4: Link (optional)", "type": "text", "default": "" },
                 "service_5_title": { "label": "Leistung 5: Titel", "type": "text", "default": "Personal & Führung" },
@@ -175,8 +175,8 @@
                 "show_about": { "label": "Abschnitt anzeigen", "type": "checkbox", "default": true },
                 "about_eyebrow": { "label": "Kicker", "type": "text", "default": "Über uns" },
                 "about_heading": { "label": "Überschrift", "type": "text", "default": "Ein Team, das Ihr Geschäft versteht" },
-                "about_text": { "label": "Text", "type": "textarea", "default": "Seit 1998 beraten wir Familienunternehmen, Handwerksbetriebe und Mittelständler zwischen Hamburg und Hannover. Wir hören zu, rechnen nach und bleiben, bis die Lösung trägt." },
-                "about_points": { "label": "Stichpunkte (eine Zeile je Punkt)", "type": "textarea", "default": "Zertifiziert nach ISO 9001\nMitglied im Bundesverband mittelständische Wirtschaft\nEigene Fachleute statt Subunternehmer" },
+                "about_text": { "label": "Text", "type": "textarea", "default": "Hier stellt sich Ihr Unternehmen vor: Was treibt Sie an, für wen arbeiten Sie und wie läuft die Zusammenarbeit ab? Den Text pflegen Sie im Theme-Customizer unter „Über uns“." },
+                "about_points": { "label": "Stichpunkte (eine Zeile je Punkt)", "type": "textarea", "default": "" },
                 "about_image": { "label": "Bild (optional)", "type": "image", "default": "" },
                 "about_cta_label": { "label": "Link: Text", "type": "text", "default": "Mehr über uns" },
                 "about_cta_url": { "label": "Link: Ziel", "type": "text", "default": "/ueber-uns" }
@@ -185,15 +185,15 @@
         "kt_stats": {
             "label": "Startseite: Kennzahlen",
             "settings": {
-                "show_stats": { "label": "Kennzahlen anzeigen", "type": "checkbox", "default": true },
-                "stat_1_value": { "label": "Kennzahl 1: Wert", "type": "text", "default": "25+" },
-                "stat_1_label": { "label": "Kennzahl 1: Beschriftung", "type": "text", "default": "Jahre Erfahrung" },
-                "stat_2_value": { "label": "Kennzahl 2: Wert", "type": "text", "default": "480" },
-                "stat_2_label": { "label": "Kennzahl 2: Beschriftung", "type": "text", "default": "abgeschlossene Projekte" },
-                "stat_3_value": { "label": "Kennzahl 3: Wert", "type": "text", "default": "32" },
-                "stat_3_label": { "label": "Kennzahl 3: Beschriftung", "type": "text", "default": "Fachleute im Team" },
-                "stat_4_value": { "label": "Kennzahl 4: Wert", "type": "text", "default": "98 %" },
-                "stat_4_label": { "label": "Kennzahl 4: Beschriftung", "type": "text", "default": "Weiterempfehlungsrate" }
+                "show_stats": { "label": "Kennzahlen anzeigen", "type": "checkbox", "default": false},
+                "stat_1_value": { "label": "Kennzahl 1: Wert", "type": "text", "default": "" },
+                "stat_1_label": { "label": "Kennzahl 1: Beschriftung", "type": "text", "default": "" },
+                "stat_2_value": { "label": "Kennzahl 2: Wert", "type": "text", "default": "" },
+                "stat_2_label": { "label": "Kennzahl 2: Beschriftung", "type": "text", "default": "" },
+                "stat_3_value": { "label": "Kennzahl 3: Wert", "type": "text", "default": "" },
+                "stat_3_label": { "label": "Kennzahl 3: Beschriftung", "type": "text", "default": "" },
+                "stat_4_value": { "label": "Kennzahl 4: Wert", "type": "text", "default": "" },
+                "stat_4_label": { "label": "Kennzahl 4: Beschriftung", "type": "text", "default": "" }
             }
         },
         "kt_process": {
@@ -202,11 +202,11 @@
                 "show_process": { "label": "Ablauf anzeigen", "type": "checkbox", "default": true },
                 "process_heading": { "label": "Überschrift", "type": "text", "default": "So arbeiten wir zusammen" },
                 "step_1_title": { "label": "Schritt 1: Titel", "type": "text", "default": "Erstgespräch" },
-                "step_1_text": { "label": "Schritt 1: Text", "type": "textarea", "default": "Kostenlos und unverbindlich: Wir verstehen Ausgangslage und Ziele." },
+                "step_1_text": { "label": "Schritt 1: Text", "type": "textarea", "default": "Wir verstehen Ausgangslage und Ziele." },
                 "step_2_title": { "label": "Schritt 2: Titel", "type": "text", "default": "Analyse & Angebot" },
-                "step_2_text": { "label": "Schritt 2: Text", "type": "textarea", "default": "Sie erhalten eine klare Empfehlung mit Festpreis und Zeitplan." },
+                "step_2_text": { "label": "Schritt 2: Text", "type": "textarea", "default": "Sie erhalten eine klare Empfehlung mit Zeitplan." },
                 "step_3_title": { "label": "Schritt 3: Titel", "type": "text", "default": "Umsetzung" },
-                "step_3_text": { "label": "Schritt 3: Text", "type": "textarea", "default": "Ein festes Team setzt um – mit wöchentlichem Status." },
+                "step_3_text": { "label": "Schritt 3: Text", "type": "textarea", "default": "Ein festes Team setzt um und hält Sie auf dem Laufenden." },
                 "step_4_title": { "label": "Schritt 4: Titel", "type": "text", "default": "Begleitung" },
                 "step_4_text": { "label": "Schritt 4: Text", "type": "textarea", "default": "Wir messen Ergebnisse und bleiben Ansprechpartner." }
             }
@@ -214,10 +214,10 @@
         "kt_testimonial": {
             "label": "Startseite: Referenz",
             "settings": {
-                "show_testimonial": { "label": "Referenz anzeigen", "type": "checkbox", "default": true },
-                "quote": { "label": "Zitat", "type": "textarea", "default": "Kontor hat unsere Abläufe in wenigen Monaten spürbar vereinfacht. Wir hatten jederzeit einen Ansprechpartner, der unser Geschäft wirklich kennt." },
-                "person": { "label": "Name", "type": "text", "default": "Katrin Nordholz" },
-                "role": { "label": "Funktion, Unternehmen", "type": "text", "default": "Geschäftsführerin, Nordholz Logistik" }
+                "show_testimonial": { "label": "Referenz anzeigen", "type": "checkbox", "default": false},
+                "quote": { "label": "Zitat", "type": "textarea", "default": "" },
+                "person": { "label": "Name", "type": "text", "default": "" },
+                "role": { "label": "Funktion, Unternehmen", "type": "text", "default": "" }
             }
         },
         "kt_faq": {
@@ -225,14 +225,14 @@
             "settings": {
                 "show_faq": { "label": "FAQ anzeigen", "type": "checkbox", "default": true },
                 "faq_heading": { "label": "Überschrift", "type": "text", "default": "Häufige Fragen" },
-                "faq_1_q": { "label": "Frage 1", "type": "text", "default": "Was kostet das Erstgespräch?" },
-                "faq_1_a": { "label": "Antwort 1", "type": "textarea", "default": "Nichts. Das Erstgespräch dauert rund 45 Minuten und ist unverbindlich – vor Ort oder per Video." },
-                "faq_2_q": { "label": "Frage 2", "type": "text", "default": "Arbeiten Sie auch mit kleinen Unternehmen?" },
-                "faq_2_a": { "label": "Antwort 2", "type": "textarea", "default": "Ja. Rund die Hälfte unserer Kundschaft hat weniger als 50 Beschäftigte." },
-                "faq_3_q": { "label": "Frage 3", "type": "text", "default": "Wie schnell können Sie starten?" },
-                "faq_3_a": { "label": "Antwort 3", "type": "textarea", "default": "In der Regel innerhalb von zwei Wochen nach Auftragserteilung." },
-                "faq_4_q": { "label": "Frage 4", "type": "text", "default": "Unterstützen Sie bei Förderanträgen?" },
-                "faq_4_a": { "label": "Antwort 4", "type": "textarea", "default": "Ja, von der Auswahl des passenden Programms bis zum Verwendungsnachweis." },
+                "faq_1_q": { "label": "Frage 1", "type": "text", "default": "" },
+                "faq_1_a": { "label": "Antwort 1", "type": "textarea", "default": "" },
+                "faq_2_q": { "label": "Frage 2", "type": "text", "default": "" },
+                "faq_2_a": { "label": "Antwort 2", "type": "textarea", "default": "" },
+                "faq_3_q": { "label": "Frage 3", "type": "text", "default": "" },
+                "faq_3_a": { "label": "Antwort 3", "type": "textarea", "default": "" },
+                "faq_4_q": { "label": "Frage 4", "type": "text", "default": "" },
+                "faq_4_a": { "label": "Antwort 4", "type": "textarea", "default": "" },
                 "faq_5_q": { "label": "Frage 5", "type": "text", "default": "" },
                 "faq_5_a": { "label": "Antwort 5", "type": "textarea", "default": "" }
             }
@@ -250,7 +250,7 @@
             "settings": {
                 "show_cta": { "label": "Kontakt-Band vor dem Footer anzeigen", "type": "checkbox", "default": true },
                 "cta_heading": { "label": "Überschrift", "type": "text", "default": "Lassen Sie uns über Ihr Vorhaben sprechen." },
-                "cta_text": { "label": "Text", "type": "textarea", "default": "Rufen Sie uns an oder schreiben Sie uns – Sie erhalten innerhalb eines Werktags eine Antwort." },
+                "cta_text": { "label": "Text", "type": "textarea", "default": "Rufen Sie uns an oder schreiben Sie uns – wir freuen uns auf Ihre Nachricht." },
                 "cta_label": { "label": "Button: Text", "type": "text", "default": "Termin vereinbaren" },
                 "cta_url": { "label": "Button: Link", "type": "text", "default": "/kontakt" }
             }
@@ -260,10 +260,10 @@
             "description": "Erscheinen in Kontaktleiste, Kontaktkarte, Kontakt-Band, Footer und auf der Kontaktseite (/kontakt). Das Kontaktformular selbst wird unter Inhalte → Formulare gepflegt.",
             "settings": {
                 "company_name": { "label": "Firmenname", "type": "text", "default": "" , "description": "Leer = Seitentitel."},
-                "address": { "label": "Anschrift", "type": "textarea", "default": "Speicherstraße 12\n20457 Hamburg" },
-                "phone": { "label": "Telefon", "type": "text", "default": "+49 40 123 456 0" },
-                "email": { "label": "E-Mail", "type": "text", "default": "kontakt@example.org" },
-                "hours": { "label": "Öffnungszeiten", "type": "textarea", "default": "Mo–Do 8–18 Uhr\nFr 8–15 Uhr" },
+                "address": { "label": "Anschrift", "type": "textarea", "default": "" },
+                "phone": { "label": "Telefon", "type": "text", "default": "" },
+                "email": { "label": "E-Mail", "type": "text", "default": "" },
+                "hours": { "label": "Öffnungszeiten", "type": "textarea", "default": "" },
                 "linkedin_url": { "label": "LinkedIn (URL)", "type": "text", "default": "" },
                 "xing_url": { "label": "XING (URL)", "type": "text", "default": "" },
                 "instagram_url": { "label": "Instagram (URL)", "type": "text", "default": "" }

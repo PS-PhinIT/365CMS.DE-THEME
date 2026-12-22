@@ -129,7 +129,7 @@ $showProjects = theme_v4_link_available($projectsUrl);
     </section>
     <?php endif; ?>
 
-    <?php if (!$isLoggedIn) : ?>
+    <?php if (!$isLoggedIn && theme_v4_registration_enabled()) : ?>
         <section class="bb-section bb-section--alt" aria-label="<?php echo $safe($t('Betrieb registrieren', 'Register your business')); ?>">
             <div class="bb-container bb-section-center">
                 <h2><?php echo $safe($ctaTitle); ?></h2>

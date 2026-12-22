@@ -16,28 +16,21 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$results  = $results ?? [];
-$query    = $query ?? '';
+$results  = isset($results) && is_array($results) ? $results : [];
+$query    = is_string($query ?? null) ? trim(strip_tags($query)) : '';
 $siteUrl  = ptc_site_url();
 $count    = count($results);
-
-// Typ-Badge-Mapping
-$typeBadges = [
-    'page'    => ['label' => 'Seite',   'bg' => '#dbeafe', 'color' => '#1e40af'],
-    'expert'  => ['label' => 'Experte', 'bg' => '#d1fae5', 'color' => '#065f46'],
-    'company' => ['label' => 'Firma',   'bg' => '#fef3c7', 'color' => '#92400e'],
-    'speaker' => ['label' => 'Speaker', 'bg' => '#ede9fe', 'color' => '#5b21b6'],
-    'event'   => ['label' => 'Event',   'bg' => '#fce7f3', 'color' => '#9d174d'],
-];
+// Suchlimit des Cores (HTTP 429): Hinweis zeigen statt „0 Ergebnisse“.
+$notice   = theme_v4_search_notice(get_defined_vars());
 ?>
 
 <!-- Page Hero -->
 <section class="ptc-page-hero">
     <div class="ptc-container">
         <p class="ptc-hero-overline">Suche</p>
-        <?php if ($query && trim($query) !== ''): ?>
+        <?php if ($query !== ''): ?>
             <h1>Ergebnisse für „<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>"</h1>
-            <p><?php echo $count; ?> Ergebnis<?php echo $count !== 1 ? 'se' : ''; ?> gefunden</p>
+            <?php if ($notice === '') : ?><p><?php echo $count; ?> Ergebnis<?php echo $count !== 1 ? 'se' : ''; ?> gefunden</p><?php endif; ?>
         <?php else: ?>
             <h1>Suche</h1>
         <?php endif; ?>
@@ -48,7 +41,7 @@ $typeBadges = [
     <div class="ptc-container ptc-search-wrap">
 
         <!-- Suchformular -->
-        <form class="ptc-search-form" action="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/search" method="GET">
+        <form class="ptc-search-form" action="<?php echo theme_v4_e(theme_v4_localized_url('/search')); ?>" method="GET" role="search">
             <input class="ptc-form-control ptc-search-input"
                    type="search"
                    name="q"
@@ -59,32 +52,29 @@ $typeBadges = [
         </form>
 
         <!-- Ergebnisse -->
-        <?php if ($count > 0): ?>
+        <?php if ($notice !== ''): ?>
+            <p class="theme-v4-notice" role="status"><?php echo theme_v4_e($notice); ?></p>
+        <?php elseif ($count > 0): ?>
             <div class="ptc-search-results">
                 <?php foreach ($results as $result):
-                    $resultTitle   = is_array($result) ? ($result['title'] ?? '') : ($result->title ?? '');
-                    $resultSlug    = is_array($result) ? ($result['slug'] ?? '') : ($result->slug ?? '');
-                    $resultExcerpt = is_array($result) ? ($result['meta_description'] ?? $result['content'] ?? '') : ($result->meta_description ?? $result->content ?? '');
-                    $resultType    = is_array($result) ? ($result['_type'] ?? 'page') : ($result->_type ?? 'page');
-                    $resultUrl     = htmlspecialchars(theme_search_result_url($result), ENT_QUOTES, 'UTF-8');
-                    $badge         = $typeBadges[$resultType] ?? $typeBadges['page'];
-
-                    // Excerpt kürzen
-                    $excerpt = strip_tags((string) $resultExcerpt);
-                    if (mb_strlen($excerpt) > 200) {
-                        $excerpt = mb_substr($excerpt, 0, 200) . '…';
-                    }
+                    $resultTitle = theme_v4_result_title($result);
+                    $resultType  = (string) (is_array($result) ? ($result['_type'] ?? 'page') : ($result->_type ?? 'page'));
+                    $resultLabel = theme_v4_result_label($result); // Bezeichnung des Cores bzw. des Plugins
+                    $resultUrl   = htmlspecialchars(theme_search_result_url($result), ENT_QUOTES, 'UTF-8');
+                    $excerpt     = theme_v4_result_excerpt($result, 200); // Klartext, nie rohes Editor.js-JSON
                 ?>
                     <article class="ptc-search-item">
                         <h2 class="ptc-search-title">
                             <a href="<?php echo $resultUrl; ?>">
                                 <?php echo htmlspecialchars($resultTitle, ENT_QUOTES, 'UTF-8'); ?>
                             </a>
+                            <?php if ($resultLabel !== ''): ?>
                             <span class="ptc-search-badge ptc-search-badge--<?php echo htmlspecialchars($resultType, ENT_QUOTES, 'UTF-8'); ?>">
-                                <?php echo htmlspecialchars($badge['label']); ?>
+                                <?php echo htmlspecialchars($resultLabel, ENT_QUOTES, 'UTF-8'); ?>
                             </span>
+                            <?php endif; ?>
                         </h2>
-                        <?php if ($excerpt && trim($excerpt) !== ''): ?>
+                        <?php if ($excerpt !== ''): ?>
                             <p class="ptc-search-excerpt"><?php echo htmlspecialchars($excerpt, ENT_QUOTES, 'UTF-8'); ?></p>
                         <?php endif; ?>
                         <p class="ptc-search-url">
@@ -97,7 +87,7 @@ $typeBadges = [
         <?php else: ?>
             <div class="ptc-empty-state">
                 <p class="ptc-empty-icon" aria-hidden="true">🔍</p>
-                <?php if ($query && trim($query) !== ''): ?>
+                <?php if ($query !== ''): ?>
                     <p><strong>Keine Ergebnisse für „<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>" gefunden.</strong></p>
                     <p class="ptc-text-muted">Versuche andere Suchbegriffe oder weniger Wörter.</p>
                 <?php else: ?>

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('LOGILINK_THEME_VERSION')) {
-    define('LOGILINK_THEME_VERSION', '2.1.1');
+    define('LOGILINK_THEME_VERSION', '2.2.0');
 }
 
 if (!defined('LOGILINK_THEME_SLUG')) {
@@ -172,9 +172,10 @@ final class LogiLink_Theme
         $headingChoice = (string) $this->customizerGet('typography', 'font_family_heading', 'roboto-condensed');
         $dataChoice    = (string) $this->customizerGet('typography', 'font_family_data',    'jetbrains-mono');
 
-        $baseFont    = htmlspecialchars($this->mapFontChoice($baseChoice,    'body'),    ENT_QUOTES, 'UTF-8');
-        $headingFont = htmlspecialchars($this->mapFontChoice($headingChoice, 'heading'), ENT_QUOTES, 'UTF-8');
-        $monoFont    = htmlspecialchars($this->mapFontChoice($dataChoice,    'mono'),    ENT_QUOTES, 'UTF-8');
+        // Feste Stacks aus mapFontChoice(): nicht HTML-escapen, &quot; im <style> machte die Deklaration ungültig.
+        $baseFont    = $this->mapFontChoice($baseChoice,    'body');
+        $headingFont = $this->mapFontChoice($headingChoice, 'heading');
+        $monoFont    = $this->mapFontChoice($dataChoice,    'mono');
 
         echo '<style id="ll-custom-vars"' . theme_csp_nonce_attr() . '>:root{';
 
@@ -379,8 +380,8 @@ if (!function_exists('theme_route_url')) {
         return match ($name) {
             'home'     => $base . '/',
             'tracking' => $base . '/tracking',
-            'login'    => $base . '/login',
-            'register' => $base . '/register',
+            'login'    => theme_v4_auth_url('login'),
+            'register' => theme_v4_auth_url('register'),
             'member'   => $base . '/member',
             'partners' => $base . '/partners',
             'routes'   => $base . '/routes',
@@ -667,15 +668,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -683,12 +676,6 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }

@@ -45,7 +45,7 @@ $tnHtmlTheme   = $tnPrefersDark ? 'dark' : 'light';
     <meta charset="UTF-8">
     <?= function_exists('cms_csp_runtime_tags') ? cms_csp_runtime_tags(true) : '' ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo tn_html_attr(theme_v4_document_title($title ?? null)); ?></title>
+    <title><?php echo tn_html_attr(theme_v4_document_title($title ?? null, get_defined_vars())); ?></title>
     <?php echo theme_v4_head_tags($tnIsPreview, \CMS\ThemeManager::instance()->getSiteDescription()); ?>
     <?php echo theme_v4_favicon_tag(); ?>
     <?php \CMS\Hooks::doAction('head'); ?>
@@ -107,6 +107,16 @@ $tnHtmlTheme   = $tnPrefersDark ? 'dark' : 'light';
                      aria-label="<?php echo tn_html_attr(theme_v4_t('Hauptmenü', 'Main menu', $tnLocale)); ?>">
                     <?php // Eine responsive Navigation für Desktop und Mobil (Schalter #mobileMenuToggle): main_nav einmal (Kontext desktop), sonst doppelte Einträge. ?>
                     <?php theme_nav_menu('primary', 'desktop'); ?>
+                    <ul class="tn-nav-account">
+                        <?php if ($tnIsLoggedIn) : ?>
+                            <li><a href="<?php echo $tnMemberUrl; ?>">Dashboard</a></li>
+                        <?php else : ?>
+                            <li><a href="<?php echo $tnLoginUrl; ?>"><?php echo tn_html_attr(theme_v4_t('Anmelden', 'Sign in', $tnLocale)); ?></a></li>
+                            <?php if (theme_v4_registration_enabled()) : ?>
+                                <li><a href="<?php echo $tnRegUrl; ?>"><?php echo tn_html_attr(theme_v4_t('Registrieren', 'Register', $tnLocale)); ?></a></li>
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </ul>
                 </nav>
 
                 <div class="header-actions">
@@ -151,10 +161,12 @@ $tnHtmlTheme   = $tnPrefersDark ? 'dark' : 'light';
                            class="btn btn-outline btn-header">
                             Anmelden
                         </a>
+                        <?php if (theme_v4_registration_enabled()) : ?>
                         <a href="<?php echo $tnRegUrl; ?>"
                            class="btn btn-primary btn-header">
                             Registrieren
                         </a>
+                        <?php endif; ?>
                     <?php endif; ?>
 
                     <button class="mobile-menu-toggle tn-icon-btn tn-focus-shadow"

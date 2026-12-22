@@ -68,7 +68,7 @@ $shareLinks = [
                     <?php if ($categoryName !== '') : ?>
                         <li><a href="<?php echo rundschau_e(rundschau_archive_url('category', $categorySlug)); ?>"><?php echo rundschau_e($categoryName); ?></a></li>
                     <?php else : ?>
-                        <li><a href="<?php echo rundschau_e(rundschau_url('/blog')); ?>">Meldungen</a></li>
+                        <li><a href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>">Meldungen</a></li>
                     <?php endif; ?>
                 </ol>
             </nav>

@@ -11,7 +11,8 @@ if (!defined('ABSPATH')) {
 }
 
 // Fallback für Blog-/Kategorie-/Schlagwort-Archive: Der Core übergibt dann $posts.
-if (isset($posts) && is_array($posts)) {
+// `/autoren` und `/sitemap` rendert der Core ohne eigene Daten; blog.php gibt dafür Autorenliste und Seitenübersicht aus.
+if ((isset($posts) && is_array($posts)) || theme_v4_listing(get_defined_vars())['kind'] !== '') {
     require __DIR__ . '/blog.php';
     return;
 }

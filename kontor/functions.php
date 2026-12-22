@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KONTOR_THEME_VERSION')) {
-    define('KONTOR_THEME_VERSION', '2.1.1');
+    define('KONTOR_THEME_VERSION', '2.2.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -622,21 +622,7 @@ if (!function_exists('kontor_reading_time')) {
 if (!function_exists('kontor_excerpt')) {
     function kontor_excerpt(object|array $post, int $length = 180, bool $allowContent = true): string
     {
-        $data = is_array($post) ? $post : get_object_vars($post);
-        $text = trim(strip_tags((string) ($data['excerpt'] ?? '')));
-        if ($text === '') {
-            $text = trim(strip_tags((string) ($data['meta_description'] ?? '')));
-        }
-        if ($text === '' && $allowContent) {
-            $text = kontor_plain_text((string) ($data['content'] ?? ''));
-        }
-        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        if (mb_strlen($text, 'UTF-8') > $length) {
-            $text = rtrim(mb_substr($text, 0, $length, 'UTF-8'));
-            $text = (preg_replace('/\s+\S*$/u', '', $text) ?? $text) . ' …';
-        }
-
-        return $text;
+        return theme_v4_excerpt($post, $length, $allowContent);
     }
 }
 
@@ -657,28 +643,21 @@ if (!function_exists('kontor_initials')) {
 if (!function_exists('kontor_post_link')) {
     function kontor_post_link(object|array $post): string
     {
-        return kontor_safe_url(theme_post_url($post), kontor_url('/blog'));
+        return kontor_safe_url(theme_post_url($post), theme_v4_localized_url('/blog'));
     }
 }
 
 if (!function_exists('kontor_archive_url')) {
     function kontor_archive_url(string $type, string $slug = ''): string
     {
-        try {
-            if (function_exists('cms_get_archive_url')) {
-                return (string) cms_get_archive_url($type, $slug);
-            }
-        } catch (\Throwable) {
-        }
-
-        return kontor_url('/' . ($type === 'category' ? 'kategorie' : 'tag') . ($slug !== '' ? '/' . rawurlencode($slug) : ''));
+        return theme_v4_archive_url($type, $slug); // Kit 1.3.0: Sprache der Anfrage, eigene Archiv-Basen
     }
 }
 
 if (!function_exists('kontor_search_url')) {
     function kontor_search_url(string $query = ''): string
     {
-        return kontor_url('/search') . ($query !== '' ? '?q=' . rawurlencode($query) : '');
+        return theme_v4_localized_url('/search') . ($query !== '' ? '?q=' . rawurlencode($query) : '');
     }
 }
 
@@ -711,7 +690,7 @@ if (!function_exists('kontor_get_posts')) {
             }
 
             $rows = $db->get_results(
-                "SELECT p.id, p.title, p.slug, p.slug_en, p.excerpt, p.meta_description, p.featured_image, p.published_at,
+                "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
                         p.created_at, p.category_id, p.content, c.name AS category_name, c.slug AS category_slug,
                         COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), NULLIF(u.username, ''), 'Redaktion') AS author_name
                  FROM {$prefix}posts p
@@ -723,7 +702,7 @@ if (!function_exists('kontor_get_posts')) {
                 $params
             );
 
-            return is_array($rows) ? $rows : [];
+            return is_array($rows) ? theme_v4_localize_posts($rows) : []; // Titel/Auszug in der Sprache der Anfrage
         } catch (\Throwable) {
             return [];
         }
@@ -731,38 +710,16 @@ if (!function_exists('kontor_get_posts')) {
 }
 
 if (!function_exists('kontor_get_categories')) {
-    /** @return array<int, array{id:int,name:string,slug:string,count:int,url:string}> */
+    /** @return array<int, array{name:string,slug:string,count:int,url:string}> */
     function kontor_get_categories(): array
     {
-        // Eine Abfrage je Request: JOIN + GROUP BY statt einer Zählabfrage je Kategorie;
-        // nur veröffentlichte Beiträge (4.1.0: `pending` zählt nicht).
-        static $rows = null;
-        if ($rows === null) {
-            try {
-                $db = \CMS\Database::instance();
-                $prefix = $db->getPrefix();
-                $rows = $db->get_results(
-                    "SELECT c.id, c.name, c.slug, c.sort_order, COUNT(p.id) AS post_count
-                     FROM {$prefix}post_categories c
-                     INNER JOIN {$prefix}posts p ON p.category_id = c.id AND " . cms_post_publication_where('p') . "
-                     GROUP BY c.id, c.name, c.slug, c.sort_order
-                     ORDER BY c.sort_order ASC, c.name ASC",
-                    []
-                ) ?: [];
-            } catch (\Throwable) {
-                $rows = [];
-            }
-        }
-
-        $items = [];
-        foreach ($rows as $row) {
-            $slug = trim((string) ($row->slug ?? ''));
-            if ((int) ($row->post_count ?? 0) > 0 && $slug !== '') {
-                $items[] = ['id' => (int) $row->id, 'name' => trim((string) $row->name), 'slug' => $slug, 'count' => (int) $row->post_count, 'url' => kontor_archive_url('category', $slug)];
-            }
-        }
-
-        return $items;
+        // Übersicht des Cores (gecacht): zählt auch Nebenkategorien, nur Beiträge in der Seitensprache.
+        return array_map(static fn (array $item): array => [
+            'name' => $item['label'],
+            'slug' => $item['slug'],
+            'count' => $item['count'],
+            'url' => $item['url'],
+        ], theme_v4_category_items());
     }
 }
 
@@ -770,28 +727,7 @@ if (!function_exists('kontor_post_tags')) {
     /** @return array<int, array{name:string,url:string}> */
     function kontor_post_tags(object|array $post): array
     {
-        $data = is_array($post) ? $post : get_object_vars($post);
-        $items = is_array($data['tag_items'] ?? null) ? $data['tag_items'] : [];
-        if ($items === []) {
-            foreach (array_filter(array_map('trim', explode(',', (string) ($data['tags'] ?? '')))) as $name) {
-                $items[] = ['name' => $name, 'slug' => ''];
-            }
-        }
-
-        $tags = [];
-        foreach ($items as $item) {
-            $name = trim((string) (is_array($item) ? ($item['name'] ?? '') : $item));
-            if ($name === '') {
-                continue;
-            }
-            $slug = trim((string) (is_array($item) ? ($item['slug'] ?? '') : ''));
-            if ($slug === '') {
-                $slug = theme_v4_slug($name); // wie CMS\Slug::fromText() (4.2.0), auch für Akzente
-            }
-            $tags[] = ['name' => $name, 'url' => $slug !== '' ? kontor_archive_url('tag', $slug) : kontor_search_url($name)];
-        }
-
-        return $tags;
+        return theme_v4_post_tags($post); // Slugs des Cores (tag_items), sonst wie CMS\Slug::fromText()
     }
 }
 
@@ -954,10 +890,9 @@ if (!function_exists('kontor_icon')) {
 if (!function_exists('kontor_is_home_request')) {
     function kontor_is_home_request(): bool
     {
-        $current = rtrim((string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?? '/'), '/');
-        $base = rtrim((string) (parse_url((string) SITE_URL, PHP_URL_PATH) ?? ''), '/');
+        $path = '/' . trim(theme_v4_request_path(), '/');
 
-        return $current === $base;
+        return $path === '/' || $path === '/en'; // auch die englische Startseite
     }
 }
 
@@ -978,23 +913,13 @@ if (!function_exists('kontor_button')) {
 }
 
 if (!function_exists('kontor_pagination')) {
-    function kontor_pagination(int $current, int $total, string $param = 'p'): void
+    function kontor_pagination(int $current, int $total): void
     {
         if ($total <= 1) {
             return;
         }
 
-        $path = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PHP_URL_PATH) ?? '/'); // normalisiert statt REQUEST_URI
-        $build = static function (int $number) use ($path, $param): string {
-            $query = array_filter($_GET, static fn(mixed $v): bool => is_scalar($v));
-            unset($query['p'], $query['page']);
-            if ($number > 1) {
-                $query[$param] = $number;
-            }
-            $qs = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
-
-            return $path . ($qs !== '' ? '?' . $qs : '');
-        };
+        $build = static fn (int $number): string => theme_v4_page_url($number); // entfernt `p` und `page`, erhält z. B. `q`
 
         $pages = [1, $total];
         for ($i = max(1, $current - 1); $i <= min($total, $current + 1); $i++) {
@@ -1033,7 +958,7 @@ if (!function_exists('kontor_search_form')) {
         <form role="search" method="get" action="<?php echo kontor_e(kontor_search_url()); ?>" class="kt-searchform">
             <label for="<?php echo kontor_e($id); ?>" class="kt-visually-hidden">Suchbegriff</label>
             <input id="<?php echo kontor_e($id); ?>" type="search" name="q" value="<?php echo kontor_e($value); ?>" placeholder="Website durchsuchen …" maxlength="120" autocomplete="off">
-            <button type="submit" class="kt-button kt-button--primary"><?php echo kontor_icon('search'); ?><span>Suchen</span></button>
+            <button type="submit" class="kt-button kt-button--primary" aria-label="Suchen"><?php echo kontor_icon('search'); ?><span>Suchen</span></button>
         </form>
         <?php
     }
@@ -1144,6 +1069,8 @@ if (!function_exists('kontor_page_title')) {
             }
             $source = $context['post'] ?? $context['page'];
             $label = trim((string) (is_array($source) ? ($source['title'] ?? '') : ($source->title ?? '')));
+        } elseif (in_array(($listing = theme_v4_listing($context))['kind'], ['authors', 'sitemap', 'categories', 'tags'], true)) {
+            $label = $listing['title'];
         } elseif (isset($context['author']) && is_array($context['author'])) {
             $label = 'Beiträge von ' . trim((string) ($context['author']['display_name'] ?? ''));
         } elseif (isset($context['category']) && is_array($context['category'])) {
@@ -1157,6 +1084,11 @@ if (!function_exists('kontor_page_title')) {
             $label = 'Aktuelles';
         } elseif (http_response_code() === 404) {
             $label = 'Seite nicht gefunden';
+        }
+
+        $pageNumber = is_scalar($context['currentPage'] ?? null) ? (int) $context['currentPage'] : 1;
+        if ($label !== '' && $pageNumber > 1) {
+            $label .= ' – ' . theme_v4_t('Seite', 'Page', $context['contentLocale'] ?? null) . ' ' . $pageNumber;
         }
 
         $separator = '–';
@@ -1203,15 +1135,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -1219,21 +1143,6 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        $type = (string) ($data['_type'] ?? '');
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        if ($type === 'post') {
-            return theme_post_url($data);
-        }
-        if (($type === 'category' || $type === 'tag') && function_exists('cms_get_archive_url')) {
-            $plain = rawurldecode((string) preg_replace('#^(?:category|kategorie|tag)/#', '', $slug));
-            try {
-                return (string) cms_get_archive_url($type, $plain);
-            } catch (\Throwable) {
-            }
-        }
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', array_map('rawurldecode', explode('/', $slug))));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }

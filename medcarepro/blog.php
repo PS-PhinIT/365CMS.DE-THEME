@@ -16,33 +16,40 @@ if (!defined('ABSPATH')) {
 
 $safe       = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $blogUrl    = $safe(theme_route_url('blog'));
-// Der Core übergibt Beiträge und Pagination (?p=N) an das Template.
-$posts      = isset($posts) && is_array($posts) ? $posts : [];
-$page       = max(1, (int) ($currentPage ?? 1));
-$total      = (int) ($total ?? count($posts));
-$totalPages = max(1, (int) ($totalPages ?? 1));
-// Pagination auf dem aktuellen Pfad (Kategorie-/Schlagwort-Archive), bisher immer /blog.
-$pageBase   = $safe(theme_v4_site_url(theme_v4_request_path()));
+// Kit 1.3.0: Überschrift, Beschreibung und Übersichten (/kategorie, /tag, /autoren, /sitemap) aus dem Datenvertrag des Cores.
+$listing     = theme_v4_listing(get_defined_vars());
+$listingHtml = theme_v4_listing_index(get_defined_vars());
+$pagination  = theme_v4_pagination(get_defined_vars(), 'mc-btn mc-btn-outline mc-btn-sm');
+$posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
 ?>
 <main id="main" class="mc-main mc-blog-archive" role="main">
     <div class="mc-section mc-section--blog">
         <div class="mc-container">
 
             <div class="mc-section-header mc-blog-header">
+                <?php if (!in_array($listing['kind'], ['', 'blog'], true)) : ?>
+                <h1 id="blog-heading" class="mc-blog-title">
+                    <span class="mc-blog-title-line"><?php echo $safe(($listing['kind'] === 'tag' ? '#' : '') . $listing['title']); ?></span>
+                </h1>
+                <?php if ($listing['description'] !== '') : ?><p><?php echo $safe($listing['description']); ?></p><?php endif; ?>
+                <?php else : ?>
                 <h1 id="blog-heading" class="mc-blog-title">
                     <span class="mc-blog-title-eyebrow">Gesundheitsratgeber</span>
                     <span class="mc-blog-title-line">Medizinische Informationen &amp; Praxistipps</span>
                 </h1>
                 <p>Beiträge von zertifizierten Experten – kuratiert für Patienten und Praxisteams.</p>
+                <?php endif; ?>
             </div>
 
-            <?php if (!empty($posts)) : ?>
+            <?php if ($listingHtml !== '') : ?>
+            <?php echo $listingHtml; // maskiert ?>
+            <?php elseif ($posts !== []) : ?>
             <div class="mc-grid mc-grid--blog">
                 <?php foreach ($posts as $p) :
                     $p        = is_array($p) ? (object) $p : $p;
                     $url      = $safe(theme_post_url($p));
                     $title    = $safe((string) ($p->title ?? ''));
-                    $excerpt  = $safe((string) ($p->excerpt ?? ''));
+                    $excerpt  = $safe(theme_v4_excerpt($p));
                     $rawDate  = (string) ($p->published_at ?? $p->created_at ?? '');
                     $date     = mc_format_date($rawDate);
                     $dateIso  = mc_format_date($rawDate, 'Y-m-d');
@@ -90,17 +97,7 @@ $pageBase   = $safe(theme_v4_site_url(theme_v4_request_path()));
             </div>
             <?php endif; ?>
 
-            <?php if ($totalPages > 1) : ?>
-            <nav class="mc-pagination" aria-label="Seitennavigation">
-                <?php if ($page > 1) : ?>
-                    <a href="<?php echo $pageBase; ?>?p=<?php echo $page - 1; ?>" class="mc-btn mc-btn-outline mc-btn-sm" rel="prev">← Zurück</a>
-                <?php endif; ?>
-                <span class="mc-pagination__status">Seite <?php echo $page; ?> von <?php echo (int) $totalPages; ?></span>
-                <?php if ($page < $totalPages) : ?>
-                    <a href="<?php echo $pageBase; ?>?p=<?php echo $page + 1; ?>" class="mc-btn mc-btn-outline mc-btn-sm" rel="next">Weiter →</a>
-                <?php endif; ?>
-            </nav>
-            <?php endif; ?>
+            <?php echo $pagination; // maskiert ?>
 
         </div>
     </div>

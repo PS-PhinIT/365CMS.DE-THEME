@@ -1,10 +1,10 @@
 {
   "name": "MedCare Pro",
   "slug": "medcarepro",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.2.24",
+  "tested_up_to": "4.3.1",
 
   "templates": {
     "home":         "home.php",
@@ -220,14 +220,6 @@
           "max": 1400,
           "description": "Schmalerer Container für bessere Lesbarkeit"
         },
-        "content_padding": {
-          "label": "Content-Padding (rem)",
-          "type": "number",
-          "default": 2.5,
-          "min": 0.5,
-          "max": 6,
-          "step": 0.25
-        },
         "border_radius": {
           "label": "Eckenradius (px)",
           "type": "number",
@@ -249,12 +241,6 @@
           "label": "Sticky Header",
           "type": "checkbox",
           "default": true
-        },
-        "enable_accessibility_toolbar": {
-          "label": "Barrierefreiheits-Toolbar",
-          "type": "checkbox",
-          "default": true,
-          "description": "Toolbar für Schriftgröße, Kontrast und Leseassistenz"
         }
       }
     },
@@ -443,18 +429,6 @@
           "default": "Finden Sie qualifizierte Ärzte, Therapeuten und Pflegekräfte in Ihrer Nähe. Einfach Termin buchen – schnell und sicher.",
           "description": "Beschreibungstext im Hero-Bereich"
         },
-        "hero_appointment_cta": {
-          "label": "Termin-Buchungs CTA Text",
-          "type": "text",
-          "default": "Termin online buchen",
-          "description": "Text des Termin-Buchungs-Buttons"
-        },
-        "hero_search_cta": {
-          "label": "Arzt-Suche CTA Text",
-          "type": "text",
-          "default": "Arzt / Therapeut finden",
-          "description": "Text des Arzt-Suche-Buttons"
-        },
         "hero_cta_label": {
           "label": "Primärer CTA Buttontext",
           "type": "text",
@@ -554,12 +528,6 @@
           "default": "Privatpatient (PKV)",
           "description": "Label für privat Versicherte"
         },
-        "emergency_info_title": {
-          "label": "Notfall-Info Titel",
-          "type": "text",
-          "default": "Im Notfall",
-          "description": "Überschrift des Notfall-Informationsbereichs"
-        },
         "emergency_info_text": {
           "label": "Notfall-Info Text",
           "type": "textarea",
@@ -585,18 +553,6 @@
       "label": "DSGVO & Datenschutz",
       "description": "Datenschutz-Einstellungen speziell für medizinische Websites (verschärfte Anforderungen).",
       "settings": {
-        "enable_medical_dsgvo_mode": {
-          "label": "Medizinischer DSGVO-Modus",
-          "type": "checkbox",
-          "default": true,
-          "description": "Aktiviert verschärfte Datenschutz-Defaults: nur technisch notwendige Cookies, keine Social-Sharing-Buttons"
-        },
-        "cookie_banner_text": {
-          "label": "Cookie-Banner Text",
-          "type": "textarea",
-          "default": "Diese Website verwendet ausschließlich technisch notwendige Cookies. Eine Verarbeitung personenbezogener Daten erfolgt nur nach ausdrücklicher Einwilligung.",
-          "description": "Text im Cookie-Consent-Banner"
-        },
         "show_privacy_on_forms": {
           "label": "Datenschutz-Hinweis auf Formularen",
           "type": "checkbox",
@@ -608,12 +564,6 @@
           "type": "text",
           "default": "Ihre Daten werden gemäß DSGVO und § 203 StGB vertraulich behandelt.",
           "description": "Datenschutzhinweis unterhalb von Kontakt-/Buchungsformularen"
-        },
-        "disable_social_sharing": {
-          "label": "Social-Sharing-Buttons deaktivieren",
-          "type": "checkbox",
-          "default": true,
-          "description": "Keine Social-Media-Teilen-Buttons (Patientendatenschutz)"
         },
         "imprint_doctor_title": {
           "label": "Impressum: Ärztlicher Leiter Label",
@@ -647,12 +597,6 @@
           "type": "checkbox",
           "default": true,
           "description": "Button für Hochkontrast-Modus (Sehbehinderungen)"
-        },
-        "enable_read_aloud_hint": {
-          "label": "Vorlese-Hinweis anzeigen",
-          "type": "checkbox",
-          "default": true,
-          "description": "Hinweis auf Browser-Vorlesefunktion für barrierefreien Zugang"
         }
       }
     },

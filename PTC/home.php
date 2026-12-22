@@ -131,7 +131,7 @@ $faqBgStyle        = (string) $faqGet('faq_bg_style', 'default');
 $faqShowCta        = $faqBool('faq_show_cta', false);
 $faqCtaText        = (string) $faqGet('faq_cta_text', 'Ihre Frage war nicht dabei?');
 $faqCtaLabel       = (string) $faqGet('faq_cta_label', 'Kontaktieren Sie uns');
-$faqCtaUrl         = $ptcUrl($faqGet('faq_cta_url', '/#kontakt'));
+$faqCtaUrl         = $ptcUrl($faqGet('faq_cta_url', '/contact'));
 
 // Dynamische FAQ-Items (1–8)
 $faqItems = [];
@@ -147,7 +147,7 @@ for ($i = 1; $i <= 8; $i++) {
 $ctaTitle         = (string) $hpGet('cta_title', 'Bereit für den nächsten Karriereschritt?');
 $ctaText          = (string) $hpGet('cta_text', 'Ob Arbeitnehmer auf Jobsuche oder Unternehmen mit Personalbedarf – sprechen Sie uns an. Wir finden die passende Lösung für Sie.');
 $ctaBtnLabel      = (string) $hpGet('cta_button_label', 'Jetzt Kontakt aufnehmen');
-$ctaBtnUrl        = $ptcUrl($hpGet('cta_button_url', '/#kontakt'));
+$ctaBtnUrl        = $ptcUrl($hpGet('cta_button_url', '/contact'));
 $ctaSecLabel      = (string) $hpGet('cta_secondary_label', 'Unsere Leistungen entdecken');
 $ctaSecUrl        = $ptcUrl($hpGet('cta_secondary_url', '/#dienstleistungen'));
 

@@ -81,6 +81,9 @@
         // ===== Smooth Scroll for Anchor Links =====
         document.querySelectorAll('a[href^="#"], a[href*="/#"]').forEach(function (link) {
             link.addEventListener('click', function (e) {
+                // Links auf andere Seiten und Strg-/Mittelklick bleiben beim Browser.
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                if (link.origin !== window.location.origin || link.pathname !== window.location.pathname) return;
                 const href  = link.getAttribute('href');
                 const hash  = href.includes('#') ? '#' + href.split('#')[1] : href;
                 const target = findAnchorTarget(hash);
