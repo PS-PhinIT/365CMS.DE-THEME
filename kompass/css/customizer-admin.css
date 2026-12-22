@@ -114,7 +114,8 @@
     font-size: 0.85rem;
 }
 
-.theme-customizer .customizer-image__preview img {
+.theme-customizer .customizer-image__preview img,
+.theme-customizer .customizer-image__preview canvas {
     max-width: 220px;
     max-height: 72px;
     object-fit: contain;

@@ -28,46 +28,81 @@
     });
 
     // Bildfelder: Vorschau für URL-Eingabe und Dateiauswahl
-    function showPreview(container, source) {
-        var preview = container.querySelector('[data-customizer-image-preview]');
-        if (!preview) {
-            return;
+    function showMessage(preview, message) {
+        var text = document.createElement('span');
+        text.textContent = message;
+        preview.replaceChildren(text);
+    }
+
+    // Nur http(s)-Adressen, auch relativ zur Website. Andere Schemata ergeben eine leere Zeichenkette.
+    function safeImageUrl(value) {
+        if (!/^(https?:\/\/|\/)/i.test(value)) {
+            return '';
         }
-        while (preview.firstChild) {
-            preview.removeChild(preview.firstChild);
+        try {
+            var url = new URL(value, window.location.origin);
+            if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+                return '';
+            }
+            // encodeURI verdoppelt vorhandene %-Folgen, deshalb wird %25 zurückgesetzt.
+            return encodeURI(url.href).replace(/%25/g, '%');
+        } catch (error) {
+            return '';
         }
+    }
+
+    function showUrl(preview, value) {
+        var source = safeImageUrl(value);
         if (!source) {
-            var empty = document.createElement('span');
-            empty.textContent = 'Noch kein Bild gewählt';
-            preview.appendChild(empty);
+            showMessage(preview, 'Noch kein Bild gewählt');
             return;
         }
         var image = document.createElement('img');
         image.alt = 'Vorschau';
-        image.src = source;
         image.addEventListener('error', function () {
-            var failed = document.createElement('span');
-            failed.textContent = 'Bild konnte nicht geladen werden';
-            preview.replaceChildren(failed);
+            showMessage(preview, 'Bild konnte nicht geladen werden');
         }, { once: true });
-        preview.appendChild(image);
+        image.src = source;
+        preview.replaceChildren(image);
+    }
+
+    // Dateien werden gezeichnet statt über eine Adresse eingebunden.
+    function showFile(preview, file) {
+        if (typeof window.createImageBitmap !== 'function') {
+            showMessage(preview, 'Bild ausgewählt');
+            return;
+        }
+        window.createImageBitmap(file).then(function (bitmap) {
+            var canvas = document.createElement('canvas');
+            canvas.width = bitmap.width;
+            canvas.height = bitmap.height;
+            canvas.setAttribute('role', 'img');
+            canvas.setAttribute('aria-label', 'Vorschau');
+            canvas.getContext('2d').drawImage(bitmap, 0, 0);
+            bitmap.close();
+            preview.replaceChildren(canvas);
+        }).catch(function () {
+            showMessage(preview, 'Bild konnte nicht geladen werden');
+        });
     }
 
     Array.prototype.slice.call(root.querySelectorAll('[data-customizer-image]')).forEach(function (container) {
         var url = container.querySelector('[data-customizer-image-url]');
         var file = container.querySelector('[data-customizer-image-file]');
+        var preview = container.querySelector('[data-customizer-image-preview]');
+        if (!preview) {
+            return;
+        }
 
         if (url) {
             url.addEventListener('change', function () {
-                var value = url.value.trim();
-                showPreview(container, /^(https?:\/\/|\/)/i.test(value) ? value : '');
+                showUrl(preview, url.value.trim());
             });
         }
         if (file) {
             file.addEventListener('change', function () {
-                var selected = file.files && file.files[0] ? file.files[0] : null;
-                if (selected && window.URL && typeof window.URL.createObjectURL === 'function') {
-                    showPreview(container, window.URL.createObjectURL(selected));
+                if (file.files && file.files[0]) {
+                    showFile(preview, file.files[0]);
                 }
             });
         }
