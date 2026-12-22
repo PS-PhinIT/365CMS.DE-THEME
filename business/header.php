@@ -38,7 +38,7 @@ $logoDims = $logoUrl !== '' ? theme_v4_image_dimensions($logoUrl) : null;
     <meta charset="UTF-8">
     <?= function_exists('cms_csp_runtime_tags') ? cms_csp_runtime_tags(true) : '' ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo theme_v4_e(theme_v4_document_title($title ?? null)); ?></title>
+    <title><?php echo theme_v4_e(theme_v4_document_title($title ?? null, get_defined_vars())); ?></title>
     <?php echo theme_v4_head_tags($bizIsPreview, \CMS\ThemeManager::instance()->getSiteDescription()); ?>
     <?php echo theme_v4_favicon_tag(); ?>
     <?php \CMS\Hooks::doAction('head'); ?>

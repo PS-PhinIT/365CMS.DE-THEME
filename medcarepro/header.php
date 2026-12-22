@@ -63,7 +63,7 @@ $mcEmergencyActive = $mcShowEmergency && $mcTelHref !== '' && $mcEmergencyPhone 
     <meta charset="UTF-8">
     <?= function_exists('cms_csp_runtime_tags') ? cms_csp_runtime_tags(true) : '' ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars(theme_v4_document_title($title ?? null), ENT_QUOTES, 'UTF-8'); ?></title>
+    <title><?php echo htmlspecialchars(theme_v4_document_title($title ?? null, get_defined_vars()), ENT_QUOTES, 'UTF-8'); ?></title>
     <?php // Core-SEO (Beschreibung, Robots, Canonical, Open Graph, JSON-LD); Vorschau: noindex, ohne JSON-LD. ?>
     <?php echo theme_v4_head_tags($mcIsPreview, $mcSiteDesc); ?>
     <?php echo theme_v4_favicon_tag(); ?>
@@ -108,7 +108,7 @@ $mcEmergencyActive = $mcShowEmergency && $mcTelHref !== '' && $mcEmergencyPhone 
                                 <path d="M10 5h4v5h5v4h-5v5h-4v-5H5v-4h5z" fill="currentColor"/>
                             </svg>
                         </span>
-                        <?php echo $mcTitleEsc; ?>
+                        <span class="mc-logo-name"><?php echo $mcTitleEsc; ?></span>
                     </span>
                 <?php endif; ?>
             </a>

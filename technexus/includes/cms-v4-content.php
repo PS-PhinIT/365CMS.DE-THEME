@@ -1,0 +1,899 @@
+<?php
+/**
+ * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.3.0, Ergänzung zu cms-v4-compat.php).
+ *
+ * Die Datei ist in allen Public Themes identisch und wird von cms-v4-compat.php geladen. Sie setzt den Datenvertrag des
+ * Core-ThemeRouters für Listen, Suche und Beiträge einmal um, statt ihn in jedem Theme einzeln nachzubauen:
+ *
+ *  - Sprache:    theme_v4_localize_post(s)(), theme_v4_post_url(), theme_v4_localized_url()
+ *  - Links:      theme_v4_archive_url(), theme_v4_author_url(), theme_v4_result_url(), theme_v4_auth_url()
+ *  - Text:       theme_v4_plain_text() (Editor.js-JSON und HTML), theme_v4_excerpt()
+ *  - Listen:     theme_v4_listing() (Titel, Beschreibung, Art), theme_v4_listing_index() (Kategorie-/Schlagwort-Übersicht,
+ *                Autorenliste, Seitenübersicht), theme_v4_page_url(), theme_v4_pagination()
+ *  - Beitrag:    theme_v4_post_tags(), theme_v4_post_terms()
+ *  - Suche:      theme_v4_search_notice() (HTTP 429)
+ *  - Konto:      theme_v4_registration_enabled()
+ *  - Legacy:     theme_v4_register_auth_fallback() leitet /login, /register, /forgot-password auf die Core-Seiten um, wenn
+ *                das Theme im Modus `auth_slug_mode = legacy` keine eigene Vorlage hat
+ *  - Landmark:   theme_v4_register_main_landmark() ergänzt `<main>` auf Seiten, die der Core ohne Theme-Vorlage ausgibt
+ *
+ * Alle Rückgaben mit HTML sind bereits maskiert; URLs und Klartext-Rückgaben maskiert der Aufrufer.
+ */
+
+declare(strict_types=1);
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+// ── Sprache und Links ────────────────────────────────────────────────────────
+
+if (!function_exists('theme_v4_localized_url')) {
+    /** Interne Adresse in der Sprache der Anfrage: `/search` → `/en/search` unter `/en/…`. */
+    function theme_v4_localized_url(string $path = '/', mixed $contentLocale = null): string
+    {
+        $path = '/' . ltrim($path, '/');
+        $locale = theme_v4_locale($contentLocale);
+        try {
+            if ($locale !== 'de' && class_exists('\\CMS\\Services\\ContentLocalizationService')) {
+                $path = '/' . ltrim((string) \CMS\Services\ContentLocalizationService::getInstance()->buildLocalizedPath($path, $locale), '/');
+            }
+        } catch (\Throwable) {
+            $path = '/en' . ($path === '/' ? '' : $path);
+        }
+
+        return theme_v4_site_url($path);
+    }
+}
+
+if (!function_exists('theme_v4_localize_post')) {
+    /**
+     * Beitrag mit Titel, Auszug und Slug in der Sprache der Anfrage. Der ThemeRouter liefert Listen mit allen
+     * Sprachspalten (`title`, `title_en` …); ohne diesen Schritt zeigen `/en/…`-Listen deutsche Titel.
+     */
+    function theme_v4_localize_post(object|array $post, mixed $contentLocale = null): object
+    {
+        $data = is_array($post) ? $post : get_object_vars($post);
+        $locale = theme_v4_locale($contentLocale);
+        if ($locale !== 'de') {
+            try {
+                if (class_exists('\\CMS\\Services\\ContentLocalizationService')) {
+                    $data = \CMS\Services\ContentLocalizationService::getInstance()->localizePost($data, $locale);
+                }
+            } catch (\Throwable) {
+            }
+        }
+
+        return (object) $data;
+    }
+}
+
+if (!function_exists('theme_v4_localize_posts')) {
+    /**
+     * @param array<int, object|array<string, mixed>> $posts
+     * @return list<object>
+     */
+    function theme_v4_localize_posts(array $posts, mixed $contentLocale = null): array
+    {
+        $result = [];
+        foreach ($posts as $post) {
+            if (is_array($post) || is_object($post)) {
+                $result[] = theme_v4_localize_post($post, $contentLocale);
+            }
+        }
+
+        return $result;
+    }
+}
+
+if (!function_exists('theme_v4_post_url')) {
+    /**
+     * Permalink eines Beitrags in der Sprache der Anfrage. Ohne englische Fassung bleibt es beim deutschen Permalink
+     * (`/en/blog/<slug>` wäre dort 404), z. B. auf der englischen Startseite.
+     */
+    function theme_v4_post_url(object|array $post, mixed $contentLocale = null): string
+    {
+        $data = is_array($post) ? $post : get_object_vars($post);
+        $locale = theme_v4_locale($contentLocale);
+        if ($locale === 'en') {
+            $hasEnglish = false;
+            if (isset($data['has_locale_en'])) {
+                $hasEnglish = (int) $data['has_locale_en'] === 1;
+            } else {
+                foreach (['slug_en', 'title_en', 'content_en'] as $field) {
+                    $hasEnglish = $hasEnglish || trim((string) ($data[$field] ?? '')) !== '';
+                }
+            }
+            if (!$hasEnglish) {
+                $locale = 'de';
+                $data['slug'] = trim((string) ($data['slug_base'] ?? '')) !== '' ? $data['slug_base'] : ($data['slug'] ?? '');
+            }
+        }
+        try {
+            if (class_exists('\\CMS\\Services\\PermalinkService')) {
+                return (string) \CMS\Services\PermalinkService::getInstance()->buildPostUrl($data, $locale);
+            }
+        } catch (\Throwable) {
+        }
+
+        return theme_v4_site_url(($locale === 'en' ? 'en/' : '') . 'blog/' . rawurlencode((string) ($data['slug'] ?? '')));
+    }
+}
+
+if (!function_exists('theme_v4_build_archive_url')) {
+    /** Adresse aus dem Core ohne Prüfung, ob das Archiv in dieser Sprache Beiträge hat. */
+    function theme_v4_build_archive_url(string $type, string $slug = '', mixed $contentLocale = null): string
+    {
+        $type = $type === 'tag' ? 'tag' : 'category';
+        $locale = theme_v4_locale($contentLocale);
+        try {
+            if (function_exists('cms_get_archive_url')) {
+                return (string) cms_get_archive_url($type, $slug, $locale);
+            }
+        } catch (\Throwable) {
+        }
+        $base = $type === 'tag' ? 'tag' : ($locale === 'en' ? 'category' : 'kategorie');
+
+        return theme_v4_site_url(($locale === 'en' ? 'en/' : '') . $base . ($slug !== '' ? '/' . rawurlencode($slug) : ''));
+    }
+}
+
+if (!function_exists('theme_v4_archive_url')) {
+    /**
+     * Adresse einer Kategorie/eines Schlagworts (ohne `$slug`: der Übersicht) in der Sprache der Anfrage, mit den im
+     * Core eingestellten Archiv-Basen. Eine Kategorie ohne englische Beiträge ist unter `/en/…` 404: Dann führt der Link
+     * auf das deutsche Archiv.
+     */
+    function theme_v4_archive_url(string $type, string $slug = '', mixed $contentLocale = null): string
+    {
+        $locale = theme_v4_locale($contentLocale);
+        if ($locale === 'en' && $type !== 'tag' && $slug !== '' && !in_array($slug, array_column(theme_v4_category_items('en'), 'slug'), true)) {
+            $locale = 'de';
+        }
+
+        return theme_v4_build_archive_url($type, $slug, $locale);
+    }
+}
+
+if (!function_exists('theme_v4_author_url')) {
+    /** Autorenseite (`/author/user-<id>`) oder leer. */
+    function theme_v4_author_url(int $authorId, mixed $contentLocale = null): string
+    {
+        if ($authorId <= 0) {
+            return '';
+        }
+        $path = '/author/user-' . $authorId;
+        try {
+            if (class_exists('\\CMS\\Services\\MemberService')) {
+                $path = (string) \CMS\Services\MemberService::getInstance()->buildPublicAuthorPath($authorId);
+            }
+        } catch (\Throwable) {
+        }
+
+        return theme_v4_localized_url($path, $contentLocale);
+    }
+}
+
+if (!function_exists('theme_v4_auth_url')) {
+    /** Core-Anmeldeseite (`login`, `register`, `forgot-password`) im eingestellten Slug-Modus und in der Seitensprache. */
+    function theme_v4_auth_url(string $page = 'login', mixed $contentLocale = null): string
+    {
+        try {
+            if (class_exists('\\CMS\\Services\\CmsAuthPageService')) {
+                $service = \CMS\Services\CmsAuthPageService::getInstance();
+                if (method_exists($service, 'getPublicPath')) {
+                    return theme_v4_site_url((string) $service->getPublicPath($page, theme_v4_locale($contentLocale)));
+                }
+            }
+        } catch (\Throwable) {
+        }
+
+        return theme_v4_site_url(['register' => 'cms-register', 'forgot-password' => 'cms-password-forgot'][$page] ?? 'cms-login');
+    }
+}
+
+if (!function_exists('theme_v4_registration_enabled')) {
+    /** true, wenn sich Besucher selbst registrieren dürfen – sonst keine Links auf die Registrierung ausgeben. */
+    function theme_v4_registration_enabled(): bool
+    {
+        static $enabled = null;
+        if ($enabled !== null) {
+            return $enabled;
+        }
+        try {
+            if (class_exists('\\CMS\\Services\\CmsAuthPageService')) {
+                $service = \CMS\Services\CmsAuthPageService::getInstance();
+                if (method_exists($service, 'isRegistrationEnabled')) {
+                    return $enabled = (bool) $service->isRegistrationEnabled();
+                }
+            }
+        } catch (\Throwable) {
+        }
+
+        return $enabled = theme_v4_option('registration_enabled', '1') === '1';
+    }
+}
+
+// ── Text ─────────────────────────────────────────────────────────────────────
+
+if (!function_exists('theme_v4_plain_text')) {
+    /** Klartext aus gespeichertem Inhalt: Editor.js-JSON (Rohdaten in Listen und Suche) oder HTML. */
+    function theme_v4_plain_text(string $content): string
+    {
+        $content = trim($content);
+        if ($content === '') {
+            return '';
+        }
+        if ($content[0] === '{') {
+            $decoded = json_decode($content, true);
+            if (is_array($decoded) && is_array($decoded['blocks'] ?? null)) {
+                $parts = [];
+                // Nur Textfelder: Optionen, Adressen und Kennungen der Blöcke gehören nicht in einen Auszug.
+                $textKeys = ['text', 'title', 'caption', 'content', 'message', 'items', 'description', 'question', 'answer', 'heading', 'label'];
+                $collect = static function (mixed $value) use (&$collect, &$parts, $textKeys): void {
+                    if (is_string($value)) {
+                        $parts[] = $value;
+                    } elseif (is_array($value)) {
+                        foreach ($value as $key => $item) {
+                            if (is_int($key) || in_array($key, $textKeys, true)) {
+                                $collect($item);
+                            }
+                        }
+                    }
+                };
+                foreach ($decoded['blocks'] as $block) {
+                    if (is_array($block)) {
+                        $collect(is_array($block['data'] ?? null) ? $block['data'] : []);
+                    }
+                }
+                $content = implode(' ', $parts);
+            } else {
+                return ''; // unlesbares JSON nie roh anzeigen
+            }
+        }
+        $content = preg_replace('#<(script|style|template|noscript)\b[^>]*>.*?</\1\s*>#is', ' ', $content) ?? $content;
+        $text = html_entity_decode(strip_tags(str_replace('<', ' <', $content)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return trim(preg_replace('/\s+/u', ' ', $text) ?? '');
+    }
+}
+
+if (!function_exists('theme_v4_excerpt')) {
+    /** Teasertext: Auszug, sonst Meta-Beschreibung, sonst (optional) Inhaltsanfang. Klartext, noch nicht maskiert. */
+    function theme_v4_excerpt(object|array $item, int $length = 220, bool $allowContent = true): string
+    {
+        $data = is_array($item) ? $item : get_object_vars($item);
+        $text = '';
+        foreach ($allowContent ? ['excerpt', 'meta_description', 'content'] : ['excerpt', 'meta_description'] as $field) {
+            $text = theme_v4_plain_text(is_scalar($data[$field] ?? null) ? (string) $data[$field] : '');
+            if ($text !== '') {
+                break;
+            }
+        }
+        if ($length > 0 && mb_strlen($text, 'UTF-8') > $length) {
+            $cut = rtrim(mb_substr($text, 0, $length, 'UTF-8'));
+            $text = (preg_replace('/\s+\S*$/u', '', $cut) ?? $cut) . ' …';
+        }
+
+        return $text;
+    }
+}
+
+// ── Suche ────────────────────────────────────────────────────────────────────
+
+if (!function_exists('theme_v4_result_url')) {
+    /**
+     * Adresse eines Suchtreffers: `url` der Plugins (nur eigene Website), Beiträge über den PermalinkService,
+     * Kategorien/Schlagwörter über die Archiv-Basen, Seiten mit Sprachpräfix.
+     */
+    function theme_v4_result_url(object|array $result, mixed $contentLocale = null): string
+    {
+        $data = is_array($result) ? $result : get_object_vars($result);
+        $type = (string) ($data['_type'] ?? '');
+
+        $url = theme_v4_local_asset_url(is_scalar($data['url'] ?? null) ? (string) $data['url'] : '');
+        if ($url !== '') {
+            return str_starts_with($url, '/') ? theme_v4_site_url($url) : $url;
+        }
+        if ($type === 'post') {
+            return theme_v4_post_url($data, $contentLocale);
+        }
+
+        $locale = theme_v4_locale($contentLocale);
+        if ($type === 'category' || $type === 'tag') {
+            $slug = $locale === 'en' && trim((string) ($data['slug_en'] ?? '')) !== ''
+                ? (string) $data['slug_en']
+                : rawurldecode((string) preg_replace('#^(?:category|kategorie|tag)/#', '', ltrim((string) ($data['slug'] ?? ''), '/')));
+
+            return theme_v4_archive_url($type, $slug, $locale);
+        }
+
+        $english = false;
+        if ($type === 'page' && $locale === 'en') {
+            foreach (['title_en', 'content_en'] as $field) {
+                $english = $english || trim((string) ($data[$field] ?? '')) !== '';
+            }
+            if ($english && trim((string) ($data['slug_en'] ?? '')) !== '') {
+                $data['slug'] = $data['slug_en'];
+            }
+        }
+        $path = implode('/', array_map(static fn (string $part): string => rawurlencode(rawurldecode($part)), explode('/', ltrim((string) ($data['slug'] ?? ''), '/'))));
+
+        return theme_v4_site_url(($english ? 'en/' : '') . $path);
+    }
+}
+
+if (!function_exists('theme_v4_result_title')) {
+    /** Titel eines Suchtreffers in der Seitensprache. */
+    function theme_v4_result_title(object|array $result, mixed $contentLocale = null): string
+    {
+        $data = is_array($result) ? $result : get_object_vars($result);
+        if (theme_v4_locale($contentLocale) === 'en' && trim((string) ($data['title_en'] ?? '')) !== '') {
+            return (string) $data['title_en'];
+        }
+
+        return (string) ($data['title'] ?? $data['name'] ?? '');
+    }
+}
+
+if (!function_exists('theme_v4_result_excerpt')) {
+    /** Auszug eines Suchtreffers in der Seitensprache; nie rohes Editor.js-JSON. */
+    function theme_v4_result_excerpt(object|array $result, int $length = 220, mixed $contentLocale = null): string
+    {
+        $data = is_array($result) ? $result : get_object_vars($result);
+        if (theme_v4_locale($contentLocale) === 'en') {
+            foreach (['excerpt', 'meta_description', 'content'] as $field) {
+                if (trim((string) ($data[$field . '_en'] ?? '')) !== '') {
+                    $data[$field] = $data[$field . '_en'];
+                }
+            }
+        }
+
+        return theme_v4_excerpt($data, $length);
+    }
+}
+
+if (!function_exists('theme_v4_result_label')) {
+    /** Art des Treffers (`_type_label` des Cores bzw. des Plugins), auf /en für die Core-Typen übersetzt. */
+    function theme_v4_result_label(object|array $result, mixed $contentLocale = null): string
+    {
+        $data = is_array($result) ? $result : get_object_vars($result);
+        $english = ['page' => 'Page', 'post' => 'Post', 'category' => 'Category', 'tag' => 'Tag', 'expert' => 'Expert', 'company' => 'Company', 'speaker' => 'Speaker', 'event' => 'Event'];
+        $type = (string) ($data['_type'] ?? '');
+        if (theme_v4_locale($contentLocale) === 'en' && isset($english[$type])) {
+            return $english[$type];
+        }
+
+        return trim((string) ($data['_type_label'] ?? ''));
+    }
+}
+
+if (!function_exists('theme_v4_search_notice')) {
+    /**
+     * Hinweis des Cores statt „Keine Treffer“ (Suchlimit, HTTP 429). Leer, wenn die Suche gelaufen ist.
+     *
+     * @param array<string, mixed> $vars get_defined_vars() der Vorlage
+     */
+    function theme_v4_search_notice(array $vars, mixed $contentLocale = null): string
+    {
+        $notice = trim((string) (is_scalar($vars['search_notice'] ?? null) ? $vars['search_notice'] : ''));
+        if ($notice !== '' && http_response_code() === 429) {
+            return theme_v4_t($notice, 'Too many searches in a short time. Please try again in a minute.', $contentLocale);
+        }
+
+        return $notice;
+    }
+}
+
+// ── Beitrag: Schlagwörter, Kategorie, Autor ──────────────────────────────────
+
+if (!function_exists('theme_v4_post_tags')) {
+    /**
+     * Schlagwörter mit den Slugs des Cores (`tag_items`). Fehlen sie, entsteht der Slug wie im Core aus dem Namen –
+     * ein Link auf den rohen Namen (`/tag/Schlagwort 2`) endet auf 404.
+     *
+     * @return list<array{name:string,url:string}>
+     */
+    function theme_v4_post_tags(object|array $post, mixed $contentLocale = null): array
+    {
+        $data = is_array($post) ? $post : get_object_vars($post);
+        $items = is_array($data['tag_items'] ?? null) ? $data['tag_items'] : [];
+        if ($items === []) {
+            $raw = $data['tags'] ?? '';
+            $items = is_array($raw) ? $raw : explode(',', is_scalar($raw) ? (string) $raw : '');
+        }
+
+        $tags = [];
+        foreach ($items as $item) {
+            $item = is_object($item) ? get_object_vars($item) : $item;
+            $name = trim((string) (is_array($item) ? ($item['name'] ?? $item['title'] ?? '') : (is_scalar($item) ? $item : '')));
+            if ($name === '') {
+                continue;
+            }
+            $slug = trim((string) (is_array($item) ? ($item['slug'] ?? '') : ''));
+            if ($slug === '') {
+                $slug = theme_v4_archive_slug($name);
+            }
+            if ($slug !== '') {
+                $tags[] = ['name' => $name, 'url' => theme_v4_archive_url('tag', $slug, $contentLocale)];
+            }
+        }
+
+        return $tags;
+    }
+}
+
+if (!function_exists('theme_v4_archive_slug')) {
+    /** Archiv-Slug aus einem Namen, wie der Core ihn im ThemeRouter auflöst. */
+    function theme_v4_archive_slug(string $name): string
+    {
+        try {
+            if (class_exists('\\CMS\\Routing\\ThemeArchiveRepository')) {
+                static $repository = null;
+                $repository ??= new \CMS\Routing\ThemeArchiveRepository();
+
+                return (string) $repository->normalizeArchiveSlug($name);
+            }
+        } catch (\Throwable) {
+        }
+
+        return theme_v4_slug($name);
+    }
+}
+
+if (!function_exists('theme_v4_post_terms')) {
+    /**
+     * Kategorie und Schlagwörter unter einem Beitrag als Linkliste (fertiges HTML, leer ohne Zuordnung).
+     */
+    function theme_v4_post_terms(object|array $post, mixed $contentLocale = null, bool $withCategory = true): string
+    {
+        $data = is_array($post) ? $post : get_object_vars($post);
+        $links = [];
+        $category = trim((string) ($data['category_name'] ?? ''));
+        $categorySlug = trim((string) ($data['category_slug'] ?? ''));
+        if ($withCategory && $category !== '' && $categorySlug !== '') {
+            $links[] = '<li><a class="theme-v4-terms__link theme-v4-terms__link--category" href="' . theme_v4_e(theme_v4_archive_url('category', $categorySlug, $contentLocale)) . '">' . theme_v4_e($category) . '</a></li>';
+        }
+        foreach (theme_v4_post_tags($post, $contentLocale) as $tag) {
+            $links[] = '<li><a class="theme-v4-terms__link" href="' . theme_v4_e($tag['url']) . '" rel="tag">' . theme_v4_e($tag['name']) . '</a></li>';
+        }
+
+        return $links === [] ? '' : '<ul class="theme-v4-terms" aria-label="' . theme_v4_e(theme_v4_t('Themen dieses Beitrags', 'Topics of this post', $contentLocale)) . '">' . implode('', $links) . '</ul>';
+    }
+}
+
+// ── Listen: Titel, Übersichten, Blättern ─────────────────────────────────────
+
+if (!function_exists('theme_v4_listing')) {
+    /**
+     * Ordnet eine Listenseite ein. `kind`: blog, category, tag, author, categories, tags, authors, sitemap, search oder ''.
+     *
+     * @param array<string, mixed> $vars get_defined_vars() der Vorlage bzw. von header.php
+     * @return array{kind:string,title:string,description:string}
+     */
+    function theme_v4_listing(array $vars): array
+    {
+        $locale = theme_v4_locale($vars['contentLocale'] ?? null);
+        $t = static fn (string $de, string $en): string => theme_v4_t($de, $en, $locale);
+        $read = static function (mixed $value): array {
+            $value = is_object($value) ? get_object_vars($value) : (is_array($value) ? $value : []);
+
+            return [
+                trim((string) ($value['name'] ?? $value['display_name'] ?? $value['username'] ?? '')),
+                trim(strip_tags((string) ($value['description'] ?? $value['bio'] ?? ''))),
+            ];
+        };
+
+        foreach (['category' => 'categories', 'tag' => 'tags'] as $key => $overview) {
+            if (isset($vars[$key]) && !is_scalar($vars[$key])) {
+                [$name, $description] = $read($vars[$key]);
+                if ($name !== '') {
+                    return ['kind' => !empty($vars['isOverview']) ? $overview : $key, 'title' => $name, 'description' => $description];
+                }
+            }
+        }
+        if (isset($vars['author']) && !is_scalar($vars['author'])) {
+            [$name, $description] = $read($vars['author']);
+            if ($name !== '') {
+                return ['kind' => 'author', 'title' => $t('Beiträge von ', 'Posts by ') . $name, 'description' => $description];
+            }
+        }
+
+        $path = theme_v4_request_path();
+        $path = $path === '/en' || str_starts_with($path, '/en/') ? '/' . ltrim(substr($path, 3), '/') : $path;
+        if (http_response_code() === 404) {
+            return ['kind' => '', 'title' => '', 'description' => ''];
+        }
+
+        return match ($path) {
+            '/autoren', '/authors' => ['kind' => 'authors', 'title' => $t('Autorinnen und Autoren', 'Authors'), 'description' => ''],
+            '/sitemap' => ['kind' => 'sitemap', 'title' => $t('Seitenübersicht', 'Site overview'), 'description' => ''],
+            '/blog' => ['kind' => 'blog', 'title' => $t('Beiträge', 'Posts'), 'description' => ''],
+            '/search', '/suche' => ['kind' => 'search', 'title' => $t('Suche', 'Search'), 'description' => ''],
+            default => ['kind' => '', 'title' => '', 'description' => ''],
+        };
+    }
+}
+
+if (!function_exists('theme_v4_list_block')) {
+    /**
+     * Linkliste mit optionaler Überschrift, Anzahl und Beschreibung (gemeinsames Markup der Übersichten).
+     *
+     * @param list<array{label:string,url:string,count?:int,text?:string}> $items
+     */
+    function theme_v4_list_block(array $items, string $heading = '', string $id = ''): string
+    {
+        if ($items === []) {
+            return '';
+        }
+        $html = '<ul class="theme-v4-index__list">';
+        foreach ($items as $item) {
+            $count = (int) ($item['count'] ?? 0);
+            $text = trim((string) ($item['text'] ?? ''));
+            $html .= '<li class="theme-v4-index__item"><a class="theme-v4-index__link" href="' . theme_v4_e($item['url']) . '">' . theme_v4_e($item['label']) . '</a>'
+                . ($count > 0 ? ' <span class="theme-v4-index__count">' . theme_v4_e($count === 1 ? theme_v4_t('1 Beitrag', '1 post') : $count . ' ' . theme_v4_t('Beiträge', 'posts')) . '</span>' : '')
+                . ($text !== '' ? '<p class="theme-v4-index__text">' . theme_v4_e($text) . '</p>' : '')
+                . '</li>';
+        }
+        $html .= '</ul>';
+        if ($heading === '') {
+            return $html;
+        }
+        $id = $id !== '' ? $id : 'theme-v4-' . theme_v4_slug($heading);
+
+        return '<section class="theme-v4-index__section" aria-labelledby="' . theme_v4_e($id) . '"><h2 id="' . theme_v4_e($id) . '">' . theme_v4_e($heading) . '</h2>' . $html . '</section>';
+    }
+}
+
+if (!function_exists('theme_v4_listing_index')) {
+    /**
+     * Inhalt der Übersichtsseiten `/kategorie`, `/tag`, `/autoren` und `/sitemap` als fertiges HTML; leer auf allen
+     * anderen Seiten. Der Core rendert diese Adressen mit HTTP 200 – ohne eigene Vorlage stand dort „Noch keine Beiträge“.
+     *
+     * @param array<string, mixed> $vars get_defined_vars() der Vorlage
+     */
+    function theme_v4_listing_index(array $vars): string
+    {
+        $locale = theme_v4_locale($vars['contentLocale'] ?? null);
+        $kind = theme_v4_listing($vars)['kind'];
+        $empty = '<p class="theme-v4-index__empty">' . theme_v4_e(theme_v4_t('Hier gibt es noch keine Einträge.', 'There are no entries yet.', $locale)) . '</p>';
+
+        if ($kind === 'categories' || $kind === 'tags') {
+            $items = [];
+            foreach (is_array($vars['overviewItems'] ?? null) ? $vars['overviewItems'] : [] as $item) {
+                $item = is_object($item) ? get_object_vars($item) : (array) $item;
+                $label = trim((string) ($item['title'] ?? ''));
+                $slug = trim((string) ($item['slug'] ?? ''));
+                if ($label !== '' && $slug !== '') {
+                    $items[] = [
+                        'label' => $label,
+                        'url' => theme_v4_archive_url($kind === 'tags' ? 'tag' : 'category', $slug, $locale),
+                        'count' => (int) ($item['count'] ?? 0),
+                        'text' => theme_v4_plain_text((string) ($item['description'] ?? '')),
+                    ];
+                }
+            }
+
+            return '<div class="theme-v4-index theme-v4-index--' . $kind . '">' . ($items !== [] ? theme_v4_list_block($items) : $empty) . '</div>';
+        }
+        if ($kind === 'authors') {
+            $items = theme_v4_authors($locale);
+
+            return '<div class="theme-v4-index theme-v4-index--authors">' . ($items !== [] ? theme_v4_list_block($items) : $empty) . '</div>';
+        }
+        if ($kind === 'sitemap') {
+            $html = theme_v4_list_block(theme_v4_sitemap_areas($locale), theme_v4_t('Bereiche', 'Sections', $locale), 'theme-v4-sitemap-areas')
+                . theme_v4_list_block(theme_v4_sitemap_pages($locale), theme_v4_t('Seiten', 'Pages', $locale), 'theme-v4-sitemap-pages')
+                . theme_v4_list_block(theme_v4_category_items($locale), theme_v4_t('Kategorien', 'Categories', $locale), 'theme-v4-sitemap-categories')
+                . theme_v4_list_block(theme_v4_sitemap_posts($locale), theme_v4_t('Neueste Beiträge', 'Latest posts', $locale), 'theme-v4-sitemap-posts');
+
+            return '<div class="theme-v4-index theme-v4-index--sitemap">' . ($html !== '' ? $html : $empty) . '</div>';
+        }
+
+        return '';
+    }
+}
+
+if (!function_exists('theme_v4_post_locale_sql')) {
+    /** SQL-Ausdruck des Cores „Beitrag in dieser Sprache vorhanden“ (fester Text, keine Eingaben). */
+    function theme_v4_post_locale_sql(string $alias, string $locale): string
+    {
+        $alias = preg_replace('/[^a-z0-9_]/i', '', $alias) ?? 'p';
+        $locale = $locale === 'en' ? 'en' : 'de';
+        try {
+            if (class_exists('\\CMS\\Services\\ContentLocalizationService')) {
+                $service = \CMS\Services\ContentLocalizationService::getInstance();
+                if (method_exists($service, 'buildPostAvailabilitySql')) {
+                    return '(' . $service->buildPostAvailabilitySql($alias, $locale) . ')';
+                }
+            }
+        } catch (\Throwable) {
+        }
+
+        return $locale === 'en' ? "(COALESCE({$alias}.title_en, '') <> '')" : '(1=1)';
+    }
+}
+
+if (!function_exists('theme_v4_category_items')) {
+    /**
+     * Kategorien mit veröffentlichten Beiträgen **in der Seitensprache** (Haupt- und Nebenzuordnung, aus dem Core-Cache).
+     * Kategorien ohne Beiträge in dieser Sprache liefern im Core 404 und fehlen deshalb.
+     *
+     * @return list<array{label:string,url:string,count:int,text:string,slug:string}>
+     */
+    function theme_v4_category_items(mixed $contentLocale = null, int $limit = 0): array
+    {
+        static $cache = [];
+        $locale = theme_v4_locale($contentLocale);
+        if (!isset($cache[$locale])) {
+            $cache[$locale] = [];
+            try {
+                if (class_exists('\\CMS\\Routing\\ThemeArchiveRepository')) {
+                    $rows = (new \CMS\Routing\ThemeArchiveRepository())->getPublishedCategoryOverview($locale, theme_v4_post_locale_sql('p', $locale));
+                    foreach ($rows as $row) {
+                        $slug = trim((string) ($row['slug'] ?? ''));
+                        $label = trim((string) ($row['title'] ?? ''));
+                        if ($slug !== '' && $label !== '') {
+                            $cache[$locale][] = [
+                                'label' => $label,
+                                'url' => theme_v4_build_archive_url('category', $slug, $locale),
+                                'count' => (int) ($row['count'] ?? 0),
+                                'text' => theme_v4_plain_text((string) ($row['description'] ?? '')),
+                                'slug' => $slug,
+                            ];
+                        }
+                    }
+                }
+            } catch (\Throwable) {
+            }
+        }
+
+        return $limit > 0 ? array_slice($cache[$locale], 0, $limit) : $cache[$locale];
+    }
+}
+
+if (!function_exists('theme_v4_authors')) {
+    /**
+     * Konten mit veröffentlichten Beiträgen in der Seitensprache (höchstens 200). Ohne Anzeigenamen steht „Redaktion“:
+     * Der Benutzername ist zugleich der Anmeldename und gehört nicht in eine öffentliche Liste.
+     *
+     * @return list<array{label:string,url:string,count:int}>
+     */
+    function theme_v4_authors(mixed $contentLocale = null): array
+    {
+        $locale = theme_v4_locale($contentLocale);
+        $items = [];
+        try {
+            $db = \CMS\Database::instance();
+            $prefix = $db->getPrefix();
+            $where = function_exists('cms_post_publication_where') ? cms_post_publication_where('p') : "p.status = 'published'";
+            $rows = $db->get_results(
+                "SELECT u.id, u.display_name, COUNT(p.id) AS post_count
+                 FROM {$prefix}posts p
+                 INNER JOIN {$prefix}users u ON u.id = p.author_id
+                 WHERE {$where} AND " . theme_v4_post_locale_sql('p', $locale) . " AND COALESCE(u.status, 'active') <> 'banned'
+                 GROUP BY u.id, u.display_name
+                 ORDER BY u.display_name ASC
+                 LIMIT 200"
+            );
+            foreach (is_array($rows) ? $rows : [] as $row) {
+                $name = trim((string) ($row->display_name ?? ''));
+                $items[] = [
+                    'label' => $name !== '' ? $name : theme_v4_t('Redaktion', 'Editorial team', $locale),
+                    'url' => theme_v4_author_url((int) ($row->id ?? 0), $locale),
+                    'count' => (int) ($row->post_count ?? 0),
+                ];
+            }
+        } catch (\Throwable) {
+        }
+
+        return $items;
+    }
+}
+
+if (!function_exists('theme_v4_sitemap_areas')) {
+    /** @return list<array{label:string,url:string}> Bereiche des Cores, die auf dieser Website erreichbar sind. */
+    function theme_v4_sitemap_areas(mixed $contentLocale = null): array
+    {
+        $links = [
+            ['label' => theme_v4_t('Startseite', 'Home', $contentLocale), 'url' => theme_v4_localized_url('/', $contentLocale)],
+            ['label' => theme_v4_t('Beiträge', 'Posts', $contentLocale), 'url' => theme_v4_localized_url('/blog', $contentLocale)],
+            ['label' => theme_v4_t('Kategorien', 'Categories', $contentLocale), 'url' => theme_v4_archive_url('category', '', $contentLocale)],
+            ['label' => theme_v4_t('Schlagwörter', 'Tags', $contentLocale), 'url' => theme_v4_archive_url('tag', '', $contentLocale)],
+            ['label' => theme_v4_t('Autorinnen und Autoren', 'Authors', $contentLocale), 'url' => theme_v4_localized_url('/autoren', $contentLocale)],
+            ['label' => theme_v4_t('Suche', 'Search', $contentLocale), 'url' => theme_v4_localized_url('/search', $contentLocale)],
+        ];
+        $community = theme_v4_community_link($contentLocale);
+
+        return $community !== null ? [...$links, $community] : $links;
+    }
+}
+
+if (!function_exists('theme_v4_sitemap_pages')) {
+    /**
+     * Veröffentlichte Seiten der Seitensprache ohne `noindex` (höchstens 500, wie die XML-Sitemap).
+     *
+     * @return list<array{label:string,url:string}>
+     */
+    function theme_v4_sitemap_pages(mixed $contentLocale = null): array
+    {
+        $english = theme_v4_locale($contentLocale) === 'en';
+        $items = [];
+        try {
+            $db = \CMS\Database::instance();
+            $prefix = $db->getPrefix();
+            $rows = $db->get_results(
+                "SELECT p.title, p.title_en, p.slug, p.slug_en
+                 FROM {$prefix}pages p
+                 LEFT JOIN {$prefix}seo_meta sm ON sm.content_type = 'page' AND sm.content_id = p.id
+                 WHERE p.status = 'published' AND (p.published_at IS NULL OR p.published_at <= ?)
+                   AND COALESCE(sm.robots_index, 1) = 1"
+                . ($english ? " AND (COALESCE(p.title_en, '') <> '' OR COALESCE(p.content_en, '') <> '')" : '')
+                . ' ORDER BY p.title ASC LIMIT 500',
+                [date('Y-m-d H:i:s')]
+            );
+            foreach (is_array($rows) ? $rows : [] as $row) {
+                $title = trim((string) ($english && trim((string) $row->title_en) !== '' ? $row->title_en : $row->title));
+                $slug = trim((string) ($english && trim((string) $row->slug_en) !== '' ? $row->slug_en : $row->slug), '/');
+                if ($title !== '' && $slug !== '') {
+                    $items[] = ['label' => $title, 'url' => theme_v4_site_url(($english ? 'en/' : '') . implode('/', array_map('rawurlencode', explode('/', $slug))))];
+                }
+            }
+        } catch (\Throwable) {
+        }
+
+        return $items;
+    }
+}
+
+if (!function_exists('theme_v4_sitemap_posts')) {
+    /** @return list<array{label:string,url:string}> die neuesten Beiträge der Seitensprache (ohne Inhalt geladen) */
+    function theme_v4_sitemap_posts(mixed $contentLocale = null, int $limit = 50): array
+    {
+        $locale = theme_v4_locale($contentLocale);
+        $items = [];
+        try {
+            $db = \CMS\Database::instance();
+            $prefix = $db->getPrefix();
+            $where = function_exists('cms_post_publication_where') ? cms_post_publication_where('p') : "p.status = 'published'";
+            $rows = $db->get_results(
+                "SELECT p.title, p.title_en, p.slug, p.slug_en, p.published_at, p.created_at
+                 FROM {$prefix}posts p
+                 WHERE {$where} AND " . theme_v4_post_locale_sql('p', $locale) . '
+                 ORDER BY COALESCE(p.published_at, p.created_at) DESC
+                 LIMIT ' . max(1, min(200, $limit))
+            );
+            foreach (theme_v4_localize_posts(is_array($rows) ? $rows : [], $locale) as $post) {
+                if (trim((string) ($post->title ?? '')) !== '') {
+                    $items[] = ['label' => (string) $post->title, 'url' => theme_v4_post_url($post, $locale)];
+                }
+            }
+        } catch (\Throwable) {
+        }
+
+        return $items;
+    }
+}
+
+if (!function_exists('theme_v4_page_url')) {
+    /**
+     * Adresse einer Seite der aktuellen Liste. Entfernt `p` **und** `page` (sonst bleibt `?page=2&p=3` auf Seite 2 stehen)
+     * und erhält alle übrigen Parameter (z. B. `q`). Autorenseiten lesen im Core nur `page`, der Blog nur `p`.
+     */
+    function theme_v4_page_url(int $number): string
+    {
+        $path = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PHP_URL_PATH) ?? '/');
+        $query = array_filter($_GET, static fn (mixed $value): bool => is_scalar($value));
+        unset($query['p'], $query['page']);
+        if ($number > 1) {
+            $query[preg_match('#(?:^|/)author/#', theme_v4_request_path()) === 1 ? 'page' : 'p'] = $number;
+        }
+        $queryString = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+
+        return $path . ($queryString !== '' ? '?' . $queryString : '');
+    }
+}
+
+if (!function_exists('theme_v4_pagination')) {
+    /**
+     * Blättern für Listenseiten (fertiges HTML, leer bei nur einer Seite).
+     *
+     * @param array<string, mixed> $vars get_defined_vars() der Vorlage ($currentPage, $totalPages)
+     */
+    function theme_v4_pagination(array $vars, string $linkClass = ''): string
+    {
+        $total = max(1, (int) (is_scalar($vars['totalPages'] ?? null) ? $vars['totalPages'] : 1));
+        $current = max(1, min($total, (int) (is_scalar($vars['currentPage'] ?? null) ? $vars['currentPage'] : 1)));
+        if ($total <= 1) {
+            return '';
+        }
+        $locale = theme_v4_locale($vars['contentLocale'] ?? null);
+        $link = static fn (int $page, string $rel, string $label): string => '<a class="' . theme_v4_e(trim('theme-v4-pagination__link ' . $linkClass)) . '" href="' . theme_v4_e(theme_v4_page_url($page)) . '" rel="' . $rel . '">' . $label . '</a>';
+
+        return '<nav class="theme-v4-pagination" aria-label="' . theme_v4_e(theme_v4_t('Seitennavigation', 'Pagination', $locale)) . '">'
+            . ($current > 1 ? $link($current - 1, 'prev', '<span aria-hidden="true">←</span> ' . theme_v4_e(theme_v4_t('Zurück', 'Previous', $locale))) : '')
+            . '<span class="theme-v4-pagination__status">' . theme_v4_e(theme_v4_t('Seite', 'Page', $locale) . ' ' . $current . ' ' . theme_v4_t('von', 'of', $locale) . ' ' . $total) . '</span>'
+            . ($current < $total ? $link($current + 1, 'next', theme_v4_e(theme_v4_t('Weiter', 'Next', $locale)) . ' <span aria-hidden="true">→</span>') : '')
+            . '</nav>';
+    }
+}
+
+// ── Landmark <main> auf Core-Seiten ohne Theme-Vorlage ───────────────────────
+
+if (!function_exists('theme_v4_ensure_main')) {
+    /** Umhüllt den Seiteninhalt mit `<main>`, wenn er keins enthält (HTML-Kommentare zählen nicht). */
+    function theme_v4_ensure_main(string $html): string
+    {
+        $markup = (string) preg_replace('/<!--.*?-->/s', '', $html);
+        if (trim($markup) === '' || preg_match('/<main\b/i', $markup) === 1) {
+            return $html;
+        }
+        $mainId = defined('THEME_V4_MAIN_ID') ? (string) THEME_V4_MAIN_ID : 'main';
+        // Community-Vorlagen tragen `id="main"` auf ihrem eigenen Wurzelelement: Sprungziel nicht doppelt vergeben.
+        $hasId = preg_match('/\sid=["\']' . preg_quote($mainId, '/') . '["\']/i', $markup) === 1;
+
+        return '<main' . ($hasId ? '' : ' id="' . theme_v4_e($mainId) . '"') . ' class="theme-v4-main">' . $html . '</main>';
+    }
+}
+
+if (!function_exists('theme_v4_register_main_landmark')) {
+    /**
+     * Community-, KB- und Fehlerseiten der Core-Module rufen nur Header und Footer des Themes auf. Öffnet das Theme
+     * `<main>` nicht selbst in header.php (THEME_V4_HEADER_HAS_MAIN = false), fehlte dort der Hauptbereich.
+     * Seiten mit Theme-Vorlage (Hook `before_render`) bleiben unberührt.
+     */
+    function theme_v4_register_main_landmark(): void
+    {
+        static $registered = false;
+        if ($registered || !class_exists('\\CMS\\Hooks')) {
+            return;
+        }
+        $registered = true;
+        $state = (object) ['template' => false, 'level' => 0];
+
+        \CMS\Hooks::addAction('before_render', static function () use ($state): void {
+            $state->template = true;
+        }, 1);
+        \CMS\Hooks::addAction('after_header', static function () use ($state): void {
+            if (!$state->template && $state->level === 0 && defined('THEME_V4_HEADER_HAS_MAIN') && !THEME_V4_HEADER_HAS_MAIN && ob_start()) {
+                $state->level = ob_get_level();
+            }
+        }, 9999);
+        \CMS\Hooks::addAction('before_footer', static function () use ($state): void {
+            // Nur den eigenen Puffer schließen; hat der Core die Ausgabe inzwischen verworfen, nichts tun.
+            if ($state->level > 0 && ob_get_level() === $state->level) {
+                echo theme_v4_ensure_main((string) ob_get_clean());
+            }
+            $state->level = 0;
+        }, 1);
+    }
+}
+
+// ── Anmeldeseiten im Legacy-Modus ohne eigene Vorlage ────────────────────────
+
+if (!function_exists('theme_v4_register_auth_fallback')) {
+    /**
+     * Bei `auth_slug_mode = legacy` rendert der Core /login, /register und /forgot-password über das Theme. Fehlt die
+     * Vorlage, erschien index.php („Noch keine Beiträge“) – eine Anmeldung war so nicht möglich. Die Core-Seiten
+     * (/cms-login …) funktionieren in beiden Modi und kennen auch Passkey, Firmenkonto und Captcha.
+     */
+    function theme_v4_register_auth_fallback(): void
+    {
+        static $registered = false;
+        if ($registered || !class_exists('\\CMS\\Hooks')) {
+            return;
+        }
+        $registered = true;
+        \CMS\Hooks::addAction('before_render', static function (mixed $template = ''): void {
+            $targets = ['login' => 'cms-login', 'register' => 'cms-register', 'forgot-password' => 'cms-password-forgot'];
+            $target = is_string($template) ? ($targets[$template] ?? '') : '';
+            if ($target === '' || headers_sent() || is_file(dirname(__DIR__) . '/' . $template . '.php')) {
+                return;
+            }
+            // Rücksprungziel erhalten; geprüft wird es wie bisher vom Core.
+            $redirect = is_string($_GET['redirect'] ?? null) ? substr($_GET['redirect'], 0, 2048) : '';
+            header('Location: ' . theme_v4_site_url($target) . ($redirect !== '' ? '?redirect=' . rawurlencode($redirect) : ''), true, 302);
+            exit;
+        }, 0);
+    }
+}

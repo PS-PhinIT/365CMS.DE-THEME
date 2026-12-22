@@ -36,7 +36,8 @@ $company = kontor_company_name();
 $logoUrl = theme_v4_site_logo(kontor_media_url(kontor_text('header', 'logo_url')));
 $contact = kontor_contact();
 $socials = kontor_social_links();
-$showContactBar = kontor_flag('header', 'show_contact_bar', true);
+$showContactBar = kontor_flag('header', 'show_contact_bar', true)
+    && (kontor_text('header', 'contact_bar_text') !== '' || $contact['phone_href'] !== '' || $contact['email_href'] !== '' || $socials !== []); // keine leere Leiste
 $ctaLabel = kontor_text('header', 'header_cta_label', 'Beratung anfragen');
 $ctaUrl = kontor_text('header', 'header_cta_url', '/kontakt');
 $isHome = kontor_is_home_request();

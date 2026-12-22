@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('PTC_THEME_VERSION')) {
-    define('PTC_THEME_VERSION', '4.1.1');
+    define('PTC_THEME_VERSION', '4.2.0');
 }
 
 if (!defined('PTC_THEME_SLUG')) {
@@ -146,6 +146,11 @@ final class PTC_Theme
         $baseFont      = $this->mapFontChoice($baseChoice, 'system');
         $headingFont   = $this->mapFontChoice($headingChoice, 'system');
 
+        // Header-Farben und Button-Maße waren bis 4.1.1 wirkungslos: style.css las die Variablen nicht. Die früheren
+        // Standardwerte (dunkler Header, 2rem/0,875rem) entsprachen nie dem Aussehen; stehen sie noch gespeichert, bleibt
+        // es beim gewohnten Bild. Jeder andere Wert wirkt jetzt.
+        $changed = fn(string $g, string $k, string $was): bool => strcasecmp((string) $this->customizerGet($g, $k, $was), $was) !== 0;
+
         echo '<style id="ptc-custom-vars"' . theme_csp_nonce_attr() . '>:root{';
 
         echo '--color-primary:'         . $p('colors', 'primary_color', '#1a4d5c') . ';';
@@ -200,12 +205,19 @@ final class PTC_Theme
         echo '--font-weight-heading:'     . $choice('typography', 'font_weight_heading', ['400', '500', '600', '700', '800', '900'], '700') . ';';
 
         echo '--layout-container:'        . $num('layout', 'container_width', '1280', 800, 1920) . 'px;';
-        echo '--layout-content-pad:'      . $num('layout', 'content_padding', '2', 0.5, 6) . 'rem;';
+        if ($changed('layout', 'content_padding', '2')) {
+            echo '--layout-content-pad:' . $num('layout', 'content_padding', '1.5', 0.5, 6) . 'rem;';
+        }
+        echo '--article-max-width:'       . $num('blog', 'blog_single_max_width', '820', 480, 1400) . 'px;';
         echo '--layout-radius:'           . $num('layout', 'border_radius', '10', 0, 32) . 'px;';
         echo '--layout-section-gap:'      . $num('layout', 'section_spacing', '5', 1, 10) . 'rem;';
 
-        echo '--header-bg:'               . $p('header', 'header_bg_color', '#1a4d5c') . ';';
-        echo '--header-text:'             . $p('header', 'header_text_color', '#f4f7f8') . ';';
+        if ($changed('header', 'header_bg_color', '#1a4d5c') && $changed('header', 'header_bg_color', '#ffffff')) {
+            echo '--header-bg:' . $p('header', 'header_bg_color', '#ffffff') . ';';
+        }
+        if ($changed('header', 'header_text_color', '#f8f9fa') && $changed('header', 'header_text_color', '#f4f7f8')) {
+            echo '--header-text:' . $p('header', 'header_text_color', '#334155') . ';';
+        }
         echo '--header-accent:'           . $p('header', 'header_accent_color', '#2d7a5f') . ';';
         echo '--header-height:'           . $num('header', 'header_height', '72', 48, 120) . 'px;';
         echo '--logo-max-height:'         . $num('header', 'logo_max_height', '48', 24, 100) . 'px;';
@@ -216,9 +228,15 @@ final class PTC_Theme
         echo '--footer-text:'             . $p('footer', 'footer_text_color', '#94a8b3') . ';';
         echo '--footer-link:'             . $p('footer', 'footer_link_color', '#f4f7f8') . ';';
 
-        echo '--btn-radius:'              . $num('buttons', 'button_border_radius', '8', 0, 50) . 'px;';
-        echo '--btn-padding-x:'           . $num('buttons', 'button_padding_x', '2', 0.5, 4) . 'rem;';
-        echo '--btn-padding-y:'           . $num('buttons', 'button_padding_y', '0.875', 0.25, 2) . 'rem;';
+        if ($changed('buttons', 'button_border_radius', '8')) {
+            echo '--btn-radius:' . $num('buttons', 'button_border_radius', '10', 0, 50) . 'px;';
+        }
+        if ($changed('buttons', 'button_padding_x', '2')) {
+            echo '--btn-padding-x:' . $num('buttons', 'button_padding_x', '1.5', 0.5, 4) . 'rem;';
+        }
+        if ($changed('buttons', 'button_padding_y', '0.875')) {
+            echo '--btn-padding-y:' . $num('buttons', 'button_padding_y', '0.75', 0.25, 2) . 'rem;';
+        }
         echo '--btn-font-weight:'         . $choice('buttons', 'button_font_weight', ['400', '500', '600', '700', '800'], '600') . ';';
         echo '--btn-text-transform:'      . $choice('buttons', 'button_transform', ['none', 'uppercase', 'capitalize', 'lowercase'], 'none') . ';';
 
@@ -419,10 +437,11 @@ if (!function_exists('ptc_strip_active_html')) {
     {
         $html = (string) preg_replace('#<(script|style|iframe|object|embed|template|base|form)\b[^>]*>.*?</\1\s*>#is', '', $html);
         $html = (string) preg_replace('#<\/?(script|style|iframe|object|embed|template|base|form|meta\s+http-equiv)\b[^>]*>#i', '', $html);
-        $html = (string) preg_replace('#\s+on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i', '', $html);
+        // `/` und Anführungszeichen trennen Attribute ebenfalls (`<svg/onload=…>` überstand die Prüfung auf Leerraum).
+        $html = (string) preg_replace('#(?<=[\s/"\'])on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i', '', $html);
         // URL-Attribute dekodiert prüfen (`&#106;avascript:` wäre sonst durchgerutscht).
         $html = (string) preg_replace_callback(
-            '#\s+(href|src|action|formaction|xlink:href|srcset)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i',
+            '#(?<=[\s/"\'])(href|src|action|formaction|xlink:href|srcset)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i',
             static function (array $m): string {
                 $value = html_entity_decode(trim($m[2], '"\''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
                 $value = strtolower((string) preg_replace('/[\x00-\x20\x7F]+/', '', $value));
@@ -675,8 +694,8 @@ if (!function_exists('theme_route_url')) {
     {
         return match ($name) {
             'home'     => ptc_site_url() . '/',
-            'login'    => ptc_site_url() . '/login',
-            'register' => ptc_site_url() . '/register',
+            'login'    => theme_v4_auth_url('login'),
+            'register' => theme_v4_auth_url('register'),
             'member'   => ptc_site_url() . '/member',
             'blog'     => ptc_site_url() . '/blog',
             'search'   => ptc_site_url() . '/search',
@@ -821,15 +840,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -837,13 +848,37 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
+    }
+}
 
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+if (!function_exists('ptc_tag_cloud')) {
+    /**
+     * Schlagwörter mit den meisten veröffentlichten Beiträgen in der Seitensprache (aus der Core-Übersicht).
+     *
+     * @return list<array{label:string,url:string,slug:string}>
+     */
+    function ptc_tag_cloud(mixed $contentLocale = null, int $limit = 20): array
+    {
+        $locale = theme_v4_locale($contentLocale);
+        try {
+            if (!class_exists('\\CMS\\Routing\\ThemeArchiveRepository')) {
+                return [];
+            }
+            $rows = (new \CMS\Routing\ThemeArchiveRepository())->getPublishedTagOverview($locale, theme_v4_post_locale_sql('p', $locale));
+        } catch (\Throwable) {
+            return [];
+        }
+        usort($rows, static fn(array $a, array $b): int => ((int) ($b['count'] ?? 0)) <=> ((int) ($a['count'] ?? 0)));
+        $tags = [];
+        foreach (array_slice($rows, 0, max(1, $limit)) as $row) {
+            $slug = trim((string) ($row['slug'] ?? ''));
+            if ($slug !== '') {
+                $tags[] = ['label' => (string) ($row['title'] ?? $slug), 'url' => theme_v4_archive_url('tag', $slug, $locale), 'slug' => $slug];
+            }
+        }
+
+        return $tags;
     }
 }
 
@@ -851,15 +886,7 @@ if (!function_exists('ptc_archive_url')) {
     /** Kanonische Kategorie-/Schlagwort-URL des Cores (/blog?category=… leitet dorthin per 301 um). */
     function ptc_archive_url(string $type, string $slug): string
     {
-        $type = $type === 'tag' ? 'tag' : 'category';
-        try {
-            if (function_exists('cms_get_archive_path')) {
-                return theme_v4_site_url((string) cms_get_archive_path($type, $slug));
-            }
-        } catch (\Throwable) {
-        }
-
-        return theme_v4_site_url('blog') . '?' . $type . '=' . rawurlencode($slug);
+        return theme_v4_archive_url($type, $slug); // Kit 1.3.0: Sprache der Anfrage, eigene Archiv-Basen
     }
 }
 

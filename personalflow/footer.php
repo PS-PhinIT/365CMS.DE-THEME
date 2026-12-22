@@ -39,7 +39,7 @@ $pfFooterColumns = [];
 if ($pfShowPipelineLinks) {
     $pfFooterColumns['Für Kandidaten'] = [
         ['label' => 'Offene Stellen', 'url' => theme_route_url('jobs')],
-        ['label' => 'Profil anlegen', 'url' => theme_route_url('register') . '?type=candidate'],
+        ['label' => 'Profil anlegen', 'url' => theme_route_url('register')],
         ['label' => 'Bewerbungs-Pipeline', 'url' => theme_route_url('pipeline')],
     ];
 }
@@ -61,6 +61,9 @@ $pfFooterColumns['Wissen & Kontakt'] = [
 ob_start();
 theme_nav_menu('footer-nav');
 $pfFooterNav = (string) ob_get_clean();
+ob_start();
+theme_nav_menu('footer-legal');
+$pfLegalNav = (string) ob_get_clean();
 ?>
     </div><!-- #content .pf-site-content -->
 
@@ -103,9 +106,11 @@ $pfFooterNav = (string) ob_get_clean();
             <div class="pf-footer-container">
                 <div class="pf-footer-bottom-row">
                     <div><?php echo $pfCopyright; ?></div>
+                    <?php if (trim($pfLegalNav) !== '') : ?>
                     <nav class="pf-footer-legal-nav" aria-label="Rechtliche Links">
-                        <?php theme_nav_menu('footer-legal'); ?>
+                        <?php echo $pfLegalNav; // theme_nav_menu(): escaped ?>
                     </nav>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

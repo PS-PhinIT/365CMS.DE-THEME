@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('PERSONALFLOW_THEME_VERSION')) {
-    define('PERSONALFLOW_THEME_VERSION', '2.1.1');
+    define('PERSONALFLOW_THEME_VERSION', '2.2.0');
 }
 
 if (!defined('PERSONALFLOW_THEME_SLUG')) {
@@ -177,9 +177,10 @@ final class PersonalFlow_Theme
         $headingChoice = (string) $this->customizerGet('typography', 'font_family_heading', 'nunito');
         $statsChoice   = (string) $this->customizerGet('typography', 'font_family_stats',   'jetbrains-mono');
 
-        $baseFont    = htmlspecialchars($this->mapFontChoice($baseChoice,    'body'),    ENT_QUOTES, 'UTF-8');
-        $headingFont = htmlspecialchars($this->mapFontChoice($headingChoice, 'heading'), ENT_QUOTES, 'UTF-8');
-        $statsFont   = htmlspecialchars($this->mapFontChoice($statsChoice,   'stats'),   ENT_QUOTES, 'UTF-8');
+        // Feste Stacks aus mapFontChoice(): nicht HTML-escapen, &quot; im <style> machte die Deklaration ungültig.
+        $baseFont    = $this->mapFontChoice($baseChoice,    'body');
+        $headingFont = $this->mapFontChoice($headingChoice, 'heading');
+        $statsFont   = $this->mapFontChoice($statsChoice,   'stats');
 
         echo '<style id="pf-custom-vars"' . theme_csp_nonce_attr() . '>:root{';
 
@@ -189,7 +190,6 @@ final class PersonalFlow_Theme
         echo '--pf-primary-soft:'  . $p('colors', 'primary_soft',      '#fef3c7') . ';';
         echo '--pf-primary-ink:'   . $p('colors', 'primary_ink',       '#451a03') . ';';
         echo '--pf-accent:'        . $p('colors', 'accent_color',      '#0f766e') . ';';
-        echo '--pf-accent-soft:'   . $p('colors', 'accent_soft',       '#ccfbf1') . ';';
 
         // Pipeline-Status (Beworben → Screening → Interview → Angebot → Eingestellt → Archiv)
         echo '--pf-stage-applied-fg:'     . $p('colors', 'stage_applied_fg',     '#475569') . ';';
@@ -216,8 +216,6 @@ final class PersonalFlow_Theme
         echo '--pf-link:'       . $p('colors', 'link_color',      '#92400e') . ';';
 
         // Status (Banner / Forms)
-        echo '--pf-success:'    . $p('colors', 'success_color',   '#15803d') . ';';
-        echo '--pf-warning:'    . $p('colors', 'warning_color',   '#b45309') . ';';
         echo '--pf-error:'      . $p('colors', 'error_color',     '#b91c1c') . ';';
 
         // Typografie
@@ -230,7 +228,6 @@ final class PersonalFlow_Theme
 
         // Layout
         echo '--pf-max-width:'    . $p('layout', 'container_width', '1200') . 'px;';
-        echo '--pf-content-pad:'  . $p('layout', 'content_padding', '2')    . 'rem;';
         echo '--pf-radius:'       . $p('layout', 'border_radius',   '12')   . 'px;';
         echo '--pf-section-pad:'  . $p('layout', 'section_spacing', '4.5')  . 'rem;';
 
@@ -396,8 +393,8 @@ if (!function_exists('theme_route_url')) {
         return match ($name) {
             'home'        => $base . '/',
             'search'      => $base . '/search',
-            'login'       => $base . '/login',
-            'register'    => $base . '/register',
+            'login'       => theme_v4_auth_url('login'),
+            'register'    => theme_v4_auth_url('register'),
             'member'      => $base . '/member',
             'jobs'        => $base . '/jobs',
             'candidates'  => $base . '/kandidaten',
@@ -707,15 +704,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -723,12 +712,6 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }

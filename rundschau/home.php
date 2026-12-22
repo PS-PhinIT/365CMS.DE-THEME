@@ -62,7 +62,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
                     <?php endif; ?>
                 </div>
 
-                <aside class="rs-top__aside" aria-label="Neueste und meistgelesene Meldungen">
+                <div class="rs-top__aside">
                     <?php if ($latest !== []) : ?>
                         <section class="rs-box" aria-labelledby="rs-latest-title">
                             <h2 class="rs-box__title" id="rs-latest-title"><span class="rs-live-dot" aria-hidden="true"></span><?php echo rundschau_e(rundschau_text('rs_home', 'latest_heading', 'Neueste Meldungen')); ?></h2>
@@ -79,7 +79,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
                                     </li>
                                 <?php endforeach; ?>
                             </ol>
-                            <a class="rs-more" href="<?php echo rundschau_e(rundschau_url('/blog')); ?>">Alle Meldungen<?php echo rundschau_icon('arrow'); ?></a>
+                            <a class="rs-more" href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>">Alle Meldungen<?php echo rundschau_icon('arrow'); ?></a>
                         </section>
                     <?php endif; ?>
 
@@ -95,7 +95,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
                             </ol>
                         </section>
                     <?php endif; ?>
-                </aside>
+                </div>
             </div>
         </section>
     <?php endif; ?>

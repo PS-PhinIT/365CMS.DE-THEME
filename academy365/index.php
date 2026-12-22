@@ -7,46 +7,32 @@ if (!defined('ABSPATH')) {
 
 // Fallback-Template (z. B. Blog, Kategorie, Schlagwort): Der Core übergibt $posts (Objekte)
 // sowie $currentPage/$totalPages; bei Archiven zusätzlich $category bzw. $tag.
-$posts       = isset($posts) && is_array($posts) ? $posts : [];
-$currentPage = max(1, (int) ($currentPage ?? 1));
-$totalPages  = max(1, (int) ($totalPages ?? 1));
+// Kit 1.3.0: Überschrift, Beschreibung und Übersichten (/kategorie, /tag, /autoren, /sitemap) aus dem Datenvertrag des Cores.
+$listing     = theme_v4_listing(get_defined_vars());
+$listingHtml = theme_v4_listing_index(get_defined_vars());
+$pagination  = theme_v4_pagination(get_defined_vars(), 'ac-btn ac-btn-ghost');
+$posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
 $safe        = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $acLocale    = theme_v4_locale($contentLocale ?? null);
 $t           = static fn(string $de, string $en): string => theme_v4_t($de, $en, $acLocale);
 $siteUrl     = academy365_safe_url(rtrim((string) SITE_URL, '/') . '/', '/');
-
-$archiveTitle = $t('Beiträge', 'Posts');
-if (isset($category) && is_array($category) && trim((string) ($category['name'] ?? '')) !== '') {
-    $archiveTitle = (string) $category['name'];
-} elseif (isset($tag) && is_array($tag) && trim((string) ($tag['name'] ?? '')) !== '') {
-    $archiveTitle = '#' . (string) $tag['name'];
-}
-
-// Normalisierter Pfad statt REQUEST_URI: `/\host` o. Ä. darf nicht als Link-Basis zurückgespiegelt werden.
-$requestPath = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PHP_URL_PATH) ?? '/');
-$pageUrl = static function (int $number) use ($requestPath): string {
-    $query = $_GET;
-    unset($query['p']);
-    if ($number > 1) {
-        $query['p'] = $number;
-    }
-    $queryString = http_build_query(array_filter($query, 'is_scalar'), '', '&', PHP_QUERY_RFC3986);
-
-    return $requestPath . ($queryString !== '' ? '?' . $queryString : '');
-};
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : $t('Beiträge', 'Posts');
 ?>
 <main id="main" class="ac-main-content ac-archive-content" role="main">
     <div class="ac-container">
         <header class="ac-archive-header">
             <h1 class="ac-archive-title"><?php echo $safe($archiveTitle); ?></h1>
+            <?php if ($listing['description'] !== '') : ?><p class="theme-v4-lead"><?php echo $safe($listing['description']); ?></p><?php endif; ?>
         </header>
-        <?php if ($posts !== []) : ?>
+        <?php if ($listingHtml !== '') : ?>
+            <?php echo $listingHtml; // maskiert ?>
+        <?php elseif ($posts !== []) : ?>
             <div class="ac-courses-grid">
                 <?php foreach ($posts as $post) :
                     $post      = is_array($post) ? (object) $post : $post;
                     $postUrl   = academy365_safe_url(theme_post_url($post), $siteUrl);
                     $postTitle = (string) ($post->title ?? '');
-                    $excerpt   = trim(strip_tags((string) ($post->excerpt ?? '')));
+                    $excerpt   = theme_v4_excerpt($post);
                 ?>
                     <article class="ac-card">
                         <div class="ac-card-thumb"></div>
@@ -62,17 +48,7 @@ $pageUrl = static function (int $number) use ($requestPath): string {
                     </article>
                 <?php endforeach; ?>
             </div>
-            <?php if ($totalPages > 1) : ?>
-                <nav class="ac-pagination" aria-label="<?php echo $safe($t('Seitennavigation', 'Pagination')); ?>">
-                    <?php if ($currentPage > 1) : ?>
-                        <a href="<?php echo $safe($pageUrl($currentPage - 1)); ?>" class="ac-btn ac-btn-ghost" rel="prev">← <?php echo $safe($t('Zurück', 'Previous')); ?></a>
-                    <?php endif; ?>
-                    <span><?php echo $safe($t('Seite', 'Page')); ?> <?php echo $currentPage; ?> <?php echo $safe($t('von', 'of')); ?> <?php echo $totalPages; ?></span>
-                    <?php if ($currentPage < $totalPages) : ?>
-                        <a href="<?php echo $safe($pageUrl($currentPage + 1)); ?>" class="ac-btn ac-btn-ghost" rel="next"><?php echo $safe($t('Weiter', 'Next')); ?> →</a>
-                    <?php endif; ?>
-                </nav>
-            <?php endif; ?>
+            <?php echo $pagination; // maskiert ?>
         <?php else : ?>
             <div class="ac-empty-state">
                 <span class="ac-empty-emoji" aria-hidden="true">📚</span>

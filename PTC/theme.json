@@ -1,10 +1,10 @@
 {
     "name": "PTC – Personalvermittlung & Schulungen",
     "slug": "PTC",
-    "version": "4.1.1",
+    "version": "4.2.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
-    "tested_up_to": "4.2.24",
+    "tested_up_to": "4.3.1",
     "author": "365CMS",
     "description": "Branchentheme für Personalvermittlung und berufliche Weiterbildung. Vertrauen, Kompetenz, Entwicklung – anpassbar über zentrale Design-Tokens.",
     "tags": [
@@ -409,7 +409,7 @@
                 "content_padding": {
                     "label": "Content-Padding (rem)",
                     "type": "number",
-                    "default": 2,
+                    "default": 1.5,
                     "min": 0.5,
                     "max": 6,
                     "step": 0.25,
@@ -450,22 +450,16 @@
                     "default": "",
                     "description": "Logo-Bild (JPG, PNG, WebP, SVG). Leer = Text-Logo."
                 },
-                "logo_text": {
-                    "label": "Logo-Text (Wordmark)",
-                    "type": "text",
-                    "default": "",
-                    "description": "Text-Logo als Fallback"
-                },
                 "header_bg_color": {
                     "label": "Header-Hintergrund",
                     "type": "color",
-                    "default": "#1a4d5c",
+                    "default": "#ffffff",
                     "description": "Hintergrundfarbe der Navigationsleiste"
                 },
                 "header_text_color": {
                     "label": "Header-Textfarbe",
                     "type": "color",
-                    "default": "#F8F9FA",
+                    "default": "#334155",
                     "description": "Farbe von Navigationslinks und Logo-Text"
                 },
                 "header_accent_color": {
@@ -502,12 +496,6 @@
                     "default": "13",
                     "description": "Schriftgröße der Untermenüpunkte"
                 },
-                "show_header_shadow": {
-                    "label": "Header-Schatten anzeigen",
-                    "type": "checkbox",
-                    "default": true,
-                    "description": "Subtiler Schatten unterhalb der Navigationsleiste"
-                },
                 "show_login_btn": {
                     "label": "Anmelden-Button anzeigen",
                     "type": "checkbox",
@@ -541,7 +529,7 @@
                 "header_cta_url": {
                     "label": "Header CTA-Button URL",
                     "type": "text",
-                    "default": "/#kontakt",
+                    "default": "/contact",
                     "description": "Ziel-URL des CTA-Buttons"
                 },
                 "header_animation": {
@@ -691,7 +679,7 @@
                 "button_border_radius": {
                     "label": "Button-Eckenradius (px)",
                     "type": "number",
-                    "default": 8,
+                    "default": 10,
                     "min": 0,
                     "max": 50,
                     "description": "Eckenrundung aller regulären Buttons"
@@ -699,7 +687,7 @@
                 "button_padding_x": {
                     "label": "Button-Padding horizontal (rem)",
                     "type": "number",
-                    "default": 2,
+                    "default": 1.5,
                     "min": 0.5,
                     "max": 4,
                     "step": 0.25,
@@ -708,7 +696,7 @@
                 "button_padding_y": {
                     "label": "Button-Padding vertikal (rem)",
                     "type": "number",
-                    "default": 0.875,
+                    "default": 0.75,
                     "min": 0.25,
                     "max": 2,
                     "step": 0.125,
@@ -788,7 +776,7 @@
                 "hero_cta_secondary_url": {
                     "label": "Sekundärer CTA-Button URL",
                     "type": "text",
-                    "default": "#kontakt",
+                    "default": "/contact",
                     "description": "Ziel-URL des zweiten Buttons"
                 },
                 "hero_bg_image": {
@@ -824,7 +812,7 @@
                 "cta_button_url": {
                     "label": "CTA-Button URL",
                     "type": "text",
-                    "default": "/#kontakt",
+                    "default": "/contact",
                     "description": "Ziel-URL des CTA-Buttons"
                 },
                 "cta_secondary_label": {
@@ -1361,11 +1349,6 @@
                     "type": "text",
                     "default": "Online-Termin buchen"
                 },
-                "events_booking_height": {
-                    "label": "MS Booking Höhe (px)",
-                    "type": "number",
-                    "default": 600
-                },
                 "event_1_title": {
                     "label": "Termin 1 Titel",
                     "type": "text",
@@ -1553,7 +1536,7 @@
                 "faq_cta_url": {
                     "label": "CTA-Button URL",
                     "type": "text",
-                    "default": "/#kontakt"
+                    "default": "/contact"
                 },
                 "faq_1_question": {
                     "label": "Frage 1",
@@ -1740,11 +1723,6 @@
                     "label": "Beitragsbild auf Seiten",
                     "type": "checkbox",
                     "default": "1"
-                },
-                "page_max_width": {
-                    "label": "Maximale Seitenbreite (px)",
-                    "type": "number",
-                    "default": "960"
                 }
             }
         },

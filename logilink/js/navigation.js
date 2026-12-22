@@ -98,10 +98,12 @@
         if (input) input.focus();
     }
 
-    function closeSearch() {
+    // Fokus nur bei Escape und Schließen-Knopf zurückgeben: Nach einem Klick daneben sprang er sonst vom angeklickten Feld weg.
+    function closeSearch(restoreFocus) {
         if (!searchPanel || !searchBtn) return;
         searchPanel.setAttribute('hidden', '');
         searchBtn.setAttribute('aria-expanded', 'false');
+        if (restoreFocus === false) return;
         if (searchOpenerEl && typeof searchOpenerEl.focus === 'function') {
             searchOpenerEl.focus();
         } else {
@@ -119,14 +121,14 @@
         });
     }
     if (searchClose) {
-        searchClose.addEventListener('click', closeSearch);
+        searchClose.addEventListener('click', function () { closeSearch(true); });
     }
 
     // Outside-click for search panel (ignore opener button).
     document.addEventListener('click', function (e) {
         if (!searchPanel || searchPanel.hasAttribute('hidden')) return;
         if (searchPanel.contains(e.target) || (searchBtn && searchBtn.contains(e.target))) return;
-        closeSearch();
+        closeSearch(false);
     });
 
     // ── Global Escape ──────────────────────────────────────────────────

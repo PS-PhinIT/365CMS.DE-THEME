@@ -20,7 +20,9 @@ $safeUrl = static fn(string $url, string $fallback = ''): string => academy365_s
 $results   = isset($results) && is_array($results) ? $results : [];
 $query     = trim(strip_tags((string) ($query ?? '')));
 $query     = function_exists('mb_substr') ? mb_substr($query, 0, 120) : substr($query, 0, 120);
-$searchUrl = $siteUrl . '/search';
+$searchUrl = theme_v4_localized_url('/search');
+// Suchlimit des Cores (HTTP 429): Hinweis zeigen statt „Keine Treffer“.
+$notice    = theme_v4_search_notice(get_defined_vars());
 ?>
 <main id="main" class="ac-main-content ac-page-content" role="main">
     <div class="ac-container">
@@ -34,14 +36,16 @@ $searchUrl = $siteUrl . '/search';
             <input id="cms-search-q" type="search" name="q" value="<?php echo $safe($query); ?>" placeholder="<?php echo $safe($t('Suchbegriff eingeben …', 'Enter a search term …')); ?>" class="ac-search-input" maxlength="120">
             <button type="submit" class="ac-btn ac-btn-primary"><?php echo $safe($t('Suchen', 'Search')); ?></button>
         </form>
-        <?php if ($results !== []) : ?>
+        <?php if ($notice !== '') : ?>
+            <p class="theme-v4-notice" role="status"><?php echo $safe($notice); ?></p>
+        <?php elseif ($results !== []) : ?>
         <div class="ac-courses-grid">
             <?php foreach ($results as $item) :
                 $item      = is_array($item) ? (object) $item : $item;
                 $itemUrl   = $safeUrl(theme_search_result_url($item), $siteUrl . '/');
-                $itemTitle = (string) ($item->title ?? $item->name ?? '');
-                $itemText  = trim(strip_tags((string) ($item->meta_description ?? $item->excerpt ?? '')));
-                $itemMeta  = (string) ($item->_type_label ?? '');
+                $itemTitle = theme_v4_result_title($item);
+                $itemText  = theme_v4_result_excerpt($item);
+                $itemMeta  = theme_v4_result_label($item);
             ?>
                 <article class="ac-card">
                     <?php if ($itemMeta !== '') : ?>
@@ -49,7 +53,7 @@ $searchUrl = $siteUrl . '/search';
                     <?php endif; ?>
                     <h2 class="ac-card-title"><a href="<?php echo $safe($itemUrl); ?>"><?php echo $safe($itemTitle); ?></a></h2>
                     <?php if ($itemText !== '') : ?>
-                        <p class="ac-card-excerpt"><?php echo $safe(function_exists('mb_substr') ? mb_substr($itemText, 0, 220) : substr($itemText, 0, 220)); ?></p>
+                        <p class="ac-card-excerpt"><?php echo $safe($itemText); ?></p>
                     <?php endif; ?>
                 </article>
             <?php endforeach; ?>

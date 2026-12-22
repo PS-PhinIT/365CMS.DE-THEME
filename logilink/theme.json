@@ -1,10 +1,10 @@
 {
   "name": "LogiLink",
   "slug": "logilink",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.2.24",
+  "tested_up_to": "4.3.1",
   "author": "PHINIT.DE / Andreas Hepp",
   "description": "Logistik & Transport Theme – Schnell, präzise, international. Für Speditionen, Kurierdienste und Logistik-Dienstleister.",
   "tags": [
@@ -20,7 +20,6 @@
     "sticky-header",
     "custom-css",
     "tracking",
-    "live-map",
     "status-stepper"
   ],
   "templates": {
@@ -437,6 +436,39 @@
           "type": "text",
           "default": "Sendung verfolgen",
           "description": "Text des Tracking-CTA-Buttons"
+        },
+        "hero_stat_1_value": {
+          "label": "Eckdaten 1: Wert",
+          "type": "text",
+          "default": "4.800+",
+          "description": "Beispielwert – bitte durch eigene Zahlen ersetzen. Leer = nicht anzeigen."
+        },
+        "hero_stat_1_label": {
+          "label": "Eckdaten 1: Bezeichnung",
+          "type": "text",
+          "default": "Sendungen / Tag"
+        },
+        "hero_stat_2_value": {
+          "label": "Eckdaten 2: Wert",
+          "type": "text",
+          "default": "220+",
+          "description": "Beispielwert – bitte durch eigene Zahlen ersetzen. Leer = nicht anzeigen."
+        },
+        "hero_stat_2_label": {
+          "label": "Eckdaten 2: Bezeichnung",
+          "type": "text",
+          "default": "Partner"
+        },
+        "hero_stat_3_value": {
+          "label": "Eckdaten 3: Wert",
+          "type": "text",
+          "default": "98%",
+          "description": "Beispielwert – bitte durch eigene Zahlen ersetzen. Leer = nicht anzeigen."
+        },
+        "hero_stat_3_label": {
+          "label": "Eckdaten 3: Bezeichnung",
+          "type": "text",
+          "default": "Liefertreue"
         }
       }
     },
@@ -485,12 +517,6 @@
           "type": "text",
           "default": "Retoure in Bearbeitung",
           "description": "Anzeigetext für Retoure-Status"
-        },
-        "tracking_no_result_text": {
-          "label": "Tracking: Kein Ergebnis Text",
-          "type": "text",
-          "default": "Keine Sendung zu dieser Nummer gefunden.",
-          "description": "Text wenn keine Sendung gefunden wurde"
         }
       }
     },
@@ -503,6 +529,12 @@
           "type": "text",
           "default": "Unsere Logistik-Dienstleistungen",
           "description": "Überschrift der Service-Übersicht"
+        },
+        "show_demo_content": {
+          "label": "Beispielinhalte auf der Startseite anzeigen",
+          "type": "checkbox",
+          "default": true,
+          "description": "Demo-Route, Kennzahlen, Beispielsendungen und Partnerzeile. Vor dem Livegang ausschalten."
         },
         "capacity_booking_title": {
           "label": "Kapazitätsbuchung Titel",
@@ -563,12 +595,6 @@
           "type": "textarea",
           "default": "",
           "description": "Zusätzliches CSS das am Ende angehängt wird."
-        },
-        "enable_live_map": {
-          "label": "Live-Karte aktivieren",
-          "type": "checkbox",
-          "default": false,
-          "description": "Fahrzeug-Tracking auf OpenStreetMap-Karte (erfordert API-Integration)"
         }
       }
     },

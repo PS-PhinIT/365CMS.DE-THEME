@@ -26,6 +26,15 @@ if (theme_is_logged_in()) {
 $isDoctor       = ($_GET['type'] ?? '') === 'doctor'; // nur Darstellung; die Rolle vergibt der Core
 $safe           = static fn(mixed $v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $registrationOn = mc_registration_enabled();
+$disabledMessage = 'Die Registrierung ist derzeit deaktiviert.';
+$registerCaptcha     = false;
+try {
+    // Eigener Hinweistext aus „Benutzer → Einstellungen“, wie auf der Core-Seite.
+    $authSettings    = \CMS\Services\CmsAuthPageService::getInstance()->getSettings();
+    $disabledMessage = trim((string) ($authSettings['register_disabled_message'] ?? '')) ?: $disabledMessage;
+    $registerCaptcha     = ($authSettings['register_captcha'] ?? '0') === '1' && function_exists('cms_captcha_field') && function_exists('cms_captcha_asset_tags');
+} catch (\Throwable) {
+}
 
 // POST /login bzw. /register verarbeitet der Core (PublicRouter::handleLogin/handleRegister,
 // CSRF-Aktion 'login'/'register'); Meldungen kommen als Session-Flash zurück.
@@ -66,7 +75,7 @@ try {
 
 $privText   = (string) mc_get_setting('dsgvo_medical', 'privacy_form_text', 'Ihre Daten werden gemäß DSGVO und § 203 StGB vertraulich behandelt.');
 $loginUrl   = $safe(theme_route_url('login'));
-$registerAction = $safe(theme_route_url('register'));
+$registerAction = $safe(mc_href('/register'));
 $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_route_url('privacy')) : ''; // nur veröffentlichte Seite
 
 ?>
@@ -126,7 +135,7 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
             <?php endif; ?>
 
             <?php if (empty($success) && !$registrationOn) : ?>
-            <div class="mc-alert mc-alert-error" role="status">Die Registrierung ist derzeit deaktiviert.</div>
+            <div class="mc-alert mc-alert-error" role="status"><?php echo $safe($disabledMessage); ?></div>
             <?php endif; ?>
 
             <?php if (empty($success) && $registrationOn) : ?>
@@ -170,7 +179,8 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                            aria-required="true"
                            aria-describedby="reg-username-hint"
                            placeholder="<?php echo $isDoctor ? 'praxis_mustermann' : 'max_mustermann'; ?>"
-                           minlength="3">
+                           minlength="3"
+                           maxlength="50">
                     <p class="mc-form-hint" id="reg-username-hint">3–50 Zeichen: Buchstaben, Zahlen und Unterstrich. Den Praxisnamen ergänzen Sie später im Profil.</p>
                 </div>
 
@@ -223,6 +233,11 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                         <span class="mc-required" aria-hidden="true">*</span>
                     </label>
                 </div>
+
+                <?php if ($registerCaptcha) : // Einstellung „register_captcha“; ohne Feld lehnte der Core jede Registrierung ab ?>
+                    <?php echo cms_captcha_asset_tags(); ?>
+                    <?php echo cms_captcha_field('register', 'pow'); ?>
+                <?php endif; ?>
 
                 <button type="submit" class="mc-btn mc-btn-primary mc-btn-block">
                     <?php echo $isDoctor ? 'Arztprofil erstellen' : 'Konto erstellen'; ?>

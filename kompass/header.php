@@ -76,7 +76,7 @@ $bodyClasses = 'kompass'
 <?php endif; ?>
 
 <?php if ($showBar && ($hasServiceLinks || $showTextsize || $showContrast)) : ?>
-    <div class="kp-a11ybar">
+    <div class="kp-a11ybar" role="region" aria-label="<?php echo kompass_e(theme_v4_t('Service und Darstellung', 'Service and display', $locale)); ?>">
         <div class="kp-container kp-a11ybar__inner">
             <?php if ($hasServiceLinks) : ?>
             <nav class="kp-a11ybar__nav" aria-label="Service">

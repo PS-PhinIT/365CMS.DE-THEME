@@ -18,7 +18,7 @@ $acIsPreview = theme_v4_is_preview(get_defined_vars());
     <meta charset="UTF-8">
     <?= function_exists('cms_csp_runtime_tags') ? cms_csp_runtime_tags(true) : '' ?>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo theme_v4_e(theme_v4_document_title($title ?? null)); ?></title>
+    <title><?php echo theme_v4_e(theme_v4_document_title($title ?? null, get_defined_vars())); ?></title>
     <?php echo theme_v4_head_tags($acIsPreview, \CMS\ThemeManager::instance()->getSiteDescription()); ?>
     <?php echo theme_v4_favicon_tag(); ?>
     <?php \CMS\Hooks::doAction('head'); ?>
@@ -67,7 +67,9 @@ $logoSafeUrl  = theme_v4_site_logo(academy365_safe_url((string) $logoUrl));
                     <a href="<?php echo $safe($memberUrl); ?>" class="ac-btn ac-btn-primary"><?php echo theme_v4_e(theme_v4_t('Meine Kurse', 'My courses', $acLocale)); ?></a>
                 <?php else : ?>
                     <a href="<?php echo $safe($loginUrl); ?>" class="ac-btn ac-btn-ghost"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in', $acLocale)); ?></a>
+                    <?php if (theme_v4_registration_enabled()) : ?>
                     <a href="<?php echo $safe($registerUrl); ?>" class="ac-btn ac-btn-primary"><?php echo theme_v4_e(theme_v4_t('Kostenlos lernen', 'Learn for free', $acLocale)); ?></a>
+                    <?php endif; ?>
                 <?php endif; ?>
             </div>
         </nav>
@@ -81,7 +83,9 @@ $logoSafeUrl  = theme_v4_site_logo(academy365_safe_url((string) $logoUrl));
                 <a href="<?php echo $safe($memberUrl); ?>" class="ac-btn ac-btn-primary ac-header-auth"><?php echo theme_v4_e(theme_v4_t('Meine Kurse', 'My courses', $acLocale)); ?></a>
             <?php else : ?>
                 <a href="<?php echo $safe($loginUrl); ?>"    class="ac-btn ac-btn-ghost ac-header-auth"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in', $acLocale)); ?></a>
+                <?php if (theme_v4_registration_enabled()) : ?>
                 <a href="<?php echo $safe($registerUrl); ?>" class="ac-btn ac-btn-primary ac-header-auth"><?php echo theme_v4_e(theme_v4_t('Kostenlos lernen', 'Learn for free', $acLocale)); ?></a>
+                <?php endif; ?>
             <?php endif; ?>
             <button id="mobileMenuToggle" class="ac-mobile-toggle" type="button" aria-label="<?php echo theme_v4_e(theme_v4_t('Menü öffnen', 'Open menu', $acLocale)); ?>" data-label-open="<?php echo theme_v4_e(theme_v4_t('Menü öffnen', 'Open menu', $acLocale)); ?>" data-label-close="<?php echo theme_v4_e(theme_v4_t('Menü schließen', 'Close menu', $acLocale)); ?>" aria-expanded="false" aria-controls="site-navigation">
                 <span></span><span></span><span></span>

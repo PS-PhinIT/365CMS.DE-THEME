@@ -3,14 +3,15 @@
   "name": "PTC – Personalvermittlung & Schulungen",
   "type": "theme",
   "license": "free",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "min_cms_version": "4.0.0",
   "min_php": "8.4.1",
   "requires_php": "8.4.1",
-  "released": "2026-12-13",
+  "released": "2026-12-22",
   "download_url": "",
   "checksum_sha256": "",
   "changelog": {
+    "4.2.0": "Audit 365CMS 4.3.1. Header-Farben, Button-Maße, -Gewicht und -Schreibweise, Linkfarben, Überschriften-Gewicht, Innenabstand, Hinweisfarben und die Artikelbreite aus dem Customizer wirken jetzt. Die Standardwerte in theme.json entsprechen dem bisherigen Aussehen; gespeicherte alte Standardwerte ändern nichts. Verwandte Beiträge berücksichtigen die Sprache. Das Aufrufziel /#kontakt ohne Sprungmarke heißt jetzt /contact. Kopfzeile auf dem Handy: Der Menüschalter lag bei 360 px teilweise außerhalb des Bildes. Prozessschritte ohne doppelte Nummerierung. Registrierung mit Captcha-Feld, wenn es in den Login-Einstellungen aktiv ist; ohne dieses Feld wäre die Registrierung nicht möglich gewesen. Der Filter für eigene Head-Inhalte erkennt auch Handler ohne Leerzeichen (<svg/onload=). Logo und Hero-Bild lassen sich durch Leeren des Feldes entfernen, „Zurücksetzen“ nutzt die Standardwerte aus theme.json. Einstellungen ohne Wirkung entfernt. Gemeinsame Schicht 1.3.0: Listen für /autoren und /sitemap, Browsertitel für Archive, Suche und Seitenzahlen, Permalinks und englische Fassungen in Listen, keine Registrierungslinks bei abgeschalteter Registrierung. tested_up_to 4.3.1.",
     "4.1.1": "Kompatibilität mit 365CMS 4.2.24: Die Editor.js-Blöcke Zeitleiste und Vorfallsanzeige übernehmen Primärfarbe, Text-, Rahmen- und Flächenfarben sowie den Radius des Themes statt der Core-Standardfarben. Schriftfarben der Schweregrade und fest gewählter Zeitleisten-Farben mit mindestens 5:1 Kontrast. Integrationsstile css/cms-v4.css 1.2.0, tested_up_to 4.2.24.",
     "4.1.0": "Audit 365CMS 4.2.0: Geplante Beiträge erschienen vorzeitig als verwandte Beiträge und in der Blog-Seitenleiste (jetzt Core-Publikationsfilter). Custom Head Code nur noch meta/link, Custom Footer Code ohne Scripts, iframes und Event-Handler (bisher roh ausgegeben). Backslash-Adressen, Login-Weiterleitung und Mehrfach-Uploads gehärtet. Kit 1.1.0 mit 4.2.0-Helfern (Community-Modul fail-closed, Capabilities/Rolle moderator, Slugs wie CMS\\Slug, Token-Brücke --community-*), Community im Footermenü, WCAG 2.2 Fokus unter festem Header. tested_up_to 4.2.0.",
     "4.0.0": "Kompatibilität mit 365CMS 4.0.0 und 4.1.0 (setzt 4.0.0 und PHP 8.4.1 voraus). Fehlerseiten werten error_code (Fallback errorCode), error_standalone und error_retry_after aus: 403/429/503 enden nicht mehr als HTTP 500, die Wartungsseite ist ein vollständiges Dokument mit Theme-Stylesheet und genau einem main. Desktop- und Mobilnavigation lösen den Core-Hook main_nav aus (Downloads, Knowledgebase, Newsletter), aktive Einträge tragen aria-current, Menübeschriftungen aus dem Core-Feld title werden angezeigt; Standardmenüs werden nicht mehr bei jedem Request in die Datenbank geschrieben, sondern zur Laufzeit gezeigt und verlinken nur vorhandene Seiten und Routen; ThemeManager::registerMenuLocation() entfernt. Abmelden per POST-Formular mit CSRF-Token statt GET-Link mit Token in der Adresse. login.php/register.php: Altwerte aus der Sitzung, Weiterleitungsziel, Passwort-Richtlinie aus dem Core, Hinweis bei deaktivierter Registrierung, Login-Showcase (4.1.0); theme.json login_page.colors. Neu: contact.php (Core-Formular, Kontaktdaten aus dem Footer-Customizer), knowledgebase/ und newsletter/ als Overrides ohne doppeltes main, gemeinsame Schicht includes/cms-v4-compat.php und css/cms-v4.css mit Token-Brücke. page.php und blog-single.php geben das gerenderte Core-HTML unverändert aus (strip_tags zerstörte picture-, Formular- und Download-Blöcke); page.php läuft auch für Downloads/Feeds (id 0). Memberbereich in der Theme-Palette über member_head ohne Frontend-Assets. Core-SEO-Head statt eigener description/og:url/robots, Seitentitel aus Modulen, Vorschau mit noindex und Hinweisleiste. Keine Google Fonts mehr, OptionStore statt SQL, Events-Abfrage mit gültigem LIMIT, kanonische Kategorie-/Tag-URLs, LCP-Bilder mit width/height und fetchpriority. WCAG 2.1 AA: Akzent-Buttons, Hover-Zustände, Muted-/Sekundärfarbe, Footer-, Network-Bar- und Hero-Texte, Fokusrahmen auf dunklen Flächen, Footer-Überschriften h2, Untermenüs per Tastatur, Mobil-Drawer geschlossen inert, Escape-Fehler im Menü behoben.",
@@ -20,5 +21,5 @@
     "1.0.0": "Erstveröffentlichung."
   },
   "requires_cms": "4.0.0",
-  "tested_up_to": "4.2.24"
+  "tested_up_to": "4.3.1"
 }

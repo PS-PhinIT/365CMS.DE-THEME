@@ -1,4 +1,8 @@
 /* Theme-Customizer (Admin) – ergänzt das Core-Admin-CSS */
+.admin-content.theme-customizer {
+    padding: 1.25rem;
+}
+
 .theme-customizer .customizer-layout {
     display: flex;
     align-items: flex-start;
@@ -110,7 +114,8 @@
     font-size: 0.85rem;
 }
 
-.theme-customizer .customizer-image__preview img {
+.theme-customizer .customizer-image__preview img,
+.theme-customizer .customizer-image__preview canvas {
     max-width: 220px;
     max-height: 72px;
     object-fit: contain;

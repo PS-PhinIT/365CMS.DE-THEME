@@ -32,12 +32,14 @@ $savedTerms    = ($oldValues['terms'] ?? '0') === '1';
 // Registrierung aktiv? Pflicht-Checkbox? (Einstellungen der Core-Anmeldeseiten)
 $registrationEnabled = true;
 $disabledMessage     = 'Die Registrierung ist aktuell deaktiviert.';
+$registerCaptcha     = false;
 $requireTerms        = true;
 try {
     $authPages           = \CMS\Services\CmsAuthPageService::getInstance();
     $authSettings        = $authPages->getSettings();
     $registrationEnabled = $authPages->isRegistrationEnabled($authSettings);
     $disabledMessage     = trim((string) ($authSettings['register_disabled_message'] ?? '')) ?: $disabledMessage;
+    $registerCaptcha     = ($authSettings['register_captcha'] ?? '0') === '1' && function_exists('cms_captcha_field') && function_exists('cms_captcha_asset_tags');
     $requireTerms        = (string) ($authSettings['register_require_terms'] ?? '1') === '1';
 } catch (\Throwable) {
 }
@@ -118,7 +120,7 @@ $hasTerms   = theme_v4_link_available($termsUrl);
                            autocomplete="username"
                            required
                            minlength="3"
-                           maxlength="60"
+                           maxlength="50"
                            pattern="[a-zA-Z0-9_\-]+"
                            aria-describedby="username-hint"
                            value="<?php echo htmlspecialchars($savedUsername, ENT_QUOTES, 'UTF-8'); ?>">
@@ -177,6 +179,11 @@ $hasTerms   = theme_v4_link_available($termsUrl);
                         <?php endif; ?>
                     </label>
                 </div>
+
+                <?php if ($registerCaptcha) : // Einstellung „register_captcha“; ohne Feld lehnte der Core jede Registrierung ab ?>
+                    <?php echo cms_captcha_asset_tags(); ?>
+                    <?php echo cms_captcha_field('register', 'pow'); ?>
+                <?php endif; ?>
 
                 <button type="submit" class="btn-ptc btn-ptc-accent ptc-auth-submit">
                     Konto erstellen

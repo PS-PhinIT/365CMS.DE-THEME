@@ -26,7 +26,7 @@ $page = isset($page) && is_array($page) && $page !== [] ? (object) $page : null;
                 <h1 class="mc-page__title"><?php echo $safe((string) $page->title); ?></h1>
             <?php endif; ?>
             <?php if (!empty($page->content)) : ?>
-                <div class="prose mc-page__content">
+                <div class="prose mc-page__content" data-photoswipe>
                     <?php echo (string) $page->content; // vom Core gerendertes, sanitiertes HTML – unverändert (auch Downloads/Feeds mit id = 0) ?>
                 </div>
             <?php endif; ?>

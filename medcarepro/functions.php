@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('MEDCAREPRO_THEME_VERSION')) {
-    define('MEDCAREPRO_THEME_VERSION', '2.1.1');
+    define('MEDCAREPRO_THEME_VERSION', '2.2.0');
 }
 
 if (!defined('MEDCAREPRO_THEME_SLUG')) {
@@ -132,7 +132,7 @@ final class MedCarePro_Theme
         $numberLimits = [
             'typography'    => ['font_size_base' => [17, 14, 24], 'line_height_base' => [1.75, 1.2, 2.5]],
             'accessibility' => ['min_font_size_accessibility' => [16, 14, 24]],
-            'layout'        => ['container_width' => [1100, 800, 1400], 'content_padding' => [2.5, 0.5, 6], 'border_radius' => [10, 0, 24], 'section_spacing' => [5, 1, 12]],
+            'layout'        => ['container_width' => [1100, 800, 1400], 'border_radius' => [10, 0, 24], 'section_spacing' => [5, 1, 12]],
             'header'        => ['header_height' => [76, 48, 120], 'logo_max_height' => [52, 24, 100]],
             'buttons'       => ['button_border_radius' => [8, 0, 50], 'button_padding_x' => [2, 0.5, 4], 'button_padding_y' => [0.875, 0.25, 2]],
         ];
@@ -197,7 +197,6 @@ final class MedCarePro_Theme
 
         // Layout
         echo '--mc-max-width:'    . $p('layout', 'container_width', '1100') . 'px;';
-        echo '--mc-content-pad:'  . $p('layout', 'content_padding', '2.5')  . 'rem;';
         echo '--mc-radius:'       . $p('layout', 'border_radius',   '10')   . 'px;';
         echo '--mc-section-pad:'  . $p('layout', 'section_spacing', '5')    . 'rem;';
 
@@ -354,8 +353,8 @@ if (!function_exists('theme_route_url')) {
         return match ($name) {
             'home'      => $base . '/',
             'search'    => $base . '/search',
-            'login'     => $base . '/login',
-            'register'  => $base . '/register',
+            'login'     => theme_v4_auth_url('login'),
+            'register'  => theme_v4_auth_url('register'),
             'member'    => $base . '/member',
             'doctors'   => $base . '/aerzte',
             'booking'   => $base . '/termin',
@@ -727,15 +726,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -743,12 +734,6 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }

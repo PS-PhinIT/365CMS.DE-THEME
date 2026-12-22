@@ -46,7 +46,7 @@ $recent = $showSidebar ? kontor_get_posts(['limit' => 4, 'exclude' => [$postId]]
         <nav class="kt-breadcrumb" aria-label="Brotkrumen">
             <ol>
                 <li><a href="<?php echo kontor_e(kontor_url('/')); ?>">Start</a></li>
-                <li><a href="<?php echo kontor_e(kontor_url('/blog')); ?>">Aktuelles</a></li>
+                <li><a href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>">Aktuelles</a></li>
                 <?php if ($categoryName !== '') : ?>
                     <li><a href="<?php echo kontor_e(kontor_archive_url('category', $categorySlug)); ?>"><?php echo kontor_e($categoryName); ?></a></li>
                 <?php endif; ?>
@@ -123,7 +123,7 @@ $recent = $showSidebar ? kontor_get_posts(['limit' => 4, 'exclude' => [$postId]]
         <div class="kt-container">
             <header class="kt-section__head kt-section__head--row">
                 <h2 class="kt-section__title" id="kt-related-title">Das könnte Sie auch interessieren</h2>
-                <a class="kt-link-arrow" href="<?php echo kontor_e(kontor_url('/blog')); ?>">Alle Beiträge<?php echo kontor_icon('arrow'); ?></a>
+                <a class="kt-link-arrow" href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>">Alle Beiträge<?php echo kontor_icon('arrow'); ?></a>
             </header>
             <div class="kt-postgrid">
                 <?php foreach ($related as $item) : ?>

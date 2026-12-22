@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('FEDER_THEME_VERSION')) {
-    define('FEDER_THEME_VERSION', '2.1.2');
+    define('FEDER_THEME_VERSION', '2.2.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -681,22 +681,7 @@ if (!function_exists('feder_excerpt')) {
     /** Teasertext: Auszug → Meta-Description → optional Inhaltsanfang. */
     function feder_excerpt(object|array $post, int $length = 220, bool $allowContent = true): string
     {
-        $data = is_array($post) ? $post : get_object_vars($post);
-        $text = trim(strip_tags((string) ($data['excerpt'] ?? '')));
-        if ($text === '') {
-            $text = trim(strip_tags((string) ($data['meta_description'] ?? '')));
-        }
-        if ($text === '' && $allowContent) {
-            $text = feder_plain_text((string) ($data['content'] ?? ''));
-        }
-        $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        if (mb_strlen($text, 'UTF-8') > $length) {
-            $text = rtrim(mb_substr($text, 0, $length, 'UTF-8'));
-            $text = preg_replace('/\s+\S*$/u', '', $text) ?? $text;
-            $text .= ' …';
-        }
-
-        return $text;
+        return theme_v4_excerpt($post, $length, $allowContent);
     }
 }
 
@@ -705,48 +690,28 @@ if (!function_exists('feder_excerpt')) {
 if (!function_exists('feder_post_link')) {
     function feder_post_link(object|array $post): string
     {
-        return feder_safe_url(theme_post_url($post), feder_url('/blog'));
+        return feder_safe_url(theme_post_url($post), theme_v4_localized_url('/blog'));
     }
 }
 
 if (!function_exists('feder_archive_url')) {
     function feder_archive_url(string $type, string $slug = ''): string
     {
-        try {
-            if (function_exists('cms_get_archive_url')) {
-                return (string) cms_get_archive_url($type, $slug);
-            }
-        } catch (\Throwable) {
-        }
-
-        $base = $type === 'category' ? 'kategorie' : 'tag';
-
-        return feder_url('/' . $base . ($slug !== '' ? '/' . rawurlencode($slug) : ''));
+        return theme_v4_archive_url($type, $slug); // Kit 1.3.0: Sprache der Anfrage, eigene Archiv-Basen
     }
 }
 
 if (!function_exists('feder_author_url')) {
     function feder_author_url(int $authorId): string
     {
-        if ($authorId <= 0) {
-            return '';
-        }
-
-        try {
-            if (class_exists('\\CMS\\Services\\MemberService')) {
-                return feder_url(\CMS\Services\MemberService::getInstance()->buildPublicAuthorPath($authorId));
-            }
-        } catch (\Throwable) {
-        }
-
-        return feder_url('/author/user-' . $authorId);
+        return theme_v4_author_url($authorId);
     }
 }
 
 if (!function_exists('feder_search_url')) {
     function feder_search_url(string $query = ''): string
     {
-        return feder_url('/search') . ($query !== '' ? '?q=' . rawurlencode($query) : '');
+        return theme_v4_localized_url('/search') . ($query !== '' ? '?q=' . rawurlencode($query) : '');
     }
 }
 
@@ -763,7 +728,7 @@ if (!function_exists('feder_get_posts')) {
     /**
      * Veröffentlichte Beiträge für Startseite, Seitenleisten und „Weiterlesen“.
      *
-     * @param array{limit?:int,offset?:int,exclude?:array<int,int>,category_id?:int,order?:string,before?:string,after?:string} $args
+     * @param array{limit?:int,offset?:int,exclude?:array<int,int>,category_id?:int,order?:string,before?:string,after?:string,cursor_id?:int} $args
      * @return array<int, object>
      */
     function feder_get_posts(array $args = []): array
@@ -790,25 +755,24 @@ if (!function_exists('feder_get_posts')) {
                 $params[] = $categoryId;
             }
 
-            if (!empty($args['before'])) {
-                $where[] = 'COALESCE(p.published_at, p.created_at) < ?';
-                $params[] = (string) $args['before'];
-            }
-            if (!empty($args['after'])) {
-                $where[] = 'COALESCE(p.published_at, p.created_at) > ?';
-                $params[] = (string) $args['after'];
+            // Gleiche Veröffentlichungszeit: Die ID entscheidet, sonst überspringt Vor/Zurück solche Beiträge.
+            foreach (['before' => '<', 'after' => '>'] as $key => $operator) {
+                if (!empty($args[$key])) {
+                    $where[] = "(COALESCE(p.published_at, p.created_at) {$operator} ? OR (COALESCE(p.published_at, p.created_at) = ? AND p.id {$operator} ?))";
+                    array_push($params, (string) $args[$key], (string) $args[$key], (int) ($args['cursor_id'] ?? 0));
+                }
             }
 
             $order = match ((string) ($args['order'] ?? 'newest')) {
-                'oldest'  => 'COALESCE(p.published_at, p.created_at) ASC',
+                'oldest'  => 'COALESCE(p.published_at, p.created_at) ASC, p.id ASC',
                 'popular' => 'p.views DESC, COALESCE(p.published_at, p.created_at) DESC',
-                default   => 'COALESCE(p.published_at, p.created_at) DESC',
+                default   => 'COALESCE(p.published_at, p.created_at) DESC, p.id DESC',
             };
 
             // Der volle Inhalt wird nur für die Lesezeit gebraucht; Vor/Zurück-Links laden ihn nicht.
             $contentColumn = ($args['with_content'] ?? true) === false ? "'' AS content" : 'p.content';
             $rows = $db->get_results(
-                "SELECT p.id, p.title, p.slug, p.slug_en, p.excerpt, p.meta_description, p.featured_image, p.published_at,
+                "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
                         p.created_at, p.updated_at, p.category_id, p.author_id, p.views, {$contentColumn},
                         c.name AS category_name, c.slug AS category_slug,
                         COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), NULLIF(u.username, ''), 'Redaktion') AS author_name
@@ -821,7 +785,7 @@ if (!function_exists('feder_get_posts')) {
                 $params
             );
 
-            return is_array($rows) ? $rows : [];
+            return is_array($rows) ? theme_v4_localize_posts($rows) : []; // Titel/Auszug in der Sprache der Anfrage
         } catch (\Throwable) {
             return [];
         }
@@ -845,48 +809,18 @@ if (!function_exists('feder_get_categories')) {
     /**
      * Kategorien mit Anzahl veröffentlichter Beiträge (nur Kategorien mit Beiträgen).
      *
-     * @return array<int, array{id:int,name:string,slug:string,description:string,count:int,url:string}>
+     * @return array<int, array{name:string,slug:string,description:string,count:int,url:string}>
      */
     function feder_get_categories(int $limit = 0): array
     {
-        // Eine Abfrage je Request (Startseite, Suche und Fallback-Übersicht teilen das Ergebnis):
-        // JOIN + GROUP BY statt einer Zählabfrage je Kategorie; nur veröffentlichte Beiträge (4.1.0: `pending` zählt nicht).
-        static $rows = null;
-        if ($rows === null) {
-            try {
-                $db = \CMS\Database::instance();
-                $prefix = $db->getPrefix();
-                $rows = $db->get_results(
-                    "SELECT c.id, c.name, c.slug, c.description, c.sort_order, COUNT(p.id) AS post_count
-                     FROM {$prefix}post_categories c
-                     INNER JOIN {$prefix}posts p ON p.category_id = c.id AND " . cms_post_publication_where('p') . "
-                     GROUP BY c.id, c.name, c.slug, c.description, c.sort_order
-                     ORDER BY c.sort_order ASC, c.name ASC",
-                    []
-                ) ?: [];
-            } catch (\Throwable) {
-                $rows = [];
-            }
-        }
-
-        $items = [];
-        foreach ($rows as $row) {
-            $count = (int) ($row->post_count ?? 0);
-            $slug = trim((string) ($row->slug ?? ''));
-            if ($count <= 0 || $slug === '') {
-                continue;
-            }
-            $items[] = [
-                'id' => (int) ($row->id ?? 0),
-                'name' => trim((string) ($row->name ?? '')),
-                'slug' => $slug,
-                'description' => trim((string) ($row->description ?? '')),
-                'count' => $count,
-                'url' => feder_archive_url('category', $slug),
-            ];
-        }
-
-        return $limit > 0 ? array_slice($items, 0, $limit) : $items;
+        // Übersicht des Cores (gecacht): zählt auch Nebenkategorien, nur Beiträge in der Seitensprache.
+        return array_map(static fn (array $item): array => [
+            'name' => $item['label'],
+            'slug' => $item['slug'],
+            'description' => $item['text'],
+            'count' => $item['count'],
+            'url' => $item['url'],
+        ], theme_v4_category_items(null, $limit));
     }
 }
 
@@ -894,28 +828,7 @@ if (!function_exists('feder_post_tags')) {
     /** @return array<int, array{name:string,url:string}> */
     function feder_post_tags(object|array $post): array
     {
-        $data = is_array($post) ? $post : get_object_vars($post);
-        $items = is_array($data['tag_items'] ?? null) ? $data['tag_items'] : [];
-        if ($items === []) {
-            foreach (array_filter(array_map('trim', explode(',', (string) ($data['tags'] ?? '')))) as $name) {
-                $items[] = ['name' => $name, 'slug' => ''];
-            }
-        }
-
-        $tags = [];
-        foreach ($items as $item) {
-            $name = trim((string) (is_array($item) ? ($item['name'] ?? '') : $item));
-            if ($name === '') {
-                continue;
-            }
-            $slug = trim((string) (is_array($item) ? ($item['slug'] ?? '') : ''));
-            if ($slug === '') {
-                $slug = theme_v4_slug($name); // wie CMS\Slug::fromText() (4.2.0), auch für Akzente
-            }
-            $tags[] = ['name' => $name, 'url' => $slug !== '' ? feder_archive_url('tag', $slug) : feder_search_url($name)];
-        }
-
-        return $tags;
+        return theme_v4_post_tags($post); // Slugs des Cores (tag_items), sonst wie CMS\Slug::fromText()
     }
 }
 
@@ -929,8 +842,8 @@ if (!function_exists('feder_adjacent_posts')) {
             return ['prev' => null, 'next' => null];
         }
 
-        $prev = feder_get_posts(['limit' => 1, 'before' => $date, 'exclude' => [$id], 'with_content' => false]);
-        $next = feder_get_posts(['limit' => 1, 'after' => $date, 'exclude' => [$id], 'order' => 'oldest', 'with_content' => false]);
+        $prev = feder_get_posts(['limit' => 1, 'before' => $date, 'cursor_id' => $id, 'exclude' => [$id], 'with_content' => false]);
+        $next = feder_get_posts(['limit' => 1, 'after' => $date, 'cursor_id' => $id, 'exclude' => [$id], 'order' => 'oldest', 'with_content' => false]);
 
         return ['prev' => $prev[0] ?? null, 'next' => $next[0] ?? null];
     }
@@ -1116,23 +1029,13 @@ if (!function_exists('feder_icon')) {
 
 if (!function_exists('feder_pagination')) {
     /** Seitennavigation für Archive; erhält vorhandene Query-Parameter (z. B. q). */
-    function feder_pagination(int $current, int $total, string $param = 'p'): void
+    function feder_pagination(int $current, int $total): void
     {
         if ($total <= 1) {
             return;
         }
 
-        $path = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PHP_URL_PATH) ?? '/'); // normalisiert statt REQUEST_URI
-        $build = static function (int $number) use ($path, $param): string {
-            $query = array_filter($_GET, static fn(mixed $v): bool => is_scalar($v));
-            unset($query['p'], $query['page']);
-            if ($number > 1) {
-                $query[$param] = $number;
-            }
-            $qs = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
-
-            return $path . ($qs !== '' ? '?' . $qs : '');
-        };
+        $build = static fn (int $number): string => theme_v4_page_url($number); // entfernt `p` und `page`, erhält z. B. `q`
 
         $pages = [1, $total];
         for ($i = max(1, $current - 1); $i <= min($total, $current + 1); $i++) {
@@ -1205,6 +1108,8 @@ if (!function_exists('feder_page_title')) {
             }
             $source = $context['post'] ?? $context['page'];
             $label = trim((string) (is_array($source) ? ($source['title'] ?? '') : ($source->title ?? '')));
+        } elseif (in_array(($listing = theme_v4_listing($context))['kind'], ['authors', 'sitemap', 'categories', 'tags'], true)) {
+            $label = $listing['title'];
         } elseif (isset($context['author']) && is_array($context['author'])) {
             $label = feder_t('Texte von ', 'Posts by ', $context['contentLocale'] ?? null) . trim((string) ($context['author']['display_name'] ?? ''));
         } elseif (isset($context['category']) && is_array($context['category'])) {
@@ -1218,6 +1123,11 @@ if (!function_exists('feder_page_title')) {
             $label = feder_t('Alle Texte', 'All posts', $context['contentLocale'] ?? null);
         } elseif (http_response_code() === 404) {
             $label = feder_t('Seite nicht gefunden', 'Page not found', $context['contentLocale'] ?? null);
+        }
+
+        $pageNumber = is_scalar($context['currentPage'] ?? null) ? (int) $context['currentPage'] : 1;
+        if ($label !== '' && $pageNumber > 1) {
+            $label .= ' – ' . theme_v4_t('Seite', 'Page', $context['contentLocale'] ?? null) . ' ' . $pageNumber;
         }
 
         $separator = '–';
@@ -1298,15 +1208,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -1314,21 +1216,6 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        $type = (string) ($data['_type'] ?? '');
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        if ($type === 'post') {
-            return theme_post_url($data);
-        }
-        if (($type === 'category' || $type === 'tag') && function_exists('cms_get_archive_url')) {
-            $plain = rawurldecode((string) preg_replace('#^(?:category|kategorie|tag)/#', '', $slug));
-            try {
-                return (string) cms_get_archive_url($type, $plain);
-            } catch (\Throwable) {
-            }
-        }
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', array_map('rawurldecode', explode('/', $slug))));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }

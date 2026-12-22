@@ -1,16 +1,15 @@
 {
   "name": "BuildBase",
   "slug": "buildbase",
-  "version": "4.1.2",
+  "version": "4.2.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.2.24",
+  "tested_up_to": "4.3.1",
   "author": "PHINIT.DE / Andreas Hepp",
   "description": "Bau & Handwerk Theme – Robust, solide, handwerklich. Für Bauunternehmen, Architekten und Handwerksbetriebe.",
   "tags": [
     "bau",
     "handwerk",
-    "portfolio",
     "directory",
     "robust",
     "cms"
@@ -18,9 +17,7 @@
   "supports": [
     "custom-logo",
     "sticky-header",
-    "custom-css",
-    "portfolio",
-    "before-after-slider"
+    "custom-css"
   ],
   "templates": {
     "home": "home.php",
@@ -115,18 +112,6 @@
           "type": "color",
           "default": "#d6d3d1",
           "description": "Stone-Grau für Rahmen und Trennlinien"
-        },
-        "success_color": {
-          "label": "Erfolgsfarbe",
-          "type": "color",
-          "default": "#16a34a",
-          "description": "Projekt abgeschlossen / Gütesiegel"
-        },
-        "error_color": {
-          "label": "Fehlerfarbe",
-          "type": "color",
-          "default": "#dc2626",
-          "description": "Fehlermeldungen"
         }
       }
     },
@@ -209,14 +194,6 @@
           "min": 800,
           "max": 1920
         },
-        "content_padding": {
-          "label": "Content-Padding (rem)",
-          "type": "number",
-          "default": 2,
-          "min": 0.5,
-          "max": 6,
-          "step": 0.25
-        },
         "border_radius": {
           "label": "Eckenradius (px)",
           "type": "number",
@@ -232,28 +209,6 @@
           "min": 1,
           "max": 12,
           "step": 0.5
-        },
-        "enable_sticky_header": {
-          "label": "Sticky Header",
-          "type": "checkbox",
-          "default": true
-        },
-        "portfolio_columns": {
-          "label": "Portfolio-Grid Spalten",
-          "type": "select",
-          "options": {
-            "2": "2 Spalten",
-            "3": "3 Spalten – Standard",
-            "4": "4 Spalten"
-          },
-          "default": "3",
-          "description": "Anzahl Spalten im Portfolio/Referenzen-Grid"
-        },
-        "enable_before_after": {
-          "label": "Vorher/Nachher-Slider aktivieren",
-          "type": "checkbox",
-          "default": true,
-          "description": "Interaktiver Bildvergleich für Projekt-Referenzen"
         }
       }
     },
@@ -292,11 +247,6 @@
           "default": 44,
           "min": 24,
           "max": 100
-        },
-        "show_header_shadow": {
-          "label": "Header-Schatten",
-          "type": "checkbox",
-          "default": true
         },
         "show_search_btn": {
           "label": "Such-Button im Header anzeigen",
@@ -505,12 +455,6 @@
       "label": "Seiteninhalte / Texte",
       "description": "Texte für Dienstleister-Verzeichnis, Portfolio und Anfrage-Formulare.",
       "settings": {
-        "directory_section_title": {
-          "label": "Verzeichnis-Sektion Titel",
-          "type": "text",
-          "default": "Handwerker & Baufirmen in Ihrer Region",
-          "description": "Überschrift des Dienstleister-Verzeichnisses"
-        },
         "portfolio_section_title": {
           "label": "Portfolio-Sektion Titel",
           "type": "text",
@@ -522,36 +466,6 @@
           "type": "text",
           "default": "Realisierte Projekte mit Qualitätsnachweis",
           "description": "Untertitel der Portfolio-Sektion"
-        },
-        "reviews_section_title": {
-          "label": "Bewertungs-Sektion Titel",
-          "type": "text",
-          "default": "Kundenbewertungen",
-          "description": "Überschrift der Bewertungs-Sektion"
-        },
-        "service_request_title": {
-          "label": "Anfrage-Formular Titel",
-          "type": "text",
-          "default": "Kostenvoranschlag anfragen",
-          "description": "Titel des Anfrage-Formulars"
-        },
-        "service_request_intro": {
-          "label": "Anfrage-Formular Einleitung",
-          "type": "textarea",
-          "default": "Schildern Sie Ihr Projekt und erhalten Sie innerhalb von 24 Stunden einen unverbindlichen Kostenvoranschlag.",
-          "description": "Einleitungstext des Anfrage-Formulars"
-        },
-        "coverage_area_label": {
-          "label": "Einzugsgebiet-Label",
-          "type": "text",
-          "default": "Einzugsgebiet",
-          "description": "Label für die Einzugsgebiet-Anzeige"
-        },
-        "certificate_section_title": {
-          "label": "Zertifikate-Sektion Titel",
-          "type": "text",
-          "default": "Qualifikationen & Zertifikate",
-          "description": "Überschrift des Qualifikations-Bereichs im Profil"
         },
         "cta_section_title": {
           "label": "CTA-Sektion Titel",
@@ -582,12 +496,6 @@
           "type": "textarea",
           "default": "",
           "description": "Zusätzliches CSS das am Ende angehängt wird."
-        },
-        "enable_map_integration": {
-          "label": "Karten-Integration aktivieren",
-          "type": "checkbox",
-          "default": true,
-          "description": "OpenStreetMap-Karte für Einzugsgebiete anzeigen"
         }
       }
     },

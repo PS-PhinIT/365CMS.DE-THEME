@@ -4,10 +4,10 @@ Theme URI: https://phinit.de/themes/buildbase
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://phinit.de
 Description: Bau- & Handwerk-Theme für 365CMS – robust, solide, handwerklich. Mit Notfall-Banner, Gewerk-Badges, Portfolio-Grid und industrieller Typografie.
-Version: 4.1.2
+Version: 4.2.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.2.24
+Tested up to: 4.3.1
 License: GPL-2.0-or-later
 Text Domain: buildbase
 Tags: bau, handwerk, portfolio, directory, robust, industrial
@@ -26,8 +26,6 @@ Tags: bau, handwerk, portfolio, directory, robust, industrial
     --accent-color:         #d97706;
     --safety-color:         #f59e0b;
     --link-color:           #b45309;
-    --success-color:        #16a34a;
-    --error-color:          #dc2626;
 
     --bg-primary:           #fafaf9;
     --bg-secondary:         #f5f5f4;
@@ -78,7 +76,6 @@ Tags: bau, handwerk, portfolio, directory, robust, industrial
     --footer-link:          #d6d3d1;
 
     --container-max:        1200px;
-    --content-padding:      2rem;
     --section-spacing:      4rem;
 
     --hero-gradient-start:  #292524;

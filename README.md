@@ -1,9 +1,9 @@
 # 365CMS Public Themes
 
-Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis über das Nachrichtenportal bis zum persönlichen Blog. Alle Themes laufen ab 365CMS 4.0.0, sind mit 4.2.24 getestet und teilen sich eine gemeinsame Integrationsschicht für die Module des Cores.
+Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis über das Nachrichtenportal bis zum persönlichen Blog. Alle Themes laufen ab 365CMS 4.0.0, sind mit 4.3.1 getestet und teilen sich eine gemeinsame Integrationsschicht für die Module des Cores.
 
 ![Themes](https://img.shields.io/badge/Themes-13-1d4ed8)
-![365CMS](https://img.shields.io/badge/365CMS-4.0.0%20bis%204.2.24-0f766e)
+![365CMS](https://img.shields.io/badge/365CMS-4.0.0%20bis%204.3.1-0f766e)
 ![PHP](https://img.shields.io/badge/PHP-8.4.1%2B-777bb4)
 ![Lizenz](https://img.shields.io/badge/Lizenz-GPL--2.0--or--later-555)
 
@@ -25,19 +25,19 @@ Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis 
 
 | Theme | Slug | Version | Für | Dunkelmodus |
 |---|---|---|---|---|
-| [Academy365](academy365/) | `academy365` | 4.1.2 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
-| [BuildBase](buildbase/) | `buildbase` | 4.1.2 | Bauunternehmen, Architekten, Handwerk | nein |
-| [Business Presentation](business/) | `business` | 4.1.2 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
-| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.1.1 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
-| [Feder](feder/) | `feder` | 2.1.2 | Autor:innen, Essays, persönliche Blogs | ja |
-| [Kompass](kompass/) | `kompass` | 2.1.1 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
-| [Kontor](kontor/) | `kontor` | 2.1.1 | Mittelstand, Kanzleien, Beratungen | nein |
-| [LogiLink](logilink/) | `logilink` | 2.1.1 | Speditionen, Kurierdienste, Logistik | nein |
-| [MedCare Pro](medcarepro/) | `medcarepro` | 2.1.1 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
-| [PersonalFlow](personalflow/) | `personalflow` | 2.1.1 | Personalagenturen, Recruiting, Karriereportale | nein |
-| [PTC](PTC/) | `PTC` | 4.1.1 | Personalvermittlung und berufliche Weiterbildung | nein |
-| [Rundschau](rundschau/) | `rundschau` | 2.1.1 | Lokal-, Fach- und Vereinsnachrichten | nein |
-| [TechNexus](technexus/) | `technexus` | 2.1.1 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
+| [Academy365](academy365/) | `academy365` | 4.2.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
+| [BuildBase](buildbase/) | `buildbase` | 4.2.0 | Bauunternehmen, Architekten, Handwerk | nein |
+| [Business Presentation](business/) | `business` | 4.2.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
+| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.2.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
+| [Feder](feder/) | `feder` | 2.2.0 | Autor:innen, Essays, persönliche Blogs | ja |
+| [Kompass](kompass/) | `kompass` | 2.2.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
+| [Kontor](kontor/) | `kontor` | 2.2.0 | Mittelstand, Kanzleien, Beratungen | nein |
+| [LogiLink](logilink/) | `logilink` | 2.2.0 | Speditionen, Kurierdienste, Logistik | nein |
+| [MedCare Pro](medcarepro/) | `medcarepro` | 2.2.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
+| [PersonalFlow](personalflow/) | `personalflow` | 2.2.0 | Personalagenturen, Recruiting, Karriereportale | nein |
+| [PTC](PTC/) | `PTC` | 4.2.0 | Personalvermittlung und berufliche Weiterbildung | nein |
+| [Rundschau](rundschau/) | `rundschau` | 2.2.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
+| [TechNexus](technexus/) | `technexus` | 2.2.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
 
 Der Ordner `newspaper/` installiert sich unter dem Slug `cms-newspaper`. Maßgeblich für Core, Katalog und Updater ist der Slug.
 
@@ -47,7 +47,7 @@ Der Ordner `newspaper/` installiert sich unter dem Slug `cms-newspaper`. Maßgeb
 E-Learning- und Weiterbildungs-Theme mit Kurskatalog, Dozentenprofilen, Fortschrittsbalken und Zertifikat-Abzeichen. Violett als Grundton, Kurskarten mit Kategorien und Abzeichen (neu, kostenlos, Bestseller, Zertifikat). Für Weiterbildungsanbieter, Hochschulen und Coaching.
 
 ### BuildBase
-Verzeichnis- und Portfolio-Theme für Handwerksbetriebe, Baufirmen und Architekten. Eckiger, robuster Look mit erdiger Amber-Braun-Palette, Akzentlinie in Sicherheits-Amber, Blaupausen-Raster im Hero und Vorher-Nachher-Vergleich für Referenzen.
+Verzeichnis- und Portfolio-Theme für Handwerksbetriebe, Baufirmen und Architekten. Eckiger, robuster Look mit erdiger Amber-Braun-Palette, Akzentlinie in Sicherheits-Amber und Blaupausen-Raster im Hero.
 
 ### Business Presentation
 Redaktionelles B2B-Theme mit Slate als Grundton und Kupfer-Gold als Akzent. Viel Weißraum, klare Startseite für Leistungen, Referenzen und Kontakt. Gedacht für Beratungen und Dienstleister, die seriös und zurückhaltend auftreten wollen.
@@ -65,7 +65,7 @@ Barrierearmes Informations- und Serviceportal. Die Suche steht im Mittelpunkt, d
 Business-Theme für den Mittelstand in Tannengrün mit Mint-Akzent und Manrope. Die Startseite ist vollständig im Customizer pflegbar: Hero, Leistungen, Über uns, Kennzahlen, Ablauf, Referenz, FAQ, Aktuelles und Kontaktaufruf. Unterseiten mit Kontaktkarte.
 
 ### LogiLink
-Theme für Logistik und Transport mit Sendungsverfolgung, Statusanzeige in Schritten, KPI-Karten und Kartenbereich. Nachtblau als Grundton, Signal-Amber nur für Status und Handlungsaufrufe, Sendungsnummern und Kennzahlen in JetBrains Mono.
+Theme für Logistik und Transport mit Sendungsverfolgung, Statusanzeige in Schritten und KPI-Karten. Nachtblau als Grundton, Signal-Amber nur für Status und Handlungsaufrufe, Sendungsnummern und Kennzahlen in JetBrains Mono.
 
 ### MedCare Pro
 Praxis-Theme nach dem Grundsatz „Vertrauen durch Ruhe“: Klinik-Teal mit Mint-Akzent, Rot nur für Notfälle und kritische Hinweise, Source Serif 4 und Source Sans 3. Terminbuchung, Farben je Fachbereich (Kardiologie, Dermatologie, Zahnmedizin und weitere) und eigene Vorlagen für Anmeldung und Registrierung. Auf die Schweigepflicht in Praxen ausgelegt.
@@ -80,7 +80,7 @@ Branchentheme für Personalvermittlung, Arbeitnehmerüberlassung und berufliche 
 Datengetriebenes Nachrichtenportal: Top-Themen, Nachrichtenticker, Meistgelesen und automatische Ressortblöcke mit eigener Farbe je Ressort. Petrol mit Signalorange und die kräftige Archivo als Schrift. Für Lokal-, Fach- und Vereinsnachrichten.
 
 ### TechNexus
-IT-Theme mit dunklen Flächen in Charcoal und elektrischem Cyan als Akzent. Hell- und Dunkelmodus (folgt der Systemeinstellung, umschaltbar), Mega-Menü und Codeblöcke mit JetBrains Mono. Für IT-Dienstleister, Softwarehäuser und Tech-Communities.
+IT-Theme mit dunklen Flächen in Charcoal und elektrischem Cyan als Akzent. Hell- und Dunkelmodus (folgt der Systemeinstellung, umschaltbar) und Codeblöcke mit JetBrains Mono. Für IT-Dienstleister, Softwarehäuser und Tech-Communities.
 
 ## Was alle Themes können
 
@@ -104,7 +104,7 @@ IT-Theme mit dunklen Flächen in Charcoal und elektrischem Cyan als Akzent. Hell
 
 | | |
 |---|---|
-| 365CMS | 4.0.0 oder neuer, getestet bis 4.2.24 |
+| 365CMS | 4.0.0 oder neuer, getestet bis 4.3.1 |
 | PHP | 8.4.1 oder neuer |
 | Browser | aktuelle Versionen von Chrome, Edge, Firefox und Safari |
 
@@ -143,9 +143,10 @@ Jedes Theme bringt eine `update.json` mit Version, Voraussetzungen und Änderung
 ├── home.php, page.php, blog.php, blog-single.php, search.php, contact.php, 404.php, error.php, index.php
 ├── category.php, tag.php, author.php       (nicht in jedem Theme)
 ├── knowledgebase/, newsletter/              Core-Ansichten im Rahmen des Themes
-├── admin/customizer.php  Customizer-Erweiterungen
+├── admin/customizer.php  Oberfläche des Theme-Editors (ohne sie zeigt der Core keine Einstellungen)
 ├── css/cms-v4.css        gemeinsame Integrationsstile (in allen Themes gleich)
 ├── includes/cms-v4-compat.php               gemeinsame PHP-Hilfsfunktionen
+├── includes/cms-v4-content.php              gemeinsame Helfer für Listen, Suche und Beiträge
 ├── js/                   Theme-Skripte (CSP-konform, ohne Inline-Code)
 ├── README.md
 └── CHANGELOG.md
@@ -153,14 +154,14 @@ Jedes Theme bringt eine `update.json` mit Version, Voraussetzungen und Änderung
 
 ## Entwicklung
 
-**Gemeinsame Schicht.** `css/cms-v4.css` (Version 1.2.0) ist in allen Themes byte-gleich. Die Datei setzt keine eigenen Farben, sondern liest die Token-Brücke `--tv4-*` aus der `style.css` des Themes und reicht sie an die Variablen der Core-Module weiter. Wer ein Theme umfärbt, ändert die `--tv4-*`-Werte im Abschnitt „365CMS 4.x Token-Brücke“ der `style.css`.
+**Gemeinsame Schicht.** `css/cms-v4.css` (Version 1.3.0) ist in allen Themes byte-gleich. Die Datei setzt keine eigenen Farben, sondern liest die Token-Brücke `--tv4-*` aus der `style.css` des Themes und reicht sie an die Variablen der Core-Module weiter. Wer ein Theme umfärbt, ändert die `--tv4-*`-Werte im Abschnitt „365CMS 4.x Token-Brücke“ der `style.css`.
 
-`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. Sie ist auf 365CMS 4.0 bis 4.2 abgestimmt. Derzeit nutzen academy365, buildbase, business und feder Version 1.2.0, die übrigen neun Themes Version 1.1.0.
+`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen und Seitenübersicht. Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.3.0).
 
 **Regeln für Änderungen**
 
 - Version an allen Stellen erhöhen: `style.css`, `theme.json`, `update.json`, Versionskonstante in `functions.php`, README und CHANGELOG.
-- Änderungen an `css/cms-v4.css` immer in alle 13 Themes übernehmen.
+- Änderungen an `css/cms-v4.css`, `includes/cms-v4-compat.php` und `includes/cms-v4-content.php` immer in alle 13 Themes übernehmen.
 - Keine Inline-Skripte, keine `onclick`-Attribute, kein `innerHTML` mit fremdem HTML. Skripte tragen die Nonce des Cores.
 - Keine externen Ressourcen (Schriften, Skripte, Bilder von fremden Hosts).
 - Prepared Statements für alle eigenen Datenbankabfragen, Ausgaben escapen.
@@ -172,6 +173,7 @@ Die Entwicklerdokumentation für Themes liegt im Core-Repository unter `DOC/them
 
 | Dokument | Inhalt |
 |---|---|
+| [DOC/audit/THEMES-V4.3.x-2026-12-22.md](DOC/audit/THEMES-V4.3.x-2026-12-22.md) | Audit aller Themes gegen 365CMS 4.3.1 in laufenden Installationen: Sicherheit, Geschwindigkeit, Fehler, Einstellungen, Barrierefreiheit |
 | [DOC/audit/THEMES-V4.2.24-2026-12-13.md](DOC/audit/THEMES-V4.2.24-2026-12-13.md) | Abgleich mit 365CMS 4.2.24: Zeitleiste, Vorfallsanzeige, Kontrastwerte je Theme |
 | [DOC/audit/v4.2.0/](DOC/audit/v4.2.0/README.md) | Audit aller Themes gegen 365CMS 4.2.0 mit Plan und Befunden je Theme |
 | [DOC/audit/PUBLIC-THEMES-V4-UPGRADE-2026-11-15.md](DOC/audit/PUBLIC-THEMES-V4-UPGRADE-2026-11-15.md) | Umstellung aller Themes auf 365CMS 4.0 und 4.1 |

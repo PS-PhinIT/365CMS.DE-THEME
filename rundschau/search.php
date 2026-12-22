@@ -17,6 +17,7 @@ if (!defined('ABSPATH')) {
 $results = isset($results) && is_array($results) ? $results : [];
 $searchQuery = mb_substr(trim(strip_tags((string) ($query ?? ''))), 0, 120, 'UTF-8');
 $count = count($results);
+$searchNotice = theme_v4_search_notice(get_defined_vars()); // z. B. Suchlimit (HTTP 429) statt „nichts gefunden“
 $ressorts = array_values(array_filter(rundschau_categories(), static fn(array $c): bool => $c['parent_id'] === 0 && $c['total'] > 0));
 $latest = $count === 0 ? rundschau_get_posts(['limit' => 6]) : [];
 ?>
@@ -45,9 +46,9 @@ $latest = $count === 0 ? rundschau_get_posts(['limit' => 6]) : [];
                         continue;
                     }
                     $url = rundschau_safe_url(theme_search_result_url($result), rundschau_url('/'));
-                    $resultTitle = trim((string) ($result['title'] ?? $result['name'] ?? ''));
+                    $resultTitle = theme_v4_result_title($result);
                     $text = rundschau_excerpt($result, 220, false);
-                    $type = trim((string) ($result['_type_label'] ?? ''));
+                    $type = theme_v4_result_label($result);
                     $date = (string) ($result['published_at'] ?? '');
                     ?>
                     <li class="rs-results__item">
@@ -62,6 +63,8 @@ $latest = $count === 0 ? rundschau_get_posts(['limit' => 6]) : [];
                     </li>
                 <?php endforeach; ?>
             </ol>
+        <?php elseif ($searchNotice !== '') : ?>
+            <p class="theme-v4-notice" role="status"><?php echo rundschau_e($searchNotice); ?></p>
         <?php elseif ($searchQuery !== '') : ?>
             <div class="rs-empty">
                 <p>Zu „<?php echo rundschau_e($searchQuery); ?>“ haben wir leider nichts gefunden. Prüfen Sie die Schreibweise oder versuchen Sie einen allgemeineren Begriff.</p>

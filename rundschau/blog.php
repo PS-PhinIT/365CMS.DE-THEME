@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$posts = isset($posts) && is_array($posts) ? $posts : [];
+$posts = isset($posts) && is_array($posts) ? theme_v4_localize_posts($posts, $contentLocale ?? null) : [];
 $currentPage = max(1, (int) ($currentPage ?? 1));
 $totalPages = max(1, (int) ($totalPages ?? 1));
 $total = (int) ($total ?? count($posts));
@@ -27,7 +27,6 @@ $showSidebar = rundschau_flag('layout', 'show_sidebar', true);
 $kicker = 'Archiv';
 $title = 'Alle Meldungen';
 $description = '';
-$pageParam = 'p';
 $ressortClass = '';
 $searchable = false;
 $crumbs = [['label' => 'Startseite', 'url' => rundschau_url('/')]];
@@ -36,7 +35,6 @@ if (isset($author) && is_array($author)) {
     $kicker = 'Autor:in';
     $title = trim((string) ($author['display_name'] ?? 'Autor:in'));
     $description = trim((string) ($author['bio'] ?? ''));
-    $pageParam = 'page';
 } elseif (isset($category) && is_array($category)) {
     $kicker = $isOverview ? 'Übersicht' : 'Ressort';
     $title = trim((string) ($category['name'] ?? 'Ressort'));
@@ -90,7 +88,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
                 <form class="rs-searchform rs-searchform--compact" method="get" action="<?php echo rundschau_e($formAction); ?>" role="search">
                     <label for="rs-archive-q" class="rs-visually-hidden">In „<?php echo rundschau_e($title); ?>“ suchen</label>
                     <input id="rs-archive-q" type="search" name="q" value="<?php echo rundschau_e($archiveQuery); ?>" placeholder="In „<?php echo rundschau_e($title); ?>“ suchen …" maxlength="120">
-                    <button type="submit" class="rs-button"><?php echo rundschau_icon('search'); ?><span>Filtern</span></button>
+                    <button type="submit" class="rs-button" aria-label="Filtern"><?php echo rundschau_icon('search'); ?><span>Filtern</span></button>
                 </form>
             <?php endif; ?>
         </div>
@@ -127,7 +125,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
         <?php elseif ($posts === []) : ?>
             <div class="rs-empty">
                 <p><?php echo $archiveQuery !== '' ? 'Keine Meldungen zu „' . rundschau_e($archiveQuery) . '“.' : 'In diesem Bereich sind noch keine Meldungen erschienen.'; ?></p>
-                <a class="rs-more" href="<?php echo rundschau_e(rundschau_url('/blog')); ?>">Alle Meldungen<?php echo rundschau_icon('arrow'); ?></a>
+                <a class="rs-more" href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>">Alle Meldungen<?php echo rundschau_icon('arrow'); ?></a>
             </div>
         <?php else : ?>
             <div class="rs-list">
@@ -141,7 +139,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
             </div>
         <?php endif; ?>
 
-        <?php rundschau_pagination($currentPage, $totalPages, $pageParam); ?>
+        <?php rundschau_pagination($currentPage, $totalPages); ?>
     </div>
 
     <?php if ($showSidebar && !$isOverview) : ?>

@@ -32,7 +32,7 @@ $formatDate = static function (mixed $value): string {
 };
 
 $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
-$blogUrl = $siteUrl . '/blog';
+$blogUrl = theme_v4_localized_url('/blog');
 
 $postTitle   = is_object($post) ? trim((string) ($post->title ?? '')) : '';
 $postContent = is_object($post) ? (string) ($post->content ?? '') : '';
@@ -60,12 +60,13 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                         <?php echo $postContent; ?>
                     </div>
                 <?php endif; ?>
-                <p><a href="<?php echo $safe($blogUrl); ?>" class="btn btn-outline"><span aria-hidden="true">←</span> Alle Beiträge</a></p>
+                <?php echo theme_v4_post_terms($post); // Kategorie und Schlagwörter, maskiert ?>
+                <p><a href="<?php echo $safe($blogUrl); ?>" class="btn btn-outline"><span aria-hidden="true">←</span> <?php echo $safe(theme_v4_t('Alle Beiträge', 'All posts')); ?></a></p>
             </article>
         <?php else : ?>
             <div class="tech-card tech-card--placeholder">
-                <p>Beitrag nicht gefunden.</p>
-                <a href="<?php echo $safe($siteUrl . '/'); ?>" class="btn btn-primary">Zur Startseite</a>
+                <p><?php echo $safe(theme_v4_t('Beitrag nicht gefunden.', 'Post not found.')); ?></p>
+                <a href="<?php echo $safe($siteUrl . '/'); ?>" class="btn btn-primary"><?php echo $safe(theme_v4_t('Zur Startseite', 'Back to home')); ?></a>
             </div>
         <?php endif; ?>
     </div>

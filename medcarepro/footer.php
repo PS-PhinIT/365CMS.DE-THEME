@@ -59,6 +59,15 @@ $mcFooterColumns = [
         ['label' => 'Cookie-Richtlinie', 'url' => theme_route_url('cookies')],
     ],
 ];
+// Im Admin gepflegte Footer-Menüs (waren registriert, wurden aber nie ausgegeben).
+$mcFooterMenu = static function (string $location): string {
+    ob_start();
+    theme_nav_menu($location);
+
+    return trim((string) ob_get_clean());
+};
+$mcFooterNavHtml   = $mcFooterMenu('footer-nav');
+$mcFooterLegalHtml = $mcFooterMenu('footer-legal');
 $mcLegalLinks = theme_v4_filter_links(array_slice($mcFooterColumns['Rechtliches'], 0, 3));
 ?>
     </div><!-- #content -->
@@ -91,6 +100,12 @@ $mcLegalLinks = theme_v4_filter_links(array_slice($mcFooterColumns['Rechtliches'
                     </ul>
                 </nav>
                 <?php endforeach; ?>
+                <?php if ($mcFooterNavHtml !== '') : ?>
+                <nav class="mc-footer-col" aria-labelledby="mc-footer-menu">
+                    <h2 class="mc-footer-heading" id="mc-footer-menu">Navigation</h2>
+                    <?php echo $mcFooterNavHtml; // theme_nav_menu(): alle Werte escaped ?>
+                </nav>
+                <?php endif; ?>
             </div>
             <?php if (trim($mcDisclaimer) !== '') : ?>
             <div class="mc-footer-disclaimer" role="note">
@@ -101,7 +116,9 @@ $mcLegalLinks = theme_v4_filter_links(array_slice($mcFooterColumns['Rechtliches'
         <div class="mc-footer-bottom">
             <div class="mc-container">
                 <span class="mc-footer-copyright"><?php echo $mcCopyright; ?></span>
-                <?php if ($mcLegalLinks !== []) : ?>
+                <?php if ($mcFooterLegalHtml !== '') : ?>
+                <nav class="mc-footer-legal" aria-label="Rechtliche Links"><?php echo $mcFooterLegalHtml; // theme_nav_menu(): escaped ?></nav>
+                <?php elseif ($mcLegalLinks !== []) : ?>
                 <nav class="mc-footer-legal" aria-label="Rechtliche Links">
                     <?php foreach ($mcLegalLinks as $mcLink) : ?>
                         <a href="<?php echo htmlspecialchars(mc_safe_url((string) $mcLink['url']), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($mcLink['label'], ENT_QUOTES, 'UTF-8'); ?></a>

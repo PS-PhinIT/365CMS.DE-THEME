@@ -21,6 +21,9 @@ $heroHeadline = (string) news_config('hero_headline', 'PhinIT Script-Repository'
 $heroLead     = (string) news_config('hero_lead',     'Holen Sie sich 150+ validierte, code-signierte PowerShell-Module für Ihre Microsoft 365 Administration. Open-Source und Enterprise-Ready.');
 $heroCtaLabel = (string) news_config('hero_cta_label','Open GitHub');
 $heroCtaUrl   = (string) news_config('hero_cta_url',  'https://github.com/phinit-de');
+if (trim($heroHeadline) === '') {
+    $heroHeadline = news_site_title(); // Die Seite braucht eine h1
+}
 
 $breakingHeading  = (string) news_config('breaking_heading',  'Breaking Intelligence');
 $archiveHeading   = (string) news_config('archive_heading',   'Deep-Dive Archiv');
@@ -176,7 +179,7 @@ try {
     $newsDb     = \CMS\Database::instance();
     $newsPrefix = $newsDb->getPrefix();
     $newsPosts  = $newsDb->get_results(
-        "SELECT p.id, p.title, p.slug, p.slug_en, p.excerpt, p.meta_description, p.featured_image, p.published_at,
+        "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
                 p.created_at, CHAR_LENGTH(p.content) AS content_length, c.name AS category_name
          FROM {$newsPrefix}posts p
          LEFT JOIN {$newsPrefix}post_categories c ON c.id = p.category_id
@@ -198,7 +201,7 @@ if (is_array($newsPosts) && $newsPosts !== []) {
         return [
             'badge' => trim((string) ($post->category_name ?? '')),
             'title' => trim((string) ($post->title ?? '')),
-            'lead'  => trim(strip_tags((string) (($post->excerpt ?? '') !== '' ? $post->excerpt : ($post->meta_description ?? '')))),
+            'lead'  => theme_v4_excerpt($post, 220, false),
             'date'  => $ts > 0 ? date('d', $ts) . '. ' . $newsMonths[(int) date('n', $ts)] . ' ' . date('Y', $ts) : '',
             'read'  => $minutes . ' Min Lesezeit',
             'kind'  => 'Artikel',
@@ -206,7 +209,7 @@ if (is_array($newsPosts) && $newsPosts !== []) {
             'img'   => $image !== '' ? $image : $newsPlaceholderImg,
         ];
     };
-    $newsItems = array_map($newsMap, array_values(array_filter($newsPosts, 'is_object')));
+    $newsItems = array_map($newsMap, theme_v4_localize_posts($newsPosts));
     $breaking  = array_slice($newsItems, 0, 3);
     $archive   = array_slice($newsItems, 3);
 }
@@ -232,15 +235,17 @@ $feedRight = [
             <svg viewBox="0 0 24 24" focusable="false"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
         </div>
         <div class="news-hero-body">
-            <span class="news-kicker"><?php echo $safe($heroKicker); ?></span>
+            <?php if ($heroKicker !== '') : ?><span class="news-kicker"><?php echo $safe($heroKicker); ?></span><?php endif; ?>
             <h1 class="news-hero-title"><?php echo $safe($heroHeadline); ?></h1>
-            <p class="news-hero-lead"><?php echo $safe($heroLead); ?></p>
+            <?php if ($heroLead !== '') : ?><p class="news-hero-lead"><?php echo $safe($heroLead); ?></p><?php endif; ?>
         </div>
+        <?php if ($heroCtaLabel !== '' && $heroCtaUrl !== '') : ?>
         <a href="<?php echo $safe(news_href($heroCtaUrl)); ?>"
            class="news-btn news-btn-on-dark"
            <?php if (str_starts_with($heroCtaUrl, 'http')) : ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>>
             <?php echo $safe($heroCtaLabel); ?>
         </a>
+        <?php endif; ?>
     </section>
 
     <!-- ██ BREAKING STACK ████████████████████████████████████████████████ -->
@@ -252,7 +257,7 @@ $feedRight = [
     </h2>
 
     <div class="news-stack">
-        <?php foreach ($breaking as $item) :
+        <?php foreach ($breaking as $newsIndex => $item) :
             $img      = (string) ($item['img']   ?? '');
             $title    = (string) ($item['title'] ?? '');
             $lead     = (string) ($item['lead']  ?? '');
@@ -261,8 +266,8 @@ $feedRight = [
             $badge    = (string) ($item['badge'] ?? '');
             $badgeQ   = !empty($item['badge_q']);
             $href     = news_href((string) ($item['href'] ?? '#'));
-            // Demo-Artikel: nur verlinken, wenn das Ziel als Route/veröffentlichte Seite existiert.
-            $tag      = theme_v4_link_available($href) ? 'a' : 'div';
+            // Echte Beiträge immer verlinken; Demo-Artikel nur, wenn das Ziel existiert.
+            $tag      = $newsPosts !== [] || theme_v4_link_available($href) ? 'a' : 'div';
             ?>
             <<?php echo $tag; ?><?php echo $tag === 'a' ? ' href="' . $safe($href) . '"' : ''; ?> class="news-list-card news-reveal">
                 <div class="news-list-img">
@@ -270,7 +275,7 @@ $feedRight = [
                         <span class="news-badge<?php echo $badgeQ ? ' is-quiet' : ''; ?>"><?php echo $safe($badge); ?></span>
                     <?php endif; ?>
                     <?php if ($img !== '') : ?>
-                        <?php echo theme_v4_img($img, '', ['width' => 400, 'height' => 250, 'item' => $item]); ?>
+                        <?php echo theme_v4_img($img, '', ['width' => 400, 'height' => 250, 'item' => $item, 'lcp' => $newsIndex === 0]); ?>
                     <?php endif; ?>
                 </div>
                 <div class="news-list-body">
@@ -295,8 +300,8 @@ $feedRight = [
                 </svg>
                 <?php echo $safe($infoLeftHeading); ?>
             </h3>
-            <p><?php echo $safe($infoLeftText); ?></p>
-            <?php if (theme_v4_link_available(news_href($infoLeftUrl))) : ?>
+            <?php if ($infoLeftText !== '') : ?><p><?php echo $safe($infoLeftText); ?></p><?php endif; ?>
+            <?php if ($infoLeftLabel !== '' && $infoLeftUrl !== '' && theme_v4_link_available(news_href($infoLeftUrl))) : ?>
             <a href="<?php echo $safe(news_href($infoLeftUrl)); ?>" class="news-info-link">
                 <?php echo $safe($infoLeftLabel); ?> →
             </a>
@@ -309,8 +314,8 @@ $feedRight = [
                 </svg>
                 <?php echo $safe($infoRightHeading); ?>
             </h3>
-            <p><?php echo $safe($infoRightText); ?></p>
-            <?php if (theme_v4_link_available(news_href($infoRightUrl))) : ?>
+            <?php if ($infoRightText !== '') : ?><p><?php echo $safe($infoRightText); ?></p><?php endif; ?>
+            <?php if ($infoRightLabel !== '' && $infoRightUrl !== '' && theme_v4_link_available(news_href($infoRightUrl))) : ?>
             <a href="<?php echo $safe(news_href($infoRightUrl)); ?>" class="news-info-link">
                 <?php echo $safe($infoRightLabel); ?> →
             </a>
@@ -330,7 +335,7 @@ $feedRight = [
             $tKind  = (string) ($tile['kind']  ?? '');
             $tBadge = (string) ($tile['badge'] ?? '');
             $tHref  = news_href((string) ($tile['href'] ?? '#'));
-            $tTag   = theme_v4_link_available($tHref) ? 'a' : 'div';
+            $tTag   = $newsPosts !== [] || theme_v4_link_available($tHref) ? 'a' : 'div';
             ?>
             <<?php echo $tTag; ?><?php echo $tTag === 'a' ? ' href="' . $safe($tHref) . '"' : ''; ?> class="news-tile news-reveal">
                 <div class="news-tile-img">

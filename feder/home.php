@@ -109,7 +109,7 @@ $socialLinks = feder_social_links();
 
     <?php if ($stream === [] && $featured === null) : ?>
         <p class="fdr-empty"><?php echo feder_e(feder_t('Noch keine Beiträge veröffentlicht.', 'No posts published yet.')); ?></p>
-    <?php else : ?>
+    <?php elseif ($stream !== []) : ?>
         <?php
         $currentYear = '';
         $listOpen = false;
@@ -155,7 +155,7 @@ $socialLinks = feder_social_links();
         <?php endif; ?>
 
         <?php if ($totalPosts > count($stream) + ($featured !== null ? 1 : 0)) : ?>
-            <p class="fdr-stream__more"><a class="fdr-button fdr-button--ghost" href="<?php echo feder_e(feder_url('/blog')); ?>"><?php echo feder_e(sprintf(feder_t('Alle %d Texte ansehen', 'View all %d posts'), (int) $totalPosts)); ?><?php echo feder_icon('arrow'); ?></a></p>
+            <p class="fdr-stream__more"><a class="fdr-button fdr-button--ghost" href="<?php echo feder_e(theme_v4_localized_url('/blog')); ?>"><?php echo feder_e(sprintf(feder_t('Alle %d Texte ansehen', 'View all %d posts'), (int) $totalPosts)); ?><?php echo feder_icon('arrow'); ?></a></p>
         <?php endif; ?>
     <?php endif; ?>
 </section>

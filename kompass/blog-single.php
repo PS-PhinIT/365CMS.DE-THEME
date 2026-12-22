@@ -62,7 +62,7 @@ if (count($related) < 3) {
         <nav class="kp-breadcrumb" aria-label="Brotkrumen">
             <ol>
                 <li><a href="<?php echo kompass_e(kompass_url('/')); ?>">Start</a></li>
-                <li><a href="<?php echo kompass_e(kompass_url('/blog')); ?>">Aktuelles</a></li>
+                <li><a href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>">Aktuelles</a></li>
                 <?php if ($categoryName !== '' && $categorySlug !== '') : ?>
                     <li><a href="<?php echo kompass_e(kompass_archive_url('category', $categorySlug)); ?>"><?php echo kompass_e($categoryName); ?></a></li>
                 <?php endif; ?>
@@ -130,7 +130,7 @@ if (count($related) < 3) {
         <div class="kp-container">
             <header class="kp-section__head">
                 <h2 class="kp-section__title" id="kp-related-title">Weitere Informationen</h2>
-                <a class="kp-more" href="<?php echo kompass_e(kompass_url('/blog')); ?>"><span>Alle Meldungen</span><?php echo kompass_icon('arrow'); ?></a>
+                <a class="kp-more" href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><span>Alle Meldungen</span><?php echo kompass_icon('arrow'); ?></a>
             </header>
             <ul class="kp-newslist kp-newslist--grid">
                 <?php foreach ($related as $item) : ?>

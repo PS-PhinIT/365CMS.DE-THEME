@@ -1,5 +1,34 @@
 # Changelog
 
+## 2.2.0 - 2026-12-22
+
+### Audit 365CMS 4.3.1 (Befunde: `DOC/audit/THEMES-V4.3.x-2026-12-22.md`)
+
+- Getestet mit 365CMS 4.3.1 (`tested_up_to`). Voraussetzungen unverändert: 365CMS 4.0.0 und PHP 8.4.1.
+
+#### Behoben
+
+- **Theme-Editor:** Unter *Design › Theme-Editor* erscheinen jetzt alle 68 Einstellungen des Themes. Bisher fehlte `admin/customizer.php`, der Core zeigte nur einen Hinweis und die Einstellungen aus `theme.json` waren nicht erreichbar.
+- **Listen:** `/autoren` und `/sitemap` zeigen Autor:innen und Seitenübersicht (vorher leere Beitragsliste). Kategorie- und Schlagwortübersichten zeigen ihre Einträge. Browsertitel nennen Kategorie, Schlagwort, Autor:in, Suchbegriff und Seitenzahl; Fehlerseiten heißen „Seite nicht gefunden“.
+- **Adressen:** Beitrags-, Archiv- und Autorenlinks kommen aus den Permalink-Einstellungen des Cores statt aus festen Pfaden. Auf englischen Seiten führen sie nach `/en/…`, Titel und Auszüge erscheinen auf Englisch, sofern gepflegt. Hat eine Kategorie keine englischen Beiträge, führt der Link auf das deutsche Archiv (vorher 404).
+- **Anmelden und Registrieren:** Links folgen dem in den Login-Einstellungen gewählten Adressmodus. Ist die Registrierung abgeschaltet, erscheinen keine Registrierungslinks mehr.
+- **Suche:** Treffer aus allen Inhaltsarten verlinken auf ihre richtige Adresse und tragen eine Bezeichnung. Hinweise des Cores (Suchbegriff zu kurz, Limit) werden angezeigt.
+- Kopfzeile auf dem Handy: Titel und Schalter überlagerten sich unter etwa 400 px. „Anmelden“ war auf dem Handy nicht erreichbar und steht jetzt mit „Registrieren“ im Menü.
+- Zitate im Dunkelmodus lesbar (vorher 1,1:1), ebenso Bildunterschriften (2,4:1) und Fehlercode (2,7:1). Links im Fließtext sind unterstrichen.
+- Schriftnamen nicht mehr maskiert.
+
+#### Entfernt
+
+- Einstellungen ohne Wirkung: `colors.error_color`, `colors.warning_color`, `tech_hero.show_particle_bg`, `tech_expert_cards.show_tech_stack`, `tech_expert_cards.show_skill_meter`, `tech_expert_cards.show_availability_status`, `tech_expert_cards.tech_stack_max_badges`, `tech_content.companies_section_title`, `tech_content.events_section_title`, `tech_content.jobs_section_title`.
+
+#### Hinweise zum Update
+
+- `theme.json` nennt „mega-menu“ nicht mehr als Funktion; das Theme hatte keine Umsetzung dafür.
+
+#### Gemeinsame Schicht
+
+- `includes/cms-v4-compat.php`, `includes/cms-v4-content.php` (neu) und `css/cms-v4.css` 1.3.0, in allen öffentlichen Themes gleich.
+
 ## 2.1.1 - 2026-12-13
 
 ### Kompatibilität mit 365CMS 4.2.24

@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://phinit.de
 Description: Barrierearmes Informations- und Service-Portal für Kommunen, Vereine, Verbände, Hilfe-Center und Wissensdatenbanken – Suche im Mittelpunkt, Themenkacheln, Schnellzugriffe, Hinweisbanner, Inhaltsverzeichnis, Themen A–Z, Schriftgrößen- und Kontrastumschaltung.
-Version: 2.1.1
+Version: 2.2.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.2.24
+Tested up to: 4.3.1
 License: GPL-2.0-or-later
 Text Domain: kompass
 Tags: information, wissen, hilfe-center, kommune, verein, barrierefrei, faq, responsive
@@ -469,6 +469,7 @@ address {
 }
 
 .kp-breadcrumb li {
+    min-width: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -480,6 +481,8 @@ address {
 }
 
 .kp-breadcrumb [aria-current] {
+    min-width: 0;
+    overflow-wrap: anywhere;
     color: var(--kp-muted);
 }
 

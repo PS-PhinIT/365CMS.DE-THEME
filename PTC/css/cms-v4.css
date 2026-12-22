@@ -1,5 +1,5 @@
 /*
- * 365CMS 4.0.0 / 4.1.0 / 4.2.x – gemeinsame Integrationsstile der öffentlichen Themes (Version 1.2.0)
+ * 365CMS 4.0.0 bis 4.3.x – gemeinsame Integrationsstile der öffentlichen Themes (Version 1.3.0)
  *
  * Die Datei ist in allen Public Themes identisch. Sie setzt keine eigenen Farben, sondern liest die
  * Token-Brücke des Themes (`--tv4-*`, definiert in style.css, Abschnitt „365CMS 4.x Token-Brücke“)
@@ -12,13 +12,12 @@
  *                                                                Themes dürfen das Präfix fd- selbst nutzen)
  *   Formulare/Kontakt (forms-public.css) --cms-form-*             auf .cms-form
  *   Hub-Sites (hub-sites.css)            --cms-hub-*
- *   Community (4.2.0, CMS/views/community) --community-* und die Rückfallnamen --accent, --ink, --surface …
- *                                        nur innerhalb .cms-community/.theme-v4-module--community (nicht global:
- *                                        Themes dürfen gleichnamige Variablen selbst nutzen)
+ *   Community (4.2.0, community.css)     --cc-*                   auf .cms-community
+ *   Captcha (4.2.x, captcha.css)         --cms-border-color, --cms-focus-color, --cms-muted-color, --cms-danger-color
  *   Zeitleiste (4.2.21, timeline.css)    --cms-tl-*               auf .cms-timeline
  *   Vorfallsanzeige (4.2.23, incidents.css) --cms-inc-*           auf .cms-incidents
  *
- * Dazu: Medien-Credits, Editor.js-Blöcke (Bild, Medien-Text, Zitat, Button), Inhaltsverzeichnis,
+ * Dazu: Übersichten, Blättern und Schlagwortlisten des Kits (includes/cms-v4-content.php), Medien-Credits, Editor.js-Blöcke (Bild, Medien-Text, Zitat, Button), Inhaltsverzeichnis,
  * wiederverwendbare Blöcke, Kontaktseite, Login-Showcase (Legacy-Modus), Fokus-Punkt, Vorschau-Hinweis
  * und eigenständige Fehlerseiten. Keine externen Ressourcen.
  */
@@ -38,18 +37,22 @@ body {
     --kb-tooltip-bg: var(--tv4-text, #0f172a);
     --kb-tooltip-text: var(--tv4-bg, #fff);
 
-    /* Hub-Sites */
-    --cms-hub-accent: var(--tv4-primary, #2563eb);
-    --cms-hub-border: var(--tv4-border, #e2e8f0);
+    /* Hub-Sites: Diese Namen liest hub-sites.css auf .cms-hub-site; eine im Hub gewählte Palette gewinnt weiterhin.
+       Die gleichnamigen Werte --cms-hub-accent/-surface/-card-bg setzt der Core dort selbst neu – auf body wirkungslos. */
+    --cms-hub-accent-color: var(--tv4-primary, #2563eb);
+    --cms-hub-surface-color: var(--tv4-surface, #fff);
+
+    /* Captcha (Registrierung, Formulare, Kommentare) */
+    --cms-border-color: var(--tv4-border-strong, var(--tv4-border, #c9ced6));
+    --cms-focus-color: var(--tv4-focus, var(--tv4-primary, #2563eb));
+    --cms-muted-color: var(--tv4-muted, #5b6573);
+    --cms-danger-color: color-mix(in srgb, #dc2626 65%, var(--tv4-text, #1f2328));
+}
+
+body .cms-hub-site {
     --cms-hub-text-muted: var(--tv4-muted, #64748b);
-    --cms-hub-surface: var(--tv4-surface-alt, #f8fafc);
-    --cms-hub-card-bg: var(--tv4-surface, #fff);
-    --cms-hub-card-text: var(--tv4-text, #1e293b);
-    --cms-hub-section-bg: var(--tv4-surface-alt, #f8fafc);
-    --cms-hub-radius: var(--tv4-radius, 10px);
-    --cms-hub-card-radius: var(--tv4-radius, 10px);
-    --cms-hub-hero-start: var(--tv4-hero-start, var(--tv4-primary, #1e3a8a));
-    --cms-hub-hero-end: var(--tv4-hero-end, var(--tv4-primary-hover, #2563eb));
+    --cms-hub-border: var(--tv4-border, #e5e7eb);
+    --cms-hub-radius: var(--tv4-radius, 12px);
 }
 
 /* Feed-Aggregator: Core setzt die Werte auf :root; der Wurzelcontainer der Feed-Views gewinnt für alle Nachfahren.
@@ -73,6 +76,52 @@ body {
     --fd-content-max: var(--tv4-max, 1100px);
 }
 
+/* Knowledgebase: knowledgebase-tooltip.css und -public.css mischen den Akzent fest mit Weiß bzw. Schwarz und setzen
+   dunkle Schrift (#0f172a). Im Dunkelmodus stand sie auf dunklem Grund (gemessen 1,0:1 bis 3,1:1). */
+.cms-kb-content {
+    --text-primary: var(--tv4-text, #0f172a);
+    --text-muted: var(--tv4-muted, #596373);
+}
+
+body :is(.cms-kb-related-block__title, .cms-kb-related-post__title a, .cms-kb-richtext .cms-site-table-title, .cms-kb-richtext table:not(.cms-site-table) th) {
+    color: var(--tv4-text, #0f172a);
+}
+
+body :is(.cms-kb-related-post__details, .cms-kb-related-post__cta, .cms-kb-entry__cta, .cms-kb-richtext .cms-site-table-description, .cms-kb-richtext .cms-site-table-actions, .cms-kb-richtext .cms-site-table td::before, .cms-kb-richtext table:not(.cms-site-table) caption) {
+    color: var(--tv4-muted, #596373);
+}
+
+body :is(.cms-kb-related-post__meta, .cms-kb-related-post__title a:hover, .cms-kb-related-post__title a:focus-visible, .cms-kb-related-post__cta:hover, .cms-kb-entry__cta:hover, .cms-kb-entry__cta:focus-visible, .cms-kb-richtext .cms-site-table-actions a),
+body .cms-kb-content.cms-kb-content--single .cms-kb-sidebar__section h2 {
+    color: var(--tv4-link, var(--tv4-primary, #0f766e));
+}
+
+body :is(.cms-kb-related-post, .cms-kb-richtext table:not(.cms-site-table), .cms-kb-richtext .cms-site-table tr) {
+    background: var(--tv4-surface, #fff);
+}
+
+body :is(.cms-kb-richtext table:not(.cms-site-table) th, .cms-kb-richtext .cms-site-table-actions a) {
+    background: color-mix(in srgb, var(--tv4-primary, #0d9488) 10%, var(--tv4-surface, #fff));
+}
+
+body .cms-kb-richtext table:not(.cms-site-table) tbody tr:nth-child(even) td {
+    background: var(--tv4-surface-alt, #f8fafc);
+}
+
+body .cms-kb-richtext .cms-kb-table-module--info {
+    background: color-mix(in srgb, var(--tv4-primary, #0d9488) 6%, var(--tv4-surface, #fff));
+}
+
+body .cms-kb-chip:not(.is-active) {
+    color: var(--tv4-text, #0f172a);
+}
+
+body .cms-kb-chip.is-active {
+    border-color: var(--tv4-primary, #0f766e);
+    background: var(--tv4-primary, #0f766e);
+    color: var(--tv4-on-primary, #fff);
+}
+
 /* Downloads (Archiv, Kategorie, Einzelseite, Editor-Block inkl. Layout „button“) und Newsletter */
 .cms-dl,
 .cms-dl-notice,
@@ -93,6 +142,16 @@ body {
     --radius-md: var(--tv4-radius, 10px);
 }
 
+/* Akzent als Schrift: --color-primary ist eine Flächenfarbe und auf dunklem Grund zu dunkel. */
+body .cms-dl__link:not(.cms-dl-button) {
+    color: var(--tv4-link, var(--tv4-primary, #2563eb));
+}
+
+body .cms-newsletter-form__submit,
+body .cms-newsletter-form button[type="submit"] {
+    color: var(--tv4-on-primary, #fff);
+}
+
 /* Kontakt- und Editor.js-Formulare (forms-public.css definiert die Werte auf .cms-form) */
 body .cms-form {
     --cms-form-accent: var(--tv4-primary, #1d4ed8);
@@ -106,41 +165,29 @@ body .cms-form {
     font-family: var(--tv4-font-body, inherit);
 }
 
-/* Community (365CMS 4.2.0): Die Core-Vorlagen lesen --community-* mit Rückfall auf --accent, --ink, --surface usw.
-   (Muster forms-public.css). Beide Namensreihen werden nur am Wurzelelement des Community-Bereichs gesetzt
-   (`body` davor wie bei .cms-form, damit die Brücke die Core-Standards unabhängig von der Ladereihenfolge ersetzt). */
-body .cms-community,
-body .theme-v4-module--community {
-    --community-accent: var(--tv4-primary, #1d4ed8);
-    --community-accent-hover: var(--tv4-primary-hover, var(--tv4-primary, #1e40af));
-    --community-on-accent: var(--tv4-on-primary, #fff);
-    --community-link: var(--tv4-link, var(--tv4-primary, #1d4ed8));
-    --community-ink: var(--tv4-text, #1f2328);
-    --community-muted: var(--tv4-muted, #5f6368);
-    --community-bg: var(--tv4-bg, #fff);
-    --community-surface: var(--tv4-surface, #fff);
-    --community-surface-alt: var(--tv4-surface-alt, #f6f8fa);
-    --community-border: var(--tv4-border, #d8dee6);
-    --community-border-strong: var(--tv4-border-strong, var(--tv4-border, #c9ccd1));
-    --community-focus: var(--tv4-focus, var(--tv4-primary, #1d4ed8));
-    --community-radius: var(--tv4-radius, 8px);
-    --community-font: var(--tv4-font-body, inherit);
-    --community-font-heading: var(--tv4-font-heading, inherit);
-    --accent: var(--community-accent);
-    --accent-text: var(--community-link);
-    --ink: var(--community-ink);
-    --ink-muted: var(--community-muted);
-    --surface: var(--community-surface);
-    --rule: var(--community-border);
-    --rule-heavy: var(--community-border-strong);
-    --r: var(--community-radius);
-    color: var(--community-ink);
-    font-family: var(--community-font);
+/* Community (365CMS 4.2.0): community.css liest --cc-* mit Rückfall auf --border-color, --text-muted, --card-bg und
+   --primary. Bis Kit 1.2.0 setzte die Brücke Namen (--community-*), die der Core nicht kennt: Flächen blieben weiß, im
+   Dunkelmodus stand helle Schrift darauf (1,3:1), der Akzent blieb Core-Blau. `body` davor schlägt die Core-Regel. */
+body .cms-community {
+    --cc-bg: var(--tv4-surface, #fff);
+    --cc-border: var(--tv4-border, #d9dee5);
+    --cc-muted: var(--tv4-muted, #5b6573);
+    --cc-accent: var(--tv4-primary, #2563eb);
+    color: var(--tv4-text, #1f2328);
+    font-family: var(--tv4-font-body, inherit);
 }
 
-.cms-community :is(h1, h2, h3),
-.theme-v4-module--community :is(h1, h2, h3) {
-    font-family: var(--community-font-heading);
+.cms-community :is(h1, h2, h3) {
+    color: inherit;
+    font-family: var(--tv4-font-heading, inherit);
+}
+
+.cms-community .cms-community-input {
+    border-color: var(--tv4-border-strong, var(--tv4-border, #8a94a0));
+}
+
+.cms-community-post__body a {
+    color: var(--tv4-link, var(--tv4-primary, #2563eb));
 }
 
 /* Zeitleiste (365CMS 4.2.21, css/timeline.css) und Vorfallsanzeige (4.2.23, css/incidents.css):
@@ -482,7 +529,124 @@ figcaption .cms-media-credit,
     }
 }
 
-/* ── 6. Vorschau-Hinweis, Fehlerseiten ───────────────────────────────────── */
+/* ── 6. Listen: Übersichten, Blättern, Schlagwörter ──────────────────────── */
+
+.theme-v4-index__section + .theme-v4-index__section {
+    margin-top: 2.5rem;
+}
+
+.theme-v4-index__section h2 {
+    margin: 0 0 1rem;
+    font-size: 1.375rem;
+}
+
+.theme-v4-index__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.theme-v4-index__item {
+    min-width: 0;
+    margin: 0;
+    padding: .875rem 1rem;
+    border: 1px solid var(--tv4-border, #e2e8f0);
+    border-radius: var(--tv4-radius, 10px);
+    background: var(--tv4-surface, #fff);
+    color: var(--tv4-text, inherit);
+    overflow-wrap: anywhere;
+}
+
+.theme-v4-index__link {
+    color: var(--tv4-link, var(--tv4-primary, #2563eb));
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.theme-v4-index__count {
+    display: block;
+    color: var(--tv4-muted, #5b6472);
+    font-size: .875rem;
+}
+
+.theme-v4-index__text {
+    margin: .375rem 0 0;
+    color: var(--tv4-muted, #5b6472);
+    font-size: .9375rem;
+}
+
+.theme-v4-index__empty,
+.theme-v4-lead {
+    color: var(--tv4-muted, #5b6472);
+}
+
+.theme-v4-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    margin: 2.5rem 0 0;
+}
+
+.theme-v4-terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.theme-v4-terms li {
+    min-width: 0;
+    margin: 0;
+}
+
+.theme-v4-terms__link {
+    display: inline-block;
+    padding: .3rem .75rem;
+    border: 1px solid var(--tv4-border, #e2e8f0);
+    border-radius: 999px;
+    background: var(--tv4-surface-alt, #f8fafc);
+    color: var(--tv4-text, inherit);
+    font-size: .875rem;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.theme-v4-terms__link:hover,
+.theme-v4-terms__link:focus-visible {
+    border-color: var(--tv4-primary, #2563eb);
+    text-decoration: underline;
+}
+
+.theme-v4-notice {
+    margin: 1.5rem 0;
+    padding: .875rem 1rem;
+    border: 1px solid var(--tv4-border-strong, var(--tv4-border, #c9ccd1));
+    border-left-width: 4px;
+    border-radius: var(--tv4-radius, 8px);
+    background: var(--tv4-surface-alt, #f8fafc);
+    color: var(--tv4-text, inherit);
+}
+
+/* Lange Wörter und Adressen umbrechen statt die Seite zu verbreitern (Kartenraster rechnen mit der Mindestbreite,
+   dagegen hilft nur `anywhere`). :where() ohne Gewicht: Regeln des Themes gewinnen. */
+:where(body) {
+    overflow-wrap: break-word;
+}
+
+:where(main, #main-content) :where(h1, h2, h3, h4, h5, h6, p, blockquote, figcaption, dd) {
+    overflow-wrap: anywhere;
+}
+
+/* ── 7. Vorschau-Hinweis, Fehlerseiten ───────────────────────────────────── */
 
 .theme-v4-preview-banner {
     position: relative;
@@ -540,7 +704,7 @@ body.error-standalone {
     margin-top: 1.5rem;
 }
 
-/* ── 7. Barrierefreiheit ─────────────────────────────────────────────────── */
+/* ── 8. Barrierefreiheit ─────────────────────────────────────────────────── */
 
 .theme-v4-module :focus-visible,
 .cms-dl :focus-visible,
@@ -550,9 +714,25 @@ body.error-standalone {
 .cms-auth-showcase :focus-visible,
 .theme-v4-contact :focus-visible,
 .theme-v4-error :focus-visible,
-.theme-v4-logout :focus-visible {
+.theme-v4-logout :focus-visible,
+.theme-v4-index :focus-visible,
+.theme-v4-terms :focus-visible,
+.theme-v4-pagination :focus-visible,
+.cms-community :focus-visible {
     outline: 3px solid var(--tv4-focus, #1d4ed8);
     outline-offset: 2px;
+}
+
+/* Links im Fließtext und in Brotkrumen nicht nur an der Farbe erkennbar machen (WCAG 1.4.1) */
+.cms-form p a,
+.cms-form label a,
+.cms-newsletter label a,
+.cms-newsletter p a,
+.theme-v4-contact dd a,
+.theme-v4-contact p a,
+nav[class*="breadcrumb"] a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 .theme-v4-sr-only {

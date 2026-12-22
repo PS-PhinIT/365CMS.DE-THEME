@@ -163,7 +163,7 @@ $bodyClasses = 'rundschau' . ($isArticle ? ' is-article' : '') . (isset($page) &
 </nav>
 
 <?php if ($tickerItems !== []) : ?>
-    <div class="rs-ticker rs-ticker--<?php echo rundschau_e($tickerSpeed); ?>" data-rs-ticker>
+    <div class="rs-ticker rs-ticker--<?php echo rundschau_e($tickerSpeed); ?>" role="region" aria-label="<?php echo rundschau_e(rundschau_text('rs_ticker', 'ticker_label', 'Aktuell') ?: 'Aktuell'); ?>" data-rs-ticker>
         <div class="rs-container rs-ticker__inner">
             <p class="rs-ticker__label"><?php echo rundschau_icon('bolt'); ?><span><?php echo rundschau_e(rundschau_text('rs_ticker', 'ticker_label', 'Aktuell')); ?></span></p>
             <div class="rs-ticker__viewport">
@@ -180,7 +180,7 @@ $bodyClasses = 'rundschau' . ($isArticle ? ' is-article' : '') . (isset($page) &
                     <?php endforeach; ?>
                 </ul>
             </div>
-            <button type="button" class="rs-ticker__toggle" data-rs-ticker-toggle aria-pressed="false">
+            <button type="button" class="rs-ticker__toggle" data-rs-ticker-toggle>
                 <span class="rs-ticker__pause"><?php echo rundschau_icon('pause'); ?></span>
                 <span class="rs-ticker__play"><?php echo rundschau_icon('play'); ?></span>
                 <span class="rs-visually-hidden">Ticker anhalten</span>

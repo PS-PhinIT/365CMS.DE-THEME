@@ -107,9 +107,11 @@ $forgotUrl     = $siteUrl . '/forgot-password';
             <!-- Footer Links -->
             <div class="ptc-auth-footer">
                 <p><a href="<?php echo htmlspecialchars($forgotUrl, ENT_QUOTES, 'UTF-8'); ?>">Passwort vergessen?</a></p>
+                <?php if (theme_v4_registration_enabled()) : ?>
                 <p>Noch kein Konto?
                     <a href="<?php echo htmlspecialchars($siteUrl . '/register', ENT_QUOTES, 'UTF-8'); ?>">Jetzt registrieren</a>
                 </p>
+                <?php endif; ?>
                 <p>
                     <a href="<?php echo htmlspecialchars($siteUrl . '/', ENT_QUOTES, 'UTF-8'); ?>"><span aria-hidden="true">←</span> Zurück zur Startseite</a>
                 </p>

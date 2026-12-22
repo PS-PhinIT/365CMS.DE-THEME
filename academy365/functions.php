@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('ACADEMY365_THEME_VERSION')) {
-    define('ACADEMY365_THEME_VERSION', '4.1.2');
+    define('ACADEMY365_THEME_VERSION', '4.2.0');
 }
 if (!defined('ACADEMY365_THEME_SLUG')) {
     define('ACADEMY365_THEME_SLUG', 'academy365');
@@ -335,8 +335,6 @@ if (!function_exists('theme_route_url')) {
         $path = match ($name) {
             'home'             => '/',
             'search'           => '/search',
-            'login'            => '/login',
-            'register'         => '/register',
             'member',
             'member-dashboard' => '/member',
             'courses'          => '/courses',
@@ -345,7 +343,8 @@ if (!function_exists('theme_route_url')) {
             'pro'              => '/pro',
             default            => '/' . ltrim($name, '/'),
         };
-        $url = $base . ($path === '/' ? '/' : $path);
+        // Anmeldung und Registrierung: Adresse des Cores (Slug-Modus, Sprache) statt des Umwegs über /login.
+        $url = in_array($name, ['login', 'register'], true) ? theme_v4_auth_url($name) : $base . $path;
         $allQuery = array_merge($params, $query);
         if ($allQuery !== []) {
             $url .= (str_contains($url, '?') ? '&' : '?') . http_build_query($allQuery, '', '&', PHP_QUERY_RFC3986);
@@ -466,15 +465,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -482,12 +473,6 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }

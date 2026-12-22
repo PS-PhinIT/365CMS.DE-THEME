@@ -1,6 +1,6 @@
 <?php
 /**
- * 365CMS 4.0.0 / 4.1.0 / 4.2.0 – gemeinsame Kompatibilitätsschicht der öffentlichen Themes.
+ * 365CMS 4.0.0 bis 4.3.x – gemeinsame Kompatibilitätsschicht der öffentlichen Themes.
  *
  * Die Datei ist in allen Public Themes identisch (Stand: THEME_V4_COMPAT_VERSION). Alle Funktionen sind
  * über function_exists() geschützt und greifen ausschließlich auf öffentliche Core-APIs zu:
@@ -17,6 +17,7 @@
  *  - 4.2.0:          theme_v4_module_enabled(), theme_v4_community_available()/_url()/_link() (Modul `community`,
  *                    fail-closed), theme_v4_user_can() (Capabilities, Rolle `moderator`), theme_v4_slug()
  *                    (CMS\Slug::fromText() mit Rückfall); `community` in theme_v4_render_module_view()
+ *  - 4.3.x:          Inhaltshelfer für Listen, Suche und Beiträge in cms-v4-content.php (am Dateiende geladen)
  *
  * Kein Datenbankzugriff in den Fehlerseiten-Helfern: eigenständige Fehlerseiten (Wartungsmodus,
  * Fatal-Handler) laufen ohne Datenbank.
@@ -29,7 +30,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('THEME_V4_COMPAT_VERSION')) {
-    define('THEME_V4_COMPAT_VERSION', '1.1.0');
+    define('THEME_V4_COMPAT_VERSION', '1.3.0');
 }
 
 // ── Basis ────────────────────────────────────────────────────────────────────
@@ -284,25 +285,30 @@ if (!function_exists('theme_v4_is_current_path')) {
 
 // ── Standardlinks nur zu existierenden Seiten/Routen ─────────────────────────
 
-if (!function_exists('theme_v4_link_available')) {
+if (!function_exists('theme_v4_link_target')) {
     /**
-     * true, wenn ein interner Standardlink auf eine vorhandene Route oder veröffentlichte Seite zeigt.
-     * Externe URLs, Anker und Mail-/Telefonlinks gelten als verfügbar.
+     * Klassifiziert einen Standardlink, ohne die Datenbank zu fragen.
+     *
+     * `yes`/`no` stehen fest (Route, extern, Anker, Mail/Telefon, Community, Feed-Aggregator); `page` heißt: Das Ziel
+     * ist nur dann vorhanden, wenn eine veröffentlichte Seite mit `slug` in `locale` existiert.
+     *
+     * @return array{state:string,locale:string,slug:string}
      */
-    function theme_v4_link_available(string $url): bool
+    function theme_v4_link_target(string $url): array
     {
-        static $cache = [];
+        $none = ['state' => 'no', 'locale' => 'de', 'slug' => ''];
+        $yes = ['state' => 'yes', 'locale' => 'de', 'slug' => ''];
 
         $url = trim($url);
         if ($url === '' || $url === '#') {
-            return false;
+            return $none;
         }
         if (preg_match('#^(?:mailto:|tel:|\#)#i', $url) === 1) {
-            return true;
+            return $yes;
         }
         $host = (string) (parse_url($url, PHP_URL_HOST) ?? '');
         if ($host !== '' && strcasecmp($host, (string) parse_url(theme_v4_site_url(), PHP_URL_HOST)) !== 0) {
-            return true;
+            return $yes;
         }
 
         $path = (string) (parse_url($url, PHP_URL_PATH) ?? '/');
@@ -315,17 +321,17 @@ if (!function_exists('theme_v4_link_available')) {
             $locale = 'en';
             $path = $m[1] ?? '/';
         }
-        $slug = trim($path, '/');
-        $key = $locale . ':' . $slug;
-        if (array_key_exists($key, $cache)) {
-            return $cache[$key];
+        // Prozentkodierte Slugs (`/%C3%BCber-uns`) vergleichen; `..`/Steuerzeichen sind nie ein Seiten-Slug.
+        $slug = trim(function_exists('mb_strtolower') ? mb_strtolower(rawurldecode($path), 'UTF-8') : strtolower(rawurldecode($path)), '/');
+        if (str_contains($slug, '..') || preg_match('/[\x00-\x1F\x7F\\\\]/', $slug) === 1) {
+            return $none;
         }
 
         // Feste Routen des Themes/Cores (4.0.0: Downloads, Knowledgebase, Newsletter, Kontakt sind Core-Module).
         $coreRoutes = [
-            '' => true, 'blog' => true, 'search' => true, 'suche' => true, 'login' => true, 'register' => true,
-            'forgot-password' => true, 'cms-login' => true, 'cms-register' => true, 'member' => true,
-            'sitemap' => true, 'autoren' => true, 'kategorie' => true, 'tag' => true, 'feed' => true,
+            '' => true, 'blog' => true, 'search' => true, 'login' => true, 'register' => theme_v4_registration_enabled(),
+            'forgot-password' => true, 'cms-login' => true, 'cms-register' => theme_v4_registration_enabled(), 'cms-password-forgot' => true,
+            'member' => true, 'sitemap' => true, 'autoren' => true, 'authors' => true, 'feed' => true,
             'contact' => true, 'kontakt' => true,
             'newsletter' => class_exists('\\CMS\\Services\\Newsletter\\NewsletterFrontendController'),
             'downloads' => class_exists('\\CMS\\Services\\Downloads\\DownloadFrontendController'),
@@ -337,14 +343,24 @@ if (!function_exists('theme_v4_link_available')) {
         // 4.2.0: Community-Modul (Basispfad einstellbar, Standard `forum`), wenn Modul und Vorlagen da sind.
         // Sonst weiter wie bisher (z. B. eine Seite oder ein Plugin-Forum unter demselben Pfad).
         if ($first === theme_v4_community_base_path() && theme_v4_community_available()) {
-            return $cache[$key] = true;
+            return $yes;
         }
-
         if (array_key_exists($slug, $coreRoutes)) {
-            return $cache[$key] = (bool) $coreRoutes[$slug];
+            return $coreRoutes[$slug] ? $yes : $none;
         }
-        if (in_array($first, ['blog', 'kategorie', 'tag', 'member', 'downloads', 'kb', 'glossar', 'newsletter'], true)) {
-            return $cache[$key] = (bool) ($coreRoutes[$first] ?? true);
+        // Archive mit eigenen Basen (Einstellungen → Permalinks), sonst `kategorie`/`category` und `tag`.
+        try {
+            $isArchive = function_exists('cms_is_archive_request_path')
+                ? cms_is_archive_request_path(($locale === 'en' ? '/en/' : '/') . $slug)
+                : in_array($first, ['kategorie', 'category', 'tag'], true);
+        } catch (\Throwable) {
+            $isArchive = in_array($first, ['kategorie', 'category', 'tag'], true);
+        }
+        if ($isArchive) {
+            return $yes;
+        }
+        if (in_array($first, ['blog', 'author', 'member', 'downloads', 'kb', 'glossar', 'newsletter'], true)) {
+            return ($coreRoutes[$first] ?? true) ? $yes : $none;
         }
 
         // Feed-Aggregator: Archiv-Slug nur bei eingeschaltetem Aggregator.
@@ -352,33 +368,202 @@ if (!function_exists('theme_v4_link_available')) {
             if (class_exists('\\CMS\\Services\\Feed\\AggregatorSettings')) {
                 $feedSlug = (string) \CMS\Services\Feed\AggregatorSettings::archiveSlug();
                 if ($feedSlug !== '' && ($slug === $feedSlug || str_starts_with($slug, $feedSlug . '/'))) {
-                    return $cache[$key] = \CMS\Services\Feed\AggregatorSettings::isEnabled();
+                    return \CMS\Services\Feed\AggregatorSettings::isEnabled() ? $yes : $none;
                 }
             }
         } catch (\Throwable) {
         }
 
-        // Sonst: veröffentlichte Seite mit diesem Slug.
+        return ['state' => 'page', 'locale' => $locale, 'slug' => $slug];
+    }
+}
+
+if (!function_exists('theme_v4_page_index')) {
+    /**
+     * Alle veröffentlichten Seiten-Slugs in **einer** Abfrage je Request (nur `slug`, `slug_en` und ein Flag, kein
+     * Inhalt; höchstens 500 Zeilen). Schlüssel `de:<slug>` bzw. `en:<slug|slug_en>` (englisch nur mit englischem Inhalt).
+     *
+     * Vorher fragte jeder Standardlink einzeln `PageManager::getPageBySlug()` ab (`SELECT *` samt Inhalt, ungepuffert):
+     * Fußzeile, Startseite und 404 kosteten zusammen bis zu 16 Abfragen je Seitenaufruf.
+     *
+     * @return array<string, bool>|null null bei mehr als 500 Seiten – dann prüft theme_v4_pages_published() gezielt
+     */
+    function theme_v4_page_index(): ?array
+    {
+        static $loaded = false;
+        static $index = [];
+
+        if ($loaded) {
+            return $index;
+        }
+        $loaded = true;
+        $index = [];
         try {
-            $page = \CMS\PageManager::instance()->getPageBySlug($slug, $locale);
-            $cache[$key] = is_array($page) && (string) ($page['status'] ?? '') === 'published';
+            $db = \CMS\Database::instance();
+            $rows = $db->get_results(
+                "SELECT slug, slug_en,
+                        (CHAR_LENGTH(TRIM(COALESCE(title_en, ''))) + CHAR_LENGTH(TRIM(COALESCE(content_en, ''))) > 0) AS has_en
+                 FROM {$db->getPrefix()}pages
+                 WHERE status = 'published' AND (published_at IS NULL OR published_at <= ?)
+                 LIMIT 501",
+                [date('Y-m-d H:i:s')]
+            );
+            $rows = is_array($rows) ? $rows : [];
+            if (count($rows) > 500) {
+                return $index = null;
+            }
+            foreach ($rows as $row) {
+                $row = (array) $row;
+                $slug = strtolower((string) ($row['slug'] ?? ''));
+                if ($slug !== '') {
+                    $index['de:' . $slug] = true;
+                }
+                if (!empty($row['has_en'])) {
+                    foreach (['slug', 'slug_en'] as $column) {
+                        $value = strtolower((string) ($row[$column] ?? ''));
+                        if ($value !== '') {
+                            $index['en:' . $value] = true;
+                        }
+                    }
+                }
+            }
         } catch (\Throwable) {
-            $cache[$key] = false;
+            // Ohne Datenbank (Fatal-Handler, Wartungsmodus) gilt: keine Seite vorhanden.
+            $index = [];
         }
 
-        return $cache[$key];
+        return $index;
+    }
+}
+
+if (!function_exists('theme_v4_page_is_published')) {
+    /** true, wenn eine veröffentlichte Seite mit diesem Slug in dieser Sprache existiert. */
+    function theme_v4_page_is_published(string $slug, string $locale = 'de'): bool
+    {
+        $locale = $locale === 'en' ? 'en' : 'de';
+        $index = theme_v4_page_index();
+        if ($index !== null) {
+            return $index[$locale . ':' . $slug] ?? false;
+        }
+
+        return theme_v4_pages_published([$locale => [$slug]])[$locale . ':' . $slug] ?? false;
+    }
+}
+
+if (!function_exists('theme_v4_pages_published')) {
+    /**
+     * Gezielte Prüfung einzelner Seiten-Slugs für Installationen mit mehr als 500 Seiten (siehe theme_v4_page_index()):
+     * eine Abfrage je Sprache und Aufruf, nur mit `slug`, `slug_en` und einem Flag. Das Ergebnis bleibt gepuffert.
+     *
+     * @param array<string, list<string>> $bySlugLocale Sprache => Slugs
+     * @return array<string, bool> `locale:slug` => veröffentlicht
+     */
+    function theme_v4_pages_published(array $bySlugLocale = []): array
+    {
+        static $known = [];
+
+        foreach ($bySlugLocale as $locale => $slugs) {
+            $locale = $locale === 'en' ? 'en' : 'de';
+            $missing = [];
+            foreach ($slugs as $slug) {
+                $slug = (string) $slug;
+                if ($slug !== '' && !array_key_exists($locale . ':' . $slug, $known)) {
+                    $missing[$slug] = true;
+                }
+            }
+            if ($missing === []) {
+                continue;
+            }
+            $missing = array_slice(array_keys($missing), 0, 200);
+            foreach ($missing as $slug) {
+                $known[$locale . ':' . $slug] = false; // Standard: unbekannt = nicht vorhanden
+            }
+
+            try {
+                $db = \CMS\Database::instance();
+                $table = $db->getPrefix() . 'pages';
+                $marks = implode(',', array_fill(0, count($missing), '?'));
+                $now = date('Y-m-d H:i:s');
+                if ($locale === 'en') {
+                    // Wie PageManager::getPageBySlug(): `slug_en` oder `slug`; englisch nur mit englischem Inhalt.
+                    $rows = $db->get_results(
+                        "SELECT slug, slug_en,
+                                (CHAR_LENGTH(TRIM(COALESCE(title_en, ''))) + CHAR_LENGTH(TRIM(COALESCE(content_en, ''))) > 0) AS has_locale
+                         FROM {$table}
+                         WHERE (slug IN ({$marks}) OR slug_en IN ({$marks}))
+                           AND status = 'published' AND (published_at IS NULL OR published_at <= ?)",
+                        [...$missing, ...$missing, $now]
+                    );
+                } else {
+                    $rows = $db->get_results(
+                        "SELECT slug, slug AS slug_en, 1 AS has_locale
+                         FROM {$table}
+                         WHERE slug IN ({$marks}) AND status = 'published' AND (published_at IS NULL OR published_at <= ?)",
+                        [...$missing, $now]
+                    );
+                }
+                foreach (is_array($rows) ? $rows : [] as $row) {
+                    $row = (array) $row;
+                    if (empty($row['has_locale'])) {
+                        continue;
+                    }
+                    foreach (['slug', 'slug_en'] as $column) {
+                        $value = (string) ($row[$column] ?? '');
+                        if ($value !== '' && array_key_exists($locale . ':' . $value, $known)) {
+                            $known[$locale . ':' . $value] = true;
+                        }
+                    }
+                }
+            } catch (\Throwable) {
+                // Ohne Datenbank (Fatal-Handler, Wartungsmodus) gilt: keine Seite vorhanden.
+            }
+        }
+
+        return $known;
+    }
+}
+
+if (!function_exists('theme_v4_link_available')) {
+    /**
+     * true, wenn ein interner Standardlink auf eine vorhandene Route oder veröffentlichte Seite zeigt.
+     * Externe URLs, Anker und Mail-/Telefonlinks gelten als verfügbar.
+     *
+     * Mehrere Links auf einmal prüft theme_v4_filter_links() mit einer gemeinsamen Abfrage.
+     */
+    function theme_v4_link_available(string $url): bool
+    {
+        $target = theme_v4_link_target($url);
+        if ($target['state'] !== 'page') {
+            return $target['state'] === 'yes';
+        }
+
+        return theme_v4_page_is_published($target['slug'], $target['locale']);
     }
 }
 
 if (!function_exists('theme_v4_filter_links')) {
     /**
-     * Entfernt Standardlinks, deren Ziel nicht existiert.
+     * Entfernt Standardlinks, deren Ziel nicht existiert. Alle Seitenziele werden vorab gebündelt geprüft.
      *
      * @param list<array{label:string,url:string}> $links
      * @return list<array{label:string,url:string}>
      */
     function theme_v4_filter_links(array $links): array
     {
+        // Bis 500 Seiten genügt der Request-Index; nur bei sehr großen Beständen werden die Ziele gebündelt geprüft.
+        if (theme_v4_page_index() === null) {
+            $pending = [];
+            foreach ($links as $link) {
+                $target = theme_v4_link_target((string) ($link['url'] ?? ''));
+                if ($target['state'] === 'page') {
+                    $pending[$target['locale']][] = $target['slug'];
+                }
+            }
+            if ($pending !== []) {
+                theme_v4_pages_published($pending);
+            }
+        }
+
         return array_values(array_filter($links, static fn (array $link): bool => theme_v4_link_available((string) ($link['url'] ?? ''))));
     }
 }
@@ -571,18 +756,48 @@ if (!function_exists('theme_v4_head_tags')) {
 
 if (!function_exists('theme_v4_document_title')) {
     /**
-     * Dokumenttitel: übergebener Seitentitel (Module, Fehlerseiten) › Meta-Titel des Cores › Site-Titel.
+     * Dokumenttitel: übergebener Seitentitel (Module, Fehlerseiten) › Name der Liste (Kategorie, Schlagwort, Autor,
+     * Suche, Übersichten; ab 4.3.x über `$vars`) › Meta-Titel des Cores › Site-Titel.
+     *
+     * @param array<string, mixed> $vars get_defined_vars() von header.php; ohne sie trugen Blog, Archive und Suche
+     *                                   alle nur den Site-Titel
      */
-    function theme_v4_document_title(mixed $pageTitle = null): string
+    function theme_v4_document_title(mixed $pageTitle = null, array $vars = []): string
     {
         $siteTitle = '';
         try {
             $siteTitle = (string) \CMS\ThemeManager::instance()->getSiteTitle();
         } catch (\Throwable) {
         }
+        // Trennzeichen aus SEO → Einstellungen, damit Listen und Module wie Beiträge und Seiten betitelt sind.
+        $separator = '|';
+        try {
+            $separator = trim((string) \CMS\Services\SEOService::getInstance()->getTitleSeparator()) ?: '|';
+        } catch (\Throwable) {
+        }
+        $suffix = $siteTitle !== '' ? ' ' . $separator . ' ' . $siteTitle : '';
         if (is_string($pageTitle) && trim($pageTitle) !== '') {
             $title = trim($pageTitle);
-            return $siteTitle !== '' && !str_contains($title, $siteTitle) ? $title . ' – ' . $siteTitle : $title;
+            return $siteTitle !== '' && !str_contains($title, $siteTitle) ? $title . $suffix : $title;
+        }
+        if (http_response_code() === 404) {
+            return theme_v4_t('Seite nicht gefunden', 'Page not found', $vars['contentLocale'] ?? null) . $suffix;
+        }
+        if ($vars !== [] && !isset($vars['post']) && !isset($vars['page']) && function_exists('theme_v4_listing')) {
+            $listing = theme_v4_listing($vars);
+            $label = $listing['title'];
+            $query = is_string($vars['query'] ?? null) ? trim(strip_tags($vars['query'])) : '';
+            if ($listing['kind'] === 'search' && $query !== '') {
+                $label .= ': ' . (function_exists('mb_substr') ? mb_substr($query, 0, 80, 'UTF-8') : substr($query, 0, 80));
+            }
+            if ($label !== '') {
+                $pageNumber = (int) (is_scalar($vars['currentPage'] ?? null) ? $vars['currentPage'] : 1);
+                if ($pageNumber > 1) {
+                    $label .= ' – ' . theme_v4_t('Seite', 'Page', $vars['contentLocale'] ?? null) . ' ' . $pageNumber;
+                }
+
+                return $label . $suffix;
+            }
         }
         try {
             if (class_exists('\\CMS\\Services\\SEOService')) {
@@ -642,6 +857,10 @@ if (!function_exists('theme_v4_render_module_view')) {
         $headerHasMain = defined('THEME_V4_HEADER_HAS_MAIN') && THEME_V4_HEADER_HAS_MAIN;
         $mainId = defined('THEME_V4_MAIN_ID') ? (string) THEME_V4_MAIN_ID : 'main';
         $module = preg_replace('/[^a-z0-9-]/', '', strtolower($module)) ?? 'module';
+
+        // Kommentare der Core-Views erwähnen `<main>` selbst („kein zweites <main> …“): Bis Kit 1.2.0 traf die Ersetzung
+        // den Kommentar, und die Knowledgebase erschien ohne Hauptbereich.
+        $html = (string) preg_replace('/<!--(?!\[if).*?-->/s', '', $html);
 
         if ($headerHasMain) {
             $html = (string) preg_replace('/<main\b/i', '<div', $html);
@@ -1062,3 +1281,9 @@ if (!function_exists('theme_v4_member_tokens_style')) {
         return '<style id="theme-v4-member-tokens"' . ($nonce !== '' ? ' ' . $nonce : '') . '>' . $css . '</style>' . "\n";
     }
 }
+
+// ── 365CMS 4.3.x: Inhaltshelfer (Listen, Suche, Beiträge) ────────────────────
+
+require_once __DIR__ . '/cms-v4-content.php';
+theme_v4_register_main_landmark();
+theme_v4_register_auth_fallback();

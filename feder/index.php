@@ -19,6 +19,19 @@ if (isset($posts) && is_array($posts)) {
     return;
 }
 
+// `/autoren` und `/sitemap`: Der Core übergibt keine Daten; Liste und Seitenübersicht kommen aus dem Kit.
+$listing = theme_v4_listing(get_defined_vars());
+if (in_array($listing['kind'], ['authors', 'sitemap'], true)) {
+    ?>
+    <header class="fdr-archive-head fdr-measure">
+        <p class="fdr-kicker"><?php echo feder_e(feder_t('Übersicht', 'Overview')); ?></p>
+        <h1 class="fdr-archive-head__title"><?php echo feder_e($listing['title']); ?></h1>
+    </header>
+    <div class="fdr-archive fdr-measure"><?php echo theme_v4_listing_index(get_defined_vars()); ?></div>
+    <?php
+    return;
+}
+
 $recent = feder_get_posts(['limit' => 10]);
 $topics = feder_get_categories();
 ?>

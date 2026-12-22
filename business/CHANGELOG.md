@@ -1,5 +1,34 @@
 # Changelog
 
+## 4.2.0 - 2026-12-22
+
+### Audit 365CMS 4.3.1 (Befunde: `DOC/audit/THEMES-V4.3.x-2026-12-22.md`)
+
+- Getestet mit 365CMS 4.3.1 (`tested_up_to`). Voraussetzungen unverändert: 365CMS 4.0.0 und PHP 8.4.1.
+
+#### Behoben
+
+- **Theme-Editor:** Unter *Design › Theme-Editor* erscheinen jetzt alle 39 Einstellungen des Themes. Bisher fehlte `admin/customizer.php`, der Core zeigte nur einen Hinweis und die Einstellungen aus `theme.json` waren nicht erreichbar.
+- **Listen:** `/autoren` und `/sitemap` zeigen Autor:innen und Seitenübersicht (vorher leere Beitragsliste). Kategorie- und Schlagwortübersichten zeigen ihre Einträge. Browsertitel nennen Kategorie, Schlagwort, Autor:in, Suchbegriff und Seitenzahl; Fehlerseiten heißen „Seite nicht gefunden“.
+- **Adressen:** Beitrags-, Archiv- und Autorenlinks kommen aus den Permalink-Einstellungen des Cores statt aus festen Pfaden. Auf englischen Seiten führen sie nach `/en/…`, Titel und Auszüge erscheinen auf Englisch, sofern gepflegt. Hat eine Kategorie keine englischen Beiträge, führt der Link auf das deutsche Archiv (vorher 404).
+- **Anmelden und Registrieren:** Links folgen dem in den Login-Einstellungen gewählten Adressmodus. Ist die Registrierung abgeschaltet, erscheinen keine Registrierungslinks mehr.
+- **Suche:** Treffer aus allen Inhaltsarten verlinken auf ihre richtige Adresse und tragen eine Bezeichnung. Hinweise des Cores (Suchbegriff zu kurz, Limit) werden angezeigt.
+- Geleerte Textfelder blenden den Text aus, statt auf den Standardtext zurückzufallen.
+- Seiten nutzen die englische Fassung von Titel und Inhalt.
+- Sprungmarken scrollen weich und setzen den Fokus auf das Ziel.
+
+#### Entfernt
+
+- Einstellungen ohne Wirkung: `footer.footer_tagline`.
+
+#### Hinweise zum Update
+
+- `footer.footer_tagline` war doppelt vorhanden; maßgeblich ist das Feld im Inhaltsbereich.
+
+#### Gemeinsame Schicht
+
+- `includes/cms-v4-compat.php`, `includes/cms-v4-content.php` (neu) und `css/cms-v4.css` 1.3.0, in allen öffentlichen Themes gleich.
+
 ## 4.1.2 - 2026-12-13
 
 ### Kompatibilität mit 365CMS 4.2.24

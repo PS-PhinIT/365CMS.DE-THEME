@@ -1,9 +1,9 @@
 {
   "name": "Academy365",
   "slug": "academy365",
-  "version": "4.1.2",
+  "version": "4.2.0",
   "requires_cms": "4.0.0",
-  "tested_up_to": "4.2.24",
+  "tested_up_to": "4.3.1",
   "requires_php": "8.4.1",
   "author": "PHINIT.DE / Andreas Hepp",
   "description": "Bildung & Weiterbildung Theme – Inspirierend, motivierend, modern. Für Weiterbildungsinstitute, Hochschulen und E-Learning-Anbieter.",
@@ -123,12 +123,6 @@
           "type": "color",
           "default": "#ffffff",
           "description": "Weißer Hintergrund für Kurs-Cards"
-        },
-        "dark_bg_color": {
-          "label": "Dark-Mode Hintergrund",
-          "type": "color",
-          "default": "#1e1b4b",
-          "description": "Tiefes Indigo für Dark-Mode"
         },
         "link_color": {
           "label": "Linkfarbe",
@@ -319,12 +313,6 @@
           "type": "checkbox",
           "default": true
         },
-        "show_category_nav": {
-          "label": "Kategorie-Navigation anzeigen",
-          "type": "checkbox",
-          "default": true,
-          "description": "Zweite Navigationszeile mit Kurs-Kategorien"
-        },
         "show_search_btn": {
           "label": "Such-Button anzeigen",
           "type": "checkbox",
@@ -360,12 +348,6 @@
           "type": "textarea",
           "default": "Ihre Plattform für berufliche Weiterbildung, anerkannte Zertifizierungen und inspirierende Lernprogramme. Lernen ohne Grenzen.",
           "description": "Instituts-Beschreibung im Footer"
-        },
-        "show_accreditations": {
-          "label": "Akkreditierungs-Logos anzeigen",
-          "type": "checkbox",
-          "default": true,
-          "description": "Bereich für Qualitätssiegel und Akkreditierungen im Footer"
         },
         "copyright_text": {
           "label": "Copyright-Text",
@@ -480,23 +462,11 @@
       "label": "Kurs-Darstellung",
       "description": "Einstellungen für Kurs-Cards, Katalog und Lernfortschritt.",
       "settings": {
-        "course_catalog_title": {
-          "label": "Kurskatalog Titel",
-          "type": "text",
-          "default": "Alle Kurse & Seminare",
-          "description": "Überschrift des Kurs-Katalogs"
-        },
         "featured_courses_title": {
           "label": "Empfohlene Kurse Titel",
           "type": "text",
           "default": "Empfohlene Kurse",
           "description": "Überschrift der Featured-Kurse-Sektion"
-        },
-        "new_courses_title": {
-          "label": "Neue Kurse Titel",
-          "type": "text",
-          "default": "Neu eingetroffen",
-          "description": "Überschrift der neuen Kurse"
         },
         "show_course_rating": {
           "label": "Kurs-Bewertungen anzeigen",
@@ -521,12 +491,6 @@
           "type": "checkbox",
           "default": true,
           "description": "Geschätzte Lernzeit auf Kurs-Cards"
-        },
-        "show_certificate_badge": {
-          "label": "Zertifikat-Badge anzeigen",
-          "type": "checkbox",
-          "default": true,
-          "description": "Zertifikat-Badge bei zertifizierten Kursen"
         },
         "free_label": {
           "label": "Kostenlos-Label",
@@ -570,24 +534,6 @@
           "default": true,
           "description": "Vier Platzhalter-Dozenten mit erfundener Bewertung. Als Beispiel gekennzeichnet – im Echtbetrieb ausschalten."
         },
-        "events_section_title": {
-          "label": "Seminare & Events Titel",
-          "type": "text",
-          "default": "Live-Seminare & Webinare",
-          "description": "Überschrift der Veranstaltungs-Sektion"
-        },
-        "certificates_section_title": {
-          "label": "Zertifikate-Sektion Titel",
-          "type": "text",
-          "default": "Anerkannte Zertifizierungen",
-          "description": "Überschrift der Zertifikat-Übersicht"
-        },
-        "testimonials_section_title": {
-          "label": "Erfahrungsberichte Titel",
-          "type": "text",
-          "default": "Was unsere Absolventen sagen",
-          "description": "Überschrift der Testimonials-Sektion"
-        },
         "cta_section_title": {
           "label": "CTA-Sektion Titel",
           "type": "text",
@@ -617,12 +563,6 @@
           "type": "textarea",
           "default": "",
           "description": "Zusätzliches CSS das am Ende angehängt wird."
-        },
-        "enable_dark_mode_toggle": {
-          "label": "Dark-Mode Toggle",
-          "type": "checkbox",
-          "default": true,
-          "description": "Manueller Dark/Light-Mode Wechsel – gut für abendliches Lernen"
         },
         "enable_gamification": {
           "label": "Gamification aktivieren",

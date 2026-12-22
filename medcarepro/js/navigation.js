@@ -100,10 +100,12 @@
         if (input) input.focus();
     }
 
-    function closeSearch() {
+    // Fokus nur bei Escape und Schließen-Knopf zurückgeben: Nach einem Klick daneben sprang er sonst vom angeklickten Feld weg.
+    function closeSearch(restoreFocus) {
         if (!srchPnl || !srchBtn) return;
         srchPnl.setAttribute('hidden', '');
         srchBtn.setAttribute('aria-expanded', 'false');
+        if (restoreFocus === false) return;
         if (searchOpener && typeof searchOpener.focus === 'function') {
             searchOpener.focus();
         } else {
@@ -121,12 +123,12 @@
         });
     }
     if (srchCls) {
-        srchCls.addEventListener('click', closeSearch);
+        srchCls.addEventListener('click', function () { closeSearch(true); });
     }
     document.addEventListener('click', function (e) {
         if (!srchPnl || srchPnl.hasAttribute('hidden')) return;
         if (srchPnl.contains(e.target) || (srchBtn && srchBtn.contains(e.target))) return;
-        closeSearch();
+        closeSearch(false);
     });
 
     // ── Global Escape: close any open panel/drawer ─────────────────────
@@ -168,24 +170,15 @@
         });
     }
 
-    // ── Insurance filter (visual only – soft toggle) ───────────────────
-    const insBtns = document.querySelectorAll('.mc-insurance-btn');
-    insBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            insBtns.forEach(function (b) {
-                b.classList.remove('is-active');
-                b.setAttribute('aria-pressed', 'false');
-            });
-            btn.classList.add('is-active');
-            btn.setAttribute('aria-pressed', 'true');
-        });
-    });
-
     // ── Reveal on scroll (motion-allowed only) ─────────────────────────
-    const revealEls = document.querySelectorAll('.mc-card, .mc-specialty-card, .mc-trust-item');
+    // Inhaltsflächen (Beitrag, Seite) nie ausblenden: Bei langen Texten sind auf dem Handy keine 8 % zugleich sichtbar.
+    const revealEls = Array.from(document.querySelectorAll('.mc-card, .mc-specialty-card, .mc-trust-item'))
+        .filter(function (el) { return !el.matches('.prose, .mc-prose, [data-photoswipe]') && !el.querySelector('form, .prose, [data-photoswipe]'); });
     if (revealEls.length === 0) return;
 
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        revealEls.forEach(function (el) { el.classList.add('mc-reveal'); });
+        document.documentElement.classList.add('mc-js'); // Ausblenden erst mit laufendem Script (style.css)
         const obs = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
@@ -193,10 +186,8 @@
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
 
         revealEls.forEach(function (el) { obs.observe(el); });
-    } else {
-        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
     }
 }());

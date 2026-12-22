@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.2.0 - 2026-12-22
+
+### Audit 365CMS 4.3.1 (Befunde: `DOC/audit/THEMES-V4.3.x-2026-12-22.md`)
+
+- Getestet mit 365CMS 4.3.1 (`tested_up_to`). Voraussetzungen unverändert: 365CMS 4.0.0 und PHP 8.4.1.
+
+#### Behoben
+
+- **Listen:** `/autoren` und `/sitemap` zeigen Autor:innen und Seitenübersicht (vorher leere Beitragsliste). Kategorie- und Schlagwortübersichten zeigen ihre Einträge. Browsertitel nennen Kategorie, Schlagwort, Autor:in, Suchbegriff und Seitenzahl; Fehlerseiten heißen „Seite nicht gefunden“.
+- **Adressen:** Beitrags-, Archiv- und Autorenlinks kommen aus den Permalink-Einstellungen des Cores statt aus festen Pfaden. Auf englischen Seiten führen sie nach `/en/…`, Titel und Auszüge erscheinen auf Englisch, sofern gepflegt. Hat eine Kategorie keine englischen Beiträge, führt der Link auf das deutsche Archiv (vorher 404).
+- **Anmelden und Registrieren:** Links folgen dem in den Login-Einstellungen gewählten Adressmodus. Ist die Registrierung abgeschaltet, erscheinen keine Registrierungslinks mehr.
+- **Suche:** Treffer aus allen Inhaltsarten verlinken auf ihre richtige Adresse und tragen eine Bezeichnung. Hinweise des Cores (Suchbegriff zu kurz, Limit) werden angezeigt.
+- Älterer/neuerer Text: Beiträge mit gleichem Zeitstempel werden nicht mehr übersprungen.
+- Autorenbox erscheint nicht mehr bei Gastbeiträgen.
+- Lange Wörter in Beitragsnavigation und 404-Liste erzeugen auf dem Handy kein seitliches Scrollen mehr.
+- Suchknöpfe behalten auf dem Handy ihren Namen für Screenreader.
+- Auswahlfelder und Knöpfe der Wissensdatenbank im Dunkelmodus lesbar (vorher 4,2:1).
+- Kopfzeile auf dem Handy rechtsbündig, Menü erst unter 960 px eingeklappt.
+- Theme-Editor: Auswahlfelder mit Zahlen als Wert speichern den Wert statt der Beschriftung; Abstand zum Seitenrand.
+
+#### Gemeinsame Schicht
+
+- `includes/cms-v4-compat.php`, `includes/cms-v4-content.php` (neu) und `css/cms-v4.css` 1.3.0, in allen öffentlichen Themes gleich.
+
 ## 2.1.2 - 2026-12-13
 
 ### Kompatibilität mit 365CMS 4.2.24

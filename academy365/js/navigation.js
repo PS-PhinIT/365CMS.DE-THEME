@@ -116,7 +116,8 @@
     const rating = parseFloat(String(raw).replace(',', '.'));
     const safeRating = isNaN(rating) ? 0 : Math.min(5, Math.max(0, rating));
     el.style.setProperty('--rating', String(safeRating));
-    el.setAttribute('aria-label', `Bewertung: ${safeRating} von 5`);
+    const english = (document.documentElement.lang || 'de').toLowerCase().startsWith('en');
+    el.setAttribute('aria-label', english ? `Rating: ${safeRating} out of 5` : `Bewertung: ${safeRating} von 5`);
   });
 
   /* ──────────────────────────────────────────
@@ -176,24 +177,5 @@
     }, { threshold: 0.5 });
     statItems.forEach((el) => countObserver.observe(el));
   }
-
-  /* ──────────────────────────────────────────
-   * Category Filter Tabs (if present on archive page)
-   * ────────────────────────────────────────── */
-  const filterTabs = document.querySelectorAll('.ac-filter-tab');
-  filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      filterTabs.forEach((t) => t.classList.remove('active'));
-      tab.classList.add('active');
-      const category = tab.dataset.category || 'all';
-      document.querySelectorAll('.ac-card[data-category]').forEach((card) => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
 
 })();

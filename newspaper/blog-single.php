@@ -32,7 +32,7 @@ $formatDate = static function (mixed $value): string {
 };
 
 $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
-$blogUrl = $siteUrl . '/blog';
+$blogUrl = theme_v4_localized_url('/blog');
 
 $postTitle   = is_object($post) ? trim((string) ($post->title ?? '')) : '';
 $postContent = is_object($post) ? (string) ($post->content ?? '') : '';
@@ -65,14 +65,15 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                 <?php echo $postContent; // vom Core gerendertes, sanitiertes HTML – unverändert ?>
             </div>
         <?php endif; ?>
-        <p><a href="<?php echo $safe($blogUrl); ?>" class="news-btn news-btn-ghost">← Alle Beiträge</a></p>
+        <?php echo theme_v4_post_terms($post); // Kategorie und Schlagwörter, maskiert ?>
+        <p><a href="<?php echo $safe($blogUrl); ?>" class="news-btn news-btn-ghost">← <?php echo $safe(theme_v4_t('Alle Beiträge', 'All posts')); ?></a></p>
     </div>
 </div>
 <?php else : ?>
 <div class="news-page-content">
     <div class="news-container">
-        <p class="news-prose-empty">Beitrag nicht gefunden.</p>
-        <a href="<?php echo $safe($siteUrl . '/'); ?>" class="news-btn news-btn-primary">Zur Startseite</a>
+        <p class="news-prose-empty"><?php echo $safe(theme_v4_t('Beitrag nicht gefunden.', 'Post not found.')); ?></p>
+        <a href="<?php echo $safe($siteUrl . '/'); ?>" class="news-btn news-btn-primary"><?php echo $safe(theme_v4_t('Zur Startseite', 'Back to home')); ?></a>
     </div>
 </div>
 <?php endif; ?>

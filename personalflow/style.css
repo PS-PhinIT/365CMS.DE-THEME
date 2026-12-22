@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://phinit.de
 Description: HR- & Personalvermittlungs-Theme – warmes Amber-Anker-System, redaktionelle Klarheit, semantische Pipeline-Status-Tokens (Beworben → Screening → Interview → Angebot → Eingestellt). Für Personalagenturen, Recruiting-Plattformen und Karriere-Portale.
-Version: 2.1.1
+Version: 2.2.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.2.24
+Tested up to: 4.3.1
 License: GPL-2.0-or-later
 Text Domain: personalflow
 Tags: hr, recruitment, jobs, careers, applicant-tracking, pipeline, warm, editorial, cms
@@ -28,7 +28,6 @@ Tags: hr, recruitment, jobs, careers, applicant-tracking, pipeline, warm, editor
 
     --pf-accent:         #0f766e;
     --pf-accent-hover:   #115e59;
-    --pf-accent-soft:    #ccfbf1;
 
     /* Pipeline-Stages (paare einzeln gegen --pf-surface AA-konform) */
     --pf-stage-applied-fg:    #475569;
@@ -57,8 +56,6 @@ Tags: hr, recruitment, jobs, careers, applicant-tracking, pipeline, warm, editor
     --pf-link-hover:     #451a03;
 
     /* Status */
-    --pf-success:        #15803d;
-    --pf-warning:        #b45309;
     --pf-error:          #b91c1c;
     --pf-error-soft:     #fee2e2;
 
@@ -100,7 +97,6 @@ Tags: hr, recruitment, jobs, careers, applicant-tracking, pipeline, warm, editor
 
     /* Layout */
     --pf-max-width:   1200px;
-    --pf-content-pad: 2rem;
     --pf-radius:      12px;
     --pf-radius-sm:   8px;
     --pf-radius-pill: 9999px;
@@ -942,7 +938,6 @@ html.pf-js .pf-reveal.is-visible { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 480px) {
-    :root { --pf-content-pad: 1.25rem; }
     .pf-container, .pf-header-inner, .pf-footer-container {
         padding-left: 1rem;
         padding-right: 1rem;
@@ -1019,3 +1014,15 @@ html.pf-js .pf-reveal.is-visible { opacity: 1; transform: translateY(0); }
 }
 .pf-contact-shell h1 { font-size: clamp(1.75rem, 3.5vw, var(--pf-font-3xl)); margin-bottom: .75rem; }
 .theme-v4-error .pf-error-card { margin-inline: auto; }
+
+/* Kopfzeile auf schmalen Geräten: Registrieren/„Mein Bereich“ stehen im Menü, der Menüschalter bleibt im Bild. */
+@media (max-width: 960px) {
+    .pf-header-inner { gap: .75rem; }
+    .pf-site-branding { flex: 0 1 auto; min-width: 0; }
+    .pf-site-logo, .pf-logo-text { max-width: 100%; min-width: 0; }
+    .pf-logo-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pf-logo-mark, .pf-header-actions { flex-shrink: 0; }
+}
+@media (max-width: 600px) {
+    .pf-header-actions .pf-btn-primary { display: none; }
+}

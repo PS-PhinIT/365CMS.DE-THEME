@@ -56,7 +56,7 @@
         });
 
         window.addEventListener('resize', function () {
-            if (!menu.hidden && window.innerWidth > 1024) {
+            if (!menu.hidden && window.innerWidth > 1100) {
                 setOpen(false, false);
             }
         });
@@ -76,4 +76,11 @@
         }, { passive: true });
         update();
     }
+
+    // Breite Codeblöcke per Tastatur scrollbar machen (Safari und ältere Browser tun das nicht von selbst).
+    Array.prototype.slice.call(document.querySelectorAll('main pre')).forEach(function (block) {
+        if (block.scrollWidth > block.clientWidth && !block.hasAttribute('tabindex')) {
+            block.setAttribute('tabindex', '0');
+        }
+    });
 }());

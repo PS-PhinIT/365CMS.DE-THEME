@@ -1,6 +1,6 @@
 <?php
 /**
- * 365CMS 4.0.0 / 4.1.0 / 4.2.0 – gemeinsame Kompatibilitätsschicht der öffentlichen Themes.
+ * 365CMS 4.0.0 bis 4.3.x – gemeinsame Kompatibilitätsschicht der öffentlichen Themes.
  *
  * Die Datei ist in allen Public Themes identisch (Stand: THEME_V4_COMPAT_VERSION). Alle Funktionen sind
  * über function_exists() geschützt und greifen ausschließlich auf öffentliche Core-APIs zu:
@@ -17,6 +17,7 @@
  *  - 4.2.0:          theme_v4_module_enabled(), theme_v4_community_available()/_url()/_link() (Modul `community`,
  *                    fail-closed), theme_v4_user_can() (Capabilities, Rolle `moderator`), theme_v4_slug()
  *                    (CMS\Slug::fromText() mit Rückfall); `community` in theme_v4_render_module_view()
+ *  - 4.3.x:          Inhaltshelfer für Listen, Suche und Beiträge in cms-v4-content.php (am Dateiende geladen)
  *
  * Kein Datenbankzugriff in den Fehlerseiten-Helfern: eigenständige Fehlerseiten (Wartungsmodus,
  * Fatal-Handler) laufen ohne Datenbank.
@@ -29,7 +30,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('THEME_V4_COMPAT_VERSION')) {
-    define('THEME_V4_COMPAT_VERSION', '1.2.0');
+    define('THEME_V4_COMPAT_VERSION', '1.3.0');
 }
 
 // ── Basis ────────────────────────────────────────────────────────────────────
@@ -328,9 +329,9 @@ if (!function_exists('theme_v4_link_target')) {
 
         // Feste Routen des Themes/Cores (4.0.0: Downloads, Knowledgebase, Newsletter, Kontakt sind Core-Module).
         $coreRoutes = [
-            '' => true, 'blog' => true, 'search' => true, 'suche' => true, 'login' => true, 'register' => true,
-            'forgot-password' => true, 'cms-login' => true, 'cms-register' => true, 'member' => true,
-            'sitemap' => true, 'autoren' => true, 'kategorie' => true, 'tag' => true, 'feed' => true,
+            '' => true, 'blog' => true, 'search' => true, 'login' => true, 'register' => theme_v4_registration_enabled(),
+            'forgot-password' => true, 'cms-login' => true, 'cms-register' => theme_v4_registration_enabled(), 'cms-password-forgot' => true,
+            'member' => true, 'sitemap' => true, 'autoren' => true, 'authors' => true, 'feed' => true,
             'contact' => true, 'kontakt' => true,
             'newsletter' => class_exists('\\CMS\\Services\\Newsletter\\NewsletterFrontendController'),
             'downloads' => class_exists('\\CMS\\Services\\Downloads\\DownloadFrontendController'),
@@ -347,7 +348,18 @@ if (!function_exists('theme_v4_link_target')) {
         if (array_key_exists($slug, $coreRoutes)) {
             return $coreRoutes[$slug] ? $yes : $none;
         }
-        if (in_array($first, ['blog', 'kategorie', 'tag', 'member', 'downloads', 'kb', 'glossar', 'newsletter'], true)) {
+        // Archive mit eigenen Basen (Einstellungen → Permalinks), sonst `kategorie`/`category` und `tag`.
+        try {
+            $isArchive = function_exists('cms_is_archive_request_path')
+                ? cms_is_archive_request_path(($locale === 'en' ? '/en/' : '/') . $slug)
+                : in_array($first, ['kategorie', 'category', 'tag'], true);
+        } catch (\Throwable) {
+            $isArchive = in_array($first, ['kategorie', 'category', 'tag'], true);
+        }
+        if ($isArchive) {
+            return $yes;
+        }
+        if (in_array($first, ['blog', 'author', 'member', 'downloads', 'kb', 'glossar', 'newsletter'], true)) {
             return ($coreRoutes[$first] ?? true) ? $yes : $none;
         }
 
@@ -744,18 +756,48 @@ if (!function_exists('theme_v4_head_tags')) {
 
 if (!function_exists('theme_v4_document_title')) {
     /**
-     * Dokumenttitel: übergebener Seitentitel (Module, Fehlerseiten) › Meta-Titel des Cores › Site-Titel.
+     * Dokumenttitel: übergebener Seitentitel (Module, Fehlerseiten) › Name der Liste (Kategorie, Schlagwort, Autor,
+     * Suche, Übersichten; ab 4.3.x über `$vars`) › Meta-Titel des Cores › Site-Titel.
+     *
+     * @param array<string, mixed> $vars get_defined_vars() von header.php; ohne sie trugen Blog, Archive und Suche
+     *                                   alle nur den Site-Titel
      */
-    function theme_v4_document_title(mixed $pageTitle = null): string
+    function theme_v4_document_title(mixed $pageTitle = null, array $vars = []): string
     {
         $siteTitle = '';
         try {
             $siteTitle = (string) \CMS\ThemeManager::instance()->getSiteTitle();
         } catch (\Throwable) {
         }
+        // Trennzeichen aus SEO → Einstellungen, damit Listen und Module wie Beiträge und Seiten betitelt sind.
+        $separator = '|';
+        try {
+            $separator = trim((string) \CMS\Services\SEOService::getInstance()->getTitleSeparator()) ?: '|';
+        } catch (\Throwable) {
+        }
+        $suffix = $siteTitle !== '' ? ' ' . $separator . ' ' . $siteTitle : '';
         if (is_string($pageTitle) && trim($pageTitle) !== '') {
             $title = trim($pageTitle);
-            return $siteTitle !== '' && !str_contains($title, $siteTitle) ? $title . ' – ' . $siteTitle : $title;
+            return $siteTitle !== '' && !str_contains($title, $siteTitle) ? $title . $suffix : $title;
+        }
+        if (http_response_code() === 404) {
+            return theme_v4_t('Seite nicht gefunden', 'Page not found', $vars['contentLocale'] ?? null) . $suffix;
+        }
+        if ($vars !== [] && !isset($vars['post']) && !isset($vars['page']) && function_exists('theme_v4_listing')) {
+            $listing = theme_v4_listing($vars);
+            $label = $listing['title'];
+            $query = is_string($vars['query'] ?? null) ? trim(strip_tags($vars['query'])) : '';
+            if ($listing['kind'] === 'search' && $query !== '') {
+                $label .= ': ' . (function_exists('mb_substr') ? mb_substr($query, 0, 80, 'UTF-8') : substr($query, 0, 80));
+            }
+            if ($label !== '') {
+                $pageNumber = (int) (is_scalar($vars['currentPage'] ?? null) ? $vars['currentPage'] : 1);
+                if ($pageNumber > 1) {
+                    $label .= ' – ' . theme_v4_t('Seite', 'Page', $vars['contentLocale'] ?? null) . ' ' . $pageNumber;
+                }
+
+                return $label . $suffix;
+            }
         }
         try {
             if (class_exists('\\CMS\\Services\\SEOService')) {
@@ -815,6 +857,10 @@ if (!function_exists('theme_v4_render_module_view')) {
         $headerHasMain = defined('THEME_V4_HEADER_HAS_MAIN') && THEME_V4_HEADER_HAS_MAIN;
         $mainId = defined('THEME_V4_MAIN_ID') ? (string) THEME_V4_MAIN_ID : 'main';
         $module = preg_replace('/[^a-z0-9-]/', '', strtolower($module)) ?? 'module';
+
+        // Kommentare der Core-Views erwähnen `<main>` selbst („kein zweites <main> …“): Bis Kit 1.2.0 traf die Ersetzung
+        // den Kommentar, und die Knowledgebase erschien ohne Hauptbereich.
+        $html = (string) preg_replace('/<!--(?!\[if).*?-->/s', '', $html);
 
         if ($headerHasMain) {
             $html = (string) preg_replace('/<main\b/i', '<div', $html);
@@ -1235,3 +1281,9 @@ if (!function_exists('theme_v4_member_tokens_style')) {
         return '<style id="theme-v4-member-tokens"' . ($nonce !== '' ? ' ' . $nonce : '') . '>' . $css . '</style>' . "\n";
     }
 }
+
+// ── 365CMS 4.3.x: Inhaltshelfer (Listen, Suche, Beiträge) ────────────────────
+
+require_once __DIR__ . '/cms-v4-content.php';
+theme_v4_register_main_landmark();
+theme_v4_register_auth_fallback();

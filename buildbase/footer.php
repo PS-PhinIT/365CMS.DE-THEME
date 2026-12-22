@@ -48,22 +48,22 @@ $baseUrl = rtrim($siteUrl, '/');
 // leere Spalten entfallen.
 $bbFooterColumns = [];
 if ($showLinks) {
-    $bbFooterColumns['Handwerk'] = [
-        ['label' => 'Handwerker finden', 'url' => $baseUrl . '/handwerker'],
-        ['label' => 'Baufirmen',         'url' => $baseUrl . '/baufirmen'],
-        ['label' => 'Angebot anfragen',  'url' => $baseUrl . '/angebot'],
-        ['label' => 'Referenzprojekte',  'url' => $baseUrl . '/projekte'],
+    $bbFooterColumns[theme_v4_t('Handwerk', 'Trades', $bbLocale)] = [
+        ['label' => theme_v4_t('Handwerker finden', 'Find craftspeople', $bbLocale), 'url' => $baseUrl . '/handwerker'],
+        ['label' => theme_v4_t('Baufirmen', 'Construction companies', $bbLocale), 'url' => $baseUrl . '/baufirmen'],
+        ['label' => theme_v4_t('Angebot anfragen', 'Request a quote', $bbLocale), 'url' => $baseUrl . '/angebot'],
+        ['label' => theme_v4_t('Referenzprojekte', 'Reference projects', $bbLocale), 'url' => $baseUrl . '/projekte'],
     ];
-    $bbFooterColumns['Für Fachbetriebe'] = [
-        ['label' => 'Profil anlegen',    'url' => $baseUrl . '/register'],
-        ['label' => 'Pakete & Preise',   'url' => $baseUrl . '/pricing'],
-        ['label' => 'Downloads',         'url' => $baseUrl . '/downloads'],
+    $bbFooterColumns[theme_v4_t('Für Fachbetriebe', 'For businesses', $bbLocale)] = [
+        ['label' => theme_v4_t('Profil anlegen', 'Create a profile', $bbLocale), 'url' => theme_v4_auth_url('register', $bbLocale)],
+        ['label' => theme_v4_t('Pakete & Preise', 'Plans & pricing', $bbLocale), 'url' => $baseUrl . '/pricing'],
+        ['label' => 'Downloads', 'url' => $baseUrl . '/downloads'],
     ];
 }
 $bbFooterColumns['Service'] = [
-    ['label' => 'Kontakt',           'url' => $baseUrl . '/contact'],
-    ['label' => 'Newsletter',        'url' => $baseUrl . '/newsletter'],
-    ['label' => 'Wissensdatenbank',  'url' => $baseUrl . '/kb'],
+    ['label' => theme_v4_t('Kontakt', 'Contact', $bbLocale), 'url' => $baseUrl . '/contact'],
+    ['label' => 'Newsletter', 'url' => $baseUrl . '/newsletter'],
+    ['label' => theme_v4_t('Wissensdatenbank', 'Knowledge base', $bbLocale), 'url' => $baseUrl . '/kb'],
     // 365CMS 4.2.0: Community nur bei aktivem Modul (sonst leer und herausgefiltert).
     theme_v4_community_link() ?? ['label' => 'Community', 'url' => ''],
 ];

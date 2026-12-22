@@ -35,7 +35,7 @@ $isModule    = (int) ($page['id'] ?? 0) === 0;
             $ts = strtotime($updatedAt);
             if ($ts !== false) :
                 ?>
-                <p>Zuletzt aktualisiert: <?php echo htmlspecialchars(date('d.m.Y', $ts), ENT_QUOTES, 'UTF-8'); ?></p>
+                <p><?php echo htmlspecialchars(theme_v4_t('Zuletzt aktualisiert:', 'Last updated:', $contentLocale ?? null), ENT_QUOTES, 'UTF-8'); ?> <?php echo htmlspecialchars(date('d.m.Y', $ts), ENT_QUOTES, 'UTF-8'); ?></p>
             <?php
             endif;
         endif;

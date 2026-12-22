@@ -1,5 +1,39 @@
 # PTC Theme – Changelog
 
+## 4.2.0 - 2026-12-22
+
+### Audit 365CMS 4.3.1 (Befunde: `DOC/audit/THEMES-V4.3.x-2026-12-22.md`)
+
+- Getestet mit 365CMS 4.3.1 (`tested_up_to`). Voraussetzungen unverändert: 365CMS 4.0.0 und PHP 8.4.1.
+
+#### Behoben
+
+- **Listen:** `/autoren` und `/sitemap` zeigen Autor:innen und Seitenübersicht (vorher leere Beitragsliste). Kategorie- und Schlagwortübersichten zeigen ihre Einträge. Browsertitel nennen Kategorie, Schlagwort, Autor:in, Suchbegriff und Seitenzahl; Fehlerseiten heißen „Seite nicht gefunden“.
+- **Adressen:** Beitrags-, Archiv- und Autorenlinks kommen aus den Permalink-Einstellungen des Cores statt aus festen Pfaden. Auf englischen Seiten führen sie nach `/en/…`, Titel und Auszüge erscheinen auf Englisch, sofern gepflegt. Hat eine Kategorie keine englischen Beiträge, führt der Link auf das deutsche Archiv (vorher 404).
+- **Anmelden und Registrieren:** Links folgen dem in den Login-Einstellungen gewählten Adressmodus. Ist die Registrierung abgeschaltet, erscheinen keine Registrierungslinks mehr.
+- **Suche:** Treffer aus allen Inhaltsarten verlinken auf ihre richtige Adresse und tragen eine Bezeichnung. Hinweise des Cores (Suchbegriff zu kurz, Limit) werden angezeigt.
+- Header-Farben, Button-Maße, -Gewicht und -Schreibweise, Linkfarben, Überschriften-Gewicht, Innenabstand, Hinweisfarben und die Artikelbreite aus dem Customizer wirken jetzt. Die Standardwerte in `theme.json` entsprechen dem bisherigen Aussehen; gespeicherte alte Standardwerte ändern nichts.
+- Verwandte Beiträge berücksichtigen die Sprache. Das Aufrufziel `/#kontakt` ohne Sprungmarke heißt jetzt `/contact`.
+- Kopfzeile auf dem Handy: Der Menüschalter lag bei 360 px teilweise außerhalb des Bildes.
+- Prozessschritte ohne doppelte Nummerierung.
+
+#### Sicherheit und Datenschutz
+
+- Registrierung mit Captcha-Feld, wenn es in den Login-Einstellungen aktiv ist; ohne dieses Feld wäre die Registrierung nicht möglich gewesen.
+- Der Filter für eigene Head-Inhalte erkennt auch Handler ohne Leerzeichen (`<svg/onload=`).
+
+#### Entfernt
+
+- Einstellungen ohne Wirkung: `header.logo_text`, `header.show_header_shadow`, `events.events_booking_height`, `blog.page_max_width`.
+
+#### Hinweise zum Update
+
+- Logo und Hero-Bild lassen sich durch Leeren des Feldes entfernen, „Zurücksetzen“ nutzt die Standardwerte aus `theme.json`.
+
+#### Gemeinsame Schicht
+
+- `includes/cms-v4-compat.php`, `includes/cms-v4-content.php` (neu) und `css/cms-v4.css` 1.3.0, in allen öffentlichen Themes gleich.
+
 ## 4.1.1 - 2026-12-13
 
 ### Kompatibilität mit 365CMS 4.2.24

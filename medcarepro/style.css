@@ -4,10 +4,10 @@ Theme URI: https://phin.network
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://phin.network
 Description: Medizinisches Praxis-Theme – ruhige, vertrauensvolle Identität für Arztpraxen, Kliniken, Therapeuten und Pflegedienste. DSGVO- & § 203 StGB-Posture, WCAG 2.2 AA, editoriale Serif-Akzente.
-Version: 2.1.1
+Version: 2.2.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.2.24
+Tested up to: 4.3.1
 License: GPL-2.0-or-later
 Text Domain: medcarepro
 Tags: medizin, gesundheit, arzt, klinik, dsgvo, barrierefrei, cms
@@ -112,7 +112,6 @@ Tags: medizin, gesundheit, arzt, klinik, dsgvo, barrierefrei, cms
 
     /* Layout */
     --mc-max-width:      1100px;
-    --mc-content-pad:    2.5rem;
     --mc-radius:         10px;
     --mc-radius-sm:      6px;
     --mc-radius-pill:    9999px;
@@ -912,7 +911,8 @@ body.no-sticky-header .mc-emergency-banner { position: static; }
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: .75rem;
 }
-.mc-footer-legal { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.mc-footer-legal,
+.mc-footer-legal ul { display: flex; gap: 1.25rem; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
 .mc-footer-legal a { color: rgba(255, 255, 255, .65); font-size: var(--mc-font-xs); }
 
 /* ================================================================
@@ -1401,21 +1401,16 @@ body.mc-high-contrast .mc-trust-item { border: 2px solid #000 !important; }
 /* ================================================================
    21. Reveal animation (motion-allowed only)
    ================================================================ */
-.mc-card,
-.mc-specialty-card,
-.mc-trust-item { opacity: 1; }
-
+/* Nur mit laufendem navigation.js: Ohne Script (oder bei einem Fehler darin) blieben Karten und ganze Beiträge unsichtbar. */
 @media (prefers-reduced-motion: no-preference) {
-    .mc-card,
-    .mc-specialty-card,
-    .mc-trust-item {
+    html.mc-js .mc-reveal {
         opacity: 0;
         transform: translateY(8px);
         transition: opacity .45s ease, transform .45s ease;
     }
-    .is-visible {
-        opacity: 1 !important;
-        transform: none !important;
+    html.mc-js .mc-reveal.is-visible {
+        opacity: 1;
+        transform: none;
     }
 }
 
@@ -1548,7 +1543,7 @@ body.mc-high-contrast .mc-trust-item { border: 2px solid #000 !important; }
    23. 365CMS 4.x: Konto im Menü, Footer-Überschriften, Fokus auf dunklen Flächen
    ================================================================ */
 /* Kontolinks im Aufklappmenü (≤ 768 px sind die Header-Buttons ausgeblendet) */
-.mc-nav-account { display: none; }
+.main-navigation .mc-nav-account { display: none; }
 .mc-header-actions .theme-v4-logout { display: inline-flex; }
 @media (max-width: 768px) {
     .main-navigation .mc-nav-account { display: flex; margin-top: .5rem; }
@@ -1638,3 +1633,16 @@ body.error-standalone.mc-body {
     background: var(--mc-paper);
 }
 body.error-standalone .mc-status-card { opacity: 1; transform: none; }
+
+/* Kopfzeile auf schmalen Geräten: Der Titel kürzt sich, der Menüschalter bleibt im Bild. */
+@media (max-width: 768px) {
+    .mc-header-inner { gap: .5rem; }
+    .mc-branding { flex: 0 1 auto; min-width: 0; }
+    .mc-branding-link, .mc-logo-text { max-width: 100%; min-width: 0; }
+    .mc-logo-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mc-logo-mark, .mc-header-actions { flex-shrink: 0; }
+}
+@media (max-width: 480px) {
+    .mc-header-inner { padding: 0 1rem; }
+    .mc-logo-text { font-size: 1.1rem; }
+}

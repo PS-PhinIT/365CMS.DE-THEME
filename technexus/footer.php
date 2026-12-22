@@ -96,11 +96,14 @@ $tnFooterNav = (string) ob_get_clean();
                                 <li><?php echo theme_v4_logout_form('Abmelden', 'theme-v4-link-button tn-footer-logout'); ?></li>
                             <?php else : ?>
                                 <li><a href="<?php echo tn_html_attr(theme_route_url('login')); ?>">Anmelden</a></li>
+                                <?php if (theme_v4_registration_enabled()) : ?>
                                 <li><a href="<?php echo tn_html_attr(theme_route_url('register')); ?>">Registrieren</a></li>
+                                <?php endif; ?>
                             <?php endif; ?>
                         </ul>
                     </nav>
-                    <?php elseif (trim($tnFooterNav) !== '') : ?>
+                    <?php endif; ?>
+                    <?php if (trim($tnFooterNav) !== '') : ?>
                     <nav class="footer-widget" aria-label="Footer-Navigation">
                         <?php echo $tnFooterNav; // theme_nav_menu(): escaped ?>
                     </nav>

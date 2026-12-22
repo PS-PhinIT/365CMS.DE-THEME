@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://phinit.de
 Description: IT & Tech Hub Theme – Präzise, technisch, vertrauenswürdig. Charcoal-Oberflächen mit elektrischem Cyan-Akzent, JetBrains Mono nur für Code/Meta.
-Version: 2.1.1
+Version: 2.2.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.2.24
+Tested up to: 4.3.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: technexus
@@ -29,6 +29,8 @@ Tags: tech, it, dark-mode, responsive
     --heading-color: #0f172a;
     --background-color: #f8fafc;
     --bg-secondary: #e8edf2;
+    --bg-primary: var(--card-bg);          /* Core-Inhaltsblöcke (editorjs-content.css) */
+    --text-secondary: var(--muted-color);
     --card-bg: #ffffff;
     --muted-color: #5c6b7a;        /* 4,6:1 auf --bg-secondary (vorher #64748b: 4,0:1) */
     --link-color: #1d4ed8;
@@ -50,7 +52,6 @@ Tags: tech, it, dark-mode, responsive
     --spacing-2xl: 5rem;
     --tn-section-pad: 5rem;
     --status-online: #22c55e;
-    --status-busy: #f59e0b;
     --focus-ring: #0e7490;         /* helle Flächen 5,1:1; dunkle Flächen: --accent-color (s. Fokus) */
     --hero-grad-start: #0f172a;
     --hero-grad-end: #1e3a5f;
@@ -585,6 +586,7 @@ body.tn-card-hover-none .tech-card:hover { transform: none; }
 .page-title { margin-bottom: var(--spacing-md); }
 
 .prose { max-width: 65ch; }
+.prose :where(p, li, dd, td, blockquote) a:not([class]) { text-decoration: underline; text-underline-offset: 0.15em; }
 .prose p + p { margin-top: 1rem; }
 
 /* ── Error pages ── */
@@ -604,7 +606,7 @@ body.tn-card-hover-none .tech-card:hover { transform: none; }
 .tn-error-code {
     font-size: clamp(3rem, 12vw, 5rem);
     line-height: 1;
-    color: var(--primary-color);
+    color: var(--tn-accent-text);
     margin-bottom: 0.5rem;
 }
 
@@ -706,8 +708,6 @@ body.tn-card-hover-none .tech-card:hover { transform: none; }
 
     .mobile-menu-toggle { display: inline-flex; }
 
-    .header-actions .btn-header:not(.btn-primary) { display: none; }
-
     .tech-grid { grid-template-columns: 1fr; }
 
     .footer-widgets { grid-template-columns: 1fr; }
@@ -798,3 +798,18 @@ body.tn-card-hover-none .tech-card:hover { transform: none; }
 .tn-footer-logout { color: var(--tn-footer-link, var(--footer-text)); font-size: 0.9rem; }
 .tn-footer-logout:hover { color: var(--accent-color); }
 .theme-v4-error .tn-error-card { margin-inline: auto; }
+
+/* Kopfzeile auf schmalen Geräten: Konto-Links stehen im Menü, der Titel kürzt sich (vorher Überlappung ab ~400 px). */
+.tn-nav-account { display: none !important; }
+.site-title a { display: block; min-height: 24px; }
+@media (max-width: 768px) {
+    .site-branding { flex: 1 1 auto; }
+    .site-logo { flex-shrink: 0; }
+    .site-identity, .site-title { min-width: 0; }
+    .header-actions .btn-header { display: none; }
+    .tn-nav-account { display: flex !important; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid color-mix(in srgb, var(--header-text) 12%, transparent); }
+}
+@media (max-width: 480px) {
+    .header-inner { padding: 0 1rem; gap: 0.5rem; }
+    .site-title a { font-size: 1rem; }
+}

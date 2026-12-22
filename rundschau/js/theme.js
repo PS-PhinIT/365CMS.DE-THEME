@@ -114,7 +114,7 @@
             }
             toggle.addEventListener('click', function () {
                 var paused = ticker.classList.toggle('is-paused');
-                toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                // Nur die Beschriftung wechselt; mit aria-pressed zusammen hieße es „Ticker fortsetzen, gedrückt“.
                 var label = toggle.querySelector('.rs-visually-hidden');
                 if (label) {
                     label.textContent = paused ? 'Ticker fortsetzen' : 'Ticker anhalten';
@@ -186,5 +186,12 @@
         button.addEventListener('click', function () {
             window.print();
         });
+    });
+
+    // Breite Codeblöcke per Tastatur scrollbar machen (Safari und ältere Browser tun das nicht von selbst).
+    Array.prototype.slice.call(document.querySelectorAll('main pre')).forEach(function (block) {
+        if (block.scrollWidth > block.clientWidth && !block.hasAttribute('tabindex')) {
+            block.setAttribute('tabindex', '0');
+        }
     });
 }());

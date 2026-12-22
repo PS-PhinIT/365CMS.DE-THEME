@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('TECHNEXUS_THEME_VERSION')) {
-    define('TECHNEXUS_THEME_VERSION', '2.1.1');
+    define('TECHNEXUS_THEME_VERSION', '2.2.0');
 }
 
 if (!defined('TECHNEXUS_THEME_SLUG')) {
@@ -198,9 +198,10 @@ final class TechNexus_Theme
         $headingChoice = (string) $this->customizerGet('typography', 'font_family_heading', 'plus-jakarta-sans');
         $codeChoice    = (string) $this->customizerGet('typography', 'font_family_code',    'jetbrains-mono');
 
-        $baseFont    = htmlspecialchars($this->mapFontChoice($baseChoice,    'body'),    ENT_QUOTES, 'UTF-8');
-        $headingFont = htmlspecialchars($this->mapFontChoice($headingChoice, 'heading'), ENT_QUOTES, 'UTF-8');
-        $codeFont    = htmlspecialchars($this->mapFontChoice($codeChoice,    'mono'),    ENT_QUOTES, 'UTF-8');
+        // Feste Stacks aus mapFontChoice(): nicht HTML-escapen, &quot; im <style> machte die Deklaration ungültig.
+        $baseFont    = $this->mapFontChoice($baseChoice,    'body');
+        $headingFont = $this->mapFontChoice($headingChoice, 'heading');
+        $codeFont    = $this->mapFontChoice($codeChoice,    'mono');
 
         echo '<style id="tn-custom-vars"' . theme_csp_nonce_attr() . '>:root{';
 
@@ -217,9 +218,6 @@ final class TechNexus_Theme
         echo '--tn-link:'          . $p('colors', 'link_color',      '#1d4ed8') . ';';
         echo '--tn-muted:'         . $p('colors', 'muted_color',     '#5c6b7a') . ';';
         echo '--tn-border:'        . $p('colors', 'border_color',    '#e2e8f0') . ';';
-        echo '--tn-success:'       . $p('colors', 'success_color',   '#22c55e') . ';';
-        echo '--tn-error:'         . $p('colors', 'error_color',     '#ef4444') . ';';
-        echo '--tn-warning:'       . $p('colors', 'warning_color',   '#f59e0b') . ';';
         // Fokusrahmen auf hellen Flächen: Cyan #22d3ee erreicht dort nur 1,7:1 (WCAG 1.4.11 verlangt 3:1).
         // Header, Hero, CTA, Footer und Dark Mode setzen --focus-ring in style.css auf --accent-color.
         echo '--focus-ring:'       . $p('colors', 'primary_color',   '#0e7490') . ';';
@@ -238,11 +236,7 @@ final class TechNexus_Theme
         echo '--border-color:'      . $p('colors', 'border_color',    '#e2e8f0') . ';';
         echo '--tn-link:'           . $p('colors', 'link_color',      '#1d4ed8') . ';';
         echo '--link-color:'        . $p('colors', 'link_color',      '#1d4ed8') . ';';
-        echo '--success-color:'     . $p('colors', 'success_color',   '#22c55e') . ';';
-        echo '--error-color:'       . $p('colors', 'error_color',     '#ef4444') . ';';
-        echo '--warning-color:'     . $p('colors', 'warning_color',   '#f59e0b') . ';';
         echo '--status-online:'     . $p('colors', 'success_color',   '#22c55e') . ';';
-        echo '--status-busy:'       . $p('colors', 'warning_color',   '#f59e0b') . ';';
 
         // Typography
         echo '--tn-font-body:'      . $baseFont    . ';';
@@ -258,7 +252,6 @@ final class TechNexus_Theme
         // Layout
         echo '--tn-max-width:'      . $p('layout', 'container_width',  '1280') . 'px;';
         echo '--container-max-width:' . $p('layout', 'container_width', '1280') . 'px;';
-        echo '--tn-content-pad:'    . $p('layout', 'content_padding',  '2')   . 'rem;';
         echo '--container-padding:' . $p('layout', 'content_padding',  '2')   . 'rem;';
         echo '--tn-radius:'         . $p('layout', 'border_radius',    '8')   . 'px;';
         echo '--border-radius:'     . $p('layout', 'border_radius',    '8')   . 'px;';
@@ -337,7 +330,6 @@ final class TechNexus_Theme
         $locations[] = ['slug' => 'primary',      'label' => 'Hauptnavigation'];
         $locations[] = ['slug' => 'footer-nav',   'label' => 'Footer-Navigation'];
         $locations[] = ['slug' => 'footer-legal', 'label' => 'Footer Rechtliche Links'];
-        $locations[] = ['slug' => 'tech-cats',    'label' => 'Tech-Kategorien'];
         return $locations;
     }
 
@@ -421,8 +413,8 @@ if (!function_exists('theme_route_url')) {
         return match ($name) {
             'home'      => $base . '/',
             'search'    => $base . '/search',
-            'login'     => $base . '/login',
-            'register'  => $base . '/register',
+            'login'     => theme_v4_auth_url('login'),
+            'register'  => theme_v4_auth_url('register'),
             'member'    => $base . '/member',
             'experts'   => $base . '/it-experts',
             'companies' => $base . '/companies',
@@ -707,15 +699,7 @@ if (!function_exists('theme_post_url')) {
     /** Permalink eines Beitrags (Core-PermalinkService, Fallback /blog/{slug}). */
     function theme_post_url(object|array $post): string
     {
-        try {
-            if (class_exists('\\CMS\\Services\\PermalinkService')) {
-                return \CMS\Services\PermalinkService::getInstance()->buildPostUrl($post);
-            }
-        } catch (\Throwable) {
-        }
-        $slug = is_array($post) ? (string) ($post['slug'] ?? '') : (string) ($post->slug ?? '');
-
-        return rtrim((string) SITE_URL, '/') . '/blog/' . rawurlencode($slug);
+        return theme_v4_post_url($post); // Kit 1.3.0: Permalink in der Sprache der Anfrage
     }
 }
 
@@ -723,13 +707,7 @@ if (!function_exists('theme_search_result_url')) {
     /** URL eines Suchtreffers aus ThemeRouter::renderSearch() (_type + slug). */
     function theme_search_result_url(object|array $result): string
     {
-        $data = is_array($result) ? $result : get_object_vars($result);
-        if (($data['_type'] ?? '') === 'post') {
-            return theme_post_url($data);
-        }
-        $slug = ltrim((string) ($data['slug'] ?? ''), '/');
-
-        return rtrim((string) SITE_URL, '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $slug)));
+        return theme_v4_result_url($result); // Kit 1.3.0: Plugin-Adressen, Archive, Beiträge und Seiten je Sprache
     }
 }
 

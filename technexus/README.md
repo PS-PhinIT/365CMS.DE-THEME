@@ -1,7 +1,7 @@
 # TechNexus Theme
 
-**Version:** 2.1.1  
-**Ziel:** 365CMS 4.0.0 – 4.2.24 · PHP 8.4.1+  
+**Version:** 2.2.0  
+**Ziel:** 365CMS 4.0.0 – 4.3.1 · PHP 8.4.1+  
 **Slug:** `technexus`  
 **Text-Domain:** `technexus`
 
@@ -48,7 +48,7 @@ und Hero-Links erscheinen nur, wenn die Ziel-Route (z. B. `/it-experts`) existie
 | `advanced`         | `custom_css`, Dark-Mode-Toggle, Standard-Dark       |
 | `contact`          | E-Mail, Telefon, Adresse, Erreichbarkeit (`contact.php`) |
 
-Menü-Positionen: `primary`, `footer-nav`, `footer-legal`, `tech-cats`.
+Menü-Positionen: `primary`, `footer-nav`, `footer-legal`.
 
 ## Helper
 

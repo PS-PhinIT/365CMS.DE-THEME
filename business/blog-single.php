@@ -18,7 +18,7 @@ $t = static fn(string $de, string $en): string => theme_v4_t($de, $en, $bizLocal
 $safeUrl = static fn(string $url, string $fallback = ''): string => biz_safe_url($url, $fallback);
 
 $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
-$blogUrl = $siteUrl . '/blog';
+$blogUrl = theme_v4_localized_url('/blog');
 
 $postTitle   = is_object($post) ? trim((string) ($post->title ?? '')) : '';
 $postContent = is_object($post) ? (string) ($post->content ?? '') : '';
@@ -51,6 +51,7 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                 <?php echo $postContent; // Core-HTML unverändert (bereits bereinigt) ?>
             </div>
         <?php endif; ?>
+        <?php echo theme_v4_post_terms($post); // Kategorie und Schlagwörter, maskiert ?>
         <p><a href="<?php echo $safe($blogUrl); ?>" class="btn-biz btn-biz-ghost"><span aria-hidden="true">←</span> <?php echo $safe($t('Alle Beiträge', 'All posts')); ?></a></p>
     </div>
 </div>
