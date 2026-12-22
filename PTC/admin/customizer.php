@@ -89,7 +89,6 @@ if (!function_exists('ptc_customizer_store_upload')) {
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
             if ($finfo !== false) {
                 $mime = (string) finfo_file($finfo, $tmpName);
-                finfo_close($finfo);
             }
         }
         if ($mime === '' && function_exists('getimagesize')) {
@@ -614,7 +613,7 @@ $config = [
                 'label'       => 'Header CTA-Button URL',
                 'description' => 'Ziel-URL des CTA-Buttons im Header.',
                 'type'        => 'text',
-                'default'     => '/#kontakt',
+                'default'     => '/contact',
             ],
             'header_animation' => [
                 'label'       => 'Header Hintergrund-Animation',
@@ -1711,7 +1710,7 @@ $config = [
                 'label'       => 'CTA-Button URL',
                 'description' => '',
                 'type'        => 'text',
-                'default'     => '/#kontakt',
+                'default'     => '/contact',
             ],
 
             // ── FAQ 1 ──
@@ -1881,7 +1880,7 @@ $config = [
                 'label'       => 'Sekundärer CTA-Button URL',
                 'description' => 'Ziel-URL des zweiten Buttons.',
                 'type'        => 'text',
-                'default'     => '#kontakt',
+                'default'     => '/contact',
             ],
             'hero_bg_image' => [
                 'label'       => 'Hero-Hintergrundbild',
@@ -1919,7 +1918,7 @@ $config = [
                 'label'       => 'CTA-Button URL',
                 'description' => 'Ziel-URL des CTA-Buttons.',
                 'type'        => 'text',
-                'default'     => '/#kontakt',
+                'default'     => '/contact',
             ],
             'cta_secondary_label' => [
                 'label'       => 'CTA zweiter Button Text',
@@ -2139,8 +2138,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             $resetTab = $activeTab;
         }
         $resetFailed = false;
+        // Standardwerte aus theme.json – dieselbe Quelle wie ThemeCustomizer::get(). Die Vorgaben in $config weichen an
+        // über 20 Stellen davon ab; „Zurücksetzen“ erzeugte so ein anderes Bild als eine frische Installation.
+        $themeJson    = json_decode((string) @file_get_contents(dirname(__DIR__) . '/theme.json'), true);
+        $jsonSettings = is_array($themeJson['customization'][$resetTab]['settings'] ?? null) ? $themeJson['customization'][$resetTab]['settings'] : [];
         foreach ($config[$resetTab]['sections'] as $fieldKey => $fieldConfig) {
-            $default = $fieldConfig['default'] ?? '';
+            $default = $jsonSettings[$fieldKey]['default'] ?? $fieldConfig['default'] ?? '';
             if (is_bool($default)) {
                 $default = $default ? '1' : '0';
             }
@@ -2198,11 +2201,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                     if (isset($uploadedFields["{$saveTab}:{$fieldKey}"])) {
                         continue; // Datei-Upload hat Vorrang
                     }
-                    $postVal = ptc_customizer_safe_image_url((string) ($_POST[$inputName] ?? ''));
-                    if ($postVal !== '') {
-                        if (!$customizer->set($saveTab, $fieldKey, $postVal)) {
-                            $saveFailed = true;
-                        }
+                    if (!is_string($_POST[$inputName] ?? null)) {
+                        continue;
+                    }
+                    // Leeres Feld entfernt das Bild (bisher nicht möglich); eine abgelehnte Adresse ändert nichts.
+                    $postVal = ptc_customizer_safe_image_url($_POST[$inputName]);
+                    if (($postVal !== '' || trim($_POST[$inputName]) === '') && !$customizer->set($saveTab, $fieldKey, $postVal)) {
+                        $saveFailed = true;
                     }
                     continue;
                 }

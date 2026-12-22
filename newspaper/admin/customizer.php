@@ -447,9 +447,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') ==
                 $mime  = $finfo !== false
                     ? (string) finfo_file($finfo, (string) $_FILES['logo_upload_file']['tmp_name'])
                     : '';
-                if ($finfo !== false) {
-                    finfo_close($finfo);
-                }
                 if (!in_array($mime, $allowedMimes[$fileExt] ?? [], true)) {
                     $error = 'Ungültiger Dateityp. Bitte JPG, PNG, GIF oder WebP hochladen.';
                 }
@@ -465,7 +462,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') ==
                 $destPath    = $uploadDir . '/' . $newFileName;
                 if (!$error && move_uploaded_file((string) $_FILES['logo_upload_file']['tmp_name'], $destPath)) {
                     $customizer->set('header', 'logo_url', rtrim((string) UPLOAD_URL, '/') . '/theme-logos/' . $newFileName);
-                } else {
+                } elseif (!$error) {
                     $error = 'Logo-Upload fehlgeschlagen (Schreibrechte prüfen).';
                 }
             }
@@ -483,14 +480,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') ==
 
                 if ($saveTab === 'header' && $fieldKey === 'logo_url') {
                     $postVal = is_scalar($_POST[$inputName] ?? null) ? (string) $_POST[$inputName] : '';
-                    if ($postVal !== '') {
-                        if (!$customizer->set(
-                            $saveTab,
-                            $fieldKey,
-                            newspaper_customizer_normalize_value($saveTab, $fieldKey, $fieldConfig, $postVal)
-                        )) {
-                            $saveFailed = true;
-                        }
+                    if (!empty($_FILES['logo_upload_file']['tmp_name'])) {
+                        continue; // gerade hochgeladen und oben gespeichert
+                    }
+                    // Leeres Feld entfernt das Logo (bisher nicht möglich); eine abgelehnte Adresse ändert nichts.
+                    $logoValue = newspaper_customizer_normalize_value($saveTab, $fieldKey, $fieldConfig, $postVal);
+                    if (($logoValue !== '' || trim($postVal) === '') && !$customizer->set($saveTab, $fieldKey, $logoValue)) {
+                        $saveFailed = true;
                     }
                     continue;
                 }

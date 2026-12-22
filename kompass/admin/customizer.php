@@ -57,12 +57,13 @@ if (!function_exists('kompass_customizer_normalize_field')) {
 
         if (isset($field['options']) && is_array($field['options'])) {
             $options = [];
+            $isList = array_is_list($field['options']); // {"600": …} liefert in PHP ebenfalls Zahlen als Schlüssel.
             foreach ($field['options'] as $key => $label) {
                 if (is_array($label)) {
                     $value = (string) ($label['value'] ?? $key);
                     $options[$value] = (string) ($label['label'] ?? $value);
                 } else {
-                    $options[is_int($key) ? (string) $label : (string) $key] = (string) $label;
+                    $options[$isList ? (string) $label : (string) $key] = (string) $label;
                 }
             }
             $field['options'] = $options;
@@ -208,9 +209,6 @@ if (!function_exists('kompass_customizer_store_upload')) {
         $extension = strtolower((string) pathinfo((string) ($file['name'] ?? ''), PATHINFO_EXTENSION));
         $finfo = function_exists('finfo_open') ? finfo_open(FILEINFO_MIME_TYPE) : false;
         $mime = $finfo !== false ? (string) finfo_file($finfo, $tmp) : '';
-        if ($finfo !== false) {
-            finfo_close($finfo);
-        }
         if (!isset($allowed[$extension]) || $allowed[$extension] !== $mime) {
             return ['url' => '', 'error' => 'Ungültiges Bildformat. Erlaubt sind JPG, PNG, GIF und WebP.'];
         }
@@ -420,7 +418,7 @@ if (!$embedInAdminLayout) : ?>
                                                     <span>Noch kein Bild gewählt</span>
                                                 <?php endif; ?>
                                             </div>
-                                            <input type="text" class="form-control" id="<?php echo $esc($id); ?>" name="<?php echo $esc($name); ?>" value="<?php echo $esc($value); ?>" placeholder="/uploads/… oder https://…" data-customizer-image-url>
+                                            <input type="text" class="form-control" id="<?php echo $esc($id); ?>" name="<?php echo $esc($name); ?>" value="<?php echo $esc($value); ?>" placeholder="/uploads/…" data-customizer-image-url>
                                             <label class="btn btn-secondary btn-sm customizer-image__upload">
                                                 Bild hochladen
                                                 <input type="file" name="<?php echo $esc('u_' . $activeTab . '__' . $key); ?>" accept="image/jpeg,image/png,image/gif,image/webp" data-customizer-image-file>

@@ -1,4 +1,8 @@
 /* Theme-Customizer (Admin) – ergänzt das Core-Admin-CSS */
+.admin-content.theme-customizer {
+    padding: 1.25rem;
+}
+
 .theme-customizer .customizer-layout {
     display: flex;
     align-items: flex-start;
