@@ -4,7 +4,7 @@
  * - Sticky header scroll state
  * - Mobile menu drawer (aria-expanded / aria-controls, Fokus auf ersten Link / zurück zum Schalter)
  * - Search panel (hidden / focus restore / outside-click / Escape)
- * - Font-size + High-contrast toggles (persisted via localStorage, pre-paint)
+ * - Font-size + High-contrast toggles (localStorage; gesetzt vor dem Rendern in functions.php)
  * - IntersectionObserver-based reveal (motion-allowed only) with
  *   immediate-visibility fallback when motion is reduced or API missing.
  *
@@ -15,18 +15,6 @@
 
     const prefersReducedMotion = window.matchMedia
         && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // ── Accessibility persistence (pre-paint, so no FOUC) ──────────────
-    try {
-        if (localStorage.getItem('mc-large-text') === '1') {
-            document.documentElement.classList.add('mc-pre-large-text');
-            document.body && document.body.classList.add('mc-large-text');
-        }
-        if (localStorage.getItem('mc-high-contrast') === '1') {
-            document.documentElement.classList.add('mc-pre-high-contrast');
-            document.body && document.body.classList.add('mc-high-contrast');
-        }
-    } catch (_) { /* localStorage unavailable */ }
 
     const header     = document.getElementById('masthead');
     const mToggle    = document.getElementById('mobileMenuToggle');
@@ -138,37 +126,26 @@
         if (nav && nav.classList.contains('is-open')) closeMobile(true);
     });
 
-    // ── Accessibility: font-size toggle ────────────────────────────────
-    if (fontBtn) {
-        const cls = 'mc-large-text';
-        try {
-            if (localStorage.getItem(cls) === '1') {
-                document.body.classList.add(cls);
-                fontBtn.setAttribute('aria-pressed', 'true');
-            }
-        } catch (_) {}
-        fontBtn.addEventListener('click', function () {
-            const active = document.body.classList.toggle(cls);
-            fontBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            try { localStorage.setItem(cls, active ? '1' : '0'); } catch (_) {}
+    // ── Accessibility: Großschrift und Hochkontrast ────────────────────
+    // Die gespeicherte Wahl steht schon am <html> (Inline-Script im <head>, functions.php).
+    // Die Klasse am <body> bleibt für eigenes CSS erhalten, das sich darauf bezieht.
+    function displayToggle(btn, cls) {
+        if (!btn) return;
+        const root = document.documentElement;
+        const apply = function (active) {
+            root.classList.toggle(cls, active);
+            document.body.classList.toggle(cls, active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        };
+        apply(root.classList.contains(cls));
+        btn.addEventListener('click', function () {
+            const active = !root.classList.contains(cls);
+            apply(active);
+            try { localStorage.setItem(cls, active ? '1' : '0'); } catch (_) { /* Speicher gesperrt: gilt für diese Seite */ }
         });
     }
-
-    // ── Accessibility: high-contrast toggle ────────────────────────────
-    if (conBtn) {
-        const cls = 'mc-high-contrast';
-        try {
-            if (localStorage.getItem(cls) === '1') {
-                document.body.classList.add(cls);
-                conBtn.setAttribute('aria-pressed', 'true');
-            }
-        } catch (_) {}
-        conBtn.addEventListener('click', function () {
-            const active = document.body.classList.toggle(cls);
-            conBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            try { localStorage.setItem(cls, active ? '1' : '0'); } catch (_) {}
-        });
-    }
+    displayToggle(fontBtn, 'mc-large-text');
+    displayToggle(conBtn, 'mc-high-contrast');
 
     // ── Reveal on scroll (motion-allowed only) ─────────────────────────
     // Inhaltsflächen (Beitrag, Seite) nie ausblenden: Bei langen Texten sind auf dem Handy keine 8 % zugleich sichtbar.

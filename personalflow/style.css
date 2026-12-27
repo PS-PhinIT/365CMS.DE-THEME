@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://phinit.de
 Description: HR- & Personalvermittlungs-Theme – warmes Amber-Anker-System, redaktionelle Klarheit, semantische Pipeline-Status-Tokens (Beworben → Screening → Interview → Angebot → Eingestellt). Für Personalagenturen, Recruiting-Plattformen und Karriere-Portale.
-Version: 2.3.0
+Version: 2.4.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.3.1
+Tested up to: 4.3.2
 License: GPL-2.0-or-later
 Text Domain: personalflow
 Tags: hr, recruitment, jobs, careers, applicant-tracking, pipeline, warm, editorial, cms
@@ -691,6 +691,15 @@ body.no-header-shadow .pf-site-header.scrolled { box-shadow: none; }
 }
 .pf-hero-aside .pf-talent-card:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
 
+.pf-hero-inner--single { grid-template-columns: minmax(0, 46rem); }
+.pf-demo-chip {
+    display: inline-block; vertical-align: middle; margin-left: .4rem; padding: .1rem .55rem;
+    border: 1px solid var(--pf-rule-strong); border-radius: var(--pf-radius-pill);
+    background: var(--pf-surface); color: var(--pf-ink);
+    font-family: var(--pf-font-body); font-size: var(--pf-font-xs); font-weight: 600;
+    letter-spacing: .02em; line-height: 1.5; text-transform: none;
+}
+
 @media (max-width: 960px) {
     .pf-hero-inner { grid-template-columns: 1fr; }
     .pf-hero-aside { order: 2; }
@@ -708,6 +717,9 @@ body.no-header-shadow .pf-site-header.scrolled { box-shadow: none; }
     border-radius: var(--pf-radius);
     overflow: hidden;
 }
+.pf-kpi-strip--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pf-kpi-strip--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf-kpi-strip--1 { grid-template-columns: 1fr; }
 .pf-kpi-cell {
     padding: 1.1rem 1.2rem;
     border-right: 1px solid var(--pf-rule);
@@ -729,12 +741,13 @@ body.no-header-shadow .pf-site-header.scrolled { box-shadow: none; }
     font-weight: 700;
 }
 @media (max-width: 960px) {
-    .pf-kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .pf-kpi-strip--3, .pf-kpi-strip--4 { grid-template-columns: repeat(2, 1fr); }
     .pf-kpi-cell:nth-child(2n) { border-right: none; }
-    .pf-kpi-cell:nth-child(-n+2) { border-bottom: 1px solid var(--pf-rule); }
+    .pf-kpi-strip--3 .pf-kpi-cell:nth-child(-n+2),
+    .pf-kpi-strip--4 .pf-kpi-cell:nth-child(-n+2) { border-bottom: 1px solid var(--pf-rule); }
 }
 @media (max-width: 480px) {
-    .pf-kpi-strip { grid-template-columns: 1fr; }
+    .pf-kpi-strip[class] { grid-template-columns: 1fr; }
     .pf-kpi-cell { border-right: none; border-bottom: 1px solid var(--pf-rule); }
     .pf-kpi-cell:last-child { border-bottom: none; }
 }

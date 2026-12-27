@@ -1,7 +1,7 @@
 # PersonalFlow Theme
 
-Version: 2.3.0
-Target: 365CMS 4.0.0 – 4.3.1, PHP 8.4.1+
+Version: 2.4.0
+Target: 365CMS 4.0.0 – 4.3.2, PHP 8.4.1+
 Constant: `PERSONALFLOW_THEME_VERSION`
 
 PersonalFlow ist ein HR- und Personalvermittlungs-Theme für 365CMS. Es ist
@@ -122,7 +122,7 @@ personalflow/
 | `buttons` | Radius, Padding, Schriftgewicht, Text-Transform | `.pf-btn` |
 | `hr_hero` | Hero-Badge, Headline (`<span class="hl">` erlaubt), Subline, CTA-Labels/URLs (für Kandidaten + Arbeitgeber), Pipeline-Ribbon-Toggle, Aside-Titel | `home.php` |
 | `pipeline` | Stage-Labels (Beworben → Screening → Interview → Angebot → Eingestellt → Archiv) + Beispiel-Counts für das Ribbon | `home.php`, `partials/candidate-card.php` |
-| `hr_content` | Sektions-Titel und -Subtitles, Salary-/Remote-/Available-Labels, KPI-Texte (4 Kennzahlen mit Label + Wert), CTA-Texte | `home.php` |
+| `hr_content` | Schalter für Beispielinhalte (`show_demo_content`), Sektions-Titel und -Subtitles, Salary-/Remote-/Available-Labels, KPI-Texte (4 Kennzahlen mit Label + Wert), CTA-Texte | `home.php` |
 | `advanced` | Custom CSS (gegen `</style>`-Injection gefiltert) | `outputCustomStyles()` |
 | `contact` | E-Mail, Telefon, Adresse, Erreichbarkeit | `contact.php` |
 
@@ -194,8 +194,8 @@ Stage-Badge ohne Karten-Wrapper:
 
 - `home.php` – Hero (Copy + Talent-Aside) → Pipeline-Ribbon → KPI-Strip
   → Talent-Pool-Grid → Job-Board-Grid → CTA. Alle Inhalte aus
-  Customizer; Demo-Datensätze stehen inline und sind klar als
-  Platzhalter markiert.
+  Customizer; Kandidaten und Stellen sind Beispieldaten, als „Beispiel“
+  gekennzeichnet und mit `hr_content.show_demo_content` abschaltbar.
 - `index.php` / `page.php` – generische Beiträge- bzw. Seitenansicht,
   Prose-Layout, keine Inline-Styles.
 - `404.php` – Routet zur Startseite, zur Suche und (falls vorhanden) zu `/jobs`.
@@ -212,8 +212,8 @@ Stage-Badge ohne Karten-Wrapper:
 ## Versionsabgleich
 
 - `theme.json` → `"version": "2.0.0"`, `requires_cms` 4.0.0, `requires_php` 8.4.1,
-  `tested_up_to` 4.3.1
+  `tested_up_to` 4.3.2
 - `style.css` → `Version: 2.0.0`, `Requires PHP: 8.4.1`, `Requires CMS: 4.0.0`,
-  `Tested up to: 4.3.1`, `License: GPL-2.0-or-later`, `Text Domain: personalflow`
+  `Tested up to: 4.3.2`, `License: GPL-2.0-or-later`, `Text Domain: personalflow`
 - `update.json` → `"version": "2.0.0"`, `"min_cms_version": "4.0.0"`
 - `functions.php` → `define('PERSONALFLOW_THEME_VERSION', '2.0.0')`

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('LOGILINK_THEME_VERSION')) {
-    define('LOGILINK_THEME_VERSION', '2.3.0');
+    define('LOGILINK_THEME_VERSION', '2.4.0');
 }
 
 if (!defined('LOGILINK_THEME_SLUG')) {
@@ -388,6 +388,138 @@ if (!function_exists('theme_route_url')) {
             'search'   => $base . '/search',
             default    => $base . '/' . ltrim($name, '/'),
         };
+    }
+}
+
+if (!function_exists('ll_contact_form_field')) {
+    /**
+     * Name des Formularfelds mit der gesuchten Rolle, sonst des ersten Felds mit passendem Typ und Namen; leer = keins.
+     *
+     * @param array<string, mixed> $form
+     * @param list<string> $names
+     */
+    function ll_contact_form_field(array $form, string $role, string $type, array $names): string
+    {
+        $fallback = '';
+        foreach ((array) ($form['fields'] ?? []) as $field) {
+            if (!is_array($field) || ($field['type'] ?? '') !== $type) {
+                continue;
+            }
+            $name = (string) ($field['name'] ?? '');
+            if (($field['role'] ?? '') === $role) {
+                return $name;
+            }
+            if ($fallback === '' && in_array($name, $names, true)) {
+                $fallback = $name;
+            }
+        }
+
+        return $fallback;
+    }
+}
+
+if (!function_exists('ll_capacity_request_available')) {
+    /** Kapazitätsanfrage nur anbieten, wenn das Kontaktformular aktiv ist und ein Nachrichtenfeld hat. */
+    function ll_capacity_request_available(): bool
+    {
+        try {
+            if (!class_exists('\\CMS\\Services\\Forms\\FormService') || !theme_v4_link_available(theme_v4_localized_url('/contact'))) {
+                return false;
+            }
+            $form = \CMS\Services\Forms\FormService::getInstance()->contactForm();
+
+            return is_array($form) && ll_contact_form_field($form, 'message', 'textarea', ['message', 'nachricht']) !== '';
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+}
+
+if (!function_exists('ll_capacity_request')) {
+    /**
+     * Angaben der Kapazitätsanfrage aus der Adresse: gekürzt, ohne Steuerzeichen, Termin nur als gültiges Datum.
+     *
+     * @param array<string, mixed> $query
+     * @return array{subject: string, message: string}|null
+     */
+    function ll_capacity_request(array $query, string $locale): ?array
+    {
+        $read = static function (string $key) use ($query): string {
+            $value = is_string($query[$key] ?? null) ? $query[$key] : '';
+            $value = mb_check_encoding($value, 'UTF-8') ? $value : '';
+
+            return trim(mb_substr((string) preg_replace('/[\s\p{C}]+/u', ' ', $value), 0, 120));
+        };
+        $origin = $read('origin');
+        $dest   = $read('dest');
+        $units  = $read('units');
+        $date   = \DateTimeImmutable::createFromFormat('!Y-m-d', $read('pickup_date'));
+        $pickup = $date !== false && $date->format('Y-m-d') === $read('pickup_date')
+            ? $date->format($locale === 'en' ? 'j M Y' : 'd.m.Y')
+            : '';
+
+        $lines = [];
+        foreach ([
+            [theme_v4_t('Von', 'From', $locale), $origin],
+            [theme_v4_t('Nach', 'To', $locale), $dest],
+            [theme_v4_t('Menge', 'Quantity', $locale), $units],
+            [theme_v4_t('Abholtermin', 'Pickup date', $locale), $pickup],
+        ] as [$label, $value]) {
+            if ($value !== '') {
+                $lines[] = $label . ': ' . $value;
+            }
+        }
+        if ($lines === []) {
+            return null;
+        }
+
+        $title = theme_v4_t('Kapazitätsanfrage', 'Capacity request', $locale);
+        $route = implode(' – ', array_filter([$origin, $dest], static fn(string $v): bool => $v !== ''));
+
+        return [
+            'subject' => mb_substr($title . ($route !== '' ? ': ' . $route : ''), 0, 200),
+            'message' => $title . "\n" . implode("\n", $lines),
+        ];
+    }
+}
+
+if (!function_exists('ll_prefill_contact_form')) {
+    /**
+     * Setzt Betreff und Nachricht in das fertige Core-Formular ein. Schon Ausgefülltes (z. B. nach einer
+     * Fehlermeldung) bleibt stehen. `null`, wenn die Nachricht nicht übernommen wurde.
+     *
+     * @param array<string, mixed> $form
+     * @param array{subject: string, message: string} $request
+     */
+    function ll_prefill_contact_form(string $html, array $form, array $request): ?string
+    {
+        $message = ll_contact_form_field($form, 'message', 'textarea', ['message', 'nachricht']);
+        if ($message === '') {
+            return null;
+        }
+        $done = 0;
+        $html = (string) preg_replace_callback(
+            '~(<textarea\b[^>]*\bname="fields\[' . preg_quote(theme_v4_e($message), '~') . '\]"[^>]*>)</textarea>~',
+            static fn(array $m): string => $m[1] . theme_v4_e($request['message']) . '</textarea>',
+            $html,
+            1,
+            $done
+        );
+        if ($done === 0) {
+            return null;
+        }
+
+        $subject = ll_contact_form_field($form, 'subject', 'text', ['subject', 'betreff']);
+        if ($subject === '') {
+            return $html;
+        }
+
+        return (string) preg_replace_callback(
+            '~(<input\b[^>]*\bname="fields\[' . preg_quote(theme_v4_e($subject), '~') . '\]"[^>]*) value="">~',
+            static fn(array $m): string => $m[1] . ' value="' . theme_v4_e($request['subject']) . '">',
+            $html,
+            1
+        );
     }
 }
 

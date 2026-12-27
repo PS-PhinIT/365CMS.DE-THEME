@@ -28,9 +28,10 @@ $heroSecLabel = (string) ll_get_setting('logistics_hero', 'hero_tracking_cta_lab
 $heroStats = [];
 // Beispielroute, Beispielsendungen, Kennzahlen und Partnerzeile sind Demo-Inhalte des Themes, keine echten Daten.
 $showDemo  = filter_var(ll_get_setting('logistics_content', 'show_demo_content', true), FILTER_VALIDATE_BOOLEAN);
+$demoChip  = ' <span class="ll-demo-chip">' . $safe(theme_v4_t('Beispiel', 'Example')) . '</span>';
 foreach ([1 => ['4.800+', 'Sendungen / Tag'], 2 => ['220+', 'Partner'], 3 => ['98%', 'Liefertreue']] as $statNo => [$statDefault, $statLabel]) {
     $statValue = trim((string) ll_get_setting('logistics_hero', 'hero_stat_' . $statNo . '_value', $statDefault));
-    if ($statValue !== '') {
+    if ($statValue !== '' && ($showDemo || $statValue !== $statDefault)) {
         $heroStats[] = ['value' => $statValue, 'label' => (string) ll_get_setting('logistics_hero', 'hero_stat_' . $statNo . '_label', $statLabel)];
     }
 }
@@ -57,11 +58,13 @@ $networkTitle     = (string) ll_get_setting('logistics_content', 'network_sectio
 $ctaTitle         = (string) ll_get_setting('logistics_content', 'cta_section_title',      'Werde Teil des Netzwerks');
 $ctaText          = (string) ll_get_setting('logistics_content', 'cta_section_text',       'Registriere dein Logistik-Unternehmen und erhalte Zugang zu tausenden Buchungsanfragen täglich.');
 
-// Ohne offene Registrierung entfallen Haupt-CTA, Anfrage-Skizze und Netzwerk-Button.
+// Ohne offene Registrierung entfallen Haupt-CTA und Netzwerk-Button.
 $heroCtaUrl = theme_v4_registration_enabled() ? $safe(theme_route_url('register')) : '';
 // /tracking ist keine Core-Route: Zweit-CTA nur, wenn es die Seite gibt.
 $heroSecUrl = theme_v4_link_available(theme_route_url('tracking')) ? $safe(theme_route_url('tracking')) : '';
 $regUrl     = $heroCtaUrl;
+// Kapazitätsanfrage: geht mit den Angaben an das Kontaktformular des Cores (contact.php übernimmt sie).
+$capacityUrl = ll_capacity_request_available() ? $safe(theme_v4_localized_url('/contact')) : '';
 $isLoggedIn = theme_is_logged_in();
 
 // Demo-Datensatz für Status-/Card-Beispiele.
@@ -176,9 +179,9 @@ $serviceIcon = static function (string $key): string {
 
                 <?php if ($showDemo) : ?>
                 <!-- Route-Line Visual (signaturhaftes Logistik-Element) -->
-                <div class="ll-route" role="img" aria-label="Live-Route: Hamburg via Frankfurt nach München, aktuell im Hauptlauf.">
+                <div class="ll-route" role="img" aria-label="Beispielroute: Hamburg via Frankfurt nach München, aktuell im Hauptlauf.">
                     <div class="ll-route-meta">
-                        <span>Route 47 · Live</span>
+                        <span>Route 47 · Beispiel</span>
                         <span class="ll-status-pill"><?php echo $safe($statusLabels['transit']); ?></span>
                     </div>
                     <div class="ll-route-line">
@@ -255,8 +258,8 @@ $serviceIcon = static function (string $key): string {
     <section class="ll-section ll-section--alt" aria-label="Aktuelle Sendungen (Demo)">
         <div class="ll-container">
             <div class="ll-section-header">
-                <span class="ll-eyebrow">Live-Demo</span>
-                <h2>Sendungen im Überblick</h2>
+                <span class="ll-eyebrow">Demo</span>
+                <h2>Sendungen im Überblick<?php echo $demoChip; ?></h2>
                 <p>Card-Layout für Scan-Lesbarkeit: Status links, Tracking-ID in Monospace, Route + ETA als operative Kerninfo.</p>
             </div>
 
@@ -293,7 +296,7 @@ $serviceIcon = static function (string $key): string {
         <div class="ll-container">
             <div class="ll-section-header">
                 <span class="ll-eyebrow">Operational Metrics</span>
-                <h2>Plattform-Performance</h2>
+                <h2>Plattform-Performance<?php echo $demoChip; ?></h2>
                 <p>Live-Indikatoren aller verbundenen Carrier – aktualisiert je Sendungs-Event.</p>
             </div>
 
@@ -356,31 +359,31 @@ $serviceIcon = static function (string $key): string {
         </div>
     </section>
 
-    <?php if ($regUrl !== '') : ?>
+    <?php if ($capacityUrl !== '') : ?>
     <!-- ════════════════════════════════════════════════════
-         Capacity Booking (Skizze)
+         Kapazitätsanfrage
          ════════════════════════════════════════════════════ -->
     <section class="ll-section ll-section--alt" aria-label="Kapazität buchen">
         <div class="ll-container">
             <div class="ll-section-header">
-                <span class="ll-eyebrow">Direct Booking</span>
+                <span class="ll-eyebrow">Anfrage</span>
                 <h2><?php echo $safe($capacityTitle); ?></h2>
-                <p>Anfrage-Skizze: tatsächliche Buchung erfolgt nach Login im Dashboard.</p>
+                <p>Nenne uns Strecke, Menge und Wunschtermin. Im nächsten Schritt ergänzt du deine Kontaktdaten und sendest die Anfrage ab.</p>
             </div>
 
-            <?php // GET: Die Skizze führt zur Registrierung; ein POST an /register würde ohne CSRF-Token der Aktion „register“ abgewiesen. ?>
-            <form class="ll-capacity-form ll-reveal" method="get" action="<?php echo $regUrl; ?>" aria-label="Kapazitätsanfrage">
+            <?php // GET ohne Personendaten: contact.php setzt die Angaben in Betreff und Nachricht ein, gesendet wird erst dort. ?>
+            <form class="ll-capacity-form ll-reveal" method="get" action="<?php echo $capacityUrl; ?>" aria-label="Kapazitätsanfrage">
                 <div class="ll-form-field">
                     <label for="ll-cap-origin">Von</label>
-                    <input id="ll-cap-origin" type="text" name="origin" placeholder="z. B. Hamburg" autocomplete="off">
+                    <input id="ll-cap-origin" type="text" name="origin" maxlength="120" placeholder="z. B. Hamburg" autocomplete="off">
                 </div>
                 <div class="ll-form-field">
                     <label for="ll-cap-dest">Nach</label>
-                    <input id="ll-cap-dest" type="text" name="dest" placeholder="z. B. München" autocomplete="off">
+                    <input id="ll-cap-dest" type="text" name="dest" maxlength="120" placeholder="z. B. München" autocomplete="off">
                 </div>
                 <div class="ll-form-field">
                     <label for="ll-cap-units"><?php echo $safe($capacityUnits); ?></label>
-                    <input id="ll-cap-units" type="text" name="units" placeholder="4 Paletten · 850 kg · 6,4 m³" autocomplete="off">
+                    <input id="ll-cap-units" type="text" name="units" maxlength="120" placeholder="4 Paletten · 850 kg · 6,4 m³" autocomplete="off">
                 </div>
                 <div class="ll-form-field">
                     <label for="ll-cap-date">Abholtermin</label>
@@ -402,7 +405,7 @@ $serviceIcon = static function (string $key): string {
         <div class="ll-container">
             <div class="ll-section-header">
                 <span class="ll-eyebrow">Network</span>
-                <h2><?php echo $safe($networkTitle); ?></h2>
+                <h2><?php echo $safe($networkTitle), $demoChip; ?></h2>
                 <p>Carrier, Spediteure und Lagerbetreiber – europaweit verbunden über ein gemeinsames Status-Protokoll.</p>
             </div>
 

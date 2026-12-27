@@ -4,10 +4,10 @@ Theme URI: https://phin.network
 Author: PHINIT.DE / Andreas Hepp
 Author URI: https://phin.network
 Description: Medizinisches Praxis-Theme – ruhige, vertrauensvolle Identität für Arztpraxen, Kliniken, Therapeuten und Pflegedienste. DSGVO- & § 203 StGB-Posture, WCAG 2.2 AA, editoriale Serif-Akzente.
-Version: 2.3.0
+Version: 2.4.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.3.1
+Tested up to: 4.3.2
 License: GPL-2.0-or-later
 Text Domain: medcarepro
 Tags: medizin, gesundheit, arzt, klinik, dsgvo, barrierefrei, cms
@@ -918,10 +918,12 @@ body.no-sticky-header .mc-emergency-banner { position: static; }
 /* ================================================================
    15. Accessibility helpers (high-contrast, font-size toggle)
    ================================================================ */
-body.mc-large-text { font-size: 1.125rem; }
-body.mc-large-text :where(p, li, .mc-input, .mc-label) { font-size: max(var(--mc-font-size-min), 1.0625em); }
-body.mc-high-contrast {
+html.mc-large-text body { font-size: 1.125rem; }
+html.mc-large-text body :where(p, li, .mc-input, .mc-label) { font-size: max(var(--mc-font-size-min), 1.0625em); }
+/* Alle Farbvariablen: Eigene Farben aus dem Theme-Editor stehen in `:root` und gelten hier nicht. Ziel: Text ≥ 7:1. */
+html.mc-high-contrast {
     --mc-paper: #fff;
+    --mc-paper-alt: #fff;
     --mc-surface: #fff;
     --mc-ink: #000;
     --mc-text-mute: #1a1a1a;
@@ -932,10 +934,48 @@ body.mc-high-contrast {
     --mc-primary-ink: #000;
     --mc-link: #003844;
     --mc-link-hover: #000;
+    --mc-primary-soft: #fff;
+    --mc-accent: #00432f;
+    --mc-accent-hover: #002b1e;
+    --mc-accent-soft: #fff;
+    --mc-warning: #5c2b00;
+    --mc-warning-soft: #fff;
+    --mc-urgent: #8a0f0f;
+    --mc-urgent-soft: #fff;
+    --mc-spec-general: #000; --mc-spec-general-bg: #fff;
+    --mc-spec-cardio: #000; --mc-spec-cardio-bg: #fff;
+    --mc-spec-neuro: #000; --mc-spec-neuro-bg: #fff;
+    --mc-spec-ortho: #000; --mc-spec-ortho-bg: #fff;
+    --mc-spec-derma: #000; --mc-spec-derma-bg: #fff;
+    --mc-spec-dental: #000; --mc-spec-dental-bg: #fff;
+    --mc-spec-psy: #000; --mc-spec-psy-bg: #fff;
+    --mc-spec-surgery: #000; --mc-spec-surgery-bg: #fff;
+    --mc-spec-therapy: #000; --mc-spec-therapy-bg: #fff;
+    --mc-header-bg: #fff;
+    --mc-header-text: #000;
+    --mc-header-rule: #000;
+    --mc-footer-bg: #000;
+    --mc-footer-text: #fff;
+    --mc-footer-link: #fff;
+    --text-secondary: #1a1a1a; /* Core: Bildunterschriften, Zitate */
+    --focus-ring: #000;
+    --focus-ring-shadow: 0 0 0 .2rem rgba(0, 0, 0, .35);
 }
-body.mc-high-contrast .mc-card,
-body.mc-high-contrast .mc-specialty-card,
-body.mc-high-contrast .mc-trust-item { border: 2px solid #000 !important; }
+html.mc-high-contrast .mc-card,
+html.mc-high-contrast .mc-specialty-card,
+html.mc-high-contrast .mc-trust-item { border: 2px solid #000 !important; }
+html.mc-high-contrast :is(.mc-footer-imprint, .mc-footer-disclaimer, .mc-footer-bottom, .mc-footer-legal a) { color: #fff; }
+html.mc-high-contrast :is(.mc-footer-disclaimer, .mc-footer-bottom) { border-top-color: #fff; }
+html.mc-high-contrast :is(.mc-specialty-badge, .mc-insurance) { border: 1px solid #000; background: #fff; color: #000; }
+html.mc-high-contrast .mc-doctor-rating__stars { color: var(--mc-warning); }
+/* Cookie-Einstellungen des Cores: feste Farben */
+html.mc-high-contrast .cms-consent-page {
+    --cms-consent-border: #000;
+    --cms-consent-text: #000;
+    --cms-consent-muted: #1a1a1a;
+}
+html.mc-high-contrast .cms-consent-status-pill { background: #fff; color: #000; border: 1px solid #000; }
+html.mc-high-contrast .cms-consent-button--primary { background: var(--mc-primary); border-color: var(--mc-primary); color: #fff; }
 
 /* ================================================================
    16. Form styles (Login, Register, Search)
@@ -1586,11 +1626,10 @@ body.mc-high-contrast .mc-trust-item { border: 2px solid #000 !important; }
    24. 365CMS 4.x Token-Brücke
    Übergibt die MedCare-Palette an css/cms-v4.css und damit an die Core-Module
    (Downloads, Knowledgebase/Glossar, Newsletter, Feeds, Formulare, Hub-Sites,
-   Inhaltsverzeichnis, Login-Showcase). Auch im Hochkontrast-Modus (body.mc-high-contrast),
-   der die --mc-*-Variablen am body überschreibt. Das Theme hat keinen Dark Mode.
+   Inhaltsverzeichnis, Login-Showcase). Auch im Hochkontrast-Modus (html.mc-high-contrast),
+   der die --mc-*-Variablen überschreibt. Das Theme hat keinen Dark Mode.
    ================================================================ */
-:root,
-body.mc-high-contrast {
+:root {
     --tv4-primary:       var(--mc-primary);
     --tv4-primary-hover: var(--mc-primary-hover);
     --tv4-on-primary:    #ffffff;
