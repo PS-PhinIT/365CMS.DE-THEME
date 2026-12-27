@@ -1,10 +1,10 @@
 {
   "name": "PersonalFlow",
   "slug": "personalflow",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.3.1",
+  "tested_up_to": "4.3.2",
   "author": "PHINIT.DE / Andreas Hepp",
   "description": "HR- & Personalvermittlungs-Theme – warmes Amber-Anker-System, redaktionelle Klarheit, semantische Pipeline-Status-Tokens. Für Personalagenturen, Recruiting-Plattformen und Karriere-Portale.",
   "textdomain": "personalflow",
@@ -582,6 +582,12 @@
       "label": "Seiteninhalte",
       "description": "Sektions-Überschriften, Labels und KPI-Texte.",
       "settings": {
+        "show_demo_content": {
+          "label": "Beispielinhalte auf der Startseite anzeigen",
+          "type": "checkbox",
+          "default": true,
+          "description": "Erfundene Kandidaten und Stellen, als Beispiel gekennzeichnet. Vor dem Livegang ausschalten: Kandidaten, Stellen und nicht angepasste Zahlen entfallen dann."
+        },
         "talent_section_title": {
           "label": "Kandidaten-Sektion Titel",
           "type": "text",

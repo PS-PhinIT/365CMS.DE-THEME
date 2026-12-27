@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.4.0 - 2026-12-27
+
+### Behoben
+
+- **Kapazitätsanfrage:** „Anfrage starten“ führte zur Registrierung, alle Eingaben gingen verloren. Das Formular führt jetzt zum Kontaktformular und übernimmt Strecke, Menge und Abholtermin in Betreff und Nachricht. Gesendet wird erst dort, mit Kontaktdaten und Einwilligung.
+- Der Bereich erscheint, solange das Kontaktformular aktiv ist und ein Nachrichtenfeld hat, auch bei abgeschalteter Registrierung. Vorher hing er an der Registrierung.
+
+### Geändert
+
+- Beispielroute, Beispielsendungen, Kennzahlen und Partnerzeile sind mit „Beispiel“ gekennzeichnet.
+- Sind die Beispielinhalte ausgeschaltet, entfallen auch Eckdaten im Hero, deren Standardwert nicht angepasst wurde.
+
+### Kompatibilität
+
+- Getestet mit 365CMS 4.3.2 (`tested_up_to`).
+
 ## 2.3.0 - 2026-12-22
 
 ### Neu

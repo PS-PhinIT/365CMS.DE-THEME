@@ -25,6 +25,13 @@ $contactForm     = isset($contactForm) && is_array($contactForm) ? $contactForm 
 $contactFormHtml = isset($contactFormHtml) ? (string) $contactFormHtml : '';
 $isContactPage   = !isset($isContactPage) || (bool) $isContactPage;
 
+// Kapazitätsanfrage von der Startseite: Strecke, Menge und Termin in Betreff und Nachricht übernehmen.
+$llRequest = ll_capacity_request($_GET, $llLocale);
+$llPrefill = $llRequest !== null && $contactForm !== null ? ll_prefill_contact_form($contactFormHtml, $contactForm, $llRequest) : null;
+if ($llPrefill !== null) {
+    $contactFormHtml = $llPrefill;
+}
+
 $llHeading = $isContactPage
     ? theme_v4_t('Kontakt zur Disposition', 'Contact our dispatch team', $llLocale)
     : trim((string) ($title ?? ($contactForm['title'] ?? theme_v4_t('Kontakt', 'Contact', $llLocale))));
@@ -55,6 +62,9 @@ if ($llEmail === '' && defined('ADMIN_EMAIL')) {
                 <p class="theme-v4-contact__intro"><?php echo theme_v4_e($llIntro); ?></p>
                 <?php endif; ?>
 
+                <?php if ($llPrefill !== null) : ?>
+                <p class="ll-contact-prefill"><?php echo theme_v4_e(theme_v4_t('Deine Kapazitätsanfrage steht schon in der Nachricht. Ergänze deine Kontaktdaten und sende sie ab.', 'Your capacity request is already in the message. Add your contact details and send it.', $llLocale)); ?></p>
+                <?php endif; ?>
                 <?php if ($contactFormHtml !== '') : ?>
                     <?php echo $contactFormHtml; // FormRenderer: vollständig escaped, CSRF + Honeypot ?>
                 <?php else : ?>

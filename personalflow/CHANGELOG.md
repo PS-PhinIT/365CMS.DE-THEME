@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.4.0 - 2026-12-27
+
+### Neu
+
+- **Beispielinhalte abschaltbar:** Die Startseite zeigt ab Werk erfundene Kandidaten und Stellen. Sie sind jetzt mit „Beispiel“ gekennzeichnet und lassen sich unter *Design › Theme-Editor › Seiteninhalte › Beispielinhalte auf der Startseite anzeigen* ausschalten (`hr_content.show_demo_content`, Standard an).
+- Ausgeschaltet entfallen Pipeline-Karte im Hero, Talent-Pool und Stellenmarkt. Kennzahlen und Pipeline-Zahlen mit unverändertem Standardwert entfallen ebenfalls, eigene Werte bleiben.
+
+### Behoben
+
+- Kennzahlen mit leerem Wert erscheinen nicht mehr; die Leiste passt sich der Anzahl an.
+
+### Kompatibilität
+
+- Getestet mit 365CMS 4.3.2 (`tested_up_to`).
+
 ## 2.3.0 - 2026-12-22
 
 ### Neu

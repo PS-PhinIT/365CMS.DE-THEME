@@ -1,5 +1,21 @@
 # MedCare Pro – Changelog
 
+## 2.4.0 - 2026-12-27
+
+### Behoben
+
+- **Kein Umspringen mehr:** Großschrift und Hochkontrast gelten schon vor dem ersten Rendern. Vorher setzte erst das Script am Seitenende die Darstellung.
+- **Hochkontrast vollständig:** Er überschreibt jetzt alle Theme-Farben samt Kopf- und Fußzeile, Fachbereichen und eigenen Farben aus dem Theme-Editor. Texte der Theme-Seiten erreichen mindestens 7:1. Vorher blieben unter anderem Fußzeile, Bildunterschriften und selbst gewählte Farben unverändert.
+- Ist ein Schalter im Theme-Editor ausgeblendet, gilt eine früher gespeicherte Wahl nicht mehr. Sie ließ sich vorher nicht zurücknehmen.
+
+### Hinweis für eigenes CSS
+
+- Die Klassen `mc-large-text` und `mc-high-contrast` stehen jetzt am `<html>`. Am `<body>` werden sie weiterhin zusätzlich gesetzt.
+
+### Kompatibilität
+
+- Getestet mit 365CMS 4.3.2 (`tested_up_to`).
+
 ## 2.3.0 - 2026-12-22
 
 ### Neu

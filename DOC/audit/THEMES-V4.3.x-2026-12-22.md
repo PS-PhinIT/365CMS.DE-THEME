@@ -98,6 +98,18 @@ Der Core speichert, prüft und moderiert Kommentare (`CommentService`, `/admin/c
 - Gäste erhalten das signierte Token des Cores, der Aufruf startet keine Sitzung.
 - Geprüft je Theme mit 19 Schritten: Schalter, Token, Lockfeld, Fehlermeldung mit erhaltenen Eingaben, Freigabe, Maskierung, angemeldete und anonyme Kommentare, englische Fassung, globale und einzelne Abschaltung. Dazu axe-core bei 1280 und 360 px ohne Befund.
 
+## Nachtrag 2026-12-27: personalflow, logilink, medcarepro (2.4.0)
+
+Beim erneuten Abgleich aller Protokolle blieben drei Punkte offen, die Besucher direkt bemerken. Sie sind behoben, geprüft mit 365CMS 4.3.2:
+
+| Theme | Befund | Behebung |
+|---|---|---|
+| personalflow | Erfundene Kandidaten und Stellen waren weder gekennzeichnet noch abschaltbar. Die frühere Angabe in diesem Protokoll, sie seien abschaltbar, war falsch. | Kennzeichnung „Beispiel“, Schalter `hr_content.show_demo_content` |
+| logilink | „Anfrage starten“ führte zur Registrierung, die Eingaben gingen verloren (seit 4.2.0 als Designskizze akzeptiert) | Übergabe an das Kontaktformular des Cores, Angaben stehen in Betreff und Nachricht |
+| medcarepro | Großschrift und Hochkontrast griffen erst nach dem Laden (offen seit 4.0), der Hochkontrast ließ Fußzeile, Bildunterschriften und eigene Farben aus | Inline-Script im `<head>`, Klassen am `<html>`, alle Farbvariablen überschrieben |
+
+Hochkontrast mit Großschrift: 28 Seiten bei 1280 und 360 px, mit Standardfarben und mit absichtlich blassen eigenen Farben. Texte der Theme-Seiten erreichen mindestens 7:1. Texte auf dem Farbverlauf im Hero kann axe-core nicht messen. Die Anmeldeseiten des Cores haben eine eigene Gestaltung und keinen Hochkontrast.
+
 ## Gemeinsame Schicht 1.3.0
 
 `includes/cms-v4-content.php` ist neu und bündelt Permalinks, Sprachfassungen, Auszüge, Suchtreffer, Paginierung, Kategorien, Autor:innen und Seitenübersicht. `includes/cms-v4-compat.php` lädt die Datei. Beide und `css/cms-v4.css` sind in allen Themes byte-gleich. Vorher nutzten vier Themes Version 1.2.0 und neun Version 1.1.0 der PHP-Schicht.
@@ -108,12 +120,12 @@ Der Core speichert, prüft und moderiert Kommentare (`CommentService`, `/admin/c
 |---|---|---|
 | Untermenüs werden flach ausgegeben | alle | Neue Funktion mit eigener Bedienung je Theme |
 | Feste Oberflächentexte teils nur deutsch (z. B. Startseiten, Suche in der Kopfzeile, kompass, kontor, rundschau) | alle | Umfangreiche Übersetzung |
-| Beispielinhalte standardmäßig an | academy365, logilink, personalflow | Abschaltbar im Theme-Editor; ein neuer Standard würde bestehende Startseiten verändern |
+| Beispielinhalte standardmäßig an | academy365, logilink, personalflow | Als „Beispiel“ gekennzeichnet und im Theme-Editor abschaltbar (personalflow erst seit 2.4.0, siehe Nachtrag); ein neuer Standard würde bestehende Startseiten verändern |
 | Hook `body_start` wird nicht ausgelöst | academy365, buildbase, business, logilink, medcarepro, newspaper, personalflow, technexus | Der Core hängt derzeit nichts daran |
 
 ### Im Core zu klären
 
-- Kommentare verlieren Zeilenumbrüche: `PublicRouter::requestString()` entfernt Steuerzeichen einschließlich `\n` ersatzlos. Aus „Zeile 1“ und „Zeile 2“ wird „Zeile 1Zeile 2“. Betrifft auch `cms-default`.
+- **Behoben in 365CMS 4.3.2.** Kommentare verlieren Zeilenumbrüche: `PublicRouter::requestString()` entfernt Steuerzeichen einschließlich `\n` ersatzlos. Aus „Zeile 1“ und „Zeile 2“ wird „Zeile 1Zeile 2“. Betrifft auch `cms-default`.
 - Forum: `/forum` gibt Canonical doppelt aus, alle Forenseiten `robots` doppelt.
 - Wissensdatenbank: `aside` liegt innerhalb von `main` (axe `landmark-complementary-is-top-level`). Das ist der eine verbleibende Browserbefund aller Themes.
 - Autorenseiten lesen nur `page`, alle übrigen Listen `p`.

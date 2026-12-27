@@ -1,10 +1,10 @@
 # MedCare Pro – Theme für 365 CMS
 
-**Version:** 2.3.0
+**Version:** 2.4.0
 **Autor:** PHINIT.DE / Andreas Hepp
 **Lizenz:** GPL-2.0-or-later
 **Requires PHP:** 8.4.1
-**Requires 365CMS:** 4.0.0 (getestet bis 4.3.1)
+**Requires 365CMS:** 4.0.0 (getestet bis 4.3.2)
 **Zielgruppe:** Arztpraxen, Kliniken, Therapeuten, Pflegedienste, Gesundheitsportale
 
 ---
@@ -172,13 +172,14 @@ medcarepro/
   `aria-hidden`-Synchronisation, Escape schließt, Outside-Click schließt,
   Focus kehrt zum Auslöser zurück
 - Toggle-Buttons (`fontSizeToggle`, `contrastToggle`) tragen `aria-pressed`,
-  Preferences werden pre-paint aus `localStorage` gelesen (kein FOUC)
+  ein Inline-Script im `<head>` setzt die gespeicherte Wahl vor dem ersten Rendern
 - Dekorative SVG-Icons mit `focusable="false"` + `aria-hidden="true"`
 - `prefers-reduced-motion: reduce` deaktiviert Reveal-Animation,
   `IntersectionObserver`-Fallback markiert Karten sofort als sichtbar
 - Spezialgebiet-Badge-Paletten je AA-geprüftes fg/bg-Paar
 - Touch-Targets ≥ 44 px (`.mc-btn`, `.mc-input`)
-- `mc-high-contrast` schaltet auf Schwarz/Weiß mit 2 px Rändern
+- `mc-high-contrast` (am `<html>`) schaltet auf Schwarz/Weiß mit 2 px Rändern und
+  überschreibt alle Theme-Farben, auch eigene; Texte mindestens 7:1
 
 ---
 

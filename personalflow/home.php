@@ -28,14 +28,17 @@ $ctaEmpUrl       = (string) pf_get_setting('hr_hero', 'cta_employer_url',   '/ar
 $heroAsideTitle  = (string) pf_get_setting('hr_hero', 'hero_aside_title',   'Aktuelle Pipeline');
 $showRibbon      = filter_var(pf_get_setting('hr_hero', 'show_pipeline_ribbon', true), FILTER_VALIDATE_BOOLEAN);
 
+// Kandidaten und Stellen sind erfundene Beispiele, ebenso die Standardwerte von Pipeline und Kennzahlen.
+// Schalter aus: Beispiele entfallen, selbst gepflegte Zahlen bleiben.
+$showDemo  = filter_var(pf_get_setting('hr_content', 'show_demo_content', true), FILTER_VALIDATE_BOOLEAN);
+$demoChip  = ' <span class="pf-demo-chip">' . $safe(theme_v4_t('Beispiel', 'Example')) . '</span>';
+
 // ── Pipeline Counts ─────────────────────────────────────────────────────────
-$stageCounts = [
-    'applied'   => (int) pf_get_setting('pipeline', 'stage_applied_count',   184),
-    'screened'  => (int) pf_get_setting('pipeline', 'stage_screened_count',  62),
-    'interview' => (int) pf_get_setting('pipeline', 'stage_interview_count', 24),
-    'offer'     => (int) pf_get_setting('pipeline', 'stage_offer_count',     8),
-    'hired'     => (int) pf_get_setting('pipeline', 'stage_hired_count',     31),
-];
+$stageCountDefaults = ['applied' => 184, 'screened' => 62, 'interview' => 24, 'offer' => 8, 'hired' => 31];
+$stageCounts = [];
+foreach ($stageCountDefaults as $stageKey => $stageDefault) {
+    $stageCounts[$stageKey] = (int) pf_get_setting('pipeline', 'stage_' . $stageKey . '_count', $stageDefault);
+}
 $stageLabels = [
     'applied'   => pf_stage_label('applied'),
     'screened'  => pf_stage_label('screened'),
@@ -63,6 +66,14 @@ $kpis = [
     ['label' => pf_get_setting('hr_content', 'kpi_match_rate_label',        'Match-Rate'),
      'value' => pf_get_setting('hr_content', 'kpi_match_rate_value',        '82 %')],
 ];
+
+$kpiDefaults = ['347', '21 Tage', '1.241', '82 %'];
+$kpisAreDemo = array_map('strval', array_column($kpis, 'value')) === $kpiDefaults;
+$kpis        = array_filter(
+    $kpis,
+    static fn(array $kpi, int $i): bool => trim((string) $kpi['value']) !== '' && ($showDemo || (string) $kpi['value'] !== $kpiDefaults[$i]),
+    ARRAY_FILTER_USE_BOTH
+);
 
 $ctaTitle      = (string) pf_get_setting('hr_content', 'cta_section_title',  'Bereit für den nächsten Schritt?');
 $ctaText       = (string) pf_get_setting('hr_content', 'cta_section_text',   'Erstelle dein kostenloses Kandidaten- oder Arbeitgeber-Profil.');
@@ -145,7 +156,7 @@ $jobs = [
     <!-- ── HERO ─────────────────────────────────────────────────────────── -->
     <section class="pf-hero" aria-label="Einleitung">
         <div class="pf-container">
-            <div class="pf-hero-inner">
+            <div class="pf-hero-inner<?php echo $showDemo ? '' : ' pf-hero-inner--single'; ?>">
                 <div class="pf-hero-copy">
                     <?php if ($heroBadge !== '') : ?>
                         <span class="pf-hero-eyebrow">
@@ -171,12 +182,14 @@ $jobs = [
                     </div>
                 </div>
 
-                <div class="pf-hero-aside" role="group" aria-label="<?php echo $safe($heroAsideTitle); ?>">
-                    <p class="pf-hero-aside-title"><?php echo $safe($heroAsideTitle); ?></p>
+                <?php if ($showDemo) : ?>
+                <div class="pf-hero-aside" role="group" aria-label="<?php echo $safe($heroAsideTitle); ?>" data-demo-content="pipeline">
+                    <p class="pf-hero-aside-title"><?php echo $safe($heroAsideTitle), $demoChip; ?></p>
                     <?php foreach (array_slice($talents, 0, 2) as $candidate) : ?>
                         <?php include __DIR__ . '/partials/candidate-card.php'; ?>
                     <?php endforeach; ?>
                 </div>
+                <?php endif; ?>
             </div>
 
             <?php if ($showRibbon) : ?>
@@ -185,7 +198,9 @@ $jobs = [
                         <div class="pf-pipeline-step pf-pipeline-step--<?php echo $safe($key); ?>">
                             <span class="pf-pipeline-step-num">STAGE 0<?php echo $stepNum++; ?></span>
                             <span class="pf-pipeline-step-label"><?php echo $safe($stageLabels[$key] ?? ucfirst($key)); ?></span>
+                            <?php if ($showDemo || $count !== $stageCountDefaults[$key]) : ?>
                             <span class="pf-pipeline-step-count"><?php echo $safe(number_format($count, 0, ',', '.')); ?></span>
+                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -193,14 +208,15 @@ $jobs = [
         </div>
     </section>
 
+    <?php if ($kpis !== []) : ?>
     <!-- ── KPI STRIP ────────────────────────────────────────────────────── -->
     <section class="pf-section" aria-label="<?php echo $safe($kpiTitle); ?>">
         <div class="pf-container">
             <div class="pf-section-header">
                 <span class="pf-section-eyebrow">Live-Metriken</span>
-                <h2><?php echo $safe($kpiTitle); ?></h2>
+                <h2><?php echo $safe($kpiTitle), $kpisAreDemo ? $demoChip : ''; ?></h2>
             </div>
-            <div class="pf-kpi-strip">
+            <div class="pf-kpi-strip pf-kpi-strip--<?php echo count($kpis); ?>">
                 <?php foreach ($kpis as $kpi) : ?>
                     <div class="pf-kpi-cell">
                         <span class="pf-kpi-value"><?php echo $safe((string) $kpi['value']); ?></span>
@@ -211,12 +227,14 @@ $jobs = [
         </div>
     </section>
 
+    <?php endif; ?>
+    <?php if ($showDemo) : // Beispielkandidaten und -stellen: Schalter „Beispielinhalte“ im Theme-Editor ?>
     <!-- ── TALENT POOL ─────────────────────────────────────────────────── -->
-    <section class="pf-section pf-section--alt" aria-label="<?php echo $safe($talentTitle); ?>">
+    <section class="pf-section pf-section--alt" data-demo-content="talents" aria-label="<?php echo $safe($talentTitle); ?>">
         <div class="pf-container">
             <div class="pf-section-header">
                 <span class="pf-section-eyebrow">Talent-Pool</span>
-                <h2><?php echo $safe($talentTitle); ?></h2>
+                <h2><?php echo $safe($talentTitle), $demoChip; ?></h2>
                 <?php if ($talentSubtitle !== '') : ?>
                     <p><?php echo $safe($talentSubtitle); ?></p>
                 <?php endif; ?>
@@ -237,11 +255,11 @@ $jobs = [
     </section>
 
     <!-- ── JOB BOARD ───────────────────────────────────────────────────── -->
-    <section class="pf-section pf-section--surface" aria-label="<?php echo $safe($jobsTitle); ?>">
+    <section class="pf-section pf-section--surface" data-demo-content="jobs" aria-label="<?php echo $safe($jobsTitle); ?>">
         <div class="pf-container">
             <div class="pf-section-header">
                 <span class="pf-section-eyebrow">Stellenmarkt</span>
-                <h2><?php echo $safe($jobsTitle); ?></h2>
+                <h2><?php echo $safe($jobsTitle), $demoChip; ?></h2>
                 <?php if ($jobsSubtitle !== '') : ?>
                     <p><?php echo $safe($jobsSubtitle); ?></p>
                 <?php endif; ?>
@@ -292,6 +310,7 @@ $jobs = [
         </div>
     </section>
 
+    <?php endif; ?>
     <!-- ── CTA ─────────────────────────────────────────────────────────── -->
     <?php if (!$isLoggedIn && theme_v4_registration_enabled()) : ?>
         <section class="pf-cta-section" aria-label="Call to Action">

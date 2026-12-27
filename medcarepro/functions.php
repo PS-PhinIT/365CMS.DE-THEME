@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('MEDCAREPRO_THEME_VERSION')) {
-    define('MEDCAREPRO_THEME_VERSION', '2.3.0');
+    define('MEDCAREPRO_THEME_VERSION', '2.4.0');
 }
 
 if (!defined('MEDCAREPRO_THEME_SLUG')) {
@@ -62,6 +62,7 @@ final class MedCarePro_Theme
             return;
         }
 
+        \CMS\Hooks::addAction('head', [$this, 'outputDisplayBootstrap'], 0);
         \CMS\Hooks::addAction('head', [$this, 'enqueueStyles'],      1);
         \CMS\Hooks::addAction('head', [$this, 'outputMetaTags'],     10);
         \CMS\Hooks::addAction('head', [$this, 'outputCustomStyles'], 15);
@@ -98,6 +99,28 @@ final class MedCarePro_Theme
             'radius'     => mc_css_number($this->customizerGet('layout', 'border_radius', 10), 10, 0, 24) . 'px',
             'font'       => $this->mapFontChoice((string) $this->customizerGet('typography', 'font_family_base', 'open-sans'), 'body'),
         ]);
+    }
+
+    /**
+     * Großschrift und Hochkontrast vor dem ersten Rendern am <html> setzen (Nonce-Inline-Script im <head>).
+     * Bisher setzte erst navigation.js am Seitenende die Klassen, die Seite sprang sichtbar um. Eine gespeicherte
+     * Wahl gilt nur, solange der zugehörige Schalter angezeigt wird – sonst ließe sie sich nicht mehr abschalten.
+     */
+    public function outputDisplayBootstrap(): void
+    {
+        $classes = [];
+        foreach (['enable_font_size_toggle' => 'mc-large-text', 'enable_high_contrast_toggle' => 'mc-high-contrast'] as $key => $class) {
+            if (filter_var($this->customizerGet('accessibility', $key, true), FILTER_VALIDATE_BOOLEAN)) {
+                $classes[] = $class;
+            }
+        }
+        if ($classes === []) {
+            return;
+        }
+        echo '<script' . theme_csp_nonce_attr() . '>'
+            . '(function(){try{' . json_encode($classes, JSON_THROW_ON_ERROR) . '.forEach(function(c){'
+            . 'if(localStorage.getItem(c)==="1"){document.documentElement.classList.add(c);}});}catch(e){}})();'
+            . '</script>' . "\n";
     }
 
     public function enqueueScripts(): void
