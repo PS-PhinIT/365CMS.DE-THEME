@@ -1,6 +1,6 @@
 # PTC – Personalvermittlung & Schulungen
 
-**Slug:** `PTC` · **Version:** 4.4.0 · **PHP:** 8.4.1+ · **365CMS:** 4.0.0 – 4.3.8
+**Slug:** `PTC` · **Version:** 4.4.1 · **PHP:** 8.4.1+ · **365CMS:** 4.0.0 – 4.3.8
 
 Branchentheme für Anbieter von **Personalvermittlung**, **Arbeitnehmerüberlassung** und **beruflicher Weiterbildung**. Es richtet sich an Vermittler und Bildungsträger – nicht an ein einzelnes Unternehmen.
 
