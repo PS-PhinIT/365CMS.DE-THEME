@@ -27,7 +27,7 @@ Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis 
 |---|---|---|---|---|
 | [Academy365](academy365/) | `academy365` | 4.4.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
 | [BuildBase](buildbase/) | `buildbase` | 4.4.0 | Bauunternehmen, Architekten, Handwerk | nein |
-| [Business Presentation](business/) | `business` | 4.4.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
+| [Business Presentation](business/) | `business` | 4.4.1 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
 | [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.4.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
 | [Feder](feder/) | `feder` | 2.4.0 | Autor:innen, Essays, persönliche Blogs | ja |
 | [Kompass](kompass/) | `kompass` | 2.4.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
@@ -35,7 +35,7 @@ Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis 
 | [LogiLink](logilink/) | `logilink` | 2.5.0 | Speditionen, Kurierdienste, Logistik | nein |
 | [MedCare Pro](medcarepro/) | `medcarepro` | 2.5.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
 | [PersonalFlow](personalflow/) | `personalflow` | 2.5.0 | Personalagenturen, Recruiting, Karriereportale | nein |
-| [PTC](PTC/) | `PTC` | 4.4.0 | Personalvermittlung und berufliche Weiterbildung | nein |
+| [PTC](PTC/) | `PTC` | 4.4.1 | Personalvermittlung und berufliche Weiterbildung | nein |
 | [Rundschau](rundschau/) | `rundschau` | 2.4.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
 | [TechNexus](technexus/) | `technexus` | 2.4.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
 
