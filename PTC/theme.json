@@ -1233,7 +1233,7 @@
         },
         "events": {
             "label": "Termine",
-            "description": "Aktuelle Termine – automatisch aus cms-events Plugin oder manuell gepflegt (bis zu 6 Einträge).",
+            "description": "Aktuelle Termine – automatisch aus dem Plugin „365CMS | Events & Speaker“ oder manuell gepflegt (bis zu 6 Einträge).",
             "settings": {
                 "show_events": {
                     "label": "Sektion anzeigen",
