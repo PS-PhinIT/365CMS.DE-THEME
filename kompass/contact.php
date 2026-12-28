@@ -14,7 +14,7 @@ declare(strict_types=1);
  *   $isContactPage   – bool        allgemeine Kontaktseite (/contact, /kontakt) statt /contact/<schlüssel>
  *   $title           – string      Seitentitel
  *
- * Kontaktdaten: vorhandener Customizer-Bereich „Service & Kontakt“ (kp_service), E-Mail-Fallback ADMIN_EMAIL.
+ * Kontaktdaten: vorhandener Customizer-Bereich „Service & Kontakt“ (kp_service). Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
  *
  * @package Kompass_Theme
  */
@@ -65,6 +65,7 @@ $kpEmail = $kpService['email'];
             <?php endif; ?>
         </div>
 
+        <?php if ($kpEmail !== '' || $kpService['phone_href'] !== '' || $kpService['address'] !== [] || $kpService['hours'] !== []) : ?>
         <aside class="theme-v4-contact__aside" aria-labelledby="kp-contact-aside-title">
             <h2 id="kp-contact-aside-title"><?php echo kompass_e(theme_v4_t('So erreichen Sie uns', 'How to reach us', $kpLocale)); ?></h2>
             <dl>
@@ -85,9 +86,7 @@ $kpEmail = $kpService['email'];
                     <dd><?php echo kompass_e(kompass_organisation()); ?><br><?php echo implode('<br>', array_map('kompass_e', $kpService['address'])); ?></dd>
                 <?php endif; ?>
             </dl>
-                <?php if ($kpEmail === '' && $kpService['phone_href'] === '' && $kpService['hours'] === [] && $kpService['address'] === []) : ?>
-                    <p class="theme-v4-contact__empty"><?php echo kompass_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer unter „Service & Kontakt“ hinterlegt.', 'Contact details are maintained in the theme customizer under “Service & Kontakt”.', $kpLocale)); ?></p>
-                <?php endif; ?>
         </aside>
+        <?php endif; ?>
     </div>
 </div>

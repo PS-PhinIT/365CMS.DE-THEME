@@ -88,6 +88,7 @@ $socialLinks = feder_social_links();
                         <a href="<?php echo feder_e(feder_archive_url('category', (string) ($featured->category_slug ?? ''))); ?>"><?php echo feder_e($featuredCategory); ?></a>
                     <?php endif; ?>
                 </p>
+                <?php echo theme_v4_sponsored($featured); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <h2 class="fdr-featured__title" id="fdr-featured-title"><a href="<?php echo feder_e($featuredUrl); ?>"><?php echo feder_e((string) ($featured->title ?? '')); ?></a></h2>
                 <?php if ($featuredExcerpt !== '') : ?>
                     <p class="fdr-featured__excerpt"><?php echo feder_e($featuredExcerpt); ?></p>
@@ -132,6 +133,7 @@ $socialLinks = feder_social_links();
                 <article>
                     <time class="fdr-postlist__date" datetime="<?php echo feder_e(feder_format_date($item->published_at ?? $item->created_at ?? '', 'iso')); ?>"><?php echo feder_e(feder_format_date($item->published_at ?? $item->created_at ?? '', 'day')); ?></time>
                     <div class="fdr-postlist__body">
+                        <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                         <h4 class="fdr-postlist__title"><a href="<?php echo feder_e($itemUrl); ?>"><?php echo feder_e((string) ($item->title ?? '')); ?></a></h4>
                         <?php $itemExcerpt = feder_excerpt($item, 150); ?>
                         <?php if ($itemExcerpt !== '') : ?>

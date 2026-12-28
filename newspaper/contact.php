@@ -34,7 +34,7 @@ $newsIntro = $isContactPage
     ? theme_v4_t('Themenvorschläge, Korrekturen oder Fragen zu Skripten und Artikeln: Schreiben Sie uns – wir melden uns zeitnah.', 'Story tips, corrections or questions about scripts and articles: write to us and we will get back to you shortly.', $newsLocale)
     : '';
 
-// Kontaktdaten aus dem Customizer-Bereich „contact“, E-Mail-Fallback: ADMIN_EMAIL.
+// Kontaktdaten aus dem Customizer-Bereich „contact“. Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $newsContact = [];
 foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $newsKey) {
     $newsValue = trim((string) news_get_setting('contact', $newsKey, ''));
@@ -42,10 +42,8 @@ foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] 
         $newsContact[$newsKey] = $newsValue;
     }
 }
-$newsEmail = (string) (filter_var($newsContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '');
-if ($newsEmail === '' && defined('ADMIN_EMAIL')) {
-    $newsEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+$newsContact = array_filter(theme_v4_contact_details($newsContact), static fn (string $value): bool => $value !== '');
+$newsEmail = $newsContact['contact_email'] ?? '';
 ?>
 
 <section class="news-page-hero" aria-labelledby="news-contact-title">
@@ -68,6 +66,7 @@ if ($newsEmail === '' && defined('ADMIN_EMAIL')) {
             <?php endif; ?>
         </div>
 
+        <?php if ($newsContact !== []) : ?>
         <aside class="theme-v4-contact__aside" aria-labelledby="news-contact-aside-title">
             <h2 id="news-contact-aside-title"><?php echo $safe(theme_v4_t('So erreichen Sie uns', 'How to reach us', $newsLocale)); ?></h2>
             <dl>
@@ -87,10 +86,8 @@ if ($newsEmail === '' && defined('ADMIN_EMAIL')) {
                     <dt><?php echo $safe(theme_v4_t('Erreichbarkeit', 'Availability', $newsLocale)); ?></dt>
                     <dd><?php echo nl2br($safe($newsContact['contact_hours'])); ?></dd>
                 <?php endif; ?>
-                <?php if ($newsEmail === '' && $newsContact === []) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo $safe(theme_v4_t('Kontaktdaten werden im Theme-Customizer (Bereich „Kontakt“) hinterlegt.', 'Contact details are maintained in the theme customizer (section “Contact”).', $newsLocale)); ?></dd>
-                <?php endif; ?>
             </dl>
         </aside>
+        <?php endif; ?>
     </div>
 </div>

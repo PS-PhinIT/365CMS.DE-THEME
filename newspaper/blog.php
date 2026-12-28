@@ -50,6 +50,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
     <div class="news-container">
         <?php if ($listingHtml !== '') : ?>
             <?php echo $listingHtml; // maskiert ?>
+            <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
         <?php elseif ($posts !== []) : ?>
         <div class="news-grid">
             <?php foreach ($posts as $item) :
@@ -63,6 +64,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                     <?php if ($itemMeta !== '') : ?>
                         <p class="news-meta"><?php echo $safe($itemMeta); ?></p>
                     <?php endif; ?>
+                    <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                     <h2 class="news-card-title"><a href="<?php echo $safe($itemUrl); ?>"><?php echo $safe($itemTitle); ?></a></h2>
                     <?php if ($itemText !== '') : ?>
                         <p class="news-card-excerpt"><?php echo $safe($itemText); ?></p>

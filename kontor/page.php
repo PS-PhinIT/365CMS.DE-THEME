@@ -57,7 +57,7 @@ $showSidebar = kontor_flag('layout', 'page_sidebar', true) && !$isLegal && !$isM
                 <?php echo kontor_img($image, $title, ['lcp' => true, 'item' => $page], 1200, 675); ?>
             </figure>
         <?php endif; ?>
-        <div class="kt-prose entry-content">
+        <div class="kt-prose entry-content" data-photoswipe>
             <?php if (trim($content) !== '') : ?>
                 <?php echo $content; // Vom Core gerendertes und sanitiertes HTML (Editor.js, Downloads, Feeds) ?>
             <?php else : ?>

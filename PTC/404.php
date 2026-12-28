@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 $ptcLocale = theme_v4_locale($contentLocale ?? null);
 // Standard-CTAs nur zu vorhandenen Zielen (Kontakt ist ab 365CMS 4.0.0 eine Core-Route).
 $ptcNotFoundLinks = theme_v4_filter_links([
-    ['label' => theme_v4_t('Suche öffnen', 'Open search', $ptcLocale), 'url' => ptc_href('/search')],
+    ['label' => theme_v4_t('Suche öffnen', 'Open search', $ptcLocale), 'url' => theme_v4_localized_url('/search')],
     ['label' => theme_v4_t('Kontakt', 'Contact', $ptcLocale), 'url' => ptc_href('/contact')],
 ]);
 ?>

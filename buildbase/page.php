@@ -19,10 +19,10 @@ $siteUrl = buildbase_safe_url((string) SITE_URL, '/');
         <?php if (!empty($page)) : ?>
             <article class="bb-card bb-page-article">
                 <?php if (!empty($page->title)) : ?>
-                    <h1><?php echo $safe((string) $page->title); ?></h1>
+                    <h1<?php echo !empty($page->hide_title) ? ' class="theme-v4-sr-only"' : ''; ?>><?php echo $safe((string) $page->title); ?></h1>
                 <?php endif; ?>
                 <?php if (!empty($page->content)) : ?>
-                    <div class="prose"><?php echo (string) $page->content; // Core-HTML unverändert (bereits bereinigt) ?></div>
+                    <div class="prose" data-photoswipe><?php echo (string) $page->content; // Core-HTML unverändert (bereits bereinigt) ?></div>
                 <?php endif; ?>
             </article>
         <?php else : ?>

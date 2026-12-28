@@ -33,6 +33,7 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
         <?php if (is_object($post)) : ?>
             <article class="ac-page-article">
                 <?php if ($postTitle !== '') : ?>
+                    <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                     <h1 class="ac-page-title"><?php echo $safe($postTitle); ?></h1>
                 <?php endif; ?>
                 <?php if ($metaParts !== []) : ?>
@@ -41,8 +42,9 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                 <?php if ($postImage !== '') : ?>
                     <figure class="cms-post-image"><?php echo theme_v4_img($postImage, $postTitle, ['lcp' => true, 'item' => $post, 'sizes' => '(max-width: 900px) 100vw, 900px']); ?></figure>
                 <?php endif; ?>
+                <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <?php if (trim($postContent) !== '') : ?>
-                    <div class="ac-page-body">
+                    <div class="ac-page-body" data-photoswipe>
                         <?php echo $postContent; ?>
                     </div>
                 <?php endif; ?>

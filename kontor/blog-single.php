@@ -55,6 +55,7 @@ $recent = $showSidebar ? kontor_get_posts(['limit' => 4, 'exclude' => [$postId]]
         <?php if ($categoryName !== '') : ?>
             <p><a class="kt-tag kt-tag--link" href="<?php echo kontor_e(kontor_archive_url('category', $categorySlug)); ?>"><?php echo kontor_e($categoryName); ?></a></p>
         <?php endif; ?>
+        <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
         <h1 class="kt-pagehero__title"><?php echo kontor_e($title); ?></h1>
         <?php if ($lead !== '') : ?>
             <p class="kt-pagehero__text"><?php echo kontor_e($lead); ?></p>
@@ -75,7 +76,8 @@ $recent = $showSidebar ? kontor_get_posts(['limit' => 4, 'exclude' => [$postId]]
             </figure>
         <?php endif; ?>
 
-        <div class="kt-prose entry-content">
+        <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
+        <div class="kt-prose entry-content" data-photoswipe>
             <?php echo $content; ?>
         </div>
 

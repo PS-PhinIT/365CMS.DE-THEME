@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('CMSNEWSPAPER_THEME_VERSION')) {
-    define('CMSNEWSPAPER_THEME_VERSION', '2.3.0');
+    define('CMSNEWSPAPER_THEME_VERSION', '2.4.0');
 }
 
 // Marketplace-Slug (index.json); der Theme-Ordner heißt `newspaper`. URLs/Pfade daher immer über das aktive Theme.
@@ -362,7 +362,7 @@ if (!function_exists('theme_route_url')) {
         $base = rtrim((string) (defined('SITE_URL') ? SITE_URL : ''), '/');
         return match ($name) {
             'home'     => $base . '/',
-            'search'   => $base . '/search',
+            'search'   => theme_v4_localized_url('/search'), // englische Seiten suchen unter /en/search
             'login'    => theme_v4_auth_url('login'),
             'register' => theme_v4_auth_url('register'),
             'archive'  => $base . '/blog', // Beitragsarchiv des Cores (bisher /archiv, eine Route, die es nicht gibt)

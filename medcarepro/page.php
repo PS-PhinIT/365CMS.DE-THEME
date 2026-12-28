@@ -23,7 +23,7 @@ $page = isset($page) && is_array($page) && $page !== [] ? (object) $page : null;
         <?php if (!empty($page)) : ?>
         <article class="mc-card mc-page__article">
             <?php if (!empty($page->title)) : ?>
-                <h1 class="mc-page__title"><?php echo $safe((string) $page->title); ?></h1>
+                <h1 class="mc-page__title<?php echo !empty($page->hide_title) ? ' theme-v4-sr-only' : ''; ?>"><?php echo $safe((string) $page->title); ?></h1>
             <?php endif; ?>
             <?php if (!empty($page->content)) : ?>
                 <div class="prose mc-page__content" data-photoswipe>

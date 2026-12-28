@@ -32,6 +32,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
 
         <?php if ($listingHtml !== '') : ?>
             <?php echo $listingHtml; // maskiert ?>
+            <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
         <?php elseif ($posts !== []) : ?>
             <div class="ll-grid">
                 <?php foreach ($posts as $p) :
@@ -40,6 +41,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
                     $excerpt  = theme_v4_excerpt($p);
                 ?>
                     <article class="ll-card ll-reveal">
+                        <?php echo theme_v4_sponsored($p); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                         <h2 class="ll-card-title"><a href="<?php echo $safe($url); ?>"><?php echo $safe($title); ?></a></h2>
                         <?php if ($excerpt !== '') : ?>
                             <p class="ll-card-excerpt"><?php echo $safe($excerpt); ?></p>

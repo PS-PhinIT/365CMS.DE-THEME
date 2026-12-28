@@ -130,6 +130,7 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
                                         <a href="<?php echo feder_e(feder_archive_url('category', (string) ($item->category_slug ?? ''))); ?>"><?php echo feder_e($itemCategory); ?></a>
                                     <?php endif; ?>
                                 </p>
+                                <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                                 <h2 class="fdr-card__title"><a href="<?php echo feder_e($itemUrl); ?>"><?php echo feder_e((string) ($item->title ?? '')); ?></a></h2>
                                 <?php if ($itemExcerpt !== '') : ?>
                                     <p class="fdr-card__excerpt"><?php echo feder_e($itemExcerpt); ?></p>

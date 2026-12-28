@@ -26,6 +26,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
         </header>
         <?php if ($listingHtml !== '') : ?>
             <?php echo $listingHtml; // maskiert ?>
+            <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
         <?php elseif ($posts !== []) : ?>
             <div class="ac-courses-grid">
                 <?php foreach ($posts as $post) :
@@ -37,6 +38,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                     <article class="ac-card">
                         <div class="ac-card-thumb"></div>
                         <div class="ac-card-body">
+                            <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                             <h2 class="ac-card-title">
                                 <a href="<?php echo $safe($postUrl); ?>"><?php echo $safe($postTitle); ?></a>
                             </h2>

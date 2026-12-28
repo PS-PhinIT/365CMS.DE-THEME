@@ -22,7 +22,7 @@ $page = isset($page) && is_array($page) && $page !== [] ? (object) $page : null;
         <?php if ($page !== null && (trim((string) ($page->title ?? '')) !== '' || trim((string) ($page->content ?? '')) !== '')) : ?>
             <article class="page-content tech-card tn-prose-card">
                 <?php if (trim((string) ($page->title ?? '')) !== '') : ?>
-                <h1 class="page-title"><?php echo tn_html_attr((string) $page->title); ?></h1>
+                <h1 class="page-title<?php echo !empty($page->hide_title) ? ' theme-v4-sr-only' : ''; ?>"><?php echo tn_html_attr((string) $page->title); ?></h1>
                 <?php endif; ?>
 
                 <?php if (!empty($page->content ?? '')) : ?>

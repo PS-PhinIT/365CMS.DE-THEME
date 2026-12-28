@@ -28,6 +28,7 @@ $bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : $t('Beitr
 
         <?php if ($listingHtml !== '') : ?>
             <?php echo $listingHtml; // maskiert ?>
+            <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
         <?php elseif ($posts !== []) : ?>
             <div class="bb-grid">
                 <?php foreach ($posts as $post) :
@@ -37,6 +38,7 @@ $bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : $t('Beitr
                     $excerpt   = theme_v4_excerpt($postObj);
                 ?>
                     <article class="bb-card">
+                        <?php echo theme_v4_sponsored($postObj); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                         <h2 class="bb-post-title">
                             <a href="<?php echo $safe($postUrl); ?>"><?php echo $safe($postTitle); ?></a>
                         </h2>

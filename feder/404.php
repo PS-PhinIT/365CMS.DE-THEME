@@ -30,6 +30,7 @@ $recent = feder_get_posts(['limit' => 4]);
         <ul class="fdr-simplelist">
             <?php foreach ($recent as $item) : ?>
                 <li>
+                    <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                     <a href="<?php echo feder_e(feder_post_link($item)); ?>"><?php echo feder_e((string) ($item->title ?? '')); ?></a>
                     <time datetime="<?php echo feder_e(feder_format_date($item->published_at ?? $item->created_at ?? '', 'iso')); ?>"><?php echo feder_e(feder_format_date($item->published_at ?? $item->created_at ?? '', 'short')); ?></time>
                 </li>

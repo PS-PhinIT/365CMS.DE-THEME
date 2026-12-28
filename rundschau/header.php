@@ -174,6 +174,7 @@ $bodyClasses = 'rundschau' . ($isArticle ? ' is-article' : '') . (isset($page) &
                             ?>
                             <li class="rs-ticker__item"<?php echo $isClone ? ' aria-hidden="true" data-rs-ticker-clone' : ''; ?>>
                                 <time datetime="<?php echo rundschau_e(rundschau_format_date($date, 'iso')); ?>"><?php echo rundschau_e(rundschau_time_label($date)); ?></time>
+                                <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                                 <a href="<?php echo rundschau_e(rundschau_post_link($item)); ?>"<?php echo $isClone ? ' tabindex="-1"' : ''; ?>><?php echo rundschau_e((string) ($item->title ?? '')); ?></a>
                             </li>
                         <?php endforeach; ?>

@@ -32,6 +32,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
 
         <?php if ($listingHtml !== '') : ?>
             <?php echo $listingHtml; // maskiert ?>
+            <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
         <?php elseif ($posts !== []) : ?>
             <div class="pf-grid-3">
                 <?php foreach ($posts as $post) :
@@ -51,6 +52,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
                         <?php if ($dateStr !== '') : ?>
                             <div class="pf-meta-line"><?php echo $safe($dateStr); ?></div>
                         <?php endif; ?>
+                        <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                         <h2 class="pf-job-title">
                             <a href="<?php echo $safe(pf_href($url)); ?>" class="pf-focus-shadow"><?php echo $safe($title); ?></a>
                         </h2>

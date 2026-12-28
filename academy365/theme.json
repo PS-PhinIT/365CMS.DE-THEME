@@ -1,9 +1,9 @@
 {
   "name": "Academy365",
   "slug": "academy365",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "requires_cms": "4.0.0",
-  "tested_up_to": "4.3.1",
+  "tested_up_to": "4.3.8",
   "requires_php": "8.4.1",
   "author": "PHINIT.DE / Andreas Hepp",
   "description": "Bildung & Weiterbildung Theme – Inspirierend, motivierend, modern. Für Weiterbildungsinstitute, Hochschulen und E-Learning-Anbieter.",
@@ -31,7 +31,9 @@
     "search": "search.php",
     "contact": "contact.php",
     "404": "404.php",
-    "error": "error.php"
+    "error": "error.php",
+    "authors": "authors.php",
+    "sitemap": "sitemap.php"
   },
   "login_page": {
     "colors": {
@@ -592,7 +594,7 @@
           "label": "Angezeigte E-Mail-Adresse",
           "type": "text",
           "default": "",
-          "description": "Leer = Administrator-Adresse"
+          "description": "Leer = E-Mail aus den allgemeinen Einstellungen (Kontaktangaben)"
         },
         "contact_phone": {
           "label": "Telefon",

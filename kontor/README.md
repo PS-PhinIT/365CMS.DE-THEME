@@ -1,7 +1,7 @@
 # Kontor – Business-Theme für 365CMS
 
-**Version:** 2.3.0
-**Ziel:** 365CMS 4.0.0 – 4.3.1 · PHP 8.4.1+
+**Version:** 2.4.0
+**Ziel:** 365CMS 4.0.0 – 4.3.8 · PHP 8.4.1+
 **Slug:** `kontor`
 **Kategorie:** Business / Unternehmenswebsite
 

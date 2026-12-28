@@ -149,7 +149,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
                     <h2 class="rs-box__title" id="rs-aside-popular"><?php echo rundschau_e(rundschau_text('rs_home', 'popular_heading', 'Meistgelesen')); ?></h2>
                     <ol class="rs-popular">
                         <?php foreach ($popular as $item) : ?>
-                            <li class="rs-popular__item"><a href="<?php echo rundschau_e(rundschau_post_link($item)); ?>"><?php echo rundschau_e((string) ($item->title ?? '')); ?></a></li>
+                            <li class="rs-popular__item"><?php echo theme_v4_sponsored($item); ?><a href="<?php echo rundschau_e(rundschau_post_link($item)); ?>"><?php echo rundschau_e((string) ($item->title ?? '')); ?></a></li>
                         <?php endforeach; ?>
                     </ol>
                 </section>

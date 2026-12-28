@@ -18,7 +18,7 @@ $bizLocale = theme_v4_locale($contentLocale ?? null);
 // Standard-CTAs nur zu vorhandenen Zielen (Kontakt und Suche sind ab 365CMS 4.0.0 Core-Routen).
 $bizNotFoundLinks = theme_v4_filter_links([
     ['label' => theme_v4_t('Kontakt aufnehmen', 'Get in touch', $bizLocale), 'url' => biz_href('/contact')],
-    ['label' => theme_v4_t('Suche öffnen', 'Open search', $bizLocale),      'url' => biz_href('/search')],
+    ['label' => theme_v4_t('Suche öffnen', 'Open search', $bizLocale),      'url' => theme_v4_localized_url('/search')],
 ]);
 ?>
 

@@ -30,6 +30,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
 
         <?php if ($listingHtml !== '') : ?>
             <?php echo $listingHtml; // maskiert ?>
+            <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
         <?php elseif ($posts !== []) : ?>
             <div class="tech-grid">
                 <?php foreach ($posts as $post) :
@@ -49,6 +50,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                                     <?php echo $pDate; ?>
                                 </time>
                             <?php endif; ?>
+                            <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                             <h2 class="tn-post-card__title">
                                 <a href="<?php echo $pUrl; ?>"><?php echo $pTitle; ?></a>
                             </h2>

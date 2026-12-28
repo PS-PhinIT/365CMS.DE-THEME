@@ -23,10 +23,13 @@ if (empty($page) || !is_array($page)) {
 // Auch Core-Module rendern über page.php (Downloads, Feeds: `id` 0, `content_updated_at`, sonst keine Felder).
 $pageTitle   = (string) ($page['title']      ?? '');
 $pageContent = (string) ($page['content']    ?? '');
-$updatedAt   = (string) ($page['updated_at'] ?? ($page['content_updated_at'] ?? ''));
+$updatedAt   = theme_v4_updated_at($page);
 $isModule    = (int) ($page['id'] ?? 0) === 0;
 ?>
 
+<?php if (!empty($page['hide_title']) && trim($pageTitle) !== '') : ?>
+<h1 class="theme-v4-sr-only"><?php echo theme_v4_e($pageTitle); ?></h1>
+<?php else : ?>
 <section class="biz-page-hero">
     <div class="biz-container">
         <h1><?php echo htmlspecialchars(trim($pageTitle) !== '' ? $pageTitle : (string) \CMS\ThemeManager::instance()->getSiteTitle(), ENT_QUOTES, 'UTF-8'); ?></h1>
@@ -42,11 +45,12 @@ $isModule    = (int) ($page['id'] ?? 0) === 0;
         ?>
     </div>
 </section>
+<?php endif; ?>
 
 <div class="biz-page-content">
     <div class="biz-container">
         <?php if (trim($pageContent) !== '') : ?>
-            <div class="biz-prose<?php echo $isModule ? ' biz-prose--module' : ''; ?>">
+            <div class="biz-prose<?php echo $isModule ? ' biz-prose--module' : ''; ?>" data-photoswipe>
                 <?php
                 // Vom Core gerendertes und bereinigtes HTML (Editor.js, Downloads, Feeds, Formulare) unverändert
                 // ausgeben; der frühere Theme-Filter entfernte u. a. <picture>, <form>, <button>, <svg> und style.

@@ -32,6 +32,7 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
 <section class="biz-page-hero">
     <div class="biz-container">
         <?php if ($postTitle !== '') : ?>
+            <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
             <h1><?php echo $safe($postTitle); ?></h1>
         <?php endif; ?>
         <?php if ($metaParts !== []) : ?>
@@ -46,8 +47,9 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
             <?php // LCP-Bild: width/height, fetchpriority="high" statt lazy, Fokus-Punkt (4.1.0) ?>
             <figure class="cms-post-image"><?php echo theme_v4_img($postImage, $postTitle, ['lcp' => true, 'item' => $post, 'sizes' => '(max-width: 1200px) 100vw, 1200px']); ?></figure>
         <?php endif; ?>
+        <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
         <?php if (trim($postContent) !== '') : ?>
-            <div class="biz-prose">
+            <div class="biz-prose" data-photoswipe>
                 <?php echo $postContent; // Core-HTML unverändert (bereits bereinigt) ?>
             </div>
         <?php endif; ?>

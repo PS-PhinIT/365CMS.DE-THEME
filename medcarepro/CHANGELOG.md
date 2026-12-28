@@ -1,5 +1,34 @@
 # MedCare Pro – Changelog
 
+## 2.5.0 - 2026-12-28
+
+### Audit 365CMS 4.3.8 (Befunde: `DOC/audit/THEMES-V4.3.8-2026-12-28.md`)
+
+- Getestet mit 365CMS 4.3.8 (`tested_up_to`). Voraussetzungen unverändert: 365CMS 4.0.0 und PHP 8.4.1.
+
+#### Behoben
+
+- **Bezahlte Beiträge** (365CMS ab 4.3.5) tragen jetzt das im Beitrag gewählte Etikett („Anzeige“, „Werbung“ oder „Gesponsert“) über dem Titel und in allen Listen, dazu den Hinweis des Cores vor dem Text. Vorher zeigte das Theme die Kennzeichnung nicht an.
+- Kommentare: Ab 50 Kommentaren wird geblättert (365CMS ab 4.3.6), Links aus Benachrichtigungen führen zum richtigen Kommentar.
+- „Titel ausblenden“ an Seiten wirkt; die Überschrift bleibt für Screenreader erhalten.
+- Suchlinks auf englischen Seiten führen zur englischen Suche.
+- `/autoren` und `/sitemap` haben eigene Vorlagen (`authors.php`, `sitemap.php`), wie es der Theme-Vertrag des Cores verlangt.
+- Die erfundenen Zahlen im Hero (1.500+, 40+) tragen den Zusatz „Beispiel“, bis eigene Werte eingetragen sind; leere entfallen.
+- Der Abschnitt „Warum MedCare Pro?“ verspricht geprüfte Arztprofile und verifizierte Bewertungen. Er ist als „Beispiel“ gekennzeichnet, bis der Betrieb die Aussagen im Theme-Editor bestätigt, oder lässt sich ausblenden.
+
+#### Sicherheit und Datenschutz
+
+- Die Kontaktseite zeigt nie mehr die E-Mail-Adresse des Administrators. Diese Adresse dient auch der Anmeldung.
+
+#### Hinweise zum Update
+
+- Fehlende Kontaktangaben im Theme kommen aus *Einstellungen › Allgemein › Kontaktangaben*. Sind auch dort keine gepflegt, entfällt die Kontaktspalte.
+- Wer sich auf die Administrator-Adresse verlassen hat, trägt eine Kontaktadresse ein.
+
+#### Gemeinsame Schicht
+
+- `includes/cms-v4-compat.php`, `includes/cms-v4-content.php` und `css/cms-v4.css` 1.5.0, in allen öffentlichen Themes gleich.
+
 ## 2.4.0 - 2026-12-27
 
 ### Behoben

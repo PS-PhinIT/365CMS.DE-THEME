@@ -93,7 +93,7 @@ $title = 'Übersicht';
             <h2 class="kp-section__title" id="kp-sitemap-recent">Aktuelle Informationen</h2>
             <ul class="kp-sitemap__list">
                 <?php foreach ($recent as $item) : ?>
-                    <li><a href="<?php echo kompass_e(kompass_post_link($item)); ?>"><?php echo kompass_e((string) ($item->title ?? '')); ?></a></li>
+                    <li><?php echo theme_v4_sponsored($item); ?><a href="<?php echo kompass_e(kompass_post_link($item)); ?>"><?php echo kompass_e((string) ($item->title ?? '')); ?></a></li>
                 <?php endforeach; ?>
                 <li><a href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>">Alle Meldungen</a></li>
             </ul>

@@ -56,7 +56,7 @@ $updated = (string) ($page['content_updated_at'] ?? $page['updated_at'] ?? '');
             </figure>
         <?php endif; ?>
 
-        <div class="rs-prose entry-content">
+        <div class="rs-prose entry-content" data-photoswipe>
             <?php if (trim($content) !== '') : ?>
                 <?php echo $content; // vom Core gerendertes, sanitiertes HTML – unverändert ?>
             <?php else : ?>

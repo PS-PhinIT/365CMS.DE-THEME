@@ -67,6 +67,7 @@ $shareLinks = [
         <?php if ($categoryName !== '') : ?>
             <p class="fdr-kicker"><a href="<?php echo feder_e(feder_archive_url('category', $categorySlug)); ?>"><?php echo feder_e($categoryName); ?></a></p>
         <?php endif; ?>
+        <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
         <h1 class="fdr-article__title" id="fdr-article-title"><?php echo feder_e($title); ?></h1>
         <?php if ($excerpt !== '') : ?>
             <p class="fdr-article__dek"><?php echo feder_e($excerpt); ?></p>
@@ -96,7 +97,9 @@ $shareLinks = [
         </figure>
     <?php endif; ?>
 
-    <div class="fdr-prose entry-content fdr-measure<?php echo $dropcap ? ' fdr-prose--dropcap' : ''; ?>" data-fdr-article-body>
+    <?php $sponsoredNotice = theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
+    <?php if ($sponsoredNotice !== '') : ?><div class="fdr-measure"><?php echo $sponsoredNotice; ?></div><?php endif; ?>
+    <div class="fdr-prose entry-content fdr-measure<?php echo $dropcap ? ' fdr-prose--dropcap' : ''; ?>" data-photoswipe data-fdr-article-body>
         <?php echo $content; ?>
     </div>
 
@@ -180,6 +183,7 @@ $shareLinks = [
                             <?php endif; ?>
                         </a>
                         <p class="fdr-meta"><time datetime="<?php echo feder_e(feder_format_date($item->published_at ?? $item->created_at ?? '', 'iso')); ?>"><?php echo feder_e(feder_format_date($item->published_at ?? $item->created_at ?? '')); ?></time></p>
+                        <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                         <h3 class="fdr-teaser__title"><a href="<?php echo feder_e($itemUrl); ?>"><?php echo feder_e((string) ($item->title ?? '')); ?></a></h3>
                     </article>
                 </li>

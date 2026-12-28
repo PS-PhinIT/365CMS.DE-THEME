@@ -1,9 +1,9 @@
 # 365CMS Public Themes
 
-Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis über das Nachrichtenportal bis zum persönlichen Blog. Alle Themes laufen ab 365CMS 4.0.0, sind mit 4.3.1 getestet und teilen sich eine gemeinsame Integrationsschicht für die Module des Cores.
+Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis über das Nachrichtenportal bis zum persönlichen Blog. Alle Themes laufen ab 365CMS 4.0.0, sind mit 4.3.8 getestet und teilen sich eine gemeinsame Integrationsschicht für die Module des Cores.
 
 ![Themes](https://img.shields.io/badge/Themes-13-1d4ed8)
-![365CMS](https://img.shields.io/badge/365CMS-4.0.0%20bis%204.3.1-0f766e)
+![365CMS](https://img.shields.io/badge/365CMS-4.0.0%20bis%204.3.8-0f766e)
 ![PHP](https://img.shields.io/badge/PHP-8.4.1%2B-777bb4)
 ![Lizenz](https://img.shields.io/badge/Lizenz-GPL--2.0--or--later-555)
 
@@ -25,19 +25,19 @@ Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis 
 
 | Theme | Slug | Version | Für | Dunkelmodus |
 |---|---|---|---|---|
-| [Academy365](academy365/) | `academy365` | 4.3.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
-| [BuildBase](buildbase/) | `buildbase` | 4.3.0 | Bauunternehmen, Architekten, Handwerk | nein |
-| [Business Presentation](business/) | `business` | 4.3.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
-| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.3.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
-| [Feder](feder/) | `feder` | 2.3.0 | Autor:innen, Essays, persönliche Blogs | ja |
-| [Kompass](kompass/) | `kompass` | 2.3.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
-| [Kontor](kontor/) | `kontor` | 2.3.0 | Mittelstand, Kanzleien, Beratungen | nein |
-| [LogiLink](logilink/) | `logilink` | 2.4.0 | Speditionen, Kurierdienste, Logistik | nein |
-| [MedCare Pro](medcarepro/) | `medcarepro` | 2.4.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
-| [PersonalFlow](personalflow/) | `personalflow` | 2.4.0 | Personalagenturen, Recruiting, Karriereportale | nein |
-| [PTC](PTC/) | `PTC` | 4.3.0 | Personalvermittlung und berufliche Weiterbildung | nein |
-| [Rundschau](rundschau/) | `rundschau` | 2.3.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
-| [TechNexus](technexus/) | `technexus` | 2.3.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
+| [Academy365](academy365/) | `academy365` | 4.4.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
+| [BuildBase](buildbase/) | `buildbase` | 4.4.0 | Bauunternehmen, Architekten, Handwerk | nein |
+| [Business Presentation](business/) | `business` | 4.4.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
+| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.4.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
+| [Feder](feder/) | `feder` | 2.4.0 | Autor:innen, Essays, persönliche Blogs | ja |
+| [Kompass](kompass/) | `kompass` | 2.4.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
+| [Kontor](kontor/) | `kontor` | 2.4.0 | Mittelstand, Kanzleien, Beratungen | nein |
+| [LogiLink](logilink/) | `logilink` | 2.5.0 | Speditionen, Kurierdienste, Logistik | nein |
+| [MedCare Pro](medcarepro/) | `medcarepro` | 2.5.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
+| [PersonalFlow](personalflow/) | `personalflow` | 2.5.0 | Personalagenturen, Recruiting, Karriereportale | nein |
+| [PTC](PTC/) | `PTC` | 4.4.0 | Personalvermittlung und berufliche Weiterbildung | nein |
+| [Rundschau](rundschau/) | `rundschau` | 2.4.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
+| [TechNexus](technexus/) | `technexus` | 2.4.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
 
 Der Ordner `newspaper/` installiert sich unter dem Slug `cms-newspaper`. Maßgeblich für Core, Katalog und Updater ist der Slug.
 
@@ -104,7 +104,7 @@ IT-Theme mit dunklen Flächen in Charcoal und elektrischem Cyan als Akzent. Hell
 
 | | |
 |---|---|
-| 365CMS | 4.0.0 oder neuer, getestet bis 4.3.1 |
+| 365CMS | 4.0.0 oder neuer, getestet bis 4.3.8 |
 | PHP | 8.4.1 oder neuer |
 | Browser | aktuelle Versionen von Chrome, Edge, Firefox und Safari |
 
@@ -154,9 +154,9 @@ Jedes Theme bringt eine `update.json` mit Version, Voraussetzungen und Änderung
 
 ## Entwicklung
 
-**Gemeinsame Schicht.** `css/cms-v4.css` (Version 1.4.0) ist in allen Themes byte-gleich. Die Datei setzt keine eigenen Farben, sondern liest die Token-Brücke `--tv4-*` aus der `style.css` des Themes und reicht sie an die Variablen der Core-Module weiter. Wer ein Theme umfärbt, ändert die `--tv4-*`-Werte im Abschnitt „365CMS 4.x Token-Brücke“ der `style.css`.
+**Gemeinsame Schicht.** `css/cms-v4.css` (Version 1.5.0) ist in allen Themes byte-gleich. Die Datei setzt keine eigenen Farben, sondern liest die Token-Brücke `--tv4-*` aus der `style.css` des Themes und reicht sie an die Variablen der Core-Module weiter. Wer ein Theme umfärbt, ändert die `--tv4-*`-Werte im Abschnitt „365CMS 4.x Token-Brücke“ der `style.css`.
 
-`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen, Seitenübersicht und Kommentare (standardmäßig aus). Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.4.0).
+`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen, Seitenübersicht, Kommentare (standardmäßig aus), Werbekennzeichnung und Kontaktangaben. Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.5.0).
 
 **Regeln für Änderungen**
 
@@ -173,6 +173,7 @@ Die Entwicklerdokumentation für Themes liegt im Core-Repository unter `DOC/them
 
 | Dokument | Inhalt |
 |---|---|
+| [DOC/audit/THEMES-V4.3.8-2026-12-28.md](DOC/audit/THEMES-V4.3.8-2026-12-28.md) | Audit aller Themes gegen 365CMS 4.3.8: Sicherheit, Werbekennzeichnung, Kontaktangaben, Theme-Vertrag |
 | [DOC/audit/THEMES-V4.3.x-2026-12-22.md](DOC/audit/THEMES-V4.3.x-2026-12-22.md) | Audit aller Themes gegen 365CMS 4.3.1 in laufenden Installationen: Sicherheit, Geschwindigkeit, Fehler, Einstellungen, Barrierefreiheit |
 | [DOC/audit/THEMES-V4.2.24-2026-12-13.md](DOC/audit/THEMES-V4.2.24-2026-12-13.md) | Abgleich mit 365CMS 4.2.24: Zeitleiste, Vorfallsanzeige, Kontrastwerte je Theme |
 | [DOC/audit/v4.2.0/](DOC/audit/v4.2.0/README.md) | Audit aller Themes gegen 365CMS 4.2.0 mit Plan und Befunden je Theme |

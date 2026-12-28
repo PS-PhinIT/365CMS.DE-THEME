@@ -3,14 +3,15 @@
   "name": "TechNexus",
   "type": "theme",
   "license": "free",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "min_cms_version": "4.0.0",
   "min_php": "8.4.1",
   "requires_php": "8.4.1",
-  "released": "2026-12-22",
+  "released": "2026-12-28",
   "download_url": "",
   "checksum_sha256": "",
   "changelog": {
+    "2.4.0": "Audit 365CMS 4.3.8. Bezahlte Beiträge (365CMS ab 4.3.5) tragen jetzt das im Beitrag gewählte Etikett („Anzeige“, „Werbung“ oder „Gesponsert“) über dem Titel und in allen Listen, dazu den Hinweis des Cores vor dem Text. Vorher zeigte das Theme die Kennzeichnung nicht an. Kategorie- und Schlagwortübersichten mit mehr als 18 Einträgen lassen sich blättern; vorher waren weitere Einträge nicht erreichbar. Kommentare: Ab 50 Kommentaren wird geblättert (365CMS ab 4.3.6), Links aus Benachrichtigungen führen zum richtigen Kommentar. „Titel ausblenden“ an Seiten wirkt; die Überschrift bleibt für Screenreader erhalten. Suchlinks auf englischen Seiten führen zur englischen Suche. Bilder in Beiträgen und Seiten öffnen in der Großansicht des Cores. /autoren und /sitemap haben eigene Vorlagen (authors.php, sitemap.php), wie es der Theme-Vertrag des Cores verlangt. Die erfundenen Zahlen im Hero (500+, 120+, 300+) tragen den Zusatz „Beispiel“ und sind im Theme-Editor pflegbar. Eigene Werte erscheinen ohne Zusatz, leere entfallen. Die Kontaktseite zeigt nie mehr die E-Mail-Adresse des Administrators. Diese Adresse dient auch der Anmeldung. Fehlende Kontaktangaben im Theme kommen aus Einstellungen › Allgemein › Kontaktangaben. Sind auch dort keine gepflegt, entfällt die Kontaktspalte. Wer sich auf die Administrator-Adresse verlassen hat, trägt eine Kontaktadresse ein. Gemeinsame Schicht 1.5.0.",
     "2.3.0": "Kommentare unter Beiträgen, standardmäßig aus. Einschalten im Theme-Editor unter Beiträge. Kommentare müssen außerdem in den Einstellungen und am Beitrag erlaubt sein; neue erscheinen erst nach Freigabe. Gemeinsame Schicht 1.4.0.",
     "2.2.0": "Audit 365CMS 4.3.1. Theme-Editor: Unter Design › Theme-Editor erscheinen jetzt alle 68 Einstellungen des Themes. Bisher fehlte admin/customizer.php, der Core zeigte nur einen Hinweis und die Einstellungen aus theme.json waren nicht erreichbar. Kopfzeile auf dem Handy: Titel und Schalter überlagerten sich unter etwa 400 px. „Anmelden“ war auf dem Handy nicht erreichbar und steht jetzt mit „Registrieren“ im Menü. Zitate im Dunkelmodus lesbar (vorher 1,1:1), ebenso Bildunterschriften (2,4:1) und Fehlercode (2,7:1). Links im Fließtext sind unterstrichen. Schriftnamen nicht mehr maskiert. theme.json nennt „mega-menu“ nicht mehr als Funktion; das Theme hatte keine Umsetzung dafür. Einstellungen ohne Wirkung entfernt. Gemeinsame Schicht 1.3.0: Listen für /autoren und /sitemap, Browsertitel für Archive, Suche und Seitenzahlen, Permalinks und englische Fassungen in Listen, keine Registrierungslinks bei abgeschalteter Registrierung. tested_up_to 4.3.1.",
     "2.1.1": "Kompatibilität mit 365CMS 4.2.24: Die Editor.js-Blöcke Zeitleiste und Vorfallsanzeige übernehmen Primärfarbe, Text-, Rahmen- und Flächenfarben sowie den Radius des Themes im hellen und dunklen Modus statt der Core-Standardfarben. Schriftfarben der Schweregrade und fest gewählter Zeitleisten-Farben mit mindestens 5:1 Kontrast. Integrationsstile css/cms-v4.css 1.2.0, tested_up_to 4.2.24.",
@@ -21,5 +22,5 @@
     "1.0.0": "Erstveröffentlichung: Tech-Theme für IT-Unternehmen und Expert-Netzwerke."
   },
   "requires_cms": "4.0.0",
-  "tested_up_to": "4.3.1"
+  "tested_up_to": "4.3.8"
 }

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('LOGILINK_THEME_VERSION')) {
-    define('LOGILINK_THEME_VERSION', '2.4.0');
+    define('LOGILINK_THEME_VERSION', '2.5.0');
 }
 
 if (!defined('LOGILINK_THEME_SLUG')) {
@@ -385,7 +385,7 @@ if (!function_exists('theme_route_url')) {
             'member'   => $base . '/member',
             'partners' => $base . '/partners',
             'routes'   => $base . '/routes',
-            'search'   => $base . '/search',
+            'search'   => theme_v4_localized_url('/search'), // englische Seiten suchen unter /en/search
             default    => $base . '/' . ltrim($name, '/'),
         };
     }

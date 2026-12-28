@@ -54,6 +54,7 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
                 <span class="mc-specialty-badge mc-blog-single__category"><?php echo $category; ?></span>
                 <?php endif; ?>
 
+                <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <h1 id="post-title" class="mc-blog-single__title"><?php echo $title; ?></h1>
 
                 <div class="mc-blog-single__meta">
@@ -73,6 +74,7 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
             <?php echo theme_v4_img($imgUrl, '', ['class' => 'mc-blog-single__hero-img', 'lcp' => true, 'item' => $post]); // LCP-Bild: fetchpriority, width/height, Fokus-Punkt ?>
             <?php endif; ?>
 
+            <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
             <?php if ($content !== '') : ?>
             <div class="mc-card mc-blog-single__content prose" data-photoswipe>
                 <?php echo $content; // vom Core gerendertes, sanitiertes HTML – unverändert ?>

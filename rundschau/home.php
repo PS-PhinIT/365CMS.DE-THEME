@@ -74,6 +74,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
                                         <time datetime="<?php echo rundschau_e(rundschau_format_date($date, 'iso')); ?>"><?php echo rundschau_e(rundschau_time_label($date)); ?></time>
                                         <div>
                                             <?php echo rundschau_kicker($item, 'rs-kicker rs-kicker--small'); ?>
+                                            <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                                             <a class="rs-timeline__link" href="<?php echo rundschau_e(rundschau_post_link($item)); ?>"><?php echo rundschau_e((string) ($item->title ?? '')); ?></a>
                                         </div>
                                     </li>
@@ -89,7 +90,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
                             <ol class="rs-popular">
                                 <?php foreach ($popular as $item) : ?>
                                     <li class="rs-popular__item">
-                                        <a href="<?php echo rundschau_e(rundschau_post_link($item)); ?>"><?php echo rundschau_e((string) ($item->title ?? '')); ?></a>
+                                        <?php echo theme_v4_sponsored($item); ?><a href="<?php echo rundschau_e(rundschau_post_link($item)); ?>"><?php echo rundschau_e((string) ($item->title ?? '')); ?></a>
                                     </li>
                                 <?php endforeach; ?>
                             </ol>

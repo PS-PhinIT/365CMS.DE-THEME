@@ -19,11 +19,11 @@ $t           = static fn(string $de, string $en): string => theme_v4_t($de, $en,
             <article class="ac-page-article">
                 <?php if ($pageTitle !== '') : ?>
                     <header class="ac-page-header">
-                        <h1 class="ac-page-title"><?php echo $safe($pageTitle); ?></h1>
+                        <h1 class="ac-page-title<?php echo !empty($page['hide_title']) ? ' theme-v4-sr-only' : ''; ?>"><?php echo $safe($pageTitle); ?></h1>
                     </header>
                 <?php endif; ?>
                 <?php if (trim($pageContent) !== '') : ?>
-                    <div class="ac-page-body">
+                    <div class="ac-page-body" data-photoswipe>
                         <?php echo $pageContent; ?>
                     </div>
                 <?php endif; ?>

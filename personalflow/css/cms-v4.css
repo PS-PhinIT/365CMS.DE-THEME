@@ -1,5 +1,5 @@
 /*
- * 365CMS 4.0.0 bis 4.3.x – gemeinsame Integrationsstile der öffentlichen Themes (Version 1.4.0)
+ * 365CMS 4.0.0 bis 4.3.x – gemeinsame Integrationsstile der öffentlichen Themes (Version 1.5.0)
  *
  * Die Datei ist in allen Public Themes identisch. Sie setzt keine eigenen Farben, sondern liest die
  * Token-Brücke des Themes (`--tv4-*`, definiert in style.css, Abschnitt „365CMS 4.x Token-Brücke“)
@@ -17,7 +17,7 @@
  *   Zeitleiste (4.2.21, timeline.css)    --cms-tl-*               auf .cms-timeline
  *   Vorfallsanzeige (4.2.23, incidents.css) --cms-inc-*           auf .cms-incidents
  *
- * Dazu: Übersichten, Blättern, Schlagwortlisten und Kommentare des Kits (includes/cms-v4-content.php), Medien-Credits, Editor.js-Blöcke (Bild, Medien-Text, Zitat, Button), Inhaltsverzeichnis,
+ * Dazu: Übersichten, Blättern, Schlagwortlisten, Kommentare und die Kennzeichnung bezahlter Beiträge (includes/cms-v4-content.php), Medien-Credits, Editor.js-Blöcke (Bild, Medien-Text, Zitat, Button), Inhaltsverzeichnis,
  * wiederverwendbare Blöcke, Kontaktseite, Login-Showcase (Legacy-Modus), Fokus-Punkt, Vorschau-Hinweis
  * und eigenständige Fehlerseiten. Keine externen Ressourcen.
  */
@@ -397,6 +397,11 @@ figcaption .cms-media-credit,
     grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
     gap: 2.5rem;
     align-items: start;
+}
+
+/* Ohne veröffentlichte Kontaktangaben entfällt die Seitenspalte. */
+.theme-v4-contact__main:only-child {
+    grid-column: 1 / -1;
 }
 
 .theme-v4-contact__intro {
@@ -882,6 +887,64 @@ nav[class*="breadcrumb"] a {
     .theme-v4-comments__form {
         display: none;
     }
+}
+
+/* Bezahlte Beiträge (365CMS ab 4.3.5): Etikett in Listen, Hinweis am Anfang des Beitrags. Der Core liefert nur das Markup.
+   Textfarbe statt Akzent: Die Kennzeichnung muss in jedem Theme und im Dunkelmodus gut lesbar sein. */
+.cms-sponsored-badge {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 .35rem .35rem 0;
+    padding: .15rem .5rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: var(--tv4-surface, #fff);
+    color: var(--tv4-text, #1f2328);
+    font-size: .75rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: .02em;
+    text-transform: none;
+    overflow-wrap: anywhere;
+}
+
+.cms-sponsored-notice {
+    margin: 0 0 1.5rem;
+    padding: .75rem 1rem;
+    border: 1px solid var(--tv4-border-strong, var(--tv4-border, #c9ced6));
+    border-inline-start: 4px solid var(--tv4-text, #1f2328);
+    border-radius: var(--tv4-radius, 10px);
+    background: var(--tv4-surface-alt, #f8fafc);
+    color: var(--tv4-text, #1f2328);
+    font-size: .9375rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.cms-sponsored-notice__label {
+    margin-inline-end: .35rem;
+}
+
+.cms-sponsored-notice a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+/* „Beispiel“ an erfundenen Standardwerten der Startseiten (technexus, medcarepro) */
+.theme-v4-demo-chip {
+    display: inline-block;
+    margin-inline-start: .35rem;
+    padding: .05rem .5rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: inherit;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    text-transform: none;
+    vertical-align: middle;
 }
 
 .theme-v4-sr-only {
