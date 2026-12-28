@@ -98,6 +98,7 @@ $gridClass = $blogLayout === 'list'
             <div class="ptc-blog-posts">
                 <?php if ($listingHtml !== '') : ?>
                     <?php echo $listingHtml; // maskiert ?>
+                    <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
                 <?php elseif ($posts !== []) : ?>
                     <div class="<?php echo $gridClass; ?>">
                         <?php foreach ($posts as $post) :
@@ -120,6 +121,7 @@ $gridClass = $blogLayout === 'list'
                             </a>
                             <?php endif; ?>
                             <div class="ptc-blog-card__body">
+                                <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                                 <h2 class="ptc-blog-card__title">
                                     <a href="<?php echo $pUrl; ?>"><?php echo $pTitle; ?></a>
                                 </h2>

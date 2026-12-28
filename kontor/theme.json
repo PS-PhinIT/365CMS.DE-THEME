@@ -1,10 +1,10 @@
 {
     "name": "Kontor",
     "slug": "kontor",
-    "version": "2.3.0",
+    "version": "2.4.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
-    "tested_up_to": "4.3.1",
+    "tested_up_to": "4.3.8",
     "author": "PHINIT.DE / Andreas Hepp",
     "description": "Business-Theme für Mittelstand, Kanzleien, Beratungen und Dienstleister – Tannengrün mit Mint-Akzent, Manrope-Typografie, vollständig pflegbare Startseite (Hero, Leistungen, Über uns, Kennzahlen, Ablauf, Referenz, FAQ, Aktuelles, Kontakt-CTA) und seriöse Unterseiten mit Kontaktkarte.",
     "textdomain": "kontor",
@@ -23,7 +23,9 @@
         "contact": "contact.php",
         "404": "404.php",
         "error": "error.php",
-        "index": "index.php"
+        "index": "index.php",
+        "authors": "authors.php",
+        "sitemap": "sitemap.php"
     },
     "login_page": {
         "colors": {

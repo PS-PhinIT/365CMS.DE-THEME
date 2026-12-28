@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('BUILDBASE_THEME_VERSION')) {
-    define('BUILDBASE_THEME_VERSION', '4.3.0');
+    define('BUILDBASE_THEME_VERSION', '4.4.0');
 }
 if (!defined('BUILDBASE_THEME_SLUG')) {
     define('BUILDBASE_THEME_SLUG', 'buildbase');
@@ -331,7 +331,6 @@ if (!function_exists('theme_route_url')) {
         $base = rtrim((string) (defined('SITE_URL') ? SITE_URL : ''), '/');
         $path = match ($name) {
             'home'       => '/',
-            'search'     => '/search',
             'member'     => '/member',
             'handwerker' => '/handwerker',
             'projekte'   => '/projekte',
@@ -339,7 +338,11 @@ if (!function_exists('theme_route_url')) {
             default      => '/' . ltrim($name, '/'),
         };
         // Anmeldung und Registrierung: Adresse des Cores (Slug-Modus, Sprache) statt des Umwegs über /login.
-        $url = in_array($name, ['login', 'register'], true) ? theme_v4_auth_url($name) : $base . $path;
+        $url = match ($name) {
+            'login', 'register' => theme_v4_auth_url($name),
+            'search'            => theme_v4_localized_url('/search'), // englische Seiten suchen unter /en/search
+            default             => $base . $path,
+        };
         $allQuery = array_merge($params, $query);
         if ($allQuery !== []) {
             $url .= (str_contains($url, '?') ? '&' : '?') . http_build_query($allQuery, '', '&', PHP_QUERY_RFC3986);

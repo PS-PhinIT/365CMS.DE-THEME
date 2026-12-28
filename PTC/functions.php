@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('PTC_THEME_VERSION')) {
-    define('PTC_THEME_VERSION', '4.3.0');
+    define('PTC_THEME_VERSION', '4.4.0');
 }
 
 if (!defined('PTC_THEME_SLUG')) {
@@ -698,7 +698,7 @@ if (!function_exists('theme_route_url')) {
             'register' => theme_v4_auth_url('register'),
             'member'   => ptc_site_url() . '/member',
             'blog'     => ptc_site_url() . '/blog',
-            'search'   => ptc_site_url() . '/search',
+            'search'   => theme_v4_localized_url('/search'),
             default    => ptc_site_url() . '/' . ltrim($name, '/'),
         };
     }

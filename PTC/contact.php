@@ -36,13 +36,16 @@ $ptcIntro = $isContactPage
     )
     : '';
 
-// Kontaktdaten: die vorhandenen Footer-Felder des Themes (Customizer → Footer), E-Mail-Fallback ADMIN_EMAIL.
-$ptcAddress = trim((string) ptc_customizer_get('footer', 'footer_address', ''));
-$ptcPhone   = trim((string) ptc_customizer_get('footer', 'footer_phone', ''));
-$ptcEmail   = (string) (filter_var(trim((string) ptc_customizer_get('footer', 'footer_email', '')), FILTER_VALIDATE_EMAIL) ?: '');
-if ($ptcEmail === '' && defined('ADMIN_EMAIL')) {
-    $ptcEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+// Kontaktdaten: die vorhandenen Footer-Felder des Themes (Customizer → Footer). Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
+$ptcContact = theme_v4_contact_details([
+    'contact_email'   => ptc_customizer_get('footer', 'footer_email', ''),
+    'contact_phone'   => ptc_customizer_get('footer', 'footer_phone', ''),
+    'contact_address' => ptc_customizer_get('footer', 'footer_address', ''),
+]);
+$ptcEmail   = $ptcContact['contact_email'];
+$ptcPhone   = $ptcContact['contact_phone'];
+$ptcAddress = $ptcContact['contact_address'];
+$ptcHours   = $ptcContact['contact_hours'];
 $ptcPhoneHref = preg_replace('/[^+0-9]/', '', $ptcPhone) ?? '';
 ?>
 
@@ -67,6 +70,7 @@ $ptcPhoneHref = preg_replace('/[^+0-9]/', '', $ptcPhone) ?? '';
                 <?php endif; ?>
             </div>
 
+            <?php if (implode('', $ptcContact) !== '') : ?>
             <aside class="theme-v4-contact__aside" aria-labelledby="ptc-contact-aside-title">
                 <h2 id="ptc-contact-aside-title"><?php echo theme_v4_e(theme_v4_t('So erreichen Sie uns', 'How to reach us', $ptcLocale)); ?></h2>
                 <dl>
@@ -82,11 +86,13 @@ $ptcPhoneHref = preg_replace('/[^+0-9]/', '', $ptcPhone) ?? '';
                     <dt><?php echo theme_v4_e(theme_v4_t('Adresse', 'Address', $ptcLocale)); ?></dt>
                     <dd><?php echo nl2br(theme_v4_e($ptcAddress)); ?></dd>
                     <?php endif; ?>
-                    <?php if ($ptcEmail === '' && $ptcPhone === '' && $ptcAddress === '') : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo theme_v4_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer unter „Footer“ hinterlegt.', 'Contact details are maintained in the theme customizer under “Footer”.', $ptcLocale)); ?></dd>
+                    <?php if ($ptcHours !== '') : ?>
+                    <dt><?php echo theme_v4_e(theme_v4_t('Erreichbarkeit', 'Opening hours', $ptcLocale)); ?></dt>
+                    <dd><?php echo nl2br(theme_v4_e($ptcHours)); ?></dd>
                     <?php endif; ?>
                 </dl>
             </aside>
+            <?php endif; ?>
         </div>
     </div>
 </div>

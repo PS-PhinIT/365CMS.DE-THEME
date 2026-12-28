@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('FEDER_THEME_VERSION')) {
-    define('FEDER_THEME_VERSION', '2.3.0');
+    define('FEDER_THEME_VERSION', '2.4.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -739,7 +739,9 @@ if (!function_exists('feder_get_posts')) {
         try {
             $db = \CMS\Database::instance();
             $prefix = $db->getPrefix();
-            $where = [cms_post_publication_where('p')];
+            $where = [theme_v4_posts_where_sql('p')];
+            $sortKey = theme_v4_post_sort_sql('p');
+            $sponsored = theme_v4_sponsored_column('p');
             $params = [];
 
             $exclude = array_values(array_filter(array_map('intval', (array) ($args['exclude'] ?? [])), static fn(int $id): bool => $id > 0));
@@ -758,15 +760,15 @@ if (!function_exists('feder_get_posts')) {
             // Gleiche Veröffentlichungszeit: Die ID entscheidet, sonst überspringt Vor/Zurück solche Beiträge.
             foreach (['before' => '<', 'after' => '>'] as $key => $operator) {
                 if (!empty($args[$key])) {
-                    $where[] = "(COALESCE(p.published_at, p.created_at) {$operator} ? OR (COALESCE(p.published_at, p.created_at) = ? AND p.id {$operator} ?))";
+                    $where[] = "({$sortKey} {$operator} ? OR ({$sortKey} = ? AND p.id {$operator} ?))";
                     array_push($params, (string) $args[$key], (string) $args[$key], (int) ($args['cursor_id'] ?? 0));
                 }
             }
 
             $order = match ((string) ($args['order'] ?? 'newest')) {
-                'oldest'  => 'COALESCE(p.published_at, p.created_at) ASC, p.id ASC',
-                'popular' => 'p.views DESC, COALESCE(p.published_at, p.created_at) DESC',
-                default   => 'COALESCE(p.published_at, p.created_at) DESC, p.id DESC',
+                'oldest'  => "{$sortKey} ASC, p.id ASC",
+                'popular' => "p.views DESC, {$sortKey} DESC, p.id DESC",
+                default   => "{$sortKey} DESC, p.id DESC",
             };
 
             // Der volle Inhalt wird nur für die Lesezeit gebraucht; Vor/Zurück-Links laden ihn nicht.
@@ -774,8 +776,8 @@ if (!function_exists('feder_get_posts')) {
             $rows = $db->get_results(
                 "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
                         p.created_at, p.updated_at, p.category_id, p.author_id, p.views, {$contentColumn},
-                        c.name AS category_name, c.slug AS category_slug,
-                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), NULLIF(u.username, ''), 'Redaktion') AS author_name
+                        {$sponsored}, c.name AS category_name, c.slug AS category_slug,
+                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), 'Redaktion') AS author_name
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
                  LEFT JOIN {$prefix}users u ON u.id = p.author_id
@@ -798,7 +800,7 @@ if (!function_exists('feder_count_posts')) {
         try {
             $db = \CMS\Database::instance();
 
-            return (int) $db->get_var('SELECT COUNT(*) FROM ' . $db->getPrefix() . 'posts p WHERE ' . cms_post_publication_where('p'));
+            return (int) $db->get_var('SELECT COUNT(*) FROM ' . $db->getPrefix() . 'posts p WHERE ' . theme_v4_posts_where_sql('p'));
         } catch (\Throwable) {
             return 0;
         }
@@ -951,7 +953,7 @@ if (!function_exists('feder_default_menu')) {
                 ['label' => feder_t('Alle Texte', 'All posts'), 'url' => '/blog'],
                 ['label' => feder_t('Themen', 'Topics'), 'url' => feder_archive_url('category')],
                 ['label' => feder_t('Schlagwörter', 'Tags'), 'url' => feder_archive_url('tag')],
-                ['label' => feder_t('Suche', 'Search'), 'url' => '/search'],
+                ['label' => feder_t('Suche', 'Search'), 'url' => theme_v4_localized_url('/search')],
                 ['label' => 'Newsletter', 'url' => '/newsletter'],
                 // 365CMS 4.2.0: nur bei aktivem Community-Modul (sonst herausgefiltert).
                 ['label' => 'Community', 'url' => '/' . theme_v4_community_base_path()],

@@ -67,7 +67,7 @@ if ($showRelated) {
             // Beiträge (published_at in der Zukunft) nicht vorzeitig als „verwandt“ mit Titel und Auszug erscheinen.
             $stmt = $db->execute(
                 "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.published_at, p.created_at, p.featured_image,
-                        c.name AS category_name
+                        " . theme_v4_sponsored_column('p') . ", c.name AS category_name
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
                  WHERE p.category_id = ? AND p.id != ? AND " . (function_exists('cms_post_publication_where') ? cms_post_publication_where('p') : "p.status = 'published'") . " AND " . theme_v4_post_locale_sql('p', theme_v4_locale($contentLocale ?? null)) . "
@@ -88,7 +88,7 @@ if ($showRelated) {
     <div class="ptc-container">
         <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/">Startseite</a>
         <span class="ptc-breadcrumb__sep" aria-hidden="true">›</span>
-        <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/blog">Blog</a>
+        <a href="<?php echo theme_v4_e(theme_v4_localized_url('/blog')); ?>">Blog</a>
         <?php if ($pCat && $pCatSlug !== '') : ?>
             <span class="ptc-breadcrumb__sep" aria-hidden="true">›</span>
             <a href="<?php echo htmlspecialchars(ptc_archive_url('category', $pCatSlug), ENT_QUOTES, 'UTF-8'); ?>"><?php echo $pCat; ?></a>
@@ -109,6 +109,7 @@ if ($showRelated) {
                    class="ptc-article__category"><?php echo $pCat; ?></a>
             <?php endif; ?>
 
+            <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
             <h1 class="ptc-article__title"><?php echo $pTitle; ?></h1>
 
             <?php if ($pExcerpt) : ?>
@@ -143,7 +144,8 @@ if ($showRelated) {
         <?php endif; ?>
 
         <!-- Article Content -->
-        <div class="ptc-article__content ptc-prose sun-editor-editable">
+        <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
+        <div class="ptc-article__content ptc-prose sun-editor-editable" data-photoswipe>
             <?php
             // Vom Core gerendertes und bereinigtes HTML (Editor.js inkl. <picture>, Formular- und Download-Blöcke)
             // unverändert ausgeben; das frühere strip_tags() zerstörte Blöcke mit <picture>, <form>, <button>, <svg>.
@@ -166,7 +168,7 @@ if ($showRelated) {
 
         <!-- Share / Back -->
         <div class="ptc-article__actions">
-            <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/blog"
+            <a href="<?php echo theme_v4_e(theme_v4_localized_url('/blog')); ?>"
                class="ptc-btn ptc-btn--outline">← Zurück zum Blog</a>
         </div>
         <?php echo theme_v4_comments($post, theme_v4_flag('blog', 'blog_single_show_comments')); // Kommentare, maskiert ?>
@@ -204,6 +206,7 @@ if ($showRelated) {
                     <?php if ($rCat) : ?>
                         <span class="ptc-blog-card__category"><?php echo $rCat; ?></span>
                     <?php endif; ?>
+                    <?php echo theme_v4_sponsored($rel); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                     <h3><a href="<?php echo $rUrl; ?>"><?php echo $rTitle; ?></a></h3>
                     <?php if ($rExcerpt) : ?>
                         <p><?php echo $rExcerpt; ?></p>

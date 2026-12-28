@@ -14,7 +14,7 @@ $bbLocale = theme_v4_locale($contentLocale ?? null);
 // Standard-CTAs nur zu vorhandenen Zielen (Seite „handwerker“ ist optional, Suche ist eine Core-Route).
 $bbNotFoundLinks = theme_v4_filter_links([
     ['label' => theme_v4_t('Handwerker finden', 'Find craftspeople', $bbLocale), 'url' => rtrim($siteUrl, '/') . '/handwerker'],
-    ['label' => theme_v4_t('Suche öffnen', 'Open search', $bbLocale), 'url' => rtrim($siteUrl, '/') . '/search'],
+    ['label' => theme_v4_t('Suche öffnen', 'Open search', $bbLocale), 'url' => theme_v4_localized_url('/search')],
 ]);
 ?>
 <main id="main" class="bb-main bb-error-screen" role="main">

@@ -32,7 +32,7 @@ $pfIntro = $isContactPage
     ? theme_v4_t('Fragen zu offenen Stellen, deinem Profil oder unseren Paketen für Arbeitgeber? Schreib uns – wir melden uns zeitnah.', 'Questions about open positions, your profile or our employer packages? Write to us and we will get back to you shortly.', $pfLocale)
     : '';
 
-// Kontaktdaten aus den Theme-Einstellungen (Customizer-Bereich „contact“), E-Mail-Fallback: ADMIN_EMAIL.
+// Kontaktdaten aus den Theme-Einstellungen (Customizer-Bereich „contact“). Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $pfContact = [];
 foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $pfKey) {
     $pfValue = trim((string) pf_get_setting('contact', $pfKey, ''));
@@ -40,10 +40,8 @@ foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] 
         $pfContact[$pfKey] = $pfValue;
     }
 }
-$pfEmail = (string) (filter_var($pfContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '');
-if ($pfEmail === '' && defined('ADMIN_EMAIL')) {
-    $pfEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+$pfContact = array_filter(theme_v4_contact_details($pfContact), static fn (string $value): bool => $value !== '');
+$pfEmail = $pfContact['contact_email'] ?? '';
 ?>
 <main id="main" class="pf-main pf-page-shell pf-contact-shell">
     <div class="pf-container">
@@ -62,6 +60,7 @@ if ($pfEmail === '' && defined('ADMIN_EMAIL')) {
                 <?php endif; ?>
             </div>
 
+            <?php if ($pfContact !== []) : ?>
             <aside class="theme-v4-contact__aside" aria-labelledby="pf-contact-aside-title">
                 <h2 id="pf-contact-aside-title"><?php echo theme_v4_e(theme_v4_t('So erreichst du uns', 'How to reach us', $pfLocale)); ?></h2>
                 <dl>
@@ -81,11 +80,9 @@ if ($pfEmail === '' && defined('ADMIN_EMAIL')) {
                     <dt><?php echo theme_v4_e(theme_v4_t('Erreichbarkeit', 'Availability', $pfLocale)); ?></dt>
                     <dd><?php echo nl2br(theme_v4_e($pfContact['contact_hours'])); ?></dd>
                     <?php endif; ?>
-                    <?php if ($pfEmail === '' && count($pfContact) === 0) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo theme_v4_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer hinterlegt.', 'Contact details are maintained in the theme customizer.', $pfLocale)); ?></dd>
-                    <?php endif; ?>
                 </dl>
             </aside>
+            <?php endif; ?>
         </div>
     </div>
 </main>

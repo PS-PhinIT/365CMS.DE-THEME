@@ -77,6 +77,7 @@ $shareLinks = [
                 <?php if ($categoryName !== '') : ?>
                     <?php echo rundschau_kicker($post); ?>
                 <?php endif; ?>
+                <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <h1 class="rs-article__title" id="rs-article-title"><?php echo rundschau_e($title); ?></h1>
                 <?php if ($teaser !== '') : ?>
                     <p class="rs-article__teaser"><?php echo rundschau_e($teaser); ?></p>
@@ -120,7 +121,8 @@ $shareLinks = [
                 </figure>
             <?php endif; ?>
 
-            <div class="rs-prose entry-content">
+            <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
+            <div class="rs-prose entry-content" data-photoswipe>
                 <?php echo $content; // vom Core gerendertes, sanitiertes HTML – unverändert ?>
             </div>
 
@@ -155,7 +157,7 @@ $shareLinks = [
                             <h2 class="rs-box__title" id="rs-aside-popular"><?php echo rundschau_e(rundschau_text('rs_home', 'popular_heading', 'Meistgelesen')); ?></h2>
                             <ol class="rs-popular">
                                 <?php foreach ($popular as $item) : ?>
-                                    <li class="rs-popular__item"><a href="<?php echo rundschau_e(rundschau_post_link($item)); ?>"><?php echo rundschau_e((string) ($item->title ?? '')); ?></a></li>
+                                    <li class="rs-popular__item"><?php echo theme_v4_sponsored($item); ?><a href="<?php echo rundschau_e(rundschau_post_link($item)); ?>"><?php echo rundschau_e((string) ($item->title ?? '')); ?></a></li>
                                 <?php endforeach; ?>
                             </ol>
                         </section>

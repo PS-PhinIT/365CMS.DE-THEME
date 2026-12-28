@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('MEDCAREPRO_THEME_VERSION')) {
-    define('MEDCAREPRO_THEME_VERSION', '2.4.0');
+    define('MEDCAREPRO_THEME_VERSION', '2.5.0');
 }
 
 if (!defined('MEDCAREPRO_THEME_SLUG')) {
@@ -375,7 +375,7 @@ if (!function_exists('theme_route_url')) {
         $base = rtrim((string) (defined('SITE_URL') ? SITE_URL : ''), '/');
         return match ($name) {
             'home'      => $base . '/',
-            'search'    => $base . '/search',
+            'search'    => theme_v4_localized_url('/search'), // englische Seiten suchen unter /en/search
             'login'     => theme_v4_auth_url('login'),
             'register'  => theme_v4_auth_url('register'),
             'member'    => $base . '/member',

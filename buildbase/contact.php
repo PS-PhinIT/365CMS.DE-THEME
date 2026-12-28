@@ -35,8 +35,8 @@ $bbIntro = $isContactPage
     )
     : '';
 
-// Kontaktdaten aus dem Customizer-Bereich „contact“; Telefon-Fallback: Notfall-Nummer aus dem Header,
-// E-Mail-Fallback: ADMIN_EMAIL.
+// Kontaktdaten aus dem Customizer-Bereich „contact“; Telefon-Fallback: Notfall-Nummer aus dem Header.
+// Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $bbContact = [];
 try {
     $bbCustomizer = \CMS\Services\ThemeCustomizer::instance();
@@ -54,10 +54,8 @@ try {
     }
 } catch (\Throwable) {
 }
-$bbEmail = (string) (filter_var($bbContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '');
-if ($bbEmail === '' && defined('ADMIN_EMAIL')) {
-    $bbEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+$bbContact = array_filter(theme_v4_contact_details($bbContact), static fn (string $value): bool => $value !== '');
+$bbEmail = $bbContact['contact_email'] ?? '';
 $bbPhoneHref = preg_replace('/[^0-9+]/', '', (string) ($bbContact['contact_phone'] ?? '')) ?? '';
 ?>
 <main id="main" class="bb-main bb-page-section">
@@ -76,6 +74,7 @@ $bbPhoneHref = preg_replace('/[^0-9+]/', '', (string) ($bbContact['contact_phone
                 <?php endif; ?>
             </div>
 
+            <?php if ($bbContact !== []) : ?>
             <aside class="theme-v4-contact__aside" aria-labelledby="bb-contact-aside-title">
                 <h2 id="bb-contact-aside-title"><?php echo theme_v4_e(theme_v4_t('So erreichen Sie uns', 'How to reach us', $bbLocale)); ?></h2>
                 <dl>
@@ -95,11 +94,9 @@ $bbPhoneHref = preg_replace('/[^0-9+]/', '', (string) ($bbContact['contact_phone
                     <dt><?php echo theme_v4_e(theme_v4_t('Erreichbarkeit', 'Availability', $bbLocale)); ?></dt>
                     <dd><?php echo nl2br(theme_v4_e($bbContact['contact_hours'])); ?></dd>
                     <?php endif; ?>
-                    <?php if ($bbEmail === '' && count($bbContact) === 0) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo theme_v4_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer hinterlegt.', 'Contact details are maintained in the theme customizer.', $bbLocale)); ?></dd>
-                    <?php endif; ?>
                 </dl>
             </aside>
+            <?php endif; ?>
         </div>
     </div>
 </main>

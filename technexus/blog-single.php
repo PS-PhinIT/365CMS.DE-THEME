@@ -47,6 +47,7 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
         <?php if (is_object($post)) : ?>
             <article class="page-content tech-card tn-prose-card">
                 <?php if ($postTitle !== '') : ?>
+                    <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                     <h1 class="page-title"><?php echo $safe($postTitle); ?></h1>
                 <?php endif; ?>
                 <?php if ($metaParts !== []) : ?>
@@ -55,8 +56,9 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                 <?php if ($postImage !== '') : ?>
                     <figure class="cms-post-image"><?php echo theme_v4_img($postImage, $postTitle, ['lcp' => true, 'item' => $post, 'sizes' => '(max-width: 832px) 100vw, 832px']); ?></figure>
                 <?php endif; ?>
+                <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <?php if (trim($postContent) !== '') : ?>
-                    <div class="page-body prose">
+                    <div class="page-body prose" data-photoswipe>
                         <?php echo $postContent; ?>
                     </div>
                 <?php endif; ?>

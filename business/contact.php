@@ -37,7 +37,7 @@ $bizIntro = $isContactPage
     ))
     : '';
 
-// Kontaktdaten aus dem Customizer-Bereich „contact“, E-Mail-Fallback: ADMIN_EMAIL.
+// Kontaktdaten aus dem Customizer-Bereich „contact“. Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $bizContact = [];
 try {
     $bizCustomizer = \CMS\Services\ThemeCustomizer::instance();
@@ -49,10 +49,8 @@ try {
     }
 } catch (\Throwable) {
 }
-$bizEmail = (string) (filter_var($bizContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '');
-if ($bizEmail === '' && defined('ADMIN_EMAIL')) {
-    $bizEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+$bizContact = array_filter(theme_v4_contact_details($bizContact), static fn (string $value): bool => $value !== '');
+$bizEmail = $bizContact['contact_email'] ?? '';
 $bizPhoneHref = preg_replace('/[^0-9+]/', '', (string) ($bizContact['contact_phone'] ?? '')) ?? '';
 ?>
 
@@ -77,6 +75,7 @@ $bizPhoneHref = preg_replace('/[^0-9+]/', '', (string) ($bizContact['contact_pho
                 <?php endif; ?>
             </div>
 
+            <?php if ($bizContact !== []) : ?>
             <aside class="theme-v4-contact__aside" aria-labelledby="biz-contact-aside-title">
                 <h2 id="biz-contact-aside-title"><?php echo theme_v4_e(theme_v4_t('So erreichen Sie uns', 'How to reach us', $bizLocale)); ?></h2>
                 <dl>
@@ -96,11 +95,9 @@ $bizPhoneHref = preg_replace('/[^0-9+]/', '', (string) ($bizContact['contact_pho
                     <dt><?php echo theme_v4_e(theme_v4_t('Erreichbarkeit', 'Availability', $bizLocale)); ?></dt>
                     <dd><?php echo nl2br(theme_v4_e($bizContact['contact_hours'])); ?></dd>
                     <?php endif; ?>
-                    <?php if ($bizEmail === '' && count($bizContact) === 0) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo theme_v4_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer hinterlegt.', 'Contact details are maintained in the theme customizer.', $bizLocale)); ?></dd>
-                    <?php endif; ?>
                 </dl>
             </aside>
+            <?php endif; ?>
         </div>
     </div>
 </div>

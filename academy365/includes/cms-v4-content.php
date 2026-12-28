@@ -1,6 +1,6 @@
 <?php
 /**
- * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.4.0, Ergänzung zu cms-v4-compat.php).
+ * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.5.0, Ergänzung zu cms-v4-compat.php).
  *
  * Die Datei ist in allen Public Themes identisch und wird von cms-v4-compat.php geladen. Sie setzt den Datenvertrag des
  * Core-ThemeRouters für Listen, Suche und Beiträge einmal um, statt ihn in jedem Theme einzeln nachzubauen:
@@ -10,7 +10,10 @@
  *  - Text:       theme_v4_plain_text() (Editor.js-JSON und HTML), theme_v4_excerpt()
  *  - Listen:     theme_v4_listing() (Titel, Beschreibung, Art), theme_v4_listing_index() (Kategorie-/Schlagwort-Übersicht,
  *                Autorenliste, Seitenübersicht), theme_v4_page_url(), theme_v4_pagination()
- *  - Beitrag:    theme_v4_post_tags(), theme_v4_post_terms(), theme_v4_comments() (freigegebene Kommentare und Formular)
+ *  - Abfragen:   theme_v4_posts_where_sql() (veröffentlicht und in der Seitensprache lesbar), theme_v4_post_sort_sql()
+ *  - Beitrag:    theme_v4_post_tags(), theme_v4_post_terms(), theme_v4_comments() (freigegebene Kommentare und Formular),
+ *                theme_v4_sponsored() (Kennzeichnung „Anzeige“), theme_v4_updated_at() (Aktualisierungsdatum)
+ *  - Kontakt:    theme_v4_contact_details() (Theme-Angaben, sonst Einstellungen › Allgemein)
  *  - Suche:      theme_v4_search_notice() (HTTP 429)
  *  - Konto:      theme_v4_registration_enabled()
  *  - Legacy:     theme_v4_register_auth_fallback() leitet /login, /register, /forgot-password auf die Core-Seiten um, wenn
@@ -303,7 +306,7 @@ if (!function_exists('theme_v4_result_url')) {
         if ($type === 'category' || $type === 'tag') {
             $slug = $locale === 'en' && trim((string) ($data['slug_en'] ?? '')) !== ''
                 ? (string) $data['slug_en']
-                : rawurldecode((string) preg_replace('#^(?:category|kategorie|tag)/#', '', ltrim((string) ($data['slug'] ?? ''), '/')));
+                : rawurldecode((string) preg_replace('#^(?:en/)?(?:category|kategorie|tag)/#', '', ltrim((string) ($data['slug'] ?? ''), '/')));
 
             return theme_v4_archive_url($type, $slug, $locale);
         }
@@ -478,6 +481,122 @@ if (!function_exists('theme_v4_flag')) {
     }
 }
 
+// ── Beitrag: Abfragen, Kennzeichnung, Datum ──────────────────────────────────
+
+if (!function_exists('theme_v4_posts_where_sql')) {
+    /**
+     * Bedingung für eigene Beitragsabfragen: veröffentlicht und in der Seitensprache lesbar. Deutsche Seiten zeigen keine
+     * Beiträge, die es nur auf Englisch gibt (sie hätten dort keinen Titel). Englische Seiten zeigen wie bisher auch deutsche
+     * Beiträge, siehe theme_v4_post_url().
+     */
+    function theme_v4_posts_where_sql(string $alias = 'p', mixed $contentLocale = null): string
+    {
+        $alias = preg_replace('/[^a-z0-9_]/i', '', $alias) ?: 'p';
+        $where = function_exists('cms_post_publication_where') ? cms_post_publication_where($alias) : "{$alias}.status = 'published'";
+        $readable = theme_v4_post_locale_sql($alias, 'de');
+        if (theme_v4_locale($contentLocale) === 'en') {
+            $readable = '(' . $readable . ' OR ' . theme_v4_post_locale_sql($alias, 'en') . ')';
+        }
+
+        return $where . ' AND ' . $readable;
+    }
+}
+
+if (!function_exists('theme_v4_post_sort_sql')) {
+    /**
+     * Datumsausdruck für ORDER BY. Ab 365CMS 4.3.6 liefert der Core die reine Spalte, solange alle Beiträge ein
+     * Veröffentlichungsdatum haben; nur dann kann die Datenbank ihren Index zum Sortieren nutzen.
+     */
+    function theme_v4_post_sort_sql(string $alias = 'p'): string
+    {
+        static $cache = [];
+        $alias = preg_replace('/[^a-z0-9_]/i', '', $alias) ?: 'p';
+        if (!isset($cache[$alias])) {
+            $cache[$alias] = "COALESCE({$alias}.published_at, {$alias}.created_at)";
+            try {
+                if (class_exists('\\CMS\\Routing\\ThemeArchiveRepository') && method_exists('\\CMS\\Routing\\ThemeArchiveRepository', 'postSortKey')) {
+                    $cache[$alias] = (new \CMS\Routing\ThemeArchiveRepository())->postSortKey($alias);
+                }
+            } catch (\Throwable) {
+            }
+        }
+
+        return $cache[$alias];
+    }
+}
+
+if (!function_exists('theme_v4_sponsored')) {
+    /**
+     * Kennzeichnung bezahlter Beiträge (365CMS ab 4.3.5) als fertiges HTML, sonst leer. `notice` ist der Hinweis am Anfang
+     * des Beitrags, `card` das Etikett in Listen. Eigene Abfragen brauchen dafür die Spalte aus theme_v4_sponsored_column().
+     */
+    function theme_v4_sponsored(mixed $post, string $context = 'card', mixed $contentLocale = null): string
+    {
+        if (!function_exists('cms_post_sponsored_badge') || (!is_array($post) && !is_object($post))) {
+            return '';
+        }
+        try {
+            return (string) cms_post_sponsored_badge($post, $context, theme_v4_locale($contentLocale));
+        } catch (\Throwable) {
+            return '';
+        }
+    }
+}
+
+if (!function_exists('theme_v4_sponsored_column')) {
+    /** Spalte mit der Kennzeichnung für eigene Abfragen; ältere Cores ohne Kennzeichnung erhalten einen leeren Wert. */
+    function theme_v4_sponsored_column(string $alias = 'p'): string
+    {
+        $alias = preg_replace('/[^a-z0-9_]/i', '', $alias) ?: 'p';
+
+        return function_exists('cms_post_sponsored_badge') ? $alias . '.post_meta_json' : 'NULL AS post_meta_json';
+    }
+}
+
+if (!function_exists('theme_v4_updated_at')) {
+    /** Von der Redaktion gesetztes Aktualisierungsdatum, sonst der Zeitpunkt der letzten Speicherung. */
+    function theme_v4_updated_at(mixed $item): string
+    {
+        $data = is_array($item) ? $item : (is_object($item) ? get_object_vars($item) : []);
+        $date = trim((string) ($data['content_updated_at'] ?? ''));
+
+        return $date !== '' ? $date : trim((string) ($data['updated_at'] ?? ''));
+    }
+}
+
+// ── Kontaktangaben ───────────────────────────────────────────────────────────
+
+if (!function_exists('theme_v4_contact_details')) {
+    /**
+     * Kontaktangaben für die Kontaktseite: Theme-Einstellung, sonst *Einstellungen › Allgemein › Kontaktangaben*.
+     *
+     * Kein Rückfall auf ADMIN_EMAIL oder die Empfängeradresse der Formulare: Beide sind nicht zur Veröffentlichung
+     * bestimmt, die erste ist zugleich eine Anmeldeadresse.
+     *
+     * @param array<string, mixed> $theme Werte des Themes (contact_email, contact_phone, contact_address, contact_hours)
+     * @return array{contact_email:string,contact_phone:string,contact_address:string,contact_hours:string}
+     */
+    function theme_v4_contact_details(array $theme = []): array
+    {
+        $core = theme_v4_options(['contact_email_display', 'contact_phone', 'contact_address', 'contact_hours']);
+        $details = [];
+        foreach (['contact_email' => 'contact_email_display', 'contact_phone' => 'contact_phone', 'contact_address' => 'contact_address', 'contact_hours' => 'contact_hours'] as $key => $option) {
+            foreach ([$theme[$key] ?? '', $core[$option] ?? ''] as $value) {
+                $value = is_scalar($value) ? trim((string) $value) : '';
+                if ($key === 'contact_email') {
+                    $value = (string) (filter_var($value, FILTER_VALIDATE_EMAIL) ?: '');
+                }
+                $details[$key] = $value;
+                if ($value !== '') {
+                    break;
+                }
+            }
+        }
+
+        return $details;
+    }
+}
+
 // ── Beitrag: Kommentare ──────────────────────────────────────────────────────
 
 if (!function_exists('theme_v4_comments')) {
@@ -502,7 +621,20 @@ if (!function_exists('theme_v4_comments')) {
         }
 
         try {
-            $comments = $service::getInstance()->getApprovedForPost($postId);
+            $commentService = $service::getInstance();
+            if (method_exists($commentService, 'getApprovedPageForPost')) {
+                // Ab 365CMS 4.3.6 seitenweise (`?cpage=N`); `?comment=<id>` führt auf die Seite, auf der der Kommentar steht.
+                $requested = is_scalar($_GET['cpage'] ?? null) ? max(1, (int) $_GET['cpage']) : 1;
+                $commentId = is_scalar($_GET['comment'] ?? null) ? (int) $_GET['comment'] : 0;
+                if (!isset($_GET['cpage']) && $commentId > 0 && method_exists($commentService, 'pageForComment')) {
+                    $requested = max(1, (int) $commentService->pageForComment($postId, $commentId));
+                }
+                $result = $commentService->getApprovedPageForPost($postId, $requested);
+                [$comments, $count, $page, $pages] = [$result['comments'], (int) $result['total'], (int) $result['page'], (int) $result['pages']];
+            } else {
+                $comments = $commentService->getApprovedForPost($postId);
+                [$count, $page, $pages] = [count($comments), 1, 1];
+            }
             $open = (int) ($data['allow_comments'] ?? 1) === 1
                 && (!method_exists($service, 'areCommentsEnabledGlobally') || $service::getInstance()->areCommentsEnabledGlobally());
         } catch (\Throwable) {
@@ -515,7 +647,6 @@ if (!function_exists('theme_v4_comments')) {
 
         $locale = theme_v4_locale($contentLocale);
         $t = static fn(string $de, string $en): string => theme_v4_e(theme_v4_t($de, $en, $locale));
-        $count = count($comments);
 
         $html = '<section id="comments" class="theme-v4-comments" aria-labelledby="comments-heading">'
             . '<h2 id="comments-heading" class="theme-v4-comments__title">' . $t('Kommentare', 'Comments') . ($count > 0 ? ' (' . $count . ')' : '') . '</h2>';
@@ -541,6 +672,16 @@ if (!function_exists('theme_v4_comments')) {
                     . '</article></li>';
             }
             $html .= '</ol>';
+            if ($pages > 1) {
+                $permalink = theme_v4_post_url($data, $locale);
+                $link = static fn (int $number, string $rel, string $label): string => '<a class="theme-v4-pagination__link" rel="' . $rel . '" href="'
+                    . theme_v4_e($permalink . ($number > 1 ? (str_contains($permalink, '?') ? '&' : '?') . 'cpage=' . $number : '') . '#comments') . '">' . $label . '</a>';
+                $html .= '<nav class="theme-v4-pagination" aria-label="' . $t('Kommentarseiten', 'Comment pages') . '">'
+                    . ($page > 1 ? $link($page - 1, 'prev', $t('Ältere Kommentare', 'Older comments')) : '')
+                    . '<span class="theme-v4-pagination__status">' . $t('Seite', 'Page') . ' ' . $page . ' ' . $t('von', 'of') . ' ' . $pages . '</span>'
+                    . ($page < $pages ? $link($page + 1, 'next', $t('Neuere Kommentare', 'Newer comments')) : '')
+                    . '</nav>';
+            }
         } else {
             $html .= '<p class="theme-v4-comments__note">' . $t('Noch keine Kommentare.', 'No comments yet.') . '</p>';
         }
@@ -689,7 +830,7 @@ if (!function_exists('theme_v4_list_block')) {
     /**
      * Linkliste mit optionaler Überschrift, Anzahl und Beschreibung (gemeinsames Markup der Übersichten).
      *
-     * @param list<array{label:string,url:string,count?:int,text?:string}> $items
+     * @param list<array{label:string,url:string,count?:int,text?:string,badge?:string}> $items
      */
     function theme_v4_list_block(array $items, string $heading = '', string $id = ''): string
     {
@@ -700,7 +841,8 @@ if (!function_exists('theme_v4_list_block')) {
         foreach ($items as $item) {
             $count = (int) ($item['count'] ?? 0);
             $text = trim((string) ($item['text'] ?? ''));
-            $html .= '<li class="theme-v4-index__item"><a class="theme-v4-index__link" href="' . theme_v4_e($item['url']) . '">' . theme_v4_e($item['label']) . '</a>'
+            // `badge`: fertiges HTML aus theme_v4_sponsored()
+            $html .= '<li class="theme-v4-index__item">' . (string) ($item['badge'] ?? '') . '<a class="theme-v4-index__link" href="' . theme_v4_e($item['url']) . '">' . theme_v4_e($item['label']) . '</a>'
                 . ($count > 0 ? ' <span class="theme-v4-index__count">' . theme_v4_e($count === 1 ? theme_v4_t('1 Beitrag', '1 post') : $count . ' ' . theme_v4_t('Beiträge', 'posts')) . '</span>' : '')
                 . ($text !== '' ? '<p class="theme-v4-index__text">' . theme_v4_e($text) . '</p>' : '')
                 . '</li>';
@@ -917,7 +1059,7 @@ if (!function_exists('theme_v4_sitemap_pages')) {
 }
 
 if (!function_exists('theme_v4_sitemap_posts')) {
-    /** @return list<array{label:string,url:string}> die neuesten Beiträge der Seitensprache (ohne Inhalt geladen) */
+    /** @return list<array{label:string,url:string,badge:string}> die neuesten Beiträge der Seitensprache (ohne Inhalt geladen) */
     function theme_v4_sitemap_posts(mixed $contentLocale = null, int $limit = 50): array
     {
         $locale = theme_v4_locale($contentLocale);
@@ -927,15 +1069,15 @@ if (!function_exists('theme_v4_sitemap_posts')) {
             $prefix = $db->getPrefix();
             $where = function_exists('cms_post_publication_where') ? cms_post_publication_where('p') : "p.status = 'published'";
             $rows = $db->get_results(
-                "SELECT p.title, p.title_en, p.slug, p.slug_en, p.published_at, p.created_at
+                "SELECT p.title, p.title_en, p.slug, p.slug_en, p.published_at, p.created_at, " . theme_v4_sponsored_column('p') . "
                  FROM {$prefix}posts p
                  WHERE {$where} AND " . theme_v4_post_locale_sql('p', $locale) . '
-                 ORDER BY COALESCE(p.published_at, p.created_at) DESC
+                 ORDER BY ' . theme_v4_post_sort_sql('p') . ' DESC, p.id DESC
                  LIMIT ' . max(1, min(200, $limit))
             );
             foreach (theme_v4_localize_posts(is_array($rows) ? $rows : [], $locale) as $post) {
                 if (trim((string) ($post->title ?? '')) !== '') {
-                    $items[] = ['label' => (string) $post->title, 'url' => theme_v4_post_url($post, $locale)];
+                    $items[] = ['label' => (string) $post->title, 'url' => theme_v4_post_url($post, $locale), 'badge' => theme_v4_sponsored($post, 'card', $locale)];
                 }
             }
         } catch (\Throwable) {
@@ -948,7 +1090,8 @@ if (!function_exists('theme_v4_sitemap_posts')) {
 if (!function_exists('theme_v4_page_url')) {
     /**
      * Adresse einer Seite der aktuellen Liste. Entfernt `p` **und** `page` (sonst bleibt `?page=2&p=3` auf Seite 2 stehen)
-     * und erhält alle übrigen Parameter (z. B. `q`). Autorenseiten lesen im Core nur `page`, der Blog nur `p`.
+     * und erhält alle übrigen Parameter (z. B. `q`). Seit 365CMS 4.3.6 lesen alle Listen `page`, der Canonical zeigt darauf;
+     * davor las der Blog nur `p` und Autorenseiten nur `page`.
      */
     function theme_v4_page_url(int $number): string
     {
@@ -956,7 +1099,9 @@ if (!function_exists('theme_v4_page_url')) {
         $query = array_filter($_GET, static fn (mixed $value): bool => is_scalar($value));
         unset($query['p'], $query['page']);
         if ($number > 1) {
-            $query[preg_match('#(?:^|/)author/#', theme_v4_request_path()) === 1 ? 'page' : 'p'] = $number;
+            $usesPage = (class_exists('\\CMS\\Version') && version_compare(\CMS\Version::CURRENT, '4.3.6', '>='))
+                || preg_match('#(?:^|/)author/#', theme_v4_request_path()) === 1;
+            $query[$usesPage ? 'page' : 'p'] = $number;
         }
         $queryString = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
 
@@ -1062,7 +1207,7 @@ if (!function_exists('theme_v4_register_auth_fallback')) {
             }
             // Rücksprungziel erhalten; geprüft wird es wie bisher vom Core.
             $redirect = is_string($_GET['redirect'] ?? null) ? substr($_GET['redirect'], 0, 2048) : '';
-            header('Location: ' . theme_v4_site_url($target) . ($redirect !== '' ? '?redirect=' . rawurlencode($redirect) : ''), true, 302);
+            header('Location: ' . theme_v4_localized_url($target) . ($redirect !== '' ? '?redirect=' . rawurlencode($redirect) : ''), true, 302);
             exit;
         }, 0);
     }

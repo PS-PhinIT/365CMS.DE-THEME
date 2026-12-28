@@ -22,11 +22,14 @@ if (empty($page) || !is_array($page)) {
 
 $pageTitle   = trim((string) ($page['title'] ?? ''));
 $pageContent = (string) ($page['content'] ?? '');
-$updatedAt   = (string) ($page['updated_at'] ?? '');
+$updatedAt   = theme_v4_updated_at($page);
 
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 ?>
 
+<?php if (!empty($page['hide_title']) && $pageTitle !== '') : ?>
+<h1 class="theme-v4-sr-only"><?php echo $safe($pageTitle); ?></h1>
+<?php else : ?>
 <section class="news-page-hero"<?php echo $pageTitle !== '' ? ' aria-label="' . $safe($pageTitle) . '"' : ''; ?>>
     <div class="news-container">
         <span class="news-kicker">Seite</span>
@@ -45,11 +48,12 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
         ?>
     </div>
 </section>
+<?php endif; ?>
 
 <div class="news-page-content">
     <div class="news-container">
         <?php if (trim($pageContent) !== '') : ?>
-            <div class="news-prose">
+            <div class="news-prose" data-photoswipe>
                 <?php
                 // Vom Core gerendertes, sanitiertes HTML unverändert ausgeben. Bisher filterte strip_tags() u. a.
                 // <form>, <button>, <picture>, <svg> und <nav> heraus und zerlegte damit Downloads, Feeds und Formulare.

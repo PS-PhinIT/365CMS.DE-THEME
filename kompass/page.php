@@ -27,7 +27,7 @@ $content = (string) ($page['content'] ?? '');
 $lead = trim((string) ($page['meta_description'] ?? $page['excerpt'] ?? ''));
 $hideTitle = !empty($page['hide_title']);
 $image = kompass_media_url($page['featured_image'] ?? '');
-$updated = (string) ($page['updated_at'] ?? $page['created_at'] ?? '');
+$updated = theme_v4_updated_at($page) ?: (string) ($page['created_at'] ?? '');
 
 $toc = ['html' => $content, 'items' => []];
 if (kompass_flag('layout', 'show_toc', true)) {
@@ -72,7 +72,7 @@ $content = $toc['html'];
             </figure>
         <?php endif; ?>
 
-        <div class="kp-prose entry-content<?php echo $hasToc ? ' kp-prose--own-toc' : ''; ?>">
+        <div class="kp-prose entry-content<?php echo $hasToc ? ' kp-prose--own-toc' : ''; ?>" data-photoswipe>
             <?php if (trim($content) !== '') : ?>
                 <?php echo $content; // Vom Core gerendertes und sanitiertes HTML (Editor.js, Downloads, Feeds) ?>
             <?php else : ?>

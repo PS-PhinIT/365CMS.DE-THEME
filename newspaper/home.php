@@ -180,11 +180,11 @@ try {
     $newsPrefix = $newsDb->getPrefix();
     $newsPosts  = $newsDb->get_results(
         "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
-                p.created_at, CHAR_LENGTH(p.content) AS content_length, c.name AS category_name
+                p.created_at, CHAR_LENGTH(p.content) AS content_length, " . theme_v4_sponsored_column('p') . ", c.name AS category_name
          FROM {$newsPrefix}posts p
          LEFT JOIN {$newsPrefix}post_categories c ON c.id = p.category_id
-         WHERE " . cms_post_publication_where('p') . "
-         ORDER BY COALESCE(p.published_at, p.created_at) DESC
+         WHERE " . theme_v4_posts_where_sql('p') . "
+         ORDER BY " . theme_v4_post_sort_sql('p') . " DESC, p.id DESC
          LIMIT 12",
         []
     ) ?: [];
@@ -207,6 +207,7 @@ if (is_array($newsPosts) && $newsPosts !== []) {
             'kind'  => 'Artikel',
             'href'  => theme_post_url($post),
             'img'   => $image !== '' ? $image : $newsPlaceholderImg,
+            'sponsored' => theme_v4_sponsored($post), // fertiges HTML des Cores
         ];
     };
     $newsItems = array_map($newsMap, theme_v4_localize_posts($newsPosts));
@@ -279,6 +280,7 @@ $feedRight = [
                     <?php endif; ?>
                 </div>
                 <div class="news-list-body">
+                    <?php echo (string) ($item['sponsored'] ?? ''); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                     <h3 class="news-list-title"><?php echo $safe($title); ?></h3>
                     <p><?php echo $safe($lead); ?></p>
                     <div class="news-meta">
@@ -347,6 +349,7 @@ $feedRight = [
                     <?php endif; ?>
                 </div>
                 <div class="news-tile-body">
+                    <?php echo (string) ($tile['sponsored'] ?? ''); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                     <h3 class="news-tile-title"><?php echo $safe($tTitle); ?></h3>
                     <div class="news-tile-meta">
                         <span><?php echo $safe($tDate); ?></span>

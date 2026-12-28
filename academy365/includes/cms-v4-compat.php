@@ -30,7 +30,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('THEME_V4_COMPAT_VERSION')) {
-    define('THEME_V4_COMPAT_VERSION', '1.4.0');
+    define('THEME_V4_COMPAT_VERSION', '1.5.0');
 }
 
 // ── Basis ────────────────────────────────────────────────────────────────────
@@ -275,8 +275,8 @@ if (!function_exists('theme_v4_is_current_path')) {
         }
         $path = '/' . trim($path, '/');
         $current = theme_v4_request_path();
-        if ($path === '/') {
-            return $current === '/';
+        if ($path === '/' || $path === '/en') {
+            return $current === $path;
         }
 
         return $current === $path || str_starts_with($current, $path . '/');

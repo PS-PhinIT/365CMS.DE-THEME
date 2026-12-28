@@ -34,8 +34,8 @@ $mcIntro = $isContactPage
     ? theme_v4_t('Fragen zu Terminen, Leistungen oder Ihrem Konto? Schreiben Sie uns – bitte senden Sie keine Befunde oder Gesundheitsdaten über dieses Formular.', 'Questions about appointments, services or your account? Write to us – please do not send medical records or health data through this form.', $mcLocale)
     : '';
 
-// Kontaktdaten aus dem Customizer-Bereich „contact“; Telefon-Fallback: Termin-Telefon aus „Header“,
-// E-Mail-Fallback: ADMIN_EMAIL.
+// Kontaktdaten aus dem Customizer-Bereich „contact“; Telefon-Fallback: Termin-Telefon aus „Header“.
+// Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $mcContact = [];
 foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $mcKey) {
     $mcValue = trim((string) mc_get_setting('contact', $mcKey, ''));
@@ -49,10 +49,8 @@ if (empty($mcContact['contact_phone'])) {
         $mcContact['contact_phone'] = $mcAppointmentPhone;
     }
 }
-$mcEmail = (string) (filter_var($mcContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '');
-if ($mcEmail === '' && defined('ADMIN_EMAIL')) {
-    $mcEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+$mcContact = array_filter(theme_v4_contact_details($mcContact), static fn (string $value): bool => $value !== '');
+$mcEmail = $mcContact['contact_email'] ?? '';
 $mcPhoneHref = isset($mcContact['contact_phone']) ? mc_tel_sanitize($mcContact['contact_phone']) : '';
 $mcEmergency = trim((string) mc_get_setting('header', 'emergency_phone', '112'));
 ?>
@@ -72,6 +70,7 @@ $mcEmergency = trim((string) mc_get_setting('header', 'emergency_phone', '112'))
                 <?php endif; ?>
             </div>
 
+            <?php if ($mcContact !== []) : ?>
             <aside class="theme-v4-contact__aside" aria-labelledby="mc-contact-aside-title">
                 <h2 id="mc-contact-aside-title"><?php echo $safe(theme_v4_t('So erreichen Sie uns', 'How to reach us', $mcLocale)); ?></h2>
                 <dl>
@@ -95,11 +94,9 @@ $mcEmergency = trim((string) mc_get_setting('header', 'emergency_phone', '112'))
                         <dt><?php echo $safe(theme_v4_t('Im Notfall', 'In an emergency', $mcLocale)); ?></dt>
                         <dd><a href="tel:<?php echo $safe(mc_tel_sanitize($mcEmergency)); ?>"><?php echo $safe($mcEmergency); ?></a></dd>
                     <?php endif; ?>
-                    <?php if ($mcEmail === '' && $mcContact === []) : ?>
-                        <dd class="theme-v4-contact__empty"><?php echo $safe(theme_v4_t('Kontaktdaten werden im Theme-Customizer (Bereich „Kontakt“) hinterlegt.', 'Contact details are maintained in the theme customizer (section “Contact”).', $mcLocale)); ?></dd>
-                    <?php endif; ?>
                 </dl>
             </aside>
+            <?php endif; ?>
         </div>
     </div>
 </main>

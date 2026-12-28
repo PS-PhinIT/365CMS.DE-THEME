@@ -22,6 +22,7 @@ $heroCtaUrl   = (string) mc_get_setting('medical_hero', 'hero_cta_url',         
 $heroSecCta   = (string) mc_get_setting('medical_hero', 'hero_secondary_cta_label', 'Termin buchen');
 $heroSecUrl   = (string) mc_get_setting('medical_hero', 'hero_secondary_cta_url',   '/termin');
 $showStats    = filter_var(mc_get_setting('medical_hero', 'show_stats_bar', true), FILTER_VALIDATE_BOOLEAN);
+$trustMode    = (string) mc_get_setting('medical_content', 'trust_section_mode', 'example');
 $statNum1     = (string) mc_get_setting('medical_hero', 'stat_doctors_count',     '1.500+');
 $statLbl1     = (string) mc_get_setting('medical_hero', 'stat_doctors_label',     'Ärzte & Kliniken');
 $statNum2     = (string) mc_get_setting('medical_hero', 'stat_specialties_count', '40+');
@@ -112,14 +113,15 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
 
             <?php if ($showStats) : ?>
             <ul class="mc-stats-row" aria-label="Plattform-Statistiken">
+                <?php // Die Standardzahlen sind erfunden: „Beispiel“, bis eigene Werte gepflegt sind. Leere Werte entfallen. ?>
+                <?php foreach ([[$statNum1, $statLbl1, '1.500+'], [$statNum2, $statLbl2, '40+']] as [$statNum, $statLbl, $statDefault]) : ?>
+                    <?php if (trim($statNum) !== '') : ?>
                 <li class="mc-stat">
-                    <span class="mc-stat-number"><?php echo $safe($statNum1); ?></span>
-                    <span class="mc-stat-label"><?php echo $safe($statLbl1); ?></span>
+                    <span class="mc-stat-number"><?php echo $safe($statNum); ?></span>
+                    <span class="mc-stat-label"><?php echo $safe($statLbl); ?><?php if (trim($statNum) === $statDefault) : ?><span class="theme-v4-demo-chip"><?php echo $safe(theme_v4_t('Beispiel', 'Example')); ?></span><?php endif; ?></span>
                 </li>
-                <li class="mc-stat">
-                    <span class="mc-stat-number"><?php echo $safe($statNum2); ?></span>
-                    <span class="mc-stat-label"><?php echo $safe($statLbl2); ?></span>
-                </li>
+                    <?php endif; ?>
+                <?php endforeach; ?>
                 <li class="mc-stat">
                     <span class="mc-stat-number">24/7</span>
                     <span class="mc-stat-label"><?php echo $safe($statLbl3); ?></span>
@@ -254,10 +256,12 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
     <?php endif; ?>
 
     <!-- ═══ Trust ═════════════════════════════════════════════════════════ -->
+    <?php // Aussagen wie „Geprüfte Ärzte“ kann das Theme nicht belegen: „Beispiel“, bis der Betrieb sie im Customizer bestätigt. ?>
+    <?php if ($trustMode !== 'off') : ?>
     <section class="mc-section mc-section--trust" aria-labelledby="trust-heading">
         <div class="mc-container">
             <div class="mc-section-header">
-                <h2 id="trust-heading">Warum MedCare Pro?</h2>
+                <h2 id="trust-heading">Warum MedCare Pro?<?php if ($trustMode !== 'on') : ?><span class="theme-v4-demo-chip"><?php echo $safe(theme_v4_t('Beispiel', 'Example')); ?></span><?php endif; ?></h2>
                 <p>Qualität, Datenschutz und Verlässlichkeit – für Patienten und Ärzte</p>
             </div>
             <ul class="mc-trust-grid">
@@ -306,6 +310,7 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
             </ul>
         </div>
     </section><!-- /.mc-trust -->
+    <?php endif; ?>
 
     <!-- ═══ Registrierungs-CTA ═════════════════════════════════════════════ -->
     <?php if (!$isLoggedIn && trim($ctaTitle) !== '') : ?>

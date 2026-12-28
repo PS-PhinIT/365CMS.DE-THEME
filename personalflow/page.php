@@ -22,7 +22,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
         <?php if (!empty($page)) : ?>
             <article class="pf-card pf-prose-wrap">
                 <?php if (!empty($page->title)) : ?>
-                    <h1><?php echo $safe((string) $page->title); ?></h1>
+                    <h1<?php echo !empty($page->hide_title) ? ' class="theme-v4-sr-only"' : ''; ?>><?php echo $safe((string) $page->title); ?></h1>
                 <?php endif; ?>
                 <?php if (!empty($page->content)) : ?>
                     <div class="pf-prose" data-photoswipe>

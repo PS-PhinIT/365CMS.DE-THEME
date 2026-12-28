@@ -27,12 +27,12 @@ $showFeatured   = filter_var(ptc_customizer_get('blog', 'page_show_featured_imag
 // Auch Core-Module rendern über page.php (Downloads, Feeds: `id` 0, ohne `updated_at`/`featured_image`).
 $pageTitle      = trim((string) ($page['title'] ?? ''));
 $pageContent    = (string) ($page['content'] ?? '');
-$updatedAt      = ptc_format_date($page['updated_at'] ?? ($page['content_updated_at'] ?? ''));
+$updatedAt      = ptc_format_date(theme_v4_updated_at($page));
 $featuredImage  = ptc_safe_url((string) ($page['featured_image'] ?? ''));
 $isModulePage   = (int) ($page['id'] ?? 0) === 0; // Core-Modul: volle Inhaltsbreite statt Lesespalte
 ?>
 
-<?php if ($showTitle && $pageTitle !== '') : ?>
+<?php if ($showTitle && empty($page['hide_title']) && $pageTitle !== '') : ?>
 <section class="ptc-page-hero">
     <div class="ptc-container">
         <h1><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></h1>
@@ -56,7 +56,7 @@ $isModulePage   = (int) ($page['id'] ?? 0) === 0; // Core-Modul: volle Inhaltsbr
 <div class="ptc-page-content">
     <div class="ptc-container">
         <?php if (trim($pageContent) !== '') : ?>
-            <div class="ptc-prose<?php echo $isModulePage ? ' ptc-prose--module' : ' ptc-prose--constrained'; ?> sun-editor-editable">
+            <div class="ptc-prose<?php echo $isModulePage ? ' ptc-prose--module' : ' ptc-prose--constrained'; ?> sun-editor-editable" data-photoswipe>
                 <?php
                 // Vom Core gerendertes und bereinigtes HTML (Editor.js, Downloads, Feeds, Formulare) – unverändert
                 // ausgeben. Das frühere strip_tags() entfernte u. a. <picture>, <form>, <button> und <svg>.

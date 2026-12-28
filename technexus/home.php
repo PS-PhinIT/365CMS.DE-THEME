@@ -25,6 +25,15 @@ $heroSecCtaUrl = theme_v4_link_available($heroSecCtaUrl) ? $heroSecCtaUrl : '';
 $expertsUrl    = theme_v4_link_available(theme_route_url('experts')) ? theme_route_url('experts') : '';
 $showStats     = filter_var(tn_get_setting('tech_hero', 'show_stats_bar', true), FILTER_VALIDATE_BOOLEAN);
 
+// Die Standardzahlen sind erfunden: Sie tragen den Zusatz „Beispiel“, bis eigene Werte gepflegt sind. Leere Werte entfallen.
+$heroStats = [];
+foreach ($showStats ? ['experts' => ['500+', 'IT-Experten'], 'companies' => ['120+', 'Tech-Firmen'], 'projects' => ['300+', 'Projekte']] : [] as $statKey => [$statDefault, $statLabel]) {
+    $statValue = trim((string) tn_get_setting('tech_hero', 'stat_' . $statKey . '_value', $statDefault));
+    if ($statValue !== '') {
+        $heroStats[] = ['value' => $statValue, 'label' => (string) tn_get_setting('tech_hero', 'stat_' . $statKey . '_label', $statLabel), 'demo' => $statValue === $statDefault];
+    }
+}
+
 $expertTitle = (string) tn_get_setting('tech_content', 'experts_section_title', 'Top IT-Experten');
 $expertSubT  = (string) tn_get_setting('tech_content', 'experts_section_subtitle', '');
 $ctaTitle    = (string) tn_get_setting('tech_content', 'cta_section_title', 'Bereit für das nächste Projekt?');
@@ -72,20 +81,14 @@ try {
                 <?php endif; ?>
             </div>
 
-            <?php if ($showStats) : ?>
+            <?php if ($heroStats !== []) : ?>
                 <div class="hero-stats" role="group" aria-label="Plattform-Statistiken">
-                    <div class="hero-stat">
-                        <span class="hero-stat-number">500+</span>
-                        <span class="hero-stat-label">IT-Experten</span>
-                    </div>
-                    <div class="hero-stat">
-                        <span class="hero-stat-number">120+</span>
-                        <span class="hero-stat-label">Tech-Firmen</span>
-                    </div>
-                    <div class="hero-stat">
-                        <span class="hero-stat-number">300+</span>
-                        <span class="hero-stat-label">Projekte</span>
-                    </div>
+                    <?php foreach ($heroStats as $heroStat) : ?>
+                        <div class="hero-stat">
+                            <span class="hero-stat-number"><?php echo tn_html_attr($heroStat['value']); ?></span>
+                            <span class="hero-stat-label"><?php echo tn_html_attr($heroStat['label']); ?><?php if ($heroStat['demo']) : ?><span class="theme-v4-demo-chip"><?php echo tn_html_attr(theme_v4_t('Beispiel', 'Example')); ?></span><?php endif; ?></span>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
             <?php endif; ?>
         </div>

@@ -514,9 +514,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') ==
 
 $csrfToken = Security::instance()->generateToken('theme_customizer');
 
-$coreMainCssUrl = function_exists('cms_asset_url')
-    ? cms_asset_url('css/main.css')
-    : SITE_URL . '/assets/css/main.css';
 $coreAdminCssUrl = function_exists('cms_asset_url')
     ? cms_asset_url('css/admin.css')
     : SITE_URL . '/assets/css/admin.css';
@@ -547,7 +544,6 @@ if (!$embedInAdminLayout) :
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Theme Customizer – <?php echo $esc($siteName); ?></title>
-    <link rel="stylesheet" href="<?php echo $esc($coreMainCssUrl); ?>">
     <link rel="stylesheet" href="<?php echo $esc($coreAdminCssUrl); ?>">
     <?php if ($customizerCssUrl !== '') : ?>
         <link rel="stylesheet" href="<?php echo $esc($customizerCssUrl); ?>">

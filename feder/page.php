@@ -50,7 +50,7 @@ $updated = (string) ($page['content_updated_at'] ?? $page['updated_at'] ?? '');
         </figure>
     <?php endif; ?>
 
-    <div class="fdr-prose entry-content fdr-measure">
+    <div class="fdr-prose entry-content fdr-measure" data-photoswipe>
         <?php if (trim($content) !== '') : ?>
             <?php echo $content; // Vom Core gerendertes und sanitiertes HTML (Editor.js, Downloads, Feeds) ?>
         <?php else : ?>

@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KOMPASS_THEME_VERSION')) {
-    define('KOMPASS_THEME_VERSION', '2.3.0');
+    define('KOMPASS_THEME_VERSION', '2.4.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -534,17 +534,23 @@ if (!function_exists('kompass_service')) {
     /** @return array{phone:string,phone_href:string,email:string,email_href:string,address:array<int,string>,hours:array<int,string>} */
     function kompass_service(): array
     {
-        $phone = kompass_text('kp_service', 'phone');
-        $email = kompass_text('kp_service', 'email');
-        $emailValid = filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+        // Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores (Kontaktangaben).
+        $details = theme_v4_contact_details([
+            'contact_email' => kompass_text('kp_service', 'email'),
+            'contact_phone' => kompass_text('kp_service', 'phone'),
+            'contact_address' => kompass_text('kp_service', 'address'),
+            'contact_hours' => kompass_text('kp_service', 'hours'),
+        ]);
+        $phone = $details['contact_phone'];
+        $email = $details['contact_email'];
 
         return [
             'phone' => $phone,
             'phone_href' => $phone !== '' ? kompass_safe_url('tel:' . preg_replace('/[^0-9+]/', '', $phone), '') : '',
-            'email' => $emailValid ? $email : '',
-            'email_href' => $emailValid ? 'mailto:' . $email : '',
-            'address' => kompass_lines(kompass_text('kp_service', 'address')),
-            'hours' => kompass_lines(kompass_text('kp_service', 'hours')),
+            'email' => $email,
+            'email_href' => $email !== '' ? 'mailto:' . $email : '',
+            'address' => kompass_lines($details['contact_address']),
+            'hours' => kompass_lines($details['contact_hours']),
         ];
     }
 }
@@ -731,7 +737,9 @@ if (!function_exists('kompass_get_posts')) {
         try {
             $db = \CMS\Database::instance();
             $prefix = $db->getPrefix();
-            $where = [cms_post_publication_where('p')];
+            $where = [theme_v4_posts_where_sql('p')];
+            $sortKey = theme_v4_post_sort_sql('p');
+            $sponsored = theme_v4_sponsored_column('p');
             $params = [];
 
             $exclude = array_values(array_filter(array_map('intval', (array) ($args['exclude'] ?? [])), static fn(int $id): bool => $id > 0));
@@ -748,11 +756,11 @@ if (!function_exists('kompass_get_posts')) {
 
             $rows = $db->get_results(
                 "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.published_at, p.created_at,
-                        p.updated_at, p.category_id, p.content, c.name AS category_name, c.slug AS category_slug
+                        p.updated_at, p.category_id, p.content, {$sponsored}, c.name AS category_name, c.slug AS category_slug
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
                  WHERE " . implode(' AND ', $where) . "
-                 ORDER BY COALESCE(p.published_at, p.created_at) DESC
+                 ORDER BY {$sortKey} DESC, p.id DESC
                  LIMIT {$limit} OFFSET {$offset}",
                 $params
             );
@@ -1050,7 +1058,7 @@ if (!function_exists('kompass_default_menu')) {
                 ['label' => 'Alle Themen', 'url' => kompass_archive_url('category')],
                 ['label' => 'Themen A–Z', 'url' => kompass_archive_url('tag')],
                 ['label' => 'Aktuelles', 'url' => '/blog'],
-                ['label' => 'Suche', 'url' => '/search'],
+                ['label' => 'Suche', 'url' => theme_v4_localized_url('/search')],
                 ['label' => 'Newsletter', 'url' => '/newsletter'],
                 // 365CMS 4.2.0: Fragen der Bürger:innen im Forum – nur bei aktivem Community-Modul.
                 ['label' => 'Community', 'url' => '/' . theme_v4_community_base_path()],
@@ -1157,6 +1165,7 @@ if (!function_exists('kompass_news_item')) {
                 <?php if ($category !== '' && $categorySlug !== '') : ?>
                     <p class="kp-newsitem__topic"><a href="<?php echo kompass_e(kompass_archive_url('category', $categorySlug)); ?>"><?php echo kompass_e($category); ?></a></p>
                 <?php endif; ?>
+                <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <<?php echo $headingTag; ?> class="kp-newsitem__title"><a href="<?php echo kompass_e(kompass_post_link($item)); ?>"><?php echo kompass_e($title); ?></a></<?php echo $headingTag; ?>>
                 <?php if ($excerpt !== '') : ?>
                     <p class="kp-newsitem__excerpt"><?php echo kompass_e($excerpt); ?></p>

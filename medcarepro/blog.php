@@ -70,6 +70,7 @@ $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $post
                         <span class="mc-specialty-badge mc-post-card__category"><?php echo $category; ?></span>
                         <?php endif; ?>
 
+                        <?php echo theme_v4_sponsored($p); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                         <h2 id="post-<?php echo $postId; ?>" class="mc-post-card__title">
                             <a href="<?php echo $url; ?>"><?php echo $title; ?></a>
                         </h2>

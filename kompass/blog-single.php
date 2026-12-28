@@ -28,7 +28,7 @@ $title = trim((string) ($post->title ?? ''));
 $content = (string) ($post->content ?? '');
 $lead = kompass_excerpt($post, 320, false);
 $published = (string) ($post->published_at ?? $post->created_at ?? '');
-$updated = (string) ($post->updated_at ?? '');
+$updated = theme_v4_updated_at($post);
 $authorName = trim((string) ($post->author_name ?? ''));
 $categoryName = trim((string) ($post->category_name ?? ''));
 $categorySlug = trim((string) ($post->category_slug ?? ''));
@@ -69,6 +69,7 @@ if (count($related) < 3) {
                 <li><span aria-current="page"><?php echo kompass_e($title); ?></span></li>
             </ol>
         </nav>
+        <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
         <h1 class="kp-pagehead__title"><?php echo kompass_e($title); ?></h1>
         <?php if ($lead !== '') : ?>
             <p class="kp-pagehead__lead"><?php echo kompass_e($lead); ?></p>
@@ -105,7 +106,8 @@ if (count($related) < 3) {
             </figure>
         <?php endif; ?>
 
-        <div class="kp-prose entry-content<?php echo $hasToc ? ' kp-prose--own-toc' : ''; ?>">
+        <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
+        <div class="kp-prose entry-content<?php echo $hasToc ? ' kp-prose--own-toc' : ''; ?>" data-photoswipe>
             <?php echo $content; ?>
         </div>
 

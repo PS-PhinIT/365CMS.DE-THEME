@@ -33,7 +33,7 @@ $fdrIntro = $isContactPage
     ? theme_v4_t('Fragen, Hinweise zu einem Text oder ein Themenvorschlag? Ich freue mich über jede Nachricht und antworte so bald wie möglich.', 'Questions, feedback on a post or a topic suggestion? I am happy to hear from you and will reply as soon as I can.', $fdrLocale)
     : '';
 
-// Kontaktdaten: Customizer-Bereich „Kontakt“; E-Mail-Fallback: Autor:innen-E-Mail des Themes, dann ADMIN_EMAIL.
+// Kontaktdaten: Customizer-Bereich „Kontakt“; E-Mail-Fallback: Autor:innen-E-Mail des Themes, dann die allgemeinen Einstellungen des Cores.
 $fdrContact = [];
 foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $fdrKey) {
     $fdrValue = feder_text('contact', $fdrKey);
@@ -41,13 +41,11 @@ foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] 
         $fdrContact[$fdrKey] = $fdrValue;
     }
 }
-$fdrEmail = '';
-foreach ([$fdrContact['contact_email'] ?? '', feder_text('feder_author', 'social_email'), defined('ADMIN_EMAIL') ? (string) ADMIN_EMAIL : ''] as $fdrCandidate) {
-    $fdrEmail = (string) (filter_var(trim($fdrCandidate), FILTER_VALIDATE_EMAIL) ?: '');
-    if ($fdrEmail !== '') {
-        break;
-    }
+if ((string) filter_var($fdrContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) === '') {
+    $fdrContact['contact_email'] = feder_text('feder_author', 'social_email');
 }
+$fdrContact = array_filter(theme_v4_contact_details($fdrContact), static fn (string $value): bool => $value !== '');
+$fdrEmail = $fdrContact['contact_email'] ?? '';
 ?>
 
 <div class="fdr-wide fdr-contact"><?php // div statt section: ein beschriftetes <section> ist ein Landmark, der <aside> darin wäre nicht mehr oberste Ebene (axe) ?>
@@ -66,6 +64,7 @@ foreach ([$fdrContact['contact_email'] ?? '', feder_text('feder_author', 'social
             <?php endif; ?>
         </div>
 
+        <?php if ($fdrContact !== []) : ?>
         <aside class="theme-v4-contact__aside" aria-labelledby="fdr-contact-aside-title">
             <h2 id="fdr-contact-aside-title"><?php echo feder_e(theme_v4_t('So erreichen Sie mich', 'How to reach me', $fdrLocale)); ?></h2>
             <dl>
@@ -85,10 +84,8 @@ foreach ([$fdrContact['contact_email'] ?? '', feder_text('feder_author', 'social
                     <dt><?php echo feder_e(theme_v4_t('Erreichbarkeit', 'Availability', $fdrLocale)); ?></dt>
                     <dd><?php echo nl2br(feder_e($fdrContact['contact_hours']), false); ?></dd>
                 <?php endif; ?>
-                <?php if ($fdrEmail === '' && count($fdrContact) === 0) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo feder_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer unter „Kontakt“ hinterlegt.', 'Contact details are maintained in the theme customizer under “Contact”.', $fdrLocale)); ?></dd>
-                <?php endif; ?>
             </dl>
         </aside>
+        <?php endif; ?>
     </div>
 </div>

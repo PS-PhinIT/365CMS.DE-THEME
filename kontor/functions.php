@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KONTOR_THEME_VERSION')) {
-    define('KONTOR_THEME_VERSION', '2.3.0');
+    define('KONTOR_THEME_VERSION', '2.4.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -516,18 +516,24 @@ if (!function_exists('kontor_contact')) {
     /** @return array{phone:string,phone_href:string,email:string,email_href:string,address:array<int,string>,hours:array<int,string>} */
     function kontor_contact(): array
     {
-        $phone = kontor_text('kt_contact', 'phone');
+        // Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores (Kontaktangaben).
+        $details = theme_v4_contact_details([
+            'contact_email' => kontor_text('kt_contact', 'email'),
+            'contact_phone' => kontor_text('kt_contact', 'phone'),
+            'contact_address' => kontor_text('kt_contact', 'address'),
+            'contact_hours' => kontor_text('kt_contact', 'hours'),
+        ]);
+        $phone = $details['contact_phone'];
         $phoneHref = kontor_safe_url('tel:' . preg_replace('/[^0-9+]/', '', $phone), '');
-        $email = kontor_text('kt_contact', 'email');
-        $emailHref = filter_var($email, FILTER_VALIDATE_EMAIL) !== false ? 'mailto:' . $email : '';
+        $email = $details['contact_email'];
 
         return [
             'phone' => $phone,
             'phone_href' => $phone !== '' ? $phoneHref : '',
-            'email' => $emailHref !== '' ? $email : '',
-            'email_href' => $emailHref,
-            'address' => kontor_lines(kontor_text('kt_contact', 'address')),
-            'hours' => kontor_lines(kontor_text('kt_contact', 'hours')),
+            'email' => $email,
+            'email_href' => $email !== '' ? 'mailto:' . $email : '',
+            'address' => kontor_lines($details['contact_address']),
+            'hours' => kontor_lines($details['contact_hours']),
         ];
     }
 }
@@ -674,7 +680,9 @@ if (!function_exists('kontor_get_posts')) {
         try {
             $db = \CMS\Database::instance();
             $prefix = $db->getPrefix();
-            $where = [cms_post_publication_where('p')];
+            $where = [theme_v4_posts_where_sql('p')];
+            $sortKey = theme_v4_post_sort_sql('p');
+            $sponsored = theme_v4_sponsored_column('p');
             $params = [];
 
             $exclude = array_values(array_filter(array_map('intval', (array) ($args['exclude'] ?? [])), static fn(int $id): bool => $id > 0));
@@ -691,13 +699,13 @@ if (!function_exists('kontor_get_posts')) {
 
             $rows = $db->get_results(
                 "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
-                        p.created_at, p.category_id, p.content, c.name AS category_name, c.slug AS category_slug,
-                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), NULLIF(u.username, ''), 'Redaktion') AS author_name
+                        p.created_at, p.category_id, p.content, {$sponsored}, c.name AS category_name, c.slug AS category_slug,
+                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), 'Redaktion') AS author_name
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
                  LEFT JOIN {$prefix}users u ON u.id = p.author_id
                  WHERE " . implode(' AND ', $where) . "
-                 ORDER BY COALESCE(p.published_at, p.created_at) DESC
+                 ORDER BY {$sortKey} DESC, p.id DESC
                  LIMIT {$limit} OFFSET {$offset}",
                 $params
             );
@@ -814,7 +822,7 @@ if (!function_exists('kontor_default_menu')) {
                 ['label' => 'Newsletter', 'url' => '/newsletter'],
                 // 365CMS 4.2.0: nur bei aktivem Community-Modul (sonst herausgefiltert).
                 ['label' => 'Community', 'url' => '/' . theme_v4_community_base_path()],
-                ['label' => 'Suche', 'url' => '/search'],
+                ['label' => 'Suche', 'url' => theme_v4_localized_url('/search')],
             ],
             'footer-legal' => [
                 ['label' => 'Impressum', 'url' => '/impressum'],
@@ -1004,6 +1012,7 @@ if (!function_exists('kontor_post_card')) {
                     <?php if ($category !== '') : ?><span class="kt-tag"><?php echo kontor_e($category); ?></span><?php endif; ?>
                     <time datetime="<?php echo kontor_e(kontor_format_date($date, 'iso')); ?>"><?php echo kontor_e(kontor_format_date($date)); ?></time>
                 </p>
+                <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <<?php echo $headingTag; ?> class="kt-postcard__title"><a href="<?php echo kontor_e($url); ?>"><?php echo kontor_e((string) ($post->title ?? '')); ?></a></<?php echo $headingTag; ?>>
                 <?php if ($excerpt !== '') : ?>
                     <p class="kt-postcard__excerpt"><?php echo kontor_e($excerpt); ?></p>

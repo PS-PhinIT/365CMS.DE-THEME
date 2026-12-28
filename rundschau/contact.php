@@ -33,7 +33,7 @@ $rsIntro = $isContactPage
     ? theme_v4_t('Hinweise, Leserbriefe, Korrekturen oder Termine: Schreiben Sie uns – wir melden uns so schnell wie möglich.', 'Tips, letters, corrections or events: write to us and we will get back to you as soon as possible.', $rsLocale)
     : '';
 
-// Kontaktdaten aus dem Customizer-Bereich „contact“, E-Mail-Fallback: ADMIN_EMAIL.
+// Kontaktdaten aus dem Customizer-Bereich „contact“. Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $rsContact = [];
 foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $rsKey) {
     $rsValue = rundschau_text('contact', $rsKey);
@@ -41,10 +41,8 @@ foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] 
         $rsContact[$rsKey] = $rsValue;
     }
 }
-$rsEmail = (string) (filter_var($rsContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '');
-if ($rsEmail === '' && defined('ADMIN_EMAIL')) {
-    $rsEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+$rsContact = array_filter(theme_v4_contact_details($rsContact), static fn (string $value): bool => $value !== '');
+$rsEmail = $rsContact['contact_email'] ?? '';
 $rsPhoneHref = isset($rsContact['contact_phone']) ? rundschau_safe_url('tel:' . preg_replace('/[^0-9+]/', '', $rsContact['contact_phone'])) : '';
 ?>
 
@@ -73,6 +71,7 @@ $rsPhoneHref = isset($rsContact['contact_phone']) ? rundschau_safe_url('tel:' . 
         <?php endif; ?>
     </div>
 
+    <?php if ($rsContact !== []) : ?>
     <aside class="rs-layout__aside theme-v4-contact__aside" aria-labelledby="rs-contact-aside-title">
         <h2 class="rs-box__title" id="rs-contact-aside-title"><?php echo rundschau_e(theme_v4_t('So erreichen Sie uns', 'How to reach us', $rsLocale)); ?></h2>
         <dl>
@@ -93,8 +92,6 @@ $rsPhoneHref = isset($rsContact['contact_phone']) ? rundschau_safe_url('tel:' . 
                 <dd><?php echo nl2br(rundschau_e($rsContact['contact_hours'])); ?></dd>
             <?php endif; ?>
         </dl>
-            <?php if ($rsEmail === '' && $rsContact === []) : ?>
-                <p class="theme-v4-contact__empty"><?php echo rundschau_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer (Bereich „Kontakt“) hinterlegt.', 'Contact details are maintained in the theme customizer (section “Contact”).', $rsLocale)); ?></p>
-            <?php endif; ?>
     </aside>
+    <?php endif; ?>
 </div>

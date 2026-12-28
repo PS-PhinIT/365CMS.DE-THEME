@@ -675,7 +675,7 @@ $config = [
                 'label'       => 'Adresse / Kontakt',
                 'description' => 'Adressdaten im Kontakt-Widget des Footers.',
                 'type'        => 'textarea',
-                'default'     => "\nMusterstraße 1\n12345 Musterstadt",
+                'default'     => '',
             ],
             'footer_phone' => [
                 'label'       => 'Telefon',
@@ -2239,9 +2239,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 // Token EINMAL generieren
 $csrfToken = Security::instance()->generateToken('ptc_customizer');
 
-$coreMainCssUrl = function_exists('cms_asset_url')
-    ? cms_asset_url('css/main.css')
-    : SITE_URL . '/assets/css/main.css';
 $coreAdminCssUrl = function_exists('cms_asset_url')
     ? cms_asset_url('css/admin.css')
     : SITE_URL . '/assets/css/admin.css?v=20260222b';
@@ -2268,7 +2265,6 @@ if (!$embedInAdminLayout) :
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?= function_exists('cms_csp_runtime_tags') ? cms_csp_runtime_tags() : '' ?>
     <title>Theme Customizer – <?php echo defined('SITE_NAME') ? $esc(SITE_NAME) : ''; ?></title>
-    <link rel="stylesheet" href="<?php echo $esc($coreMainCssUrl); ?>">
     <link rel="stylesheet" href="<?php echo $esc($coreAdminCssUrl); ?>">
     <?php if ($ptcCustomizerCssUrl !== '') : ?>
     <link rel="stylesheet" href="<?php echo $esc($ptcCustomizerCssUrl); ?>">

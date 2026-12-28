@@ -47,6 +47,7 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
     <div class="news-container">
         <span class="news-kicker"><?php echo $safe($postCat !== '' ? $postCat : 'Beitrag'); ?></span>
         <?php if ($postTitle !== '') : ?>
+            <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
             <h1><?php echo $safe($postTitle); ?></h1>
         <?php endif; ?>
         <?php if ($metaParts !== []) : ?>
@@ -60,8 +61,9 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
         <?php if ($postImage !== '') : ?>
             <figure class="cms-post-image"><?php echo theme_v4_img($postImage, $postTitle, ['lcp' => true, 'item' => $post]); // LCP-Bild (fetchpriority, width/height, Fokus-Punkt) ?></figure>
         <?php endif; ?>
+        <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
         <?php if (trim($postContent) !== '') : ?>
-            <div class="news-prose">
+            <div class="news-prose" data-photoswipe>
                 <?php echo $postContent; // vom Core gerendertes, sanitiertes HTML – unverändert ?>
             </div>
         <?php endif; ?>

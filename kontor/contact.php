@@ -14,7 +14,7 @@ declare(strict_types=1);
  *   $isContactPage   – bool        allgemeine Kontaktseite (/contact, /kontakt) statt /contact/<schlüssel>
  *   $title           – string      Seitentitel
  *
- * Kontaktdaten: vorhandener Customizer-Bereich „Kontaktdaten“ (kt_contact), E-Mail-Fallback ADMIN_EMAIL.
+ * Kontaktdaten: vorhandener Customizer-Bereich „Kontaktdaten“ (kt_contact). Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
  *
  * @package Kontor_Theme
  */
@@ -65,6 +65,7 @@ $ktEmail = $ktContact['email'];
             <?php endif; ?>
         </div>
 
+        <?php if ($ktEmail !== '' || $ktContact['phone_href'] !== '' || $ktContact['address'] !== [] || $ktContact['hours'] !== []) : ?>
         <aside class="theme-v4-contact__aside" aria-labelledby="kt-contact-aside-title">
             <h2 id="kt-contact-aside-title"><?php echo kontor_e(theme_v4_t('So erreichen Sie uns', 'How to reach us', $ktLocale)); ?></h2>
             <dl>
@@ -85,9 +86,7 @@ $ktEmail = $ktContact['email'];
                     <dd><?php echo implode('<br>', array_map('kontor_e', $ktContact['hours'])); ?></dd>
                 <?php endif; ?>
             </dl>
-                <?php if ($ktEmail === '' && $ktContact['phone_href'] === '' && $ktContact['address'] === [] && $ktContact['hours'] === []) : ?>
-                    <p class="theme-v4-contact__empty"><?php echo kontor_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer hinterlegt.', 'Contact details are maintained in the theme customizer.', $ktLocale)); ?></p>
-                <?php endif; ?>
         </aside>
+        <?php endif; ?>
     </div>
 </div>

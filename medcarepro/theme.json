@@ -1,10 +1,10 @@
 {
   "name": "MedCare Pro",
   "slug": "medcarepro",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.3.2",
+  "tested_up_to": "4.3.8",
 
   "templates": {
     "home":         "home.php",
@@ -17,7 +17,9 @@
     "search":       "search.php",
     "contact":      "contact.php",
     "login":        "login.php",
-    "register":     "register.php"
+    "register":     "register.php",
+    "authors": "authors.php",
+    "sitemap": "sitemap.php"
   },
   "login_page": {
     "colors": {
@@ -463,7 +465,7 @@
           "label": "Statistik: Arzt-Anzahl",
           "type": "text",
           "default": "1.500+",
-          "description": "Zahl der Ärzte & Kliniken"
+          "description": "Zahl der Ärzte & Kliniken. Der Standardwert ist erfunden und wird als Beispiel gekennzeichnet; leer = Eintrag entfällt."
         },
         "stat_doctors_label": {
           "label": "Statistik: Arzt-Label",
@@ -473,7 +475,8 @@
         "stat_specialties_count": {
           "label": "Statistik: Fachgebiete Anzahl",
           "type": "text",
-          "default": "40+"
+          "default": "40+",
+          "description": "Der Standardwert ist erfunden und wird als Beispiel gekennzeichnet; leer = Eintrag entfällt."
         },
         "stat_specialties_label": {
           "label": "Statistik: Fachgebiete Label",
@@ -492,6 +495,17 @@
       "label": "Seiteninhalte / Texte",
       "description": "Texte für Praxis-Profile, Terminbuchung und medizinische Informationsseiten.",
       "settings": {
+        "trust_section_mode": {
+          "label": "Abschnitt „Warum MedCare Pro?“",
+          "type": "select",
+          "options": {
+            "example": "Als Beispiel gekennzeichnet anzeigen – Standard",
+            "on": "Anzeigen (Aussagen treffen zu)",
+            "off": "Ausblenden"
+          },
+          "default": "example",
+          "description": "Die Karten versprechen geprüfte Arztprofile und verifizierte Bewertungen. Erst ohne Kennzeichnung anzeigen, wenn das für den eigenen Betrieb zutrifft."
+        },
         "doctor_section_title": {
           "label": "Arzt-Profil-Sektion Titel",
           "type": "text",
@@ -629,7 +643,7 @@
           "label": "Angezeigte E-Mail-Adresse",
           "type": "text",
           "default": "",
-          "description": "Leer = Administrator-Adresse"
+          "description": "Leer = E-Mail aus den allgemeinen Einstellungen (Kontaktangaben)"
         },
         "contact_phone": {
           "label": "Telefon",

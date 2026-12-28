@@ -39,7 +39,7 @@ $llIntro = $isContactPage
     ? theme_v4_t('Fragen zu Sendungen, Kapazitäten oder Partnerschaften? Schreib uns – wir melden uns zeitnah.', 'Questions about shipments, capacity or partnerships? Write to us and we will get back to you shortly.', $llLocale)
     : '';
 
-// Kontaktdaten aus den Theme-Einstellungen (Customizer-Bereich „contact“), E-Mail-Fallback: ADMIN_EMAIL.
+// Kontaktdaten aus den Theme-Einstellungen (Customizer-Bereich „contact“). Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $llContact = [];
 foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $llKey) {
     $llValue = trim((string) ll_get_setting('contact', $llKey, ''));
@@ -47,10 +47,8 @@ foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] 
         $llContact[$llKey] = $llValue;
     }
 }
-$llEmail = (string) (filter_var($llContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '');
-if ($llEmail === '' && defined('ADMIN_EMAIL')) {
-    $llEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+$llContact = array_filter(theme_v4_contact_details($llContact), static fn (string $value): bool => $value !== '');
+$llEmail = $llContact['contact_email'] ?? '';
 ?>
 <main id="main" class="ll-main ll-prose-wrap ll-contact-wrap">
     <div class="ll-container">
@@ -72,6 +70,7 @@ if ($llEmail === '' && defined('ADMIN_EMAIL')) {
                 <?php endif; ?>
             </div>
 
+            <?php if ($llContact !== []) : ?>
             <aside class="theme-v4-contact__aside" aria-labelledby="ll-contact-aside-title">
                 <h2 id="ll-contact-aside-title"><?php echo theme_v4_e(theme_v4_t('So erreichst du uns', 'How to reach us', $llLocale)); ?></h2>
                 <dl>
@@ -91,11 +90,9 @@ if ($llEmail === '' && defined('ADMIN_EMAIL')) {
                     <dt><?php echo theme_v4_e(theme_v4_t('Erreichbarkeit der Disposition', 'Dispatch availability', $llLocale)); ?></dt>
                     <dd><?php echo nl2br(theme_v4_e($llContact['contact_hours'])); ?></dd>
                     <?php endif; ?>
-                    <?php if ($llEmail === '' && count($llContact) === 0) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo theme_v4_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer hinterlegt.', 'Contact details are maintained in the theme customizer.', $llLocale)); ?></dd>
-                    <?php endif; ?>
                 </dl>
             </aside>
+            <?php endif; ?>
         </div>
     </div>
 </main>

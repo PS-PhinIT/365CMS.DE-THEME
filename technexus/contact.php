@@ -32,7 +32,7 @@ $tnIntro = $isContactPage
     ? theme_v4_t('Fragen zu Projekten, Experten-Profilen oder Partnerschaften? Schreib uns – wir melden uns zeitnah.', 'Questions about projects, expert profiles or partnerships? Write to us and we will get back to you shortly.', $tnLocale)
     : '';
 
-// Kontaktdaten aus den Theme-Einstellungen (Customizer-Bereich „contact“), E-Mail-Fallback: ADMIN_EMAIL.
+// Kontaktdaten aus den Theme-Einstellungen (Customizer-Bereich „contact“). Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $tnContact = [];
 foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $tnKey) {
     $tnValue = trim((string) tn_get_setting('contact', $tnKey, ''));
@@ -40,10 +40,8 @@ foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] 
         $tnContact[$tnKey] = $tnValue;
     }
 }
-$tnEmail = (string) (filter_var($tnContact['contact_email'] ?? '', FILTER_VALIDATE_EMAIL) ?: '');
-if ($tnEmail === '' && defined('ADMIN_EMAIL')) {
-    $tnEmail = (string) (filter_var(trim((string) ADMIN_EMAIL), FILTER_VALIDATE_EMAIL) ?: '');
-}
+$tnContact = array_filter(theme_v4_contact_details($tnContact), static fn (string $value): bool => $value !== '');
+$tnEmail = $tnContact['contact_email'] ?? '';
 ?>
 <main id="main" class="site-main tn-section tn-contact-section">
     <div class="container">
@@ -62,6 +60,7 @@ if ($tnEmail === '' && defined('ADMIN_EMAIL')) {
                 <?php endif; ?>
             </div>
 
+            <?php if ($tnContact !== []) : ?>
             <aside class="theme-v4-contact__aside" aria-labelledby="tn-contact-aside-title">
                 <h2 id="tn-contact-aside-title"><?php echo theme_v4_e(theme_v4_t('So erreichst du uns', 'How to reach us', $tnLocale)); ?></h2>
                 <dl>
@@ -81,11 +80,9 @@ if ($tnEmail === '' && defined('ADMIN_EMAIL')) {
                     <dt><?php echo theme_v4_e(theme_v4_t('Erreichbarkeit', 'Availability', $tnLocale)); ?></dt>
                     <dd><?php echo nl2br(theme_v4_e($tnContact['contact_hours'])); ?></dd>
                     <?php endif; ?>
-                    <?php if ($tnEmail === '' && count($tnContact) === 0) : ?>
-                    <dd class="theme-v4-contact__empty"><?php echo theme_v4_e(theme_v4_t('Kontaktdaten werden im Theme-Customizer hinterlegt.', 'Contact details are maintained in the theme customizer.', $tnLocale)); ?></dd>
-                    <?php endif; ?>
                 </dl>
             </aside>
+            <?php endif; ?>
         </div>
     </div>
 </main>

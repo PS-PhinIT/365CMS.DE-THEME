@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('RUNDSCHAU_THEME_VERSION')) {
-    define('RUNDSCHAU_THEME_VERSION', '2.3.0');
+    define('RUNDSCHAU_THEME_VERSION', '2.4.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Module und Fehlerseiten setzen kein zweites <main>.
@@ -794,7 +794,9 @@ if (!function_exists('rundschau_get_posts')) {
         try {
             $db = \CMS\Database::instance();
             $prefix = $db->getPrefix();
-            $where = [cms_post_publication_where('p')];
+            $where = [theme_v4_posts_where_sql('p')];
+            $sortKey = theme_v4_post_sort_sql('p');
+            $sponsored = theme_v4_sponsored_column('p');
             $params = [];
 
             $exclude = array_values(array_filter(array_map('intval', (array) ($args['exclude'] ?? [])), static fn(int $id): bool => $id > 0));
@@ -823,21 +825,21 @@ if (!function_exists('rundschau_get_posts')) {
 
             $days = (int) ($args['days'] ?? 0);
             if ($days > 0) {
-                $where[] = 'COALESCE(p.published_at, p.created_at) >= ?';
+                $where[] = "{$sortKey} >= ?";
                 $params[] = date('Y-m-d H:i:s', time() - $days * 86400);
             }
 
             $order = match ((string) ($args['order'] ?? 'newest')) {
-                'popular' => 'p.views DESC, COALESCE(p.published_at, p.created_at) DESC',
-                default   => 'COALESCE(p.published_at, p.created_at) DESC',
+                'popular' => "p.views DESC, {$sortKey} DESC, p.id DESC",
+                default   => "{$sortKey} DESC, p.id DESC",
             };
             $contentColumn = !empty($args['with_content']) ? 'p.content' : "'' AS content";
 
             $rows = $db->get_results(
                 "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
                         p.created_at, p.updated_at, p.category_id, p.author_id, p.views, {$contentColumn},
-                        c.name AS category_name, c.slug AS category_slug,
-                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), NULLIF(u.username, ''), 'Redaktion') AS author_name
+                        {$sponsored}, c.name AS category_name, c.slug AS category_slug,
+                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), 'Redaktion') AS author_name
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
                  LEFT JOIN {$prefix}users u ON u.id = p.author_id
@@ -991,7 +993,7 @@ if (!function_exists('rundschau_default_menu')) {
                 ['label' => 'Alle Meldungen', 'url' => '/blog'],
                 ['label' => 'Ressorts', 'url' => rundschau_archive_url('category')],
                 ['label' => 'Themen A–Z', 'url' => rundschau_archive_url('tag')],
-                ['label' => 'Suche', 'url' => '/search'],
+                ['label' => 'Suche', 'url' => theme_v4_localized_url('/search')],
                 // 365CMS 4.2.0: Leserforum nur bei aktivem Community-Modul (sonst herausgefiltert).
                 ['label' => 'Leserforum', 'url' => '/' . theme_v4_community_base_path()],
                 ['label' => 'RSS-Feed', 'url' => '/feed'],
@@ -1125,6 +1127,7 @@ if (!function_exists('rundschau_teaser')) {
             <?php endif; ?>
             <div class="rs-teaser__body">
                 <?php echo rundschau_kicker($post); ?>
+                <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <<?php echo $headingTag; ?> class="rs-teaser__title"><a href="<?php echo rundschau_e($url); ?>"><?php echo rundschau_e((string) ($post->title ?? '')); ?></a></<?php echo $headingTag; ?>>
                 <?php if ($excerpt !== '') : ?>
                     <p class="rs-teaser__excerpt"><?php echo rundschau_e($excerpt); ?></p>
