@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('PTC_THEME_VERSION')) {
-    define('PTC_THEME_VERSION', '4.4.1');
+    define('PTC_THEME_VERSION', '4.4.2');
 }
 
 if (!defined('PTC_THEME_SLUG')) {
