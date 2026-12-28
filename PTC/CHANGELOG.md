@@ -18,6 +18,7 @@
 - `/autoren` und `/sitemap` haben eigene Vorlagen (`authors.php`, `sitemap.php`), wie es der Theme-Vertrag des Cores verlangt.
 - Die Platzhalter-Adresse „Musterstraße 1“ ist kein Standardwert mehr und erscheint nicht mehr im Footer und auf der Kontaktseite.
 - Der Theme-Editor lädt keine nicht vorhandene CSS-Datei mehr.
+- Die Startseite zeigt die nächsten Termine aus dem Plugin „365CMS | Events & Speaker“, wenn es aktiv ist. Vorher fragte sie die Tabelle des Vorgängers `cms-events` ab, blieb leer und schrieb bei jedem Aufruf einen Fehler ins Protokoll. Datenquelle „Nur manuell“ im Theme-Editor behält die eigenen Termine.
 
 #### Sicherheit und Datenschutz
 

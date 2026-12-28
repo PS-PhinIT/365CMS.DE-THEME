@@ -39,6 +39,7 @@ Der größte Fehler: Kein Theme zeigte die Kennzeichnung bezahlter Beiträge an,
 | Suchlinks auf englischen Seiten führten zur deutschen Suche | alle | `theme_v4_localized_url()` |
 | Großansicht für Bilder griff nicht | PTC, academy365, buildbase, business, feder, kompass, kontor, newspaper, rundschau, technexus | `data-photoswipe` am Inhalt |
 | `authors.php` und `sitemap.php` fehlten | alle | Vorlagen angelegt und in `theme.json` eingetragen |
+| Termine auf der Startseite blieben leer, Fehler im Protokoll: Abfrage der Tabelle des Vorgängers `cms-events` | PTC | Termine kommen aus „365CMS \| Events & Speaker“ |
 | Theme-Editor lud `assets/css/main.css`, die es nicht gibt | PTC, newspaper | Verweis entfernt |
 | Erfundene Zahlen ohne Kennzeichnung | technexus, medcarepro | „Beispiel“, bis eigene Werte eingetragen sind |
 | Zusagen „Geprüfte Ärzte“ und „Echte Bewertungen“ ohne Grundlage | medcarepro | „Beispiel“, bis der Betrieb sie bestätigt; ausblendbar (`medical_content.trust_section_mode`) |
@@ -57,7 +58,6 @@ Geschwindigkeit: Eigene Beitragsabfragen sortieren ab 365CMS 4.3.6 nach dem Sort
 | Untermenüs werden flach ausgegeben | alle | Neue Funktion mit eigener Bedienung je Theme |
 | Feste Oberflächentexte teils nur deutsch | alle | Umfangreiche Übersetzung |
 | Beispielinhalte standardmäßig an | academy365, logilink, medcarepro, personalflow, technexus | Als „Beispiel“ gekennzeichnet und abschaltbar; ein neuer Standard würde bestehende Startseiten verändern |
-| Terminquelle des Plugins `cms-events` auf der Startseite | PTC | Das Plugin gehört nicht zu den öffentlichen Plugins und lag für den Test nicht vor; Fehler werden abgefangen |
 | `/forum` gibt Canonical und Robots doppelt aus | alle | Ursache liegt im Core |
 
 ## Einschränkungen

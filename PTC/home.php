@@ -336,10 +336,29 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
 
         if ($usePlugin) {
             try {
-                if (\CMS\PluginManager::instance()->isPluginActive('cms-events')) {
+                $limit = max(1, min(24, $eventsMaxItems));
+                if (class_exists('CMS_365NET_Events_Database')) {
+                    // „365CMS | Events & Speaker“ (Nachfolger von cms-events; der Core setzt beide Slugs gleich).
+                    foreach (CMS_365NET_Events_Database::instance()->getEvents([
+                        'status' => 'published',
+                        'date_mode' => 'future',
+                        'from' => date('Y-m-d'),
+                        'include_undated' => false,
+                        'limit' => $limit,
+                    ]) as $row) {
+                        $eStart = (string) ($row->start_date ?? '');
+                        $eSlug  = (string) ($row->slug ?? '');
+                        $events[] = [
+                            'title'      => (string) ($row->title ?? ''),
+                            'event_date' => ptc_format_date($eStart, 'd.m.Y'),
+                            'text'       => (string) ($row->location ?? ''),
+                            'url'        => $eSlug !== '' ? $siteUrl . '/events/' . rawurlencode($eSlug) : '',
+                            'is_manual'  => true,
+                        ];
+                    }
+                } elseif (\CMS\PluginManager::instance()->isPluginActive('cms-events')) {
                     // Ein Prepared Statement; LIMIT als geprüfte Ganzzahl (natives Prepare bindet Strings).
                     $db     = \CMS\Database::instance();
-                    $limit  = max(1, min(24, $eventsMaxItems));
                     $events = array_map(
                         static fn(object $row): array => get_object_vars($row),
                         $db->get_results(
