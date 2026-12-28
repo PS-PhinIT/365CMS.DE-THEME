@@ -1,6 +1,6 @@
 # BuildBase Theme
 
-**Version:** 4.4.0
+**Version:** 4.4.1
 **Target:** 365CMS 4.0.0 – 4.3.8, PHP 8.4.1+
 **Identität:** Bau & Handwerk, Projektabwicklung, Handwerksbetriebe.
 

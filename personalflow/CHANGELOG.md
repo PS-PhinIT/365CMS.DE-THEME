@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1 - 2026-12-28
+
+- Autor ist jetzt PHINIT.DE, Autoren- und Projektadressen verweisen auf phinit.de und 365cms.de. Keine Änderung an Funktionen.
+
 ## 2.5.0 - 2026-12-28
 
 ### Audit 365CMS 4.3.8 (Befunde: `DOC/audit/THEMES-V4.3.8-2026-12-28.md`)

@@ -1,6 +1,6 @@
 # PersonalFlow Theme
 
-Version: 2.5.0
+Version: 2.5.1
 Target: 365CMS 4.0.0 – 4.3.8, PHP 8.4.1+
 Constant: `PERSONALFLOW_THEME_VERSION`
 
