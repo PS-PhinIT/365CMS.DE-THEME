@@ -44,9 +44,9 @@ return [
             'privacy' => ['title' => 'Datenschutz', 'sections' => ['privacy' => 'Datenschutz']],
         ],
         'Inhalte' => [
-            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge']],
-            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'search' => 'Suche']],
-            'pages' => ['title' => 'Seiten', 'sections' => ['notfound' => 'Fehlerseite']],
+            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'boxes' => 'Unter dem Beitrag']],
+            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'cards' => 'Karten', 'search' => 'Suche']],
+            'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite']],
         ],
         'Technik' => [
             'code' => ['title' => 'Eigener Code', 'sections' => ['code' => 'Eigener Code', 'services_ext' => 'Externe Dienste']],
@@ -123,6 +123,12 @@ return [
             'groups' => [
                 ['title' => 'Texte', 'strip' => ['Footer-'], 'fields' => ['footer.footer_text', 'footer.copyright_text', 'footer.footer_disclaimer']],
                 [
+                    'title' => 'Überschriften der Spalten',
+                    'strip' => ['Spalte ', ': Überschrift'],
+                    'description' => 'Spalten ohne Links erscheinen nicht.',
+                    'fields' => ['texts.footer_menu_heading', 'texts.footer_patients_heading', 'texts.footer_doctors_heading', 'texts.footer_legal_heading'],
+                ],
+                [
                     'title' => 'Farben',
                     'strip' => ['Footer-'],
                     'fields' => ['footer.footer_bg_color', 'footer.footer_text_color', 'footer.footer_link_color'],
@@ -162,6 +168,10 @@ return [
                 ],
                 ['title' => 'Termin', 'fields' => ['medical_content.booking_*']],
                 ['title' => 'Vertrauen', 'fields' => ['medical_content.trust_section_mode']],
+                [
+                    'title' => 'Weitere Texte',
+                    'fields' => ['texts.home_specialties_text', 'texts.home_doctors_text', 'texts.home_doctors_heading', 'texts.home_doctors_lead', 'texts.home_booking_point_1', 'texts.home_booking_point_2', 'texts.home_booking_point_3', 'texts.home_booking_point_4', 'texts.home_booking_note', 'texts.home_trust_heading', 'texts.home_trust_text', 'texts.home_trust_1_title', 'texts.home_trust_1_text', 'texts.home_trust_2_title', 'texts.home_trust_2_text', 'texts.home_trust_3_title', 'texts.home_trust_3_text', 'texts.home_trust_4_title', 'texts.home_trust_4_text'],
+                ],
             ],
         ],
         'cta' => [
@@ -170,6 +180,7 @@ return [
             'description' => 'Band am Ende der Startseite. Erscheint nur, wenn die Registrierung offen ist.',
             'groups' => [
                 ['title' => 'Inhalt', 'strip' => ['CTA-Sektion ', 'CTA-', 'CTA – '], 'fields' => ['medical_content.cta_*']],
+                ['title' => 'Weitere Texte', 'fields' => ['texts.home_cta_fallback']],
             ],
         ],
         'emergency' => [
@@ -215,8 +226,27 @@ return [
             'preview' => 'post',
             'description' => 'Aufbau einzelner Beiträge.',
             'groups' => [
-                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_*']],
-                ['title' => 'Unter dem Beitrag', 'fields' => ['article.*']],
+                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_image', 'posts.show_date', 'posts.show_author', 'posts.show_terms']],
+            ],
+        ],
+        'boxes' => [
+            'title' => 'Unter dem Beitrag',
+            'preview' => 'post',
+            'description' => 'Boxen unter dem Text, Teilen und ähnliche Beiträge.',
+            'groups' => [
+                [
+                    'title' => 'Boxen',
+                    'description' => 'Alles, was unter dem Text eines Beitrags steht.',
+                    'fields' => ['posts.box_order', 'article.show_comments'],
+                ],
+                ['title' => 'Teilen', 'toggle' => 'posts.show_share', 'fields' => ['posts.share_targets']],
+                [
+                    'title' => 'Ähnliche Beiträge',
+                    'toggle' => 'posts.show_related',
+                    'strip' => ['Ähnliche Beiträge: '],
+                    'fields' => ['texts.related_heading'],
+                ],
+                ['title' => 'Texte', 'fields' => ['texts.post_disclaimer_heading', 'texts.post_disclaimer_text']],
             ],
         ],
         'archive' => [
@@ -293,15 +323,32 @@ return [
                 ['title' => 'Freigaben', 'fields' => ['advanced.tracking_csp_hosts']],
             ],
         ],
+        'cards' => [
+            'title' => 'Beitragskarten',
+            'preview' => 'blog',
+            'description' => 'Bildformat und Angaben der Beiträge in Übersichten.',
+            'groups' => [
+                ['title' => 'Bild', 'fields' => ['posts.card_ratio']],
+                ['title' => 'Angaben', 'fields' => ['posts.card_order']],
+            ],
+        ],
+        'pages' => [
+            'title' => 'Seiten',
+            'preview' => 'page',
+            'description' => 'Angaben auf einzelnen Seiten wie „Über uns“.',
+            'groups' => [
+                ['title' => 'Anzeige', 'fields' => ['pages.show_description', 'pages.show_image', 'pages.show_updated']],
+            ],
+        ],
     ],
     'aliases' => [
         'medical_hero' => 'hero',
         'medical_content' => 'hero',
         'dsgvo_medical' => 'privacy',
         'accessibility' => 'a11y',
-        'article' => 'posts',
+        'article' => 'boxes',
         'advanced' => 'code',
-        'texts' => 'archive',
+        'texts' => 'footer',
     ],
     'contrast' => [
         'colors.text_color' => 'colors.bg_color',

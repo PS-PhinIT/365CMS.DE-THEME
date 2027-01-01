@@ -13,6 +13,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 $safe    = static fn(mixed $v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
@@ -39,7 +44,7 @@ $total      = (int) ($total ?? count($results));
     <div class="mc-container">
 
         <div class="mc-card mc-search-form-card">
-            <form role="search" method="get" action="<?php echo $searchUrl; ?>" class="mc-search-form" aria-label="Suche">
+            <form role="search" method="get" action="<?php echo $searchUrl; ?>" class="mc-search-form" aria-label="<?php echo theme_v4_e(theme_v4_t('Suche', 'Search')); ?>">
                 <label for="search-input" class="mc-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suchbegriff eingeben', 'Enter a search term')); ?></label>
                 <input id="search-input"
                        type="search"
@@ -106,7 +111,7 @@ $total      = (int) ($total ?? count($results));
                         <span class="mc-search-result__date"><?php echo $safe($date); ?></span>
                         <?php endif; ?>
                         <a href="<?php echo $url; ?>" class="mc-btn mc-btn-outline mc-btn-sm mc-search-result__action">
-                            Anzeigen →
+                            <?php echo theme_v4_e(theme_v4_t('Anzeigen →', 'Show →')); ?>
                         </a>
                     </div>
                 </div>
@@ -121,14 +126,14 @@ $total      = (int) ($total ?? count($results));
             <p class="mc-empty-state__text">
                 <?php echo str_replace('{query}', '<strong>' . $queryEsc . '</strong>', theme_v4_e(theme_v4_copy('search_empty', 'Zu {query} wurde nichts gefunden. Bitte versuchen Sie andere Suchbegriffe oder durchsuchen Sie direkt unsere Ärzteliste.', 'Nothing found for {query}. Please try other search terms or browse our list of doctors.'))); ?>
             </p>
-            <?php if ($doctorsUrl !== '') : ?><a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-primary mc-empty-state__action">Arzt suchen</a><?php endif; ?>
+            <?php if ($doctorsUrl !== '') : ?><a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-primary mc-empty-state__action"><?php echo theme_v4_e(theme_v4_t('Arzt suchen', 'Find a doctor')); ?></a><?php endif; ?>
         </div>
         <?php endif; ?>
 
         <?php else : ?>
         <div class="mc-section-header">
             <h1 id="search-results-heading" class="mc-search-results__heading">
-                <span class="mc-search-results__title-eyebrow">Arzt &amp; Ratgeber-Suche</span>
+                <span class="mc-search-results__title-eyebrow"><?php echo theme_v4_e(theme_v4_t('Arzt & Ratgeber-Suche', 'Search doctors and guide')); ?></span>
             </h1>
             <p><?php echo theme_v4_e(theme_v4_copy('search_intro', 'Geben Sie einen Suchbegriff ein, um Ärzte, Fachgebiete oder Gesundheitsartikel zu finden.', 'Enter a search term to find doctors, specialties or health articles.')); ?></p>
         </div>

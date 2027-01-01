@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $heroTitle = kompass_text('kp_hero', 'hero_title', 'Wie können wir Ihnen helfen?');
 $heroText = kompass_text('kp_hero', 'hero_text');
 $terms = kompass_popular_terms();
@@ -46,7 +51,7 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
         <?php kompass_search_form('kp-hero-search', '', 'hero'); ?>
         <?php if ($terms !== []) : ?>
             <div class="kp-hero__terms">
-                <p class="kp-hero__terms-label" id="kp-terms-label">Häufig gesucht:</p>
+                <p class="kp-hero__terms-label" id="kp-terms-label"><?php echo theme_v4_e(theme_v4_t('Häufig gesucht:', 'Popular searches:')); ?></p>
                 <ul class="kp-chips" aria-labelledby="kp-terms-label">
                     <?php foreach ($terms as $term) : ?>
                         <li><a class="kp-chip kp-chip--light" href="<?php echo kompass_e(kompass_search_url($term)); ?>"><?php echo kompass_e($term); ?></a></li>
@@ -83,7 +88,7 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
         <div class="kp-container">
             <header class="kp-section__head">
                 <h2 class="kp-section__title" id="kp-topics-title"><?php echo kompass_e(kompass_text('kp_home', 'topics_heading', 'Themenbereiche')); ?></h2>
-                <a class="kp-more" href="<?php echo kompass_e(kompass_archive_url('category')); ?>"><span>Alle Themen</span><?php echo kompass_icon('arrow'); ?></a>
+                <a class="kp-more" href="<?php echo kompass_e(kompass_archive_url('category')); ?>"><span><?php echo theme_v4_e(theme_v4_copy('home_topics_link', 'Alle Themen', 'All topics')); ?></span><?php echo kompass_icon('arrow'); ?></a>
             </header>
             <ul class="kp-topics">
                 <?php foreach ($topics as $topic) : ?>
@@ -94,13 +99,13 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
                             <p class="kp-topic__text"><?php echo kompass_e($topic['description']); ?></p>
                         <?php endif; ?>
                         <?php if ($topic['children'] !== []) : ?>
-                            <ul class="kp-topic__children" aria-label="Unterthemen von <?php echo kompass_e($topic['name']); ?>">
+                            <ul class="kp-topic__children" aria-label="<?php echo theme_v4_e(theme_v4_t('Unterthemen von', 'Subtopics of') . ' ' . $topic['name']); ?>">
                                 <?php foreach ($topic['children'] as $child) : ?>
                                     <li><a href="<?php echo kompass_e($child['url']); ?>"><?php echo kompass_e($child['name']); ?></a></li>
                                 <?php endforeach; ?>
                             </ul>
                         <?php endif; ?>
-                        <p class="kp-topic__count"><?php echo (int) $topic['count']; ?> <?php echo $topic['count'] === 1 ? 'Beitrag' : 'Beiträge'; ?></p>
+                        <p class="kp-topic__count"><?php echo (int) $topic['count']; ?> <?php echo $topic['count'] === 1 ? theme_v4_t('Beitrag', 'post') : theme_v4_t('Beiträge', 'posts'); ?></p>
                     </li>
                 <?php endforeach; ?>
             </ul>
@@ -116,7 +121,7 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
                 <section class="kp-split__main" aria-labelledby="kp-latest-title">
                     <header class="kp-section__head">
                         <h2 class="kp-section__title" id="kp-latest-title"><?php echo kompass_e(kompass_text('kp_home', 'latest_heading', 'Aktuelle Informationen')); ?></h2>
-                        <a class="kp-more" href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><span>Alle Meldungen</span><?php echo kompass_icon('arrow'); ?></a>
+                        <a class="kp-more" href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><span><?php echo theme_v4_e(theme_v4_copy('home_news_link', 'Alle Meldungen', 'All news')); ?></span><?php echo kompass_icon('arrow'); ?></a>
                     </header>
                     <ul class="kp-newslist">
                         <?php foreach ($latest as $item) : ?>

@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $bizLocale = theme_v4_locale($contentLocale ?? null);
 // Fallback für Blog-/Kategorie-/Schlagwort-Archive: Der Core übergibt dann $posts.
 // `/autoren` und `/sitemap` rendert der Core ohne eigene Daten; blog.php gibt dafür Autorenliste und Seitenübersicht aus.

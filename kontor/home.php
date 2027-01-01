@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $heroImage = kontor_media_url(kontor_text('kt_hero', 'image_url'));
 $trustPoints = kontor_lines(kontor_text('kt_hero', 'trust_points'));
 $badgeValue = kontor_text('kt_hero', 'badge_value');
@@ -115,7 +120,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     <section class="kt-section" id="leistungen" aria-labelledby="kt-services-title">
         <div class="kt-container">
             <header class="kt-section__head">
-                <p class="kt-eyebrow">Leistungen</p>
+                <p class="kt-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_services_eyebrow', 'Leistungen', 'Services')); ?></p>
                 <h2 class="kt-section__title" id="kt-services-title"><?php echo kontor_highlight(kontor_text('kt_services', 'services_heading', 'Unsere Leistungen')); ?></h2>
                 <?php if (kontor_text('kt_services', 'services_intro') !== '') : ?>
                     <p class="kt-section__intro"><?php echo kontor_e(kontor_text('kt_services', 'services_intro')); ?></p>
@@ -136,7 +141,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
                             <p class="kt-service__text"><?php echo kontor_e($service['text']); ?></p>
                         <?php endif; ?>
                         <?php if ($service['url'] !== '') : ?>
-                            <span class="kt-service__more" aria-hidden="true">Mehr erfahren<?php echo kontor_icon('arrow'); ?></span>
+                            <span class="kt-service__more" aria-hidden="true"><?php echo theme_v4_e(theme_v4_t('Mehr erfahren', 'Learn more')); ?><?php echo kontor_icon('arrow'); ?></span>
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
@@ -180,7 +185,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
 
 <?php theme_v4_section('stats'); ?>
 <?php if (kontor_flag('kt_stats', 'show_stats', true) && $stats !== []) : ?>
-    <section class="kt-stats" aria-label="Kennzahlen">
+    <section class="kt-stats" aria-label="<?php echo theme_v4_e(theme_v4_t('Kennzahlen', 'Key figures')); ?>">
         <div class="kt-container">
             <dl class="kt-stats__grid">
                 <?php foreach ($stats as $stat) : ?>
@@ -199,7 +204,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     <section class="kt-section" aria-labelledby="kt-process-title">
         <div class="kt-container">
             <header class="kt-section__head">
-                <p class="kt-eyebrow">Ablauf</p>
+                <p class="kt-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_steps_eyebrow', 'Ablauf', 'Process')); ?></p>
                 <h2 class="kt-section__title" id="kt-process-title"><?php echo kontor_highlight(kontor_text('kt_process', 'process_heading', 'So arbeiten wir zusammen')); ?></h2>
             </header>
             <ol class="kt-steps">
@@ -221,7 +226,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
 <?php if (kontor_flag('kt_testimonial', 'show_testimonial', true) && kontor_text('kt_testimonial', 'quote') !== '') :
     $person = kontor_text('kt_testimonial', 'person');
     ?>
-    <section class="kt-section kt-section--tight" aria-label="Kundenstimme">
+    <section class="kt-section kt-section--tight" aria-label="<?php echo theme_v4_e(theme_v4_t('Kundenstimme', 'Customer voice')); ?>">
         <div class="kt-container">
             <figure class="kt-testimonial">
                 <?php echo kontor_icon('quote', 'kt-testimonial__mark'); ?>
@@ -244,7 +249,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
             <header class="kt-faq__head">
                 <p class="kt-eyebrow">FAQ</p>
                 <h2 class="kt-section__title" id="kt-faq-title"><?php echo kontor_highlight(kontor_text('kt_faq', 'faq_heading', 'Häufige Fragen')); ?></h2>
-                <p class="kt-section__intro">Ihre Frage ist nicht dabei? Wir antworten gern persönlich.</p>
+                <p class="kt-section__intro"><?php echo theme_v4_e(theme_v4_copy('home_faq_text', 'Ihre Frage ist nicht dabei? Wir antworten gern persönlich.', 'Your question is not listed? We are happy to answer it in person.')); ?></p>
                 <?php echo kontor_button(kontor_text('header', 'header_cta_label', 'Beratung anfragen'), kontor_text('header', 'header_cta_url', '/kontakt'), 'primary', true); ?>
             </header>
             <div class="kt-faq__list">
@@ -272,7 +277,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
                     <p class="kt-eyebrow">Blog</p>
                     <h2 class="kt-section__title" id="kt-news-title"><?php echo kontor_highlight(kontor_text('kt_news', 'news_heading', 'Aktuelles')); ?></h2>
                 </div>
-                <a class="kt-link-arrow" href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>">Alle Beiträge<?php echo kontor_icon('arrow'); ?></a>
+                <a class="kt-link-arrow" href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>"><?php echo theme_v4_e(theme_v4_copy('home_news_link', 'Alle Beiträge', 'All posts')); ?><?php echo kontor_icon('arrow'); ?></a>
             </header>
             <div class="kt-postgrid">
                 <?php foreach ($news as $item) : ?>

@@ -49,8 +49,8 @@ return [
             ],
         ],
         'Inhalte' => [
-            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge']],
-            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'search' => 'Suche']],
+            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'boxes' => 'Unter dem Beitrag']],
+            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'cards' => 'Karten', 'search' => 'Suche']],
             'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite']],
         ],
         'Technik' => [
@@ -154,6 +154,12 @@ return [
             'description' => 'Texte, Links und Farben im Fuß der Seite.',
             'groups' => [
                 ['title' => 'Aufbau und Texte', 'fields' => ['footer.footer_width', 'footer.footer_tagline', 'footer.copyright_text']],
+                [
+                    'title' => 'Überschriften der Spalten',
+                    'strip' => ['Spalte ', ': Überschrift'],
+                    'description' => 'Spalten ohne Links erscheinen nicht.',
+                    'fields' => ['texts.footer_menu_heading', 'texts.footer_contact_heading', 'texts.footer_services_heading'],
+                ],
                 ['title' => 'Kontakt', 'fields' => ['footer.footer_address', 'footer.footer_phone', 'footer.footer_email']],
                 ['title' => 'Soziale Netzwerke', 'fields' => ['footer.social_*']],
                 [
@@ -378,7 +384,26 @@ return [
                     'title' => 'Angaben zum Beitrag',
                     'fields' => ['blog.blog_single_show_featured', 'blog.blog_single_show_author', 'blog.blog_single_show_date', 'blog.blog_single_show_tags', 'blog.blog_single_show_reading_time', 'blog.blog_single_max_width'],
                 ],
-                ['title' => 'Unter dem Beitrag', 'fields' => ['blog.blog_single_show_related', 'blog.blog_single_show_comments']],
+            ],
+        ],
+        'boxes' => [
+            'title' => 'Unter dem Beitrag',
+            'preview' => 'post',
+            'description' => 'Boxen unter dem Text, Teilen und ähnliche Beiträge.',
+            'groups' => [
+                [
+                    'title' => 'Boxen',
+                    'description' => 'Alles, was unter dem Text eines Beitrags steht.',
+                    'fields' => ['posts.box_order', 'posts.show_back', 'blog.blog_single_show_comments'],
+                ],
+                ['title' => 'Teilen', 'toggle' => 'posts.show_share', 'fields' => ['posts.share_targets']],
+                [
+                    'title' => 'Ähnliche Beiträge',
+                    'toggle' => 'blog.blog_single_show_related',
+                    'strip' => ['Ähnliche Beiträge: '],
+                    'fields' => ['texts.related_heading'],
+                ],
+                ['title' => 'Texte', 'fields' => ['texts.post_tags_heading', 'texts.post_back_link']],
             ],
         ],
         'archive' => [
@@ -397,6 +422,11 @@ return [
                     'strip' => ['Übersicht: '],
                     'fields' => ['texts.blog_empty', 'texts.blog_empty_text', 'texts.blog_empty_archive'],
                 ],
+                [
+                    'title' => 'Seitenleiste',
+                    'strip' => ['Seitenleiste: '],
+                    'fields' => ['texts.sidebar_search_heading', 'texts.sidebar_categories_heading', 'texts.sidebar_tags_heading'],
+                ],
             ],
         ],
         'pages' => [
@@ -404,7 +434,7 @@ return [
             'preview' => 'page',
             'description' => 'Angaben auf einzelnen Seiten.',
             'groups' => [
-                ['title' => 'Anzeige', 'fields' => ['blog.page_*']],
+                ['title' => 'Anzeige', 'fields' => ['pages.show_description', 'blog.page_*']],
             ],
         ],
         'content' => [
@@ -460,8 +490,17 @@ return [
             'description' => 'Einstellungen sichern, übertragen und frühere Stände zurückholen.',
             'groups' => [],
         ],
+        'cards' => [
+            'title' => 'Beitragskarten',
+            'preview' => 'blog',
+            'description' => 'Bildformat und Angaben der Beiträge in Übersichten.',
+            'groups' => [
+                ['title' => 'Bild', 'fields' => ['posts.card_ratio']],
+                ['title' => 'Angaben', 'fields' => ['posts.card_order']],
+            ],
+        ],
     ],
-    'aliases' => ['homepage' => 'hero', 'blog' => 'posts', 'advanced' => 'code', 'texts' => 'pipeline'],
+    'aliases' => ['homepage' => 'hero', 'blog' => 'posts', 'advanced' => 'code', 'texts' => 'footer'],
     'contrast' => [
         'colors.text_color' => 'colors.bg_color',
         'colors.muted_color' => 'colors.bg_color',

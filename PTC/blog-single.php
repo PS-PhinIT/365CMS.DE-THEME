@@ -13,6 +13,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (empty($post)) {
     // Header ist bereits gesendet (der Core rendert header.php vorher) – kein Location-Header mehr möglich.
     if (!headers_sent()) {
@@ -40,7 +45,7 @@ $pContent  = (string) ($post->content ?? '');
 $pExcerpt  = htmlspecialchars(strip_tags((string) ($post->excerpt ?? '')), ENT_QUOTES, 'UTF-8');
 $pDateLong = ptc_format_date($post->published_at ?? '', 'd.m.Y');
 $pDateIso  = htmlspecialchars(ptc_format_date($post->published_at ?? '', 'c'), ENT_QUOTES, 'UTF-8');
-$pAuthorRaw = (string) ($post->author_name ?? 'Redaktion');
+$pAuthorRaw = (string) ($post->author_name ?? theme_v4_t('Redaktion', 'Editorial team'));
 $pAuthor   = htmlspecialchars($pAuthorRaw, ENT_QUOTES, 'UTF-8');
 $pAuthIni  = htmlspecialchars(mb_strtoupper(mb_substr($pAuthorRaw, 0, 2)), ENT_QUOTES, 'UTF-8');
 $pCat      = htmlspecialchars((string) ($post->category_name ?? ''), ENT_QUOTES, 'UTF-8');
@@ -86,7 +91,7 @@ if ($showRelated) {
 <!-- ── Breadcrumb ── -->
 <nav class="ptc-breadcrumb" aria-label="Breadcrumb">
     <div class="ptc-container">
-        <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/">Startseite</a>
+        <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/"><?php echo theme_v4_e(theme_v4_t('Startseite', 'Home')); ?></a>
         <span class="ptc-breadcrumb__sep" aria-hidden="true">›</span>
         <a href="<?php echo theme_v4_e(theme_v4_localized_url('/blog')); ?>">Blog</a>
         <?php if ($pCat && $pCatSlug !== '') : ?>
@@ -127,10 +132,10 @@ if ($showRelated) {
                     <time datetime="<?php echo $pDateIso; ?>"><span aria-hidden="true">📅</span> <?php echo htmlspecialchars($pDateLong, ENT_QUOTES, 'UTF-8'); ?></time>
                 <?php endif; ?>
                 <?php if ($showReadingTime) : ?>
-                    <span><span aria-hidden="true">📖</span> <?php echo $readMins; ?> Min. Lesezeit</span>
+                    <span><span aria-hidden="true">📖</span> <?php echo $readMins; ?> <?php echo theme_v4_e(theme_v4_t('Min. Lesezeit', 'min read')); ?></span>
                 <?php endif; ?>
                 <?php if ($pViews > 0) : ?>
-                    <span><span aria-hidden="true">👁️</span> <?php echo number_format($pViews, 0, ',', '.'); ?> Aufrufe</span>
+                    <span><span aria-hidden="true">👁️</span> <?php echo number_format($pViews, 0, ',', '.'); ?> <?php echo theme_v4_e(theme_v4_t('Aufrufe', 'views')); ?></span>
                 <?php endif; ?>
             </div>
         </header>
@@ -153,10 +158,11 @@ if ($showRelated) {
             ?>
         </div>
 
-        <!-- Tags -->
+        <!-- Boxen unter dem Text -->
+        <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>
         <?php if ($showTags && !empty($pTags)) : ?>
         <div class="ptc-article__tags">
-            <span><span aria-hidden="true">🏷️</span> Tags:</span>
+            <span><span aria-hidden="true">🏷️</span> <?php echo theme_v4_e(theme_v4_copy('post_tags_heading', 'Tags:', 'Tags:')); ?></span>
             <?php foreach ($pTags as $tag) :
                 $tEsc = htmlspecialchars($tag['name'], ENT_QUOTES, 'UTF-8');
             ?>
@@ -166,12 +172,18 @@ if ($showRelated) {
         </div>
         <?php endif; ?>
 
-        <!-- Share / Back -->
+        <?php theme_v4_box('share'); ?>
+        <?php echo theme_v4_share($post); // maskiert ?>
+        <?php theme_v4_box('back'); ?>
+        <?php if (theme_v4_flag('posts', 'show_back', true)) : ?>
         <div class="ptc-article__actions">
             <a href="<?php echo theme_v4_e(theme_v4_localized_url('/blog')); ?>"
-               class="ptc-btn ptc-btn--outline">← Zurück zum Blog</a>
+               class="ptc-btn ptc-btn--outline"><?php echo theme_v4_e(theme_v4_copy('post_back_link', '← Zurück zum Blog', '← Back to the blog')); ?></a>
         </div>
+        <?php endif; ?>
+        <?php theme_v4_box('comments'); ?>
         <?php echo theme_v4_comments($post, theme_v4_flag('blog', 'blog_single_show_comments')); // Kommentare, maskiert ?>
+        <?php theme_v4_box(null); ?>
 
     </div>
 </article>
@@ -180,7 +192,7 @@ if ($showRelated) {
 <?php if ($showRelated && !empty($relatedPosts)) : ?>
 <section class="ptc-related">
     <div class="ptc-container">
-        <h2><span aria-hidden="true">📌</span> Ähnliche Beiträge</h2>
+        <h2><span aria-hidden="true">📌</span> <?php echo theme_v4_e(theme_v4_copy('related_heading', 'Ähnliche Beiträge', 'Related posts')); ?></h2>
         <div class="ptc-related__grid">
             <?php foreach ($relatedPosts as $rel) :
                 $rArr   = (array) $rel;

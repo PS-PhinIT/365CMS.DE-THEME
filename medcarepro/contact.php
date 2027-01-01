@@ -21,6 +21,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $mcLocale        = theme_v4_locale($contentLocale ?? null);
 $contactForm     = isset($contactForm) && is_array($contactForm) ? $contactForm : null;
 $contactFormHtml = isset($contactFormHtml) ? (string) $contactFormHtml : '';

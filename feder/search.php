@@ -14,6 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $results = isset($results) && is_array($results) ? $results : [];
 $searchQuery = trim(strip_tags((string) ($query ?? '')));
 $searchQuery = mb_substr($searchQuery, 0, 120, 'UTF-8');

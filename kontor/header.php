@@ -13,6 +13,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Header in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_HEADER_RENDERED')) {
     return;
@@ -92,17 +97,17 @@ $bodyClasses = 'kontor' . ($isHome ? ' is-home' : '') . (isset($post) && is_obje
             <?php endif; ?>
         </a>
 
-        <nav class="kt-nav" aria-label="Hauptnavigation">
+        <nav class="kt-nav" aria-label="<?php echo theme_v4_e(theme_v4_t('Hauptnavigation', 'Main navigation')); ?>">
             <?php kontor_nav_menu('primary', 'kt-nav__list', kontor_default_menu('primary'), 'desktop'); ?>
         </nav>
 
         <div class="kt-header__actions">
-            <a class="kt-icon-link" href="<?php echo kontor_e(kontor_search_url()); ?>"><?php echo kontor_icon('search'); ?><span class="kt-visually-hidden">Suche</span></a>
+            <a class="kt-icon-link" href="<?php echo kontor_e(kontor_search_url()); ?>"><?php echo kontor_icon('search'); ?><span class="kt-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suche', 'Search')); ?></span></a>
             <span class="kt-header__cta"><?php echo kontor_button($ctaLabel, $ctaUrl, 'primary'); ?></span>
             <button type="button" class="kt-menu-toggle" data-kt-menu-toggle aria-controls="kt-mobile-menu" aria-expanded="false">
                 <span class="kt-menu-toggle__open"><?php echo kontor_icon('menu'); ?></span>
                 <span class="kt-menu-toggle__close"><?php echo kontor_icon('close'); ?></span>
-                <span class="kt-visually-hidden">Menü</span>
+                <span class="kt-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Menü', 'Menu')); ?></span>
             </button>
         </div>
     </div>

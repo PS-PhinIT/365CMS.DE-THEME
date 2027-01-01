@@ -1,10 +1,10 @@
 {
   "name": "TechNexus",
   "slug": "technexus",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.3.8",
+  "tested_up_to": "4.5.1",
   "author": "PHINIT.DE",
   "description": "IT & Tech Hub Theme – Präzise, technisch, vertrauenswürdig. Für IT-Dienstleister, Softwarehäuser und Tech-Hubs.",
   "tags": [
@@ -770,6 +770,104 @@
           "max": 600,
           "step": 10,
           "description": "0 blendet den Auszug aus."
+        },
+        "card_ratio": {
+          "label": "Bildformat der Karten",
+          "type": "select",
+          "options": {
+            "theme": "Wie im Theme",
+            "16-9": "Breit (16:9)",
+            "3-2": "Foto (3:2)",
+            "4-3": "Klassisch (4:3)",
+            "1-1": "Quadrat (1:1)"
+          },
+          "default": "theme",
+          "description": "Gilt für die Beitragsbilder in Übersichten und auf der Startseite. Wirkt erst, wenn das Beitragsbild unter „Angaben“ sichtbar ist."
+        },
+        "card_order": {
+          "label": "Reihenfolge in den Karten",
+          "type": "widget_order",
+          "options": {
+            "meta": "Datum",
+            "title": "Titel",
+            "excerpt": "Textauszug",
+            "more": "Link „Weiterlesen“",
+            "image": "Beitragsbild",
+            "hidden": "Ausgeblendet"
+          },
+          "default": "meta title excerpt more hidden image",
+          "zones": {
+            "dividers": [
+              "hidden"
+            ],
+            "labels": [
+              "Sichtbar",
+              "Ausgeblendet"
+            ],
+            "fixed": {
+              "title": [
+                0
+              ]
+            }
+          },
+          "description": "Ziehen Sie eine Angabe unter „Ausgeblendet“, wenn sie nicht erscheinen soll."
+        },
+        "box_order": {
+          "label": "Reihenfolge der Boxen",
+          "type": "widget_order",
+          "options": {
+            "terms": "Kategorie und Schlagwörter",
+            "share": "Teilen",
+            "back": "Zurück zur Übersicht",
+            "related": "Ähnliche Beiträge",
+            "comments": "Kommentare"
+          },
+          "default": "terms share back related comments",
+          "zones": {
+            "dividers": []
+          },
+          "description": "Ausgeschaltete Boxen behalten ihren Platz."
+        },
+        "show_share": {
+          "label": "Teilen anzeigen",
+          "type": "checkbox",
+          "default": false
+        },
+        "share_targets": {
+          "label": "Ziele zum Teilen",
+          "type": "widget_order",
+          "options": {
+            "mail": "E-Mail",
+            "linkedin": "LinkedIn",
+            "xing": "XING",
+            "whatsapp": "WhatsApp",
+            "facebook": "Facebook",
+            "x": "X",
+            "bluesky": "Bluesky",
+            "hidden": "Ausgeblendet"
+          },
+          "default": "mail linkedin xing whatsapp hidden facebook x bluesky",
+          "zones": {
+            "dividers": [
+              "hidden"
+            ],
+            "labels": [
+              "Sichtbar",
+              "Ausgeblendet"
+            ]
+          },
+          "description": "Einfache Links ohne fremde Skripte. Daten fließen erst beim Anklicken."
+        },
+        "show_back": {
+          "label": "Link zurück zur Übersicht anzeigen",
+          "type": "checkbox",
+          "default": true
+        },
+        "show_related": {
+          "label": "Ähnliche Beiträge anzeigen",
+          "type": "checkbox",
+          "default": false,
+          "description": "Bis zu drei weitere Beiträge derselben Kategorie."
         }
       }
     },
@@ -796,6 +894,27 @@
             ]
           },
           "description": "Der Kopfbereich steht immer oben."
+        }
+      }
+    },
+    "pages": {
+      "label": "Seiten",
+      "settings": {
+        "show_description": {
+          "label": "Beschreibung unter dem Titel",
+          "type": "checkbox",
+          "default": false,
+          "description": "Die Kurzbeschreibung aus den SEO-Angaben der Seite."
+        },
+        "show_image": {
+          "label": "Seitenbild anzeigen",
+          "type": "checkbox",
+          "default": false
+        },
+        "show_updated": {
+          "label": "Datum der letzten Änderung anzeigen",
+          "type": "checkbox",
+          "default": false
         }
       }
     },
@@ -862,6 +981,24 @@
           "type": "text",
           "default": "Zurück zur Startseite",
           "default_en": "Back to home"
+        },
+        "related_heading": {
+          "label": "Ähnliche Beiträge: Überschrift",
+          "type": "text",
+          "default": "Ähnliche Beiträge",
+          "default_en": "Related posts"
+        },
+        "footer_network_heading": {
+          "label": "Spalte Netzwerk: Überschrift",
+          "type": "text",
+          "default": "Netzwerk",
+          "default_en": "Network"
+        },
+        "footer_members_heading": {
+          "label": "Spalte Mitglieder: Überschrift",
+          "type": "text",
+          "default": "Mitglieder",
+          "default_en": "Members"
         }
       }
     }

@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Header in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_HEADER_RENDERED')) {
     return;

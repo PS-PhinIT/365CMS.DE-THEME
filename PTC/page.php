@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (empty($page) || !is_array($page)) {
     if (!headers_sent()) {
         http_response_code(404); // der Core setzt den Status meist schon vor header.php
@@ -36,8 +41,9 @@ $isModulePage   = (int) ($page['id'] ?? 0) === 0; // Core-Modul: volle Inhaltsbr
 <section class="ptc-page-hero">
     <div class="ptc-container">
         <h1><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></h1>
+        <?php echo theme_v4_page_intro($page, ['description']); // nach „Seiten“ im Theme-Editor, maskiert ?>
         <?php if ($showUpdated && $updatedAt !== '') : ?>
-            <p>Zuletzt aktualisiert: <?php echo htmlspecialchars($updatedAt, ENT_QUOTES, 'UTF-8'); ?></p>
+            <p><?php echo theme_v4_e(theme_v4_t('Zuletzt aktualisiert:', 'Last updated:')); ?> <?php echo htmlspecialchars($updatedAt, ENT_QUOTES, 'UTF-8'); ?></p>
         <?php endif; ?>
     </div>
 </section>
@@ -64,7 +70,7 @@ $isModulePage   = (int) ($page['id'] ?? 0) === 0; // Core-Modul: volle Inhaltsbr
                 ?>
             </div>
         <?php else : ?>
-            <p class="ptc-text-muted">Diese Seite hat noch keinen Inhalt.</p>
+            <p class="ptc-text-muted"><?php echo theme_v4_e(theme_v4_t('Diese Seite hat noch keinen Inhalt.', 'This page has no content yet.')); ?></p>
         <?php endif; ?>
     </div>
 </div>

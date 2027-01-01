@@ -53,9 +53,9 @@ return [
             'contact' => ['title' => 'Kontakt', 'sections' => ['contact' => 'Kontakt']],
         ],
         'Inhalte' => [
-            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge']],
-            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'search' => 'Suche']],
-            'pages' => ['title' => 'Seiten', 'sections' => ['notfound' => 'Fehlerseite']],
+            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'boxes' => 'Unter dem Beitrag']],
+            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'cards' => 'Karten', 'search' => 'Suche']],
+            'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite']],
         ],
         'Technik' => [
             'code' => ['title' => 'Eigener Code', 'sections' => ['code' => 'Eigener Code', 'services_ext' => 'Externe Dienste']],
@@ -108,6 +108,12 @@ return [
             'description' => 'Texte, Links und Farben im Fuß der Seite.',
             'groups' => [
                 ['title' => 'Texte', 'fields' => ['footer.footer_*']],
+                [
+                    'title' => 'Überschriften der Spalten',
+                    'strip' => ['Spalte ', ': Überschrift'],
+                    'description' => 'Spalten ohne Links erscheinen nicht.',
+                    'fields' => ['texts.footer_menu_heading', 'texts.footer_contact_heading', 'texts.footer_services_heading'],
+                ],
             ],
         ],
         'home' => [
@@ -181,6 +187,7 @@ return [
                     'strip' => ['Leistung 6: '],
                     'fields' => ['kt_services.service_6_title', 'kt_services.service_6_text', 'kt_services.service_6_icon', 'kt_services.service_6_url'],
                 ],
+                ['title' => 'Weitere Texte', 'fields' => ['texts.home_services_eyebrow']],
             ],
         ],
         'about' => [
@@ -206,6 +213,7 @@ return [
             'groups' => [
                 ['title' => 'Überschrift', 'toggle' => 'kt_process.show_process', 'fields' => ['kt_process.process_heading']],
                 ['title' => 'Schritte', 'fields' => ['kt_process.step_*']],
+                ['title' => 'Weitere Texte', 'fields' => ['texts.home_steps_eyebrow']],
             ],
         ],
         'testimonial' => [
@@ -227,6 +235,7 @@ return [
             'groups' => [
                 ['title' => 'Überschrift', 'toggle' => 'kt_faq.show_faq', 'fields' => ['kt_faq.faq_heading']],
                 ['title' => 'Fragen', 'fields' => ['kt_faq.faq_1_*', 'kt_faq.faq_2_*', 'kt_faq.faq_3_*', 'kt_faq.faq_4_*', 'kt_faq.faq_5_*']],
+                ['title' => 'Weitere Texte', 'fields' => ['texts.home_faq_text']],
             ],
         ],
         'news' => [
@@ -235,6 +244,7 @@ return [
             'description' => 'Neueste Beiträge.',
             'groups' => [
                 ['title' => 'Inhalt', 'toggle' => 'kt_news.show_news', 'fields' => ['kt_news.news_*']],
+                ['title' => 'Weitere Texte', 'fields' => ['texts.home_news_link']],
             ],
         ],
         'cta' => [
@@ -262,8 +272,21 @@ return [
             'preview' => 'post',
             'description' => 'Aufbau einzelner Beiträge.',
             'groups' => [
-                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_*']],
-                ['title' => 'Unter dem Beitrag', 'fields' => ['article.*']],
+                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_image', 'posts.show_date', 'posts.show_author', 'posts.show_terms']],
+            ],
+        ],
+        'boxes' => [
+            'title' => 'Unter dem Beitrag',
+            'preview' => 'post',
+            'description' => 'Boxen unter dem Text, Teilen und ähnliche Beiträge.',
+            'groups' => [
+                [
+                    'title' => 'Boxen',
+                    'description' => 'Alles, was unter dem Text eines Beitrags steht.',
+                    'fields' => ['posts.box_order', 'article.show_comments'],
+                ],
+                ['title' => 'Teilen', 'toggle' => 'posts.show_share', 'fields' => ['posts.share_targets']],
+                ['title' => 'Texte', 'fields' => ['texts.post_share_label', 'texts.post_latest_heading', 'texts.post_related_heading']],
             ],
         ],
         'archive' => [
@@ -336,6 +359,23 @@ return [
                 ['title' => 'Freigaben', 'fields' => ['advanced.tracking_csp_hosts']],
             ],
         ],
+        'cards' => [
+            'title' => 'Beitragskarten',
+            'preview' => 'blog',
+            'description' => 'Bildformat und Angaben der Beiträge in Übersichten.',
+            'groups' => [
+                ['title' => 'Bild', 'fields' => ['posts.card_ratio']],
+                ['title' => 'Angaben', 'fields' => ['posts.card_order']],
+            ],
+        ],
+        'pages' => [
+            'title' => 'Seiten',
+            'preview' => 'page',
+            'description' => 'Angaben auf einzelnen Seiten wie „Über uns“.',
+            'groups' => [
+                ['title' => 'Anzeige', 'fields' => ['pages.show_description', 'pages.show_image', 'pages.show_updated']],
+            ],
+        ],
     ],
     'aliases' => [
         'kt_hero' => 'hero',
@@ -349,9 +389,9 @@ return [
         'kt_news' => 'news',
         'kt_cta' => 'cta',
         'kt_contact' => 'contact',
-        'article' => 'posts',
+        'article' => 'boxes',
         'advanced' => 'code',
-        'texts' => 'archive',
+        'texts' => 'footer',
     ],
     'contrast' => [
         'colors.text_color' => 'colors.paper_color',

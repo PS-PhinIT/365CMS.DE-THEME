@@ -48,7 +48,7 @@ $ratingRnd  = max(0, min(5, (int) round($rating))); // str_repeat() bricht bei n
 <article class="mc-card mc-doctor-card" aria-labelledby="doctor-<?php echo $id; ?>">
     <div class="mc-doctor-card__head">
         <?php if ($avatarUrl !== '') : ?>
-        <img src="<?php echo $avatarUrl; ?>" alt="Profilbild von <?php echo $name; ?>"
+        <img src="<?php echo $avatarUrl; ?>" alt="<?php echo sprintf(theme_v4_e(theme_v4_t('Profilbild von %s', 'Profile picture of %s')), $name); ?>"
              class="mc-doctor-avatar" width="80" height="80" loading="lazy" decoding="async">
         <?php else : ?>
         <div class="mc-doctor-avatar mc-doctor-avatar--placeholder" aria-hidden="true">
@@ -64,7 +64,7 @@ $ratingRnd  = max(0, min(5, (int) round($rating))); // str_repeat() bricht bei n
             <h2 class="mc-doctor-name" id="doctor-<?php echo $id; ?>">
                 <?php echo $titleAbbr !== '' ? $titleAbbr . ' ' . $name : $name; ?>
                 <?php if ($verified) : ?>
-                <span class="mc-doctor-verified" title="Verifizierter Arzt" aria-label="Verifizierter Arzt">
+                <span class="mc-doctor-verified" title="<?php echo theme_v4_e(theme_v4_t('Verifizierter Arzt', 'Verified doctor')); ?>" aria-label="<?php echo theme_v4_e(theme_v4_t('Verifizierter Arzt', 'Verified doctor')); ?>">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
                          focusable="false" aria-hidden="true">
                         <path d="M12 1l3.09 6.26L22 8.27l-5 4.87 1.18 6.88L12 17.27 5.82 20l1.18-6.88L2 8.27l6.91-1.01z"/>
@@ -83,10 +83,10 @@ $ratingRnd  = max(0, min(5, (int) round($rating))); // str_repeat() bricht bei n
     <?php if ($hasGkv || $hasPkv) : ?>
     <div class="mc-doctor-card__insurance">
         <?php if ($hasGkv) : ?>
-        <span class="mc-insurance-badge mc-insurance--gkv">GKV</span>
+        <span class="mc-insurance-badge mc-insurance--gkv"><?php echo theme_v4_e(theme_v4_t('GKV', 'Statutory')); ?></span>
         <?php endif; ?>
         <?php if ($hasPkv) : ?>
-        <span class="mc-insurance-badge mc-insurance--pkv">PKV</span>
+        <span class="mc-insurance-badge mc-insurance--pkv"><?php echo theme_v4_e(theme_v4_t('PKV', 'Private')); ?></span>
         <?php endif; ?>
     </div>
     <?php endif; ?>
@@ -98,7 +98,7 @@ $ratingRnd  = max(0, min(5, (int) round($rating))); // str_repeat() bricht bei n
         </span>
         <span class="mc-doctor-rating__value"><?php echo number_format($rating, 1); ?></span>
         <?php if ($reviews > 0) : ?>
-        <span class="mc-doctor-rating__count">(<?php echo $reviews; ?> Bewertungen)</span>
+        <span class="mc-doctor-rating__count">(<?php echo $reviews; ?> <?php echo theme_v4_e(theme_v4_t('Bewertungen)', 'reviews)')); ?></span>
         <?php endif; ?>
     </div>
     <?php endif; ?>
@@ -113,21 +113,21 @@ $ratingRnd  = max(0, min(5, (int) round($rating))); // str_repeat() bricht bei n
     <?php if ($nextAppt !== '') : ?>
     <p class="mc-doctor-appointment">
         <span class="mc-doctor-appointment__icon" aria-hidden="true">🗓</span>
-        Nächster Termin: <?php echo $nextAppt; ?>
+        <?php echo theme_v4_e(theme_v4_t('Nächster Termin:', 'Next appointment:')); ?> <?php echo $nextAppt; ?>
     </p>
     <?php endif; ?>
 
     <div class="mc-doctor-card__actions">
         <a href="<?php echo $profileUrl; ?>"
            class="mc-btn mc-btn-outline mc-btn-sm mc-doctor-card__profile-btn"
-           aria-label="Profil von <?php echo $name; ?> anzeigen">
-            Profil
+           aria-label="<?php echo sprintf(theme_v4_e(theme_v4_t('Profil von %s anzeigen', 'Show profile of %s')), $name); ?>">
+            <?php echo theme_v4_e(theme_v4_t('Profil', 'Profile')); ?>
         </a>
         <?php if ($bookingUrl !== '') : ?>
         <a href="<?php echo $bookingUrl; ?>"
            class="mc-btn mc-btn-primary mc-btn-sm mc-doctor-card__book-btn"
-           aria-label="Termin bei <?php echo $name; ?> buchen">
-            Termin buchen
+           aria-label="<?php echo sprintf(theme_v4_e(theme_v4_t('Termin bei %s buchen', 'Book an appointment with %s')), $name); ?>">
+            <?php echo theme_v4_e(theme_v4_t('Termin buchen', 'Book an appointment')); ?>
         </a>
         <?php endif; ?>
     </div>

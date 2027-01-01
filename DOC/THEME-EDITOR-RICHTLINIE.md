@@ -1,6 +1,6 @@
 # Richtlinie: Theme-Editor
 
-Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 01.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.0.
+Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 01.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.1.
 
 **Vorlage zum Übernehmen:** Für Themes in diesem Repository ist es `kontor/`, der Editor ist dort wie in allen 13 Public Themes derselbe ([Abschnitt 2](#2-dateien-und-zuständigkeiten)). Für eigenständige Themes ist es `cms-showcase` (ab 1.14.0). Beispiele für viele Seiten unter einem Menüpunkt, Beitragsvorlagen und Downloads zeigt `cms-phinit` (ab 1.28.0).
 
@@ -108,10 +108,10 @@ Suche, Filter „Angepasst“, darunter höchstens 18 Menüpunkte in vier Bereic
 | Website | Header & Menüs | Header, Englische Menüs |
 | | Footer & Hinweise | Footer, Cookie-Hinweis, Nach-oben-Knopf |
 | | Startseite | Aufbau, danach die Abschnitte in der Reihenfolge der Website |
-| Inhalte | Beiträge | Aufbau, Seitenleiste, Artikelinhalt |
+| Inhalte | Beiträge | Aufbau, Unter dem Beitrag, Seitenleiste, Artikelinhalt |
 | | Beitragsvorlagen | Auswahlliste, ein Eintrag je Vorlage |
 | | Seiten | Seiten, Fehlerseiten |
-| | Übersichten | Liste, Artikel-Archiv, Kategorien, Schlagwörter, Suche, Autoren & Sitemap |
+| | Übersichten | Liste, Karten, Artikel-Archiv, Kategorien, Schlagwörter, Suche, Autoren & Sitemap |
 | | Boxen | Bei Beiträgen, Bei Seiten, Inhalte, Gestaltung, Autor & Dienstleistung |
 | | Downloads | Übersicht, Detailseite, Weiterleitung, Farben |
 | | Forum | nur eine Seite |
@@ -208,12 +208,26 @@ Die Seiten für Serverfehler und Wartung bleiben ohne Einstellungen: Sie müssen
 
 ## 7. Werte im Theme verwenden
 
-- Vorlagen lesen Werte nur über die Helfer des Themes (`showcase_text()`, `showcase_flag()`, `showcase_int()`, `showcase_order()`). Nur so gelten Sprache und Vorschau. In den Public Themes sind es `theme_v4_setting()`, `theme_v4_flag()`, `theme_v4_copy('schlüssel', 'Deutsch', 'English')` für Texte der Gruppe `texts` und `theme_v4_section('kennung')` vor jedem Abschnitt der Startseite.
+- Vorlagen lesen Werte nur über die Helfer des Themes (`showcase_text()`, `showcase_flag()`, `showcase_int()`, `showcase_order()`). Nur so gelten Sprache und Vorschau. In den Public Themes sind es `theme_v4_setting()`, `theme_v4_flag()`, `theme_v4_copy('schlüssel', 'Deutsch', 'English')` für Texte der Gruppe `texts` und `theme_v4_section('kennung')` vor jedem Abschnitt der Startseite. Weitere gemeinsame Bausteine stehen in der Tabelle unten.
 - **Ausgabe:** Text immer maskieren, Adressen zusätzlich prüfen, Farben und Zahlen vor der Ausgabe im CSS erneut prüfen. Werte können älter sein als die heutige Prüfung.
 - **CSS:** `includes/customizer-styles.php` gibt nur Regeln für abweichende Werte aus, in einem `<style>` mit CSP-Nonce. Die Vorgaben stehen in der `style.css`.
 - **Leere Texte:** Das Element entfällt samt Abstand. Überschriften der Ebene 1 haben einen Ersatztext.
 - **Abfragen:** Zusätzliche Daten nur laden, wenn eine Einstellung sie braucht. Anzahlen sind nach oben begrenzt.
 - **Reihenfolge:** Unbekannte und doppelte Einträge entfallen. Neue Einträge eines Updates erscheinen, auch wenn die gespeicherte Reihenfolge sie nicht kennt.
+
+Gemeinsame Bausteine der Public Themes (`includes/cms-v4-content.php`, `includes/customizer-styles.php`):
+
+| Baustein | Felder | Verwendung in der Vorlage |
+|---|---|---|
+| `theme_v4_card('titel')` … `theme_v4_card(null)` | `posts.card_order` | Vor jeder Angabe einer Beitragskarte, am Ende `null`. Der Titel lässt sich nicht ausblenden. |
+| `theme_v4_card_meta()`, `theme_v4_card_image()` | `posts.card_order` | Angaben und Bild für Karten, die beides bisher nicht zeigen |
+| `theme_editor_card_css()` | `posts.card_ratio` | Selektoren der Kartenbilder als zweites Argument von `theme_editor_boot()` |
+| `theme_v4_box('kennung')` … `theme_v4_box(null)` | `posts.box_order` | Vor jeder Box unter dem Text eines Beitrags |
+| `theme_v4_share()`, `theme_v4_share_links()` | `posts.show_share`, `posts.share_targets` | Fertige Leiste oder nur die Ziele für eine eigene Gestaltung |
+| `theme_v4_related()` | `posts.show_related`, `texts.related_heading` | Ähnliche Beiträge derselben Kategorie |
+| `theme_v4_page_intro()` | `pages.show_description`, `pages.show_image`, `pages.show_updated` | Unter dem Titel einer Seite |
+
+Kennungen in der Vorlage und Optionen in der `theme.json` müssen übereinstimmen; der Test prüft das.
 
 ## 8. Vorschau, Verlauf, Export und Import
 
@@ -248,7 +262,7 @@ Die Seiten für Serverfehler und Wartung bleiben ohne Einstellungen: Sie müssen
 Themes werden auch per FTP aktualisiert. Währenddessen sind alte und neue Dateien gemischt.
 
 - Neue Dateien bindet die `functions.php` nur mit `is_file()` ein.
-- Vorlagen, die neue Bausteine brauchen, prüfen `function_exists()` und zeigen sonst einen kurzen Hinweis mit HTTP 503. Ein Abbruch mit Fehlermeldung ist nicht zulässig, und der 503 verhindert, dass ein Cache den Zwischenstand behält.
+- Vorlagen, die neue Bausteine brauchen, prüfen `function_exists()` und zeigen sonst einen kurzen Hinweis mit HTTP 503. In den Public Themes steht diese Prüfung direkt nach der Zeile mit `ABSPATH` in jeder Vorlage und fragt nach dem neuesten gemeinsamen Baustein; der Name wird bei jeder Erweiterung angepasst. Ein Abbruch mit Fehlermeldung ist nicht zulässig, und der 503 verhindert, dass ein Cache den Zwischenstand behält.
 - Fehlt dem Editor eine Datei, nennt er sie und lässt die Administration weiterlaufen.
 - Funktionen neuerer Core-Versionen werden vor der Nutzung geprüft, solange `min_cms_version` ältere Versionen zulässt.
 
@@ -282,17 +296,6 @@ Die Public Themes sind seit 01.01.2027 umgestellt. Für ein neues oder fremdes T
 5. Tests laufen lassen. Bis hier darf sich die Website nicht ändern.
 6. Fehlende Einstellungen nach Abschnitt 5 ergänzen, Vorgabe gleich heutigem Aussehen.
 7. README, Changelog, Version und Katalog aktualisieren.
-
-### Noch offen in den Public Themes
-
-Aus dem Pflichtumfang in Abschnitt 5 fehlen dort noch:
-
-- Beitragskarten: Bildformat und Reihenfolge der Angaben
-- Beiträge: Reihenfolge der Boxen unter dem Text und Auswahl der Ziele zum Teilen
-- Seiten: Beschreibung, Bild und Datum der letzten Änderung (nur PTC hat diese Schalter)
-- Footer: Überschriften der Spalten
-- Einige feste deutsche Texte, etwa „Alle Meldungen“ in Kompass und Rundschau oder die Beispieldaten in LogiLink
-- Schutz jeder einzelnen Vorlage bei halb übertragenen Updates. Die `functions.php` fängt den häufigsten Fall ab.
 
 ## 14. Checkliste vor dem Pull Request
 

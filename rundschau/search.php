@@ -14,6 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $results = isset($results) && is_array($results) ? $results : [];
 $searchQuery = mb_substr(trim(strip_tags((string) ($query ?? ''))), 0, 120, 'UTF-8');
 $count = count($results);
@@ -81,10 +86,10 @@ $latest = $count === 0 ? rundschau_get_posts(['limit' => 6]) : [];
         <?php endif; ?>
     </div>
 
-    <aside class="rs-layout__aside" aria-label="Ressorts">
+    <aside class="rs-layout__aside" aria-label="<?php echo theme_v4_e(theme_v4_t('Ressorts', 'Sections')); ?>">
         <?php if ($ressorts !== []) : ?>
             <section class="rs-box" aria-labelledby="rs-search-ressorts">
-                <h2 class="rs-box__title" id="rs-search-ressorts">Ressorts</h2>
+                <h2 class="rs-box__title" id="rs-search-ressorts"><?php echo theme_v4_e(theme_v4_t('Ressorts', 'Sections')); ?></h2>
                 <ul class="rs-ressortlist">
                     <?php foreach ($ressorts as $ressort) : ?>
                         <li class="<?php echo rundschau_e(rundschau_ressort_class($ressort['slug'])); ?>"><a href="<?php echo rundschau_e($ressort['url']); ?>"><span><?php echo rundschau_e($ressort['name']); ?></span><span class="rs-ressortlist__count"><?php echo (int) $ressort['total']; ?></span></a></li>

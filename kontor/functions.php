@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KONTOR_THEME_VERSION')) {
-    define('KONTOR_THEME_VERSION', '2.5.0');
+    define('KONTOR_THEME_VERSION', '2.6.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -28,7 +28,7 @@ if (!defined('THEME_V4_MAIN_ID')) {
 require_once __DIR__ . '/includes/cms-v4-compat.php';
 
 // Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
-if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+if (!function_exists('theme_v4_page_intro') && PHP_SAPI !== 'cli') {
     if (!headers_sent()) {
         http_response_code(503);
         header('Retry-After: 60');
@@ -278,7 +278,7 @@ final class Kontor_Theme
 Kontor_Theme::instance();
 
 if (function_exists('theme_editor_boot')) {
-    theme_editor_boot('.kt-prose');
+    theme_editor_boot('.kt-prose', '.kt-postcard__media');
 }
 
 // ── Einstellungen & Ausgabe-Helfer ─────────────────────────────────────────────
@@ -574,6 +574,10 @@ if (!function_exists('kontor_format_date')) {
             return '';
         }
 
+        if (theme_v4_locale() === 'en') {
+            return $format === 'iso' ? date('c', $ts) : date($format === 'short' ? 'Y-m-d' : 'F j, Y', $ts);
+        }
+
         $months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
         return match ($format) {
@@ -710,7 +714,7 @@ if (!function_exists('kontor_get_posts')) {
             $rows = $db->get_results(
                 "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
                         p.created_at, p.category_id, p.content, {$sponsored}, c.name AS category_name, c.slug AS category_slug,
-                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), 'Redaktion') AS author_name
+                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), '" . theme_v4_t('Redaktion', 'Editorial team') . "') AS author_name
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
                  LEFT JOIN {$prefix}users u ON u.id = p.author_id
@@ -819,24 +823,24 @@ if (!function_exists('kontor_default_menu')) {
     {
         return match ($location) {
             'primary' => [
-                ['label' => 'Start', 'url' => '/'],
-                ['label' => 'Leistungen', 'url' => '/#leistungen'],
-                ['label' => 'Über uns', 'url' => '/ueber-uns'],
-                ['label' => 'Aktuelles', 'url' => '/blog'],
-                ['label' => 'Kontakt', 'url' => '/kontakt'],
+                ['label' => theme_v4_t('Start', 'Home'), 'url' => '/'],
+                ['label' => theme_v4_t('Leistungen', 'Services'), 'url' => '/#leistungen'],
+                ['label' => theme_v4_t('Über uns', 'About us'), 'url' => '/ueber-uns'],
+                ['label' => theme_v4_t('Aktuelles', 'News'), 'url' => '/blog'],
+                ['label' => theme_v4_t('Kontakt', 'Contact'), 'url' => '/kontakt'],
             ],
             'footer-nav' => [
-                ['label' => 'Über uns', 'url' => '/ueber-uns'],
-                ['label' => 'Aktuelles', 'url' => '/blog'],
-                ['label' => 'Kontakt', 'url' => '/kontakt'],
+                ['label' => theme_v4_t('Über uns', 'About us'), 'url' => '/ueber-uns'],
+                ['label' => theme_v4_t('Aktuelles', 'News'), 'url' => '/blog'],
+                ['label' => theme_v4_t('Kontakt', 'Contact'), 'url' => '/kontakt'],
                 ['label' => 'Newsletter', 'url' => '/newsletter'],
                 // 365CMS 4.2.0: nur bei aktivem Community-Modul (sonst herausgefiltert).
                 ['label' => 'Community', 'url' => '/' . theme_v4_community_base_path()],
-                ['label' => 'Suche', 'url' => theme_v4_localized_url('/search')],
+                ['label' => theme_v4_t('Suche', 'Search'), 'url' => theme_v4_localized_url('/search')],
             ],
             'footer-legal' => [
-                ['label' => 'Impressum', 'url' => '/impressum'],
-                ['label' => 'Datenschutz', 'url' => '/datenschutz'],
+                ['label' => theme_v4_t('Impressum', 'Legal notice'), 'url' => '/impressum'],
+                ['label' => theme_v4_t('Datenschutz', 'Privacy'), 'url' => '/datenschutz'],
             ],
             default => [],
         };
@@ -946,9 +950,9 @@ if (!function_exists('kontor_pagination')) {
         $pages = array_values(array_unique($pages));
         sort($pages);
 
-        echo '<nav class="kt-pagination" aria-label="Seitennavigation">';
+        echo '<nav class="kt-pagination" aria-label="' . theme_v4_e(theme_v4_t('Seitennavigation', 'Pagination')) . '">';
         if ($current > 1) {
-            echo '<a class="kt-pagination__step" href="' . kontor_e($build($current - 1)) . '" rel="prev">' . kontor_icon('arrow-left') . '<span>Zurück</span></a>';
+            echo '<a class="kt-pagination__step" href="' . kontor_e($build($current - 1)) . '" rel="prev">' . kontor_icon('arrow-left') . '<span>' . theme_v4_e(theme_v4_t('Zurück', 'Back')) . '</span></a>';
         }
         echo '<ol class="kt-pagination__pages">';
         $last = 0;
@@ -963,7 +967,7 @@ if (!function_exists('kontor_pagination')) {
         }
         echo '</ol>';
         if ($current < $total) {
-            echo '<a class="kt-pagination__step" href="' . kontor_e($build($current + 1)) . '" rel="next"><span>Weiter</span>' . kontor_icon('arrow') . '</a>';
+            echo '<a class="kt-pagination__step" href="' . kontor_e($build($current + 1)) . '" rel="next"><span>' . theme_v4_e(theme_v4_t('Weiter', 'Next')) . '</span>' . kontor_icon('arrow') . '</a>';
         }
         echo '</nav>';
     }
@@ -1018,16 +1022,21 @@ if (!function_exists('kontor_post_card')) {
                 <?php endif; ?>
             </a>
             <div class="kt-postcard__body">
+                <?php theme_v4_card('meta'); // Reihenfolge: Theme-Editor, Übersichten ?>
                 <p class="kt-postcard__meta">
                     <?php if ($category !== '') : ?><span class="kt-tag"><?php echo kontor_e($category); ?></span><?php endif; ?>
                     <time datetime="<?php echo kontor_e(kontor_format_date($date, 'iso')); ?>"><?php echo kontor_e(kontor_format_date($date)); ?></time>
                 </p>
+                <?php theme_v4_card('title'); ?>
                 <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <<?php echo $headingTag; ?> class="kt-postcard__title"><a href="<?php echo kontor_e($url); ?>"><?php echo kontor_e((string) ($post->title ?? '')); ?></a></<?php echo $headingTag; ?>>
+                <?php theme_v4_card('excerpt'); ?>
                 <?php if ($excerpt !== '') : ?>
                     <p class="kt-postcard__excerpt"><?php echo kontor_e($excerpt); ?></p>
                 <?php endif; ?>
-                <span class="kt-postcard__more" aria-hidden="true">Weiterlesen<?php echo kontor_icon('arrow'); ?></span>
+                <?php theme_v4_card('more'); ?>
+                <span class="kt-postcard__more" aria-hidden="true"><?php echo theme_v4_e(theme_v4_t('Weiterlesen', 'Read more')); ?><?php echo kontor_icon('arrow'); ?></span>
+                <?php theme_v4_card(null); ?>
             </div>
         </article>
         <?php
@@ -1043,9 +1052,9 @@ if (!function_exists('kontor_contact_card')) {
         $url = kontor_text('header', 'header_cta_url', '/kontakt');
         ?>
         <aside class="kt-contactcard" aria-labelledby="kt-contactcard-title">
-            <p class="kt-eyebrow">Persönlich für Sie da</p>
-            <h2 class="kt-contactcard__title" id="kt-contactcard-title">Sie haben Fragen?</h2>
-            <p>Wir beraten Sie gern – telefonisch, per E-Mail oder bei uns vor Ort.</p>
+            <p class="kt-eyebrow"><?php echo theme_v4_e(theme_v4_t('Persönlich für Sie da', 'Here for you in person')); ?></p>
+            <h2 class="kt-contactcard__title" id="kt-contactcard-title"><?php echo theme_v4_e(theme_v4_t('Sie haben Fragen?', 'Do you have questions?')); ?></h2>
+            <p><?php echo theme_v4_e(theme_v4_t('Wir beraten Sie gern – telefonisch, per E-Mail oder bei uns vor Ort.', 'We are happy to advise you by phone, by email or at our office.')); ?></p>
             <ul class="kt-contactlist">
                 <?php if ($contact['phone_href'] !== '') : ?>
                     <li><?php echo kontor_icon('phone'); ?><a href="<?php echo kontor_e($contact['phone_href']); ?>"><?php echo kontor_e($contact['phone']); ?></a></li>
@@ -1091,18 +1100,18 @@ if (!function_exists('kontor_page_title')) {
         } elseif (in_array(($listing = theme_v4_listing($context))['kind'], ['authors', 'sitemap', 'categories', 'tags'], true)) {
             $label = $listing['title'];
         } elseif (isset($context['author']) && is_array($context['author'])) {
-            $label = 'Beiträge von ' . trim((string) ($context['author']['display_name'] ?? ''));
+            $label = theme_v4_t('Beiträge von ', 'Posts by ') . trim((string) ($context['author']['display_name'] ?? ''));
         } elseif (isset($context['category']) && is_array($context['category'])) {
             $label = trim((string) ($context['category']['name'] ?? ''));
         } elseif (isset($context['tag']) && is_array($context['tag'])) {
-            $label = 'Thema: ' . trim((string) ($context['tag']['name'] ?? ''));
+            $label = theme_v4_t('Thema: ', 'Topic: ') . trim((string) ($context['tag']['name'] ?? ''));
         } elseif (array_key_exists('results', $context)) {
             $query = trim((string) ($context['query'] ?? ''));
-            $label = $query !== '' ? 'Suche: ' . $query : 'Suche';
+            $label = $query !== '' ? theme_v4_t('Suche: ', 'Search: ') . $query : theme_v4_t('Suche', 'Search');
         } elseif (isset($context['posts'])) {
-            $label = 'Aktuelles';
+            $label = theme_v4_t('Aktuelles', 'News');
         } elseif (http_response_code() === 404) {
-            $label = 'Seite nicht gefunden';
+            $label = theme_v4_t('Seite nicht gefunden', 'Page not found');
         }
 
         $pageNumber = is_scalar($context['currentPage'] ?? null) ? (int) $context['currentPage'] : 1;

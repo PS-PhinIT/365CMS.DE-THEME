@@ -1,10 +1,10 @@
 {
   "name": "LogiLink",
   "slug": "logilink",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.3.8",
+  "tested_up_to": "4.5.1",
   "author": "PHINIT.DE",
   "description": "Logistik & Transport Theme – Schnell, präzise, international. Für Speditionen, Kurierdienste und Logistik-Dienstleister.",
   "tags": [
@@ -771,6 +771,103 @@
           "max": 600,
           "step": 10,
           "description": "0 blendet den Auszug aus."
+        },
+        "card_ratio": {
+          "label": "Bildformat der Karten",
+          "type": "select",
+          "options": {
+            "theme": "Wie im Theme",
+            "16-9": "Breit (16:9)",
+            "3-2": "Foto (3:2)",
+            "4-3": "Klassisch (4:3)",
+            "1-1": "Quadrat (1:1)"
+          },
+          "default": "theme",
+          "description": "Gilt für die Beitragsbilder in Übersichten und auf der Startseite. Wirkt erst, wenn das Beitragsbild unter „Angaben“ sichtbar ist."
+        },
+        "card_order": {
+          "label": "Reihenfolge in den Karten",
+          "type": "widget_order",
+          "options": {
+            "title": "Titel",
+            "excerpt": "Textauszug",
+            "meta": "Datum, Autor und Kategorie",
+            "image": "Beitragsbild",
+            "hidden": "Ausgeblendet"
+          },
+          "default": "title excerpt hidden meta image",
+          "zones": {
+            "dividers": [
+              "hidden"
+            ],
+            "labels": [
+              "Sichtbar",
+              "Ausgeblendet"
+            ],
+            "fixed": {
+              "title": [
+                0
+              ]
+            }
+          },
+          "description": "Ziehen Sie eine Angabe unter „Ausgeblendet“, wenn sie nicht erscheinen soll."
+        },
+        "box_order": {
+          "label": "Reihenfolge der Boxen",
+          "type": "widget_order",
+          "options": {
+            "terms": "Kategorie und Schlagwörter",
+            "share": "Teilen",
+            "back": "Zurück zur Übersicht",
+            "related": "Ähnliche Beiträge",
+            "comments": "Kommentare"
+          },
+          "default": "terms share back related comments",
+          "zones": {
+            "dividers": []
+          },
+          "description": "Ausgeschaltete Boxen behalten ihren Platz."
+        },
+        "show_share": {
+          "label": "Teilen anzeigen",
+          "type": "checkbox",
+          "default": false
+        },
+        "share_targets": {
+          "label": "Ziele zum Teilen",
+          "type": "widget_order",
+          "options": {
+            "mail": "E-Mail",
+            "linkedin": "LinkedIn",
+            "xing": "XING",
+            "whatsapp": "WhatsApp",
+            "facebook": "Facebook",
+            "x": "X",
+            "bluesky": "Bluesky",
+            "hidden": "Ausgeblendet"
+          },
+          "default": "mail linkedin xing whatsapp hidden facebook x bluesky",
+          "zones": {
+            "dividers": [
+              "hidden"
+            ],
+            "labels": [
+              "Sichtbar",
+              "Ausgeblendet"
+            ]
+          },
+          "description": "Einfache Links ohne fremde Skripte. Daten fließen erst beim Anklicken."
+        },
+        "show_back": {
+          "label": "Link zurück zur Übersicht anzeigen",
+          "type": "checkbox",
+          "default": true
+        },
+        "show_related": {
+          "label": "Ähnliche Beiträge anzeigen",
+          "type": "checkbox",
+          "default": false,
+          "description": "Bis zu drei weitere Beiträge derselben Kategorie."
         }
       }
     },
@@ -801,6 +898,27 @@
             ]
           },
           "description": "Der Kopfbereich steht immer oben."
+        }
+      }
+    },
+    "pages": {
+      "label": "Seiten",
+      "settings": {
+        "show_description": {
+          "label": "Beschreibung unter dem Titel",
+          "type": "checkbox",
+          "default": false,
+          "description": "Die Kurzbeschreibung aus den SEO-Angaben der Seite."
+        },
+        "show_image": {
+          "label": "Seitenbild anzeigen",
+          "type": "checkbox",
+          "default": false
+        },
+        "show_updated": {
+          "label": "Datum der letzten Änderung anzeigen",
+          "type": "checkbox",
+          "default": false
         }
       }
     },
@@ -867,6 +985,162 @@
           "type": "text",
           "default": "Zur Startseite",
           "default_en": "Back to home"
+        },
+        "home_status_eyebrow": {
+          "label": "Status: kleine Zeile",
+          "type": "text",
+          "default": "Status-System",
+          "default_en": "Status system"
+        },
+        "home_status_text": {
+          "label": "Status: Text",
+          "type": "textarea",
+          "default": "Sechsstufiges Status-Modell – jede Stufe semantisch farbcodiert, in Tracking-IDs konsistent gespiegelt.",
+          "default_en": "Six-stage status model: every stage is colour-coded and matched to the tracking IDs."
+        },
+        "home_shipments_eyebrow": {
+          "label": "Sendungen: kleine Zeile",
+          "type": "text",
+          "default": "Demo",
+          "default_en": "Demo"
+        },
+        "home_shipments_heading": {
+          "label": "Sendungen: Überschrift",
+          "type": "text",
+          "default": "Sendungen im Überblick",
+          "default_en": "Shipments at a glance"
+        },
+        "home_shipments_text": {
+          "label": "Sendungen: Text",
+          "type": "textarea",
+          "default": "Card-Layout für Scan-Lesbarkeit: Status links, Tracking-ID in Monospace, Route + ETA als operative Kerninfo.",
+          "default_en": "Easy to scan: status on the left, tracking ID in monospace, route and ETA as key information."
+        },
+        "home_stats_eyebrow": {
+          "label": "Kennzahlen: kleine Zeile",
+          "type": "text",
+          "default": "Operational Metrics",
+          "default_en": "Operational metrics"
+        },
+        "home_stats_heading": {
+          "label": "Kennzahlen: Überschrift",
+          "type": "text",
+          "default": "Plattform-Performance",
+          "default_en": "Platform performance"
+        },
+        "home_stats_text": {
+          "label": "Kennzahlen: Text",
+          "type": "textarea",
+          "default": "Live-Indikatoren aller verbundenen Carrier – aktualisiert je Sendungs-Event.",
+          "default_en": "Live indicators from all connected carriers, updated with every shipment event."
+        },
+        "home_services_eyebrow": {
+          "label": "Leistungen: kleine Zeile",
+          "type": "text",
+          "default": "Services",
+          "default_en": "Services"
+        },
+        "home_services_text": {
+          "label": "Leistungen: Text",
+          "type": "textarea",
+          "default": "Vier Kernbereiche – modular kombinierbar je Sendung, je Lane, je Kunde.",
+          "default_en": "Four core areas that can be combined per shipment, lane and customer."
+        },
+        "home_capacity_eyebrow": {
+          "label": "Anfrage: kleine Zeile",
+          "type": "text",
+          "default": "Anfrage",
+          "default_en": "Request"
+        },
+        "home_capacity_text": {
+          "label": "Anfrage: Text",
+          "type": "textarea",
+          "default": "Nenne uns Strecke, Menge und Wunschtermin. Im nächsten Schritt ergänzt du deine Kontaktdaten und sendest die Anfrage ab.",
+          "default_en": "Tell us the route, volume and preferred date. In the next step you add your contact details and send the request."
+        },
+        "home_partners_eyebrow": {
+          "label": "Partner: kleine Zeile",
+          "type": "text",
+          "default": "Network",
+          "default_en": "Network"
+        },
+        "home_partners_text": {
+          "label": "Partner: Text",
+          "type": "textarea",
+          "default": "Carrier, Spediteure und Lagerbetreiber – europaweit verbunden über ein gemeinsames Status-Protokoll.",
+          "default_en": "Carriers, forwarders and warehouse operators, connected across Europe through a shared status protocol."
+        },
+        "related_heading": {
+          "label": "Ähnliche Beiträge: Überschrift",
+          "type": "text",
+          "default": "Ähnliche Beiträge",
+          "default_en": "Related posts"
+        },
+        "footer_menu_heading": {
+          "label": "Menüspalte: Überschrift",
+          "type": "text",
+          "default": "Navigation",
+          "default_en": "Navigation"
+        },
+        "footer_service_heading": {
+          "label": "Spalte „Service“: Überschrift",
+          "type": "text",
+          "default": "Service",
+          "default_en": "Service"
+        },
+        "footer_account_heading": {
+          "label": "Spalte „Konto“: Überschrift",
+          "type": "text",
+          "default": "Konto",
+          "default_en": "Account"
+        },
+        "home_service_1_title": {
+          "label": "Leistung 1: Überschrift",
+          "type": "text",
+          "default": "Stückgut & Teilladungen",
+          "default_en": "Groupage and part loads"
+        },
+        "home_service_1_text": {
+          "label": "Leistung 1: Text",
+          "type": "textarea",
+          "default": "Direktbuchung von Stückgut bis Komplettladung – ab 1 Palette, bundesweit unter 24h.",
+          "default_en": "Direct booking from groupage to full truckload, from 1 pallet, nationwide in under 24 hours."
+        },
+        "home_service_2_title": {
+          "label": "Leistung 2: Überschrift",
+          "type": "text",
+          "default": "Kontraktlogistik",
+          "default_en": "Contract logistics"
+        },
+        "home_service_2_text": {
+          "label": "Leistung 2: Text",
+          "type": "textarea",
+          "default": "Lager, Kommissionierung, Wertschöpfung. Vollintegrierte Prozesse mit Echtzeit-Status.",
+          "default_en": "Warehousing, picking, value added. Fully integrated processes with real-time status."
+        },
+        "home_service_3_title": {
+          "label": "Leistung 3: Überschrift",
+          "type": "text",
+          "default": "Last-Mile-Delivery",
+          "default_en": "Last-mile delivery"
+        },
+        "home_service_3_text": {
+          "label": "Leistung 3: Text",
+          "type": "text",
+          "default": "Hyperlokales Zustellnetz mit Live-Tracking und Empfänger-Reschedule.",
+          "default_en": "Hyperlocal delivery network with live tracking and rescheduling by the recipient."
+        },
+        "home_service_4_title": {
+          "label": "Leistung 4: Überschrift",
+          "type": "text",
+          "default": "International & Customs",
+          "default_en": "International & customs"
+        },
+        "home_service_4_text": {
+          "label": "Leistung 4: Text",
+          "type": "textarea",
+          "default": "Grenzüberschreitende Sendungen mit Zollabwicklung und Multimodal-Optionen.",
+          "default_en": "Cross-border shipments with customs clearance and multimodal options."
         }
       }
     }

@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -57,22 +62,26 @@ foreach (preg_split('/\R/', (string) news_get_setting('footer', 'partner_links',
 }
 
 // Standardspalten: nur Ziele, die als Route oder veröffentlichte Seite existieren (365CMS 4.0.0); leere Spalten entfallen.
+$newsFooterHeadings = [ // Überschriften: Theme-Editor, Footer
+    'Ressourcen' => theme_v4_copy('footer_resources_heading', 'Ressourcen', 'Resources'),
+    'Portal' => theme_v4_copy('footer_portal_heading', 'Portal', 'Portal'),
+];
 $newsFooterColumns = [
     'Ressourcen' => [
-        ['label' => 'M365 Script Hub',   'url' => news_href('/script-hub')],
-        ['label' => 'Admin Checklisten', 'url' => news_href('/checklisten')],
+        ['label' => theme_v4_t('M365 Script Hub', 'M365 script hub'),   'url' => news_href('/script-hub')],
+        ['label' => theme_v4_t('Admin Checklisten', 'Admin checklists'), 'url' => news_href('/checklisten')],
         ['label' => 'Knowledge Base',    'url' => news_href('/kb')],
         ['label' => 'Downloads',         'url' => news_href('/downloads')],
-        ['label' => 'Event Kalender',    'url' => news_href('/events')],
+        ['label' => theme_v4_t('Event Kalender', 'Event calendar'),    'url' => news_href('/events')],
     ],
     'Portal' => [
-        ['label' => 'Über uns (Autoren)', 'url' => news_href('/autoren')],
+        ['label' => theme_v4_t('Über uns (Autoren)', 'About us (authors)'), 'url' => news_href('/autoren')],
         ['label' => 'Newsletter',         'url' => news_href('/newsletter')],
         // 365CMS 4.2.0: Leser-Community nur bei aktivem Modul (sonst leer und herausgefiltert).
         theme_v4_community_link(null, 'Leser-Community', 'Reader community') ?? ['label' => 'Community', 'url' => ''],
-        ['label' => 'Kontakt',            'url' => news_href('/kontakt')],
-        ['label' => 'Impressum',          'url' => news_href('/impressum')],
-        ['label' => 'Datenschutz',        'url' => news_href('/datenschutz')],
+        ['label' => theme_v4_t('Kontakt', 'Contact'),            'url' => news_href('/kontakt')],
+        ['label' => theme_v4_t('Impressum', 'Legal notice'),          'url' => news_href('/impressum')],
+        ['label' => theme_v4_t('Datenschutz', 'Privacy'),        'url' => news_href('/datenschutz')],
     ],
 ];
 
@@ -100,12 +109,13 @@ $newsLegalMenu = (string) ob_get_clean();
 
             <?php if ($newsHasTopics) : ?>
                 <nav class="news-footer-col" aria-labelledby="news-footer-topics">
-                    <h2 class="news-footer-heading" id="news-footer-topics">Themen</h2>
+                    <h2 class="news-footer-heading" id="news-footer-topics"><?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Themen', 'Topics')); ?></h2>
                     <?php echo $newsTopicsMenu; // theme_nav_menu(): escapte Menüliste ?>
                 </nav>
             <?php endif; ?>
 
             <?php foreach ($newsFooterColumns as $newsColumnTitle => $newsColumnLinks) :
+                $newsColumnTitle = $newsFooterHeadings[$newsColumnTitle] ?? $newsColumnTitle;
                 $newsColumnLinks = theme_v4_filter_links($newsColumnLinks);
                 if ($newsColumnLinks === []) {
                     continue;
@@ -128,7 +138,7 @@ $newsLegalMenu = (string) ob_get_clean();
         </div>
 
         <?php if ($showPartner && $partners !== []) : ?>
-            <nav class="news-partner-strip" aria-label="Partnerseiten">
+            <nav class="news-partner-strip" aria-label="<?php echo theme_v4_e(theme_v4_t('Partnerseiten', 'Partner sites')); ?>">
                 <?php foreach ($partners as $p) :
                     $pUrl   = news_safe_url((string) ($p['url'] ?? ''), '');
                     $pLabel = (string) ($p['label'] ?? '');
@@ -142,7 +152,7 @@ $newsLegalMenu = (string) ob_get_clean();
         <div class="news-footer-copy">
             <span><?php echo $safe($copyText); ?></span>
             <?php if ($newsHasLegal) : ?>
-                <nav class="news-footer-legal" aria-label="Rechtliche Links">
+                <nav class="news-footer-legal" aria-label="<?php echo theme_v4_e(theme_v4_t('Rechtliche Links', 'Legal links')); ?>">
                     <?php echo $newsLegalMenu; // theme_nav_menu(): escapte Menüliste ?>
                 </nav>
             <?php endif; ?>

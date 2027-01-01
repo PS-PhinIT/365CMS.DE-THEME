@@ -13,6 +13,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 $safe    = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $blogUrl    = $safe(theme_v4_localized_url('/blog'));
@@ -46,9 +51,9 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
         ?>
 
         <nav class="mc-breadcrumb" aria-label="Breadcrumb">
-            <a href="<?php echo $homeUrl; ?>">Startseite</a>
+            <a href="<?php echo $homeUrl; ?>"><?php echo theme_v4_e(theme_v4_t('Startseite', 'Home')); ?></a>
             <span class="mc-breadcrumb__sep" aria-hidden="true">›</span>
-            <a href="<?php echo $blogUrl; ?>">Gesundheitsratgeber</a>
+            <a href="<?php echo $blogUrl; ?>"><?php echo theme_v4_e(theme_v4_t('Gesundheitsratgeber', 'Health guide')); ?></a>
             <span class="mc-breadcrumb__sep" aria-hidden="true">›</span>
             <span aria-current="page"><?php echo $title; ?></span>
         </nav>
@@ -70,7 +75,7 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
                     <time class="mc-blog-single__date" datetime="<?php echo $safe($dateIso); ?>"><?php echo $safe($date); ?></time>
                     <?php endif; ?>
                     <span class="mc-blog-single__back">
-                        <a href="<?php echo $blogUrl; ?>">← Zurück zum Ratgeber</a>
+                        <a href="<?php echo $blogUrl; ?>"><?php echo theme_v4_e(theme_v4_t('← Zurück zum Ratgeber', '← Back to the guide')); ?></a>
                     </span>
                 </div>
             </header>
@@ -86,35 +91,41 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
             </div>
             <?php endif; ?>
 
+            <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>
             <?php echo theme_v4_flag('posts', 'show_terms', true) ? theme_v4_post_terms($post) : ''; // Kategorie und Schlagwörter, maskiert ?>
-
+            <?php theme_v4_box('disclaimer'); ?>
             <div class="mc-medical-disclaimer" role="note">
                 <strong class="mc-medical-disclaimer__tag">
-                    <span aria-hidden="true">⚕</span> Medizinischer Hinweis
+                    <span aria-hidden="true">⚕</span> <?php echo theme_v4_e(theme_v4_copy('post_disclaimer_heading', 'Medizinischer Hinweis', 'Medical note')); ?>
                 </strong>
                 <p>
-                    Dieser Artikel dient ausschließlich der allgemeinen Information. Er ersetzt keine professionelle ärztliche Beratung.
-                    Bei gesundheitlichen Beschwerden wenden Sie sich bitte an einen Arzt.
+                    <?php echo theme_v4_e(theme_v4_copy('post_disclaimer_text', 'Dieser Artikel dient ausschließlich der allgemeinen Information. Er ersetzt keine professionelle ärztliche Beratung. Bei gesundheitlichen Beschwerden wenden Sie sich bitte an einen Arzt.', 'This article is for general information only. It does not replace professional medical advice. If you have health problems, please consult a doctor.')); ?>
                 </p>
             </div>
 
             <?php if ($privacyNote !== '') : ?>
             <p class="mc-dsgvo-note mc-blog-single__privacy"><?php echo $safe($privacyNote); ?></p>
             <?php endif; ?>
+            <?php theme_v4_box('share'); ?>
+            <?php echo theme_v4_share($post); // maskiert ?>
+            <?php theme_v4_box('related'); ?>
+            <?php echo theme_v4_related($post); // maskiert ?>
+            <?php theme_v4_box('comments'); ?>
             <?php echo theme_v4_comments($post, theme_v4_flag('article', 'show_comments')); // Kommentare, maskiert ?>
+            <?php theme_v4_box(null); ?>
         </article>
 
-        <nav class="mc-blog-single__nav" aria-label="Beitragsnavigation">
-            <a href="<?php echo $blogUrl; ?>" class="mc-btn mc-btn-outline">← Alle Beiträge</a>
-            <?php if ($doctorsUrl !== '') : ?><a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-primary">Passenden Arzt finden</a><?php endif; ?>
+        <nav class="mc-blog-single__nav" aria-label="<?php echo theme_v4_e(theme_v4_t('Beitragsnavigation', 'Post navigation')); ?>">
+            <a href="<?php echo $blogUrl; ?>" class="mc-btn mc-btn-outline"><?php echo theme_v4_e(theme_v4_t('← Alle Beiträge', '← All posts')); ?></a>
+            <?php if ($doctorsUrl !== '') : ?><a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-primary"><?php echo theme_v4_e(theme_v4_t('Passenden Arzt finden', 'Find the right doctor')); ?></a><?php endif; ?>
         </nav>
 
         <?php else : ?>
         <div class="mc-card mc-empty-state">
             <div class="mc-empty-state__icon" aria-hidden="true">🔍</div>
-            <h1 class="mc-empty-state__title">Beitrag nicht gefunden</h1>
-            <p class="mc-empty-state__text">Dieser Beitrag existiert leider nicht mehr.</p>
-            <a href="<?php echo $blogUrl; ?>" class="mc-btn mc-btn-primary mc-empty-state__action">Zurück zum Ratgeber</a>
+            <h1 class="mc-empty-state__title"><?php echo theme_v4_e(theme_v4_t('Beitrag nicht gefunden', 'Post not found')); ?></h1>
+            <p class="mc-empty-state__text"><?php echo theme_v4_e(theme_v4_t('Dieser Beitrag existiert leider nicht mehr.', 'Unfortunately, this post no longer exists.')); ?></p>
+            <a href="<?php echo $blogUrl; ?>" class="mc-btn mc-btn-primary mc-empty-state__action"><?php echo theme_v4_e(theme_v4_t('Zurück zum Ratgeber', 'Back to the guide')); ?></a>
         </div>
         <?php endif; ?>
 

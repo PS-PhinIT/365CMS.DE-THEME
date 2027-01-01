@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $heroBadge     = (string) tn_get_setting('tech_hero', 'hero_badge', 'IT-Expert Plattform');
 $heroHeadline  = (string) tn_get_setting('tech_hero', 'hero_headline', 'Vernetze IT-Experten. Skaliere dein Team.');
 $heroSubline   = (string) tn_get_setting('tech_hero', 'hero_subline', '');
@@ -82,7 +87,7 @@ try {
             </div>
 
             <?php if ($heroStats !== []) : ?>
-                <div class="hero-stats" role="group" aria-label="Plattform-Statistiken">
+                <div class="hero-stats" role="group" aria-label="<?php echo theme_v4_e(theme_v4_t('Plattform-Statistiken', 'Platform statistics')); ?>">
                     <?php foreach ($heroStats as $heroStat) : ?>
                         <div class="hero-stat">
                             <span class="hero-stat-number"><?php echo tn_html_attr($heroStat['value']); ?></span>
@@ -96,7 +101,7 @@ try {
 
     <?php theme_v4_section('features'); // Reihenfolge: Theme-Editor, Startseite ?>
     <?php if (!empty($lpFeatures)) : ?>
-        <section class="home-features tn-section tn-section--muted" aria-label="Funktionen">
+        <section class="home-features tn-section tn-section--muted" aria-label="<?php echo theme_v4_e(theme_v4_t('Funktionen', 'Features')); ?>">
             <div class="container">
                 <div class="section-header">
                     <?php
@@ -139,7 +144,7 @@ try {
     <?php theme_v4_section('experts'); ?>
     <?php // Ohne Experten-Verzeichnis (Plugin-Route /it-experts) bliebe der Abschnitt leer. ?>
     <?php if ($expertsUrl !== '') : ?>
-    <section class="home-experts tn-section" aria-label="Experten">
+    <section class="home-experts tn-section" aria-label="<?php echo theme_v4_e(theme_v4_t('Experten', 'Experts')); ?>">
         <div class="container">
             <div class="section-header">
                 <h2><?php echo tn_html_attr($expertTitle); ?></h2>
@@ -151,7 +156,7 @@ try {
                 <div class="tech-card tech-card--placeholder">
                     <p class="tech-card__meta">
                         <a href="<?php echo tn_html_attr($expertsUrl); ?>" class="btn btn-primary">
-                            Alle IT-Experten anzeigen
+                            <?php echo theme_v4_e(theme_v4_t('Alle IT-Experten anzeigen', 'Show all IT experts')); ?>
                         </a>
                     </p>
                 </div>
@@ -162,7 +167,7 @@ try {
 
     <?php theme_v4_section('cta'); ?>
     <?php if (!$isLoggedIn && theme_v4_registration_enabled()) : ?>
-        <section class="cta-section tn-section" aria-label="Registrierung">
+        <section class="cta-section tn-section" aria-label="<?php echo theme_v4_e(theme_v4_t('Registrierung', 'Sign-up')); ?>">
             <div class="container cta-section__inner">
                 <h2><?php echo tn_html_attr($ctaTitle); ?></h2>
                 <?php if ($ctaText !== '') : ?>

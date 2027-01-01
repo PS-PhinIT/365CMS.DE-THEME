@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (empty($page) || !is_array($page)) {
     require __DIR__ . '/404.php';
     return;
@@ -22,7 +27,7 @@ if (empty($page) || !is_array($page)) {
 
 $pageTitle   = trim((string) ($page['title'] ?? ''));
 $pageContent = (string) ($page['content'] ?? '');
-$updatedAt   = theme_v4_updated_at($page);
+$updatedAt   = theme_v4_flag('pages', 'show_updated', true) ? theme_v4_updated_at($page) : '';
 
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 ?>
@@ -32,7 +37,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
 <?php else : ?>
 <section class="news-page-hero"<?php echo $pageTitle !== '' ? ' aria-label="' . $safe($pageTitle) . '"' : ''; ?>>
     <div class="news-container">
-        <span class="news-kicker">Seite</span>
+        <span class="news-kicker"><?php echo theme_v4_e(theme_v4_t('Seite', 'Page')); ?></span>
         <?php if ($pageTitle !== '') : ?>
             <h1><?php echo $safe($pageTitle); ?></h1>
         <?php endif; ?>
@@ -41,7 +46,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
             $ts = strtotime($updatedAt);
             if ($ts !== false) :
                 ?>
-                <p>Zuletzt aktualisiert: <?php echo $safe(date('d.m.Y', $ts)); ?></p>
+                <p><?php echo theme_v4_e(theme_v4_t('Zuletzt aktualisiert:', 'Last updated:')); ?> <?php echo $safe(date('d.m.Y', $ts)); ?></p>
             <?php
             endif;
         endif;
@@ -52,6 +57,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
 
 <div class="news-page-content">
     <div class="news-container">
+        <?php echo theme_v4_page_intro($page, ['description', 'image']); // nach „Seiten“ im Theme-Editor, maskiert ?>
         <?php if (trim($pageContent) !== '') : ?>
             <div class="news-prose" data-photoswipe>
                 <?php
@@ -61,7 +67,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
                 ?>
             </div>
         <?php else : ?>
-            <p class="news-prose-empty">Diese Seite hat noch keinen Inhalt.</p>
+            <p class="news-prose-empty"><?php echo theme_v4_e(theme_v4_t('Diese Seite hat noch keinen Inhalt.', 'This page has no content yet.')); ?></p>
         <?php endif; ?>
     </div>
 </div>

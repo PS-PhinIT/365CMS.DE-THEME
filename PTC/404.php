@@ -10,6 +10,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $ptcLocale = theme_v4_locale($contentLocale ?? null);
 // Standard-CTAs nur zu vorhandenen Zielen (Kontakt ist ab 365CMS 4.0.0 eine Core-Route).
 $ptcNotFoundLinks = theme_v4_filter_links([

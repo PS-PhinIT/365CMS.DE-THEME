@@ -10,6 +10,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Header in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_HEADER_RENDERED')) {
     return;
@@ -124,29 +129,29 @@ if ($_headerCtaText !== '' && !theme_v4_link_available($_headerCtaUrl)) {
                             </button>
                             <div class="ptc-profile-menu" id="ptcProfileMenu">
                                 <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/member"><span aria-hidden="true">📊</span> Dashboard</a>
-                                <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/member/profile"><span aria-hidden="true">👤</span> Mein Profil</a>
+                                <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/member/profile"><span aria-hidden="true">👤</span> <?php echo theme_v4_e(theme_v4_t('Mein Profil', 'My profile')); ?></a>
                                 <?php if ($isAdmin): ?>
                                     <div class="ptc-profile-divider" aria-hidden="true"></div>
                                     <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/admin/"><span aria-hidden="true">⚙️</span> Administration</a>
                                 <?php endif; ?>
                                 <div class="ptc-profile-divider" aria-hidden="true"></div>
                                 <?php // Abmelden als POST mit CSRF-Token (PublicRouter::handleLogout), kein GET-Link. ?>
-                                <?php echo theme_v4_logout_form('Abmelden', 'ptc-profile-logout', 'ptc-profile-logout-form'); ?>
+                                <?php echo theme_v4_logout_form(theme_v4_t('Abmelden', 'Sign out'), 'ptc-profile-logout', 'ptc-profile-logout-form'); ?>
                             </div>
                         </div>
                     <?php else: ?>
                         <?php if ($_showLoginBtn): ?>
                             <a href="<?php echo theme_v4_e(theme_route_url('login')); ?>"
                                class="btn-ptc btn-ptc-ghost btn-ptc-sm<?php echo $_loginIconOnly ? ' btn-ptc-icon-only' : ''; ?>"
-                               <?php echo $_loginIconOnly ? 'aria-label="Anmelden" title="Anmelden"' : ''; ?>>
-                                <span aria-hidden="true">🔑</span><?php if (!$_loginIconOnly): ?> Anmelden<?php endif; ?>
+                               <?php echo $_loginIconOnly ? 'aria-label="' . theme_v4_e(theme_v4_t('Anmelden', 'Sign in')) . '" title="' . theme_v4_e(theme_v4_t('Anmelden', 'Sign in')) . '"' : ''; ?>>
+                                <span aria-hidden="true">🔑</span><?php if (!$_loginIconOnly): ?> <?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?><?php endif; ?>
                             </a>
                         <?php endif; ?>
                         <?php if ($_showRegBtn): ?>
                             <a href="<?php echo theme_v4_e(theme_route_url('register')); ?>"
                                class="btn-ptc btn-ptc-accent btn-ptc-sm<?php echo $_regIconOnly ? ' btn-ptc-icon-only' : ''; ?>"
-                               <?php echo $_regIconOnly ? 'aria-label="Registrieren" title="Registrieren"' : ''; ?>>
-                                <span aria-hidden="true">✏️</span><?php if (!$_regIconOnly): ?> Registrieren<?php endif; ?>
+                               <?php echo $_regIconOnly ? 'aria-label="' . theme_v4_e(theme_v4_t('Registrieren', 'Sign up')) . '" title="' . theme_v4_e(theme_v4_t('Registrieren', 'Sign up')) . '"' : ''; ?>>
+                                <span aria-hidden="true">✏️</span><?php if (!$_regIconOnly): ?> <?php echo theme_v4_e(theme_v4_t('Registrieren', 'Sign up')); ?><?php endif; ?>
                             </a>
                         <?php endif; ?>
                         <?php if ($_headerCtaText !== ''): ?>
@@ -160,7 +165,7 @@ if ($_headerCtaText !== '' && !theme_v4_link_available($_headerCtaUrl)) {
 
                 <!-- Mobile Toggle -->
                 <button class="ptc-mobile-toggle" id="ptcMobileToggle"
-                        aria-label="Menü öffnen" aria-expanded="false" aria-controls="ptcMobileDrawer"
+                        aria-label="<?php echo theme_v4_e(theme_v4_t('Menü öffnen', 'Open menu')); ?>" aria-expanded="false" aria-controls="ptcMobileDrawer"
                         type="button">
                     <span class="line"></span>
                     <span class="line"></span>
@@ -183,16 +188,16 @@ if ($_headerCtaText !== '' && !theme_v4_link_available($_headerCtaUrl)) {
                 <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/member" class="btn-ptc btn-ptc-accent ptc-drawer-btn">
                     <span aria-hidden="true">📊</span> Dashboard
                 </a>
-                <?php echo theme_v4_logout_form('Abmelden', 'btn-ptc btn-ptc-ghost ptc-drawer-btn', 'ptc-drawer-logout'); ?>
+                <?php echo theme_v4_logout_form(theme_v4_t('Abmelden', 'Sign out'), 'btn-ptc btn-ptc-ghost ptc-drawer-btn', 'ptc-drawer-logout'); ?>
             <?php else: ?>
                 <?php if ($_showLoginBtn): ?>
                     <a href="<?php echo theme_v4_e(theme_route_url('login')); ?>" class="btn-ptc btn-ptc-ghost ptc-drawer-btn">
-                        <span aria-hidden="true">🔑</span> Anmelden
+                        <span aria-hidden="true">🔑</span> <?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?>
                     </a>
                 <?php endif; ?>
                 <?php if ($_showRegBtn): ?>
                     <a href="<?php echo theme_v4_e(theme_route_url('register')); ?>" class="btn-ptc btn-ptc-accent ptc-drawer-btn">
-                        <span aria-hidden="true">✏️</span> Registrieren
+                        <span aria-hidden="true">✏️</span> <?php echo theme_v4_e(theme_v4_t('Registrieren', 'Sign up')); ?>
                     </a>
                 <?php endif; ?>
                 <?php if ($_headerCtaText !== ''): ?>

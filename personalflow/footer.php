@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -35,28 +40,33 @@ $pfSafe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-
 
 // Standardspalten: nur Ziele verlinken, die als Route oder veröffentlichte Seite existieren (365CMS 4.0.0).
 // /jobs, /kandidaten, /arbeitgeber, /pipeline und /preise sind Theme-Ziele ohne Core-Route.
+$pfFooterHeadings = [ // Überschriften: Theme-Editor, Footer
+    'Für Kandidaten' => theme_v4_copy('footer_candidates_heading', 'Für Kandidaten', 'For candidates'),
+    'Für Arbeitgeber' => theme_v4_copy('footer_employers_heading', 'Für Arbeitgeber', 'For employers'),
+    'Wissen & Kontakt' => theme_v4_copy('footer_knowledge_heading', 'Wissen & Kontakt', 'Knowledge & contact'),
+];
 $pfFooterColumns = [];
 if ($pfShowPipelineLinks) {
     $pfFooterColumns['Für Kandidaten'] = [
-        ['label' => 'Offene Stellen', 'url' => theme_route_url('jobs')],
-        ['label' => 'Profil anlegen', 'url' => theme_route_url('register')],
-        ['label' => 'Bewerbungs-Pipeline', 'url' => theme_route_url('pipeline')],
+        ['label' => theme_v4_t('Offene Stellen', 'Open positions'), 'url' => theme_route_url('jobs')],
+        ['label' => theme_v4_t('Profil anlegen', 'Create a profile'), 'url' => theme_route_url('register')],
+        ['label' => theme_v4_t('Bewerbungs-Pipeline', 'Application pipeline'), 'url' => theme_route_url('pipeline')],
     ];
 }
 if ($pfShowEmployerLinks) {
     $pfFooterColumns['Für Arbeitgeber'] = [
-        ['label' => 'Talente entdecken', 'url' => theme_route_url('candidates')],
-        ['label' => 'Arbeitgeber-Login', 'url' => theme_route_url('employers')],
-        ['label' => 'Preise & Pakete', 'url' => theme_route_url('pricing')],
+        ['label' => theme_v4_t('Talente entdecken', 'Discover talent'), 'url' => theme_route_url('candidates')],
+        ['label' => theme_v4_t('Arbeitgeber-Login', 'Employer sign-in'), 'url' => theme_route_url('employers')],
+        ['label' => theme_v4_t('Preise & Pakete', 'Plans & pricing'), 'url' => theme_route_url('pricing')],
     ];
 }
 $pfFooterColumns['Wissen & Kontakt'] = [
     ['label' => 'Downloads', 'url' => pf_site_url() . '/downloads'],
-    ['label' => 'Wissensdatenbank', 'url' => pf_site_url() . '/kb'],
+    ['label' => theme_v4_t('Wissensdatenbank', 'Knowledge base'), 'url' => pf_site_url() . '/kb'],
     ['label' => 'Newsletter', 'url' => pf_site_url() . '/newsletter'],
     // 365CMS 4.2.0: Community nur bei aktivem Modul (sonst leer und herausgefiltert).
     theme_v4_community_link() ?? ['label' => 'Community', 'url' => ''],
-    ['label' => 'Kontakt', 'url' => pf_site_url() . '/contact'],
+    ['label' => theme_v4_t('Kontakt', 'Contact'), 'url' => pf_site_url() . '/contact'],
 ];
 ob_start();
 theme_nav_menu('footer-nav');
@@ -78,6 +88,7 @@ $pfLegalNav = (string) ob_get_clean();
                     </div>
 
                     <?php foreach ($pfFooterColumns as $pfColumnTitle => $pfColumnLinks) :
+                        $pfColumnTitle = $pfFooterHeadings[$pfColumnTitle] ?? $pfColumnTitle;
                         $pfColumnLinks = theme_v4_filter_links($pfColumnLinks);
                         if ($pfColumnLinks === []) {
                             continue;
@@ -93,8 +104,8 @@ $pfLegalNav = (string) ob_get_clean();
                     <?php endforeach; ?>
 
                     <?php if (trim($pfFooterNav) !== '') : ?>
-                    <nav class="pf-footer-widget" aria-label="Service">
-                        <h2 class="pf-footer-heading">Service</h2>
+                    <nav class="pf-footer-widget" aria-label="<?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Service', 'Service')); ?>">
+                        <h2 class="pf-footer-heading"><?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Service', 'Service')); ?></h2>
                         <?php echo $pfFooterNav; // theme_nav_menu(): escaped ?>
                     </nav>
                     <?php endif; ?>
@@ -107,7 +118,7 @@ $pfLegalNav = (string) ob_get_clean();
                 <div class="pf-footer-bottom-row">
                     <div><?php echo $pfCopyright; ?></div>
                     <?php if (trim($pfLegalNav) !== '') : ?>
-                    <nav class="pf-footer-legal-nav" aria-label="Rechtliche Links">
+                    <nav class="pf-footer-legal-nav" aria-label="<?php echo theme_v4_e(theme_v4_t('Rechtliche Links', 'Legal links')); ?>">
                         <?php echo $pfLegalNav; // theme_nav_menu(): escaped ?>
                     </nav>
                     <?php endif; ?>

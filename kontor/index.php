@@ -14,6 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (isset($posts) && is_array($posts)) {
     require __DIR__ . '/blog.php';
     return;
@@ -40,7 +45,7 @@ $recent = kontor_get_posts(['limit' => 6]);
 
 <header class="kt-pagehero">
     <div class="kt-container">
-        <p class="kt-eyebrow">Übersicht</p>
+        <p class="kt-eyebrow"><?php echo theme_v4_e(theme_v4_t('Übersicht', 'Overview')); ?></p>
         <h1 class="kt-pagehero__title"><?php echo kontor_e(kontor_company_name()); ?></h1>
         <?php if (kontor_site_description() !== '') : ?>
             <p class="kt-pagehero__text"><?php echo kontor_e(kontor_site_description()); ?></p>
@@ -50,7 +55,7 @@ $recent = kontor_get_posts(['limit' => 6]);
 
 <div class="kt-container kt-archive">
     <?php if ($services !== []) : ?>
-        <h2 class="kt-subheading">Leistungen</h2>
+        <h2 class="kt-subheading"><?php echo theme_v4_e(theme_v4_t('Leistungen', 'Services')); ?></h2>
         <ul class="kt-services kt-services--compact">
             <?php foreach ($services as $service) : ?>
                 <li class="kt-service">
@@ -62,7 +67,7 @@ $recent = kontor_get_posts(['limit' => 6]);
     <?php endif; ?>
 
     <?php if ($recent !== []) : ?>
-        <h2 class="kt-subheading">Aktuelles</h2>
+        <h2 class="kt-subheading"><?php echo theme_v4_e(theme_v4_t('Aktuelles', 'News')); ?></h2>
         <div class="kt-postgrid">
             <?php foreach ($recent as $item) : ?>
                 <?php kontor_post_card($item, 'h3'); ?>

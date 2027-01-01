@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 $bbLocale = theme_v4_locale($contentLocale ?? null);
 $t = static fn(string $de, string $en): string => theme_v4_t($de, $en, $bbLocale);

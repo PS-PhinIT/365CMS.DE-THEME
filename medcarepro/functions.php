@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('MEDCAREPRO_THEME_VERSION')) {
-    define('MEDCAREPRO_THEME_VERSION', '2.6.0');
+    define('MEDCAREPRO_THEME_VERSION', '2.7.0');
 }
 
 if (!defined('MEDCAREPRO_THEME_SLUG')) {
@@ -31,7 +31,7 @@ if (!defined('THEME_V4_MAIN_ID')) {
 require_once __DIR__ . '/includes/cms-v4-compat.php';
 
 // Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
-if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+if (!function_exists('theme_v4_page_intro') && PHP_SAPI !== 'cli') {
     if (!headers_sent()) {
         http_response_code(503);
         header('Retry-After: 60');
@@ -359,7 +359,7 @@ final class MedCarePro_Theme
 MedCarePro_Theme::instance();
 
 if (function_exists('theme_editor_boot')) {
-    theme_editor_boot('.prose');
+    theme_editor_boot('.prose', '.mc-post-card__media');
 }
 
 // ── Theme Helper Functions ──────────────────────────────────────────────────

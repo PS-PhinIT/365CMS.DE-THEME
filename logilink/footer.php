@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -41,22 +46,26 @@ $llCopyright = str_replace(
 $llSiteUrl = ll_site_url();
 // Standardspalten: nur Ziele verlinken, die als Route oder veröffentlichte Seite existieren (365CMS 4.0.0).
 // /tracking, /partners und /routes sind Theme-Ziele ohne Core-Route.
+$llFooterHeadings = [ // Überschriften: Theme-Editor, Footer
+    'Service' => theme_v4_copy('footer_service_heading', 'Service', 'Service'),
+    'Konto' => theme_v4_copy('footer_account_heading', 'Konto', 'Account'),
+];
 $llFooterColumns = [
     'Service' => [
-        ['label' => 'Sendung verfolgen', 'url' => theme_route_url('tracking')],
-        ['label' => 'Spediteure', 'url' => theme_route_url('partners')],
-        ['label' => 'Routen', 'url' => theme_route_url('routes')],
+        ['label' => theme_v4_t('Sendung verfolgen', 'Track shipment'), 'url' => theme_route_url('tracking')],
+        ['label' => theme_v4_t('Spediteure', 'Carriers'), 'url' => theme_route_url('partners')],
+        ['label' => theme_v4_t('Routen', 'Routes'), 'url' => theme_route_url('routes')],
         ['label' => 'Downloads', 'url' => $llSiteUrl . '/downloads'],
-        ['label' => 'Wissensdatenbank', 'url' => $llSiteUrl . '/kb'],
+        ['label' => theme_v4_t('Wissensdatenbank', 'Knowledge base'), 'url' => $llSiteUrl . '/kb'],
     ],
     'Konto' => [
-        ['label' => 'Registrieren', 'url' => theme_route_url('register')],
-        ['label' => 'Anmelden', 'url' => theme_route_url('login')],
+        ['label' => theme_v4_t('Registrieren', 'Sign up'), 'url' => theme_route_url('register')],
+        ['label' => theme_v4_t('Anmelden', 'Sign in'), 'url' => theme_route_url('login')],
         ['label' => 'Dashboard', 'url' => theme_route_url('member')],
         ['label' => 'Newsletter', 'url' => $llSiteUrl . '/newsletter'],
         // 365CMS 4.2.0: Community nur bei aktivem Modul (sonst leer und herausgefiltert).
         theme_v4_community_link() ?? ['label' => 'Community', 'url' => ''],
-        ['label' => 'Kontakt', 'url' => $llSiteUrl . '/contact'],
+        ['label' => theme_v4_t('Kontakt', 'Contact'), 'url' => $llSiteUrl . '/contact'],
     ],
 ];
 ob_start();
@@ -77,6 +86,7 @@ $llHomeUrl     = $llSafe(theme_route_url('home'));
                     <p><?php echo nl2br($llSafe($llFooterText)); ?></p>
                 </div>
                 <?php foreach ($llFooterColumns as $llColumnTitle => $llColumnLinks) :
+                    $llColumnTitle = $llFooterHeadings[$llColumnTitle] ?? $llColumnTitle;
                     $llColumnLinks = theme_v4_filter_links($llColumnLinks);
                     if ($llColumnLinks === []) {
                         continue;
@@ -92,7 +102,7 @@ $llHomeUrl     = $llSafe(theme_route_url('home'));
                 <?php endforeach; ?>
                 <?php if (trim($llFooterNav) !== '') : ?>
                 <nav aria-label="<?php echo $llSafe(theme_v4_t('Fußzeilen-Navigation', 'Footer navigation')); ?>">
-                    <h2 class="ll-footer-heading">Navigation</h2>
+                    <h2 class="ll-footer-heading"><?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Navigation', 'Navigation')); ?></h2>
                     <?php echo $llFooterNav; // theme_nav_menu(): escaped ?>
                 </nav>
                 <?php endif; ?>

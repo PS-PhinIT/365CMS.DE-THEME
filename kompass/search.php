@@ -16,6 +16,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $results = isset($results) && is_array($results) ? $results : [];
 $searchQuery = mb_substr(trim(strip_tags((string) ($query ?? ''))), 0, 120, 'UTF-8');
 $count = count($results);
@@ -27,9 +32,9 @@ $quickLinks = $count === 0 ? kompass_quick_links() : [];
 
 <header class="kp-pagehead kp-pagehead--search">
     <div class="kp-container">
-        <nav class="kp-breadcrumb" aria-label="Brotkrumen">
+        <nav class="kp-breadcrumb" aria-label="<?php echo theme_v4_e(theme_v4_t('Brotkrumen', 'Breadcrumb')); ?>">
             <ol>
-                <li><a href="<?php echo kompass_e(kompass_url('/')); ?>">Start</a></li>
+                <li><a href="<?php echo kompass_e(kompass_url('/')); ?>"><?php echo theme_v4_e(theme_v4_t('Start', 'Home')); ?></a></li>
                 <li><span aria-current="page"><?php echo theme_v4_e(theme_v4_t('Suche', 'Search')); ?></span></li>
             </ol>
         </nav>
@@ -121,7 +126,7 @@ Browse the topics or ask us directly.')))) as $tip) : ?>
         <?php endif; ?>
     </div>
 
-    <aside class="kp-archive__aside" aria-label="Weitere Orientierung">
+    <aside class="kp-archive__aside" aria-label="<?php echo theme_v4_e(theme_v4_t('Weitere Orientierung', 'More ways to find information')); ?>">
         <?php if ($topics !== []) : ?>
             <?php kompass_topic_nav(); ?>
         <?php endif; ?>

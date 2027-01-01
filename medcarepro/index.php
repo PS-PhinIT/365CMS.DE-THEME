@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 // Archive, Autorenseiten und Übersichten nutzen die Liste aus blog.php (Karten mit Bild, Blättern, Kategorie).
 if ((isset($posts) && is_array($posts)) || theme_v4_listing(get_defined_vars())['kind'] !== '') {

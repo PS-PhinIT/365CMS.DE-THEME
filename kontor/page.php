@@ -14,16 +14,23 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (!isset($page) || !is_array($page)) {
     require __DIR__ . '/404.php';
     return;
 }
 
 $title = trim((string) ($page['title'] ?? ''));
+// Angaben nach „Seiten“ im Theme-Editor; Ansichten der Core-Module (id 0) bleiben unverändert.
+$isListed = static fn(string $key): bool => (int) ($page['id'] ?? 0) < 1 || theme_v4_flag('pages', $key, true);
 $content = (string) ($page['content'] ?? '');
-$lead = trim((string) ($page['meta_description'] ?? $page['excerpt'] ?? ''));
+$lead = $isListed('show_description') ? trim((string) ($page['meta_description'] ?? $page['excerpt'] ?? '')) : '';
 $hideTitle = !empty($page['hide_title']);
-$image = kontor_media_url($page['featured_image'] ?? '');
+$image = $isListed('show_image') ? kontor_media_url($page['featured_image'] ?? '') : '';
 $slug = strtolower(trim((string) ($page['slug'] ?? '')));
 $isLegal = in_array($slug, ['impressum', 'datenschutz', 'datenschutzerklaerung', 'agb', 'imprint', 'privacy'], true);
 // Core-Module (Downloads, Feeds) bringen eigene Navigation mit – dort keine Kontaktkarte daneben.
@@ -34,9 +41,9 @@ $showSidebar = kontor_flag('layout', 'page_sidebar', true) && !$isLegal && !$isM
 <?php if ($title !== '' && !$hideTitle) : ?>
     <header class="kt-pagehero">
         <div class="kt-container">
-            <nav class="kt-breadcrumb" aria-label="Brotkrumen">
+            <nav class="kt-breadcrumb" aria-label="<?php echo theme_v4_e(theme_v4_t('Brotkrumen', 'Breadcrumb')); ?>">
                 <ol>
-                    <li><a href="<?php echo kontor_e(kontor_url('/')); ?>">Start</a></li>
+                    <li><a href="<?php echo kontor_e(kontor_url('/')); ?>"><?php echo theme_v4_e(theme_v4_t('Start', 'Home')); ?></a></li>
                     <li><span aria-current="page"><?php echo kontor_e($title); ?></span></li>
                 </ol>
             </nav>
@@ -44,6 +51,7 @@ $showSidebar = kontor_flag('layout', 'page_sidebar', true) && !$isLegal && !$isM
             <?php if ($lead !== '') : ?>
                 <p class="kt-pagehero__text"><?php echo kontor_e($lead); ?></p>
             <?php endif; ?>
+            <?php echo theme_v4_page_intro($page, ['updated']); // nach „Seiten“ im Theme-Editor, maskiert ?>
         </div>
     </header>
 <?php elseif ($title !== '') : ?>
@@ -61,7 +69,7 @@ $showSidebar = kontor_flag('layout', 'page_sidebar', true) && !$isLegal && !$isM
             <?php if (trim($content) !== '') : ?>
                 <?php echo $content; // Vom Core gerendertes und sanitiertes HTML (Editor.js, Downloads, Feeds) ?>
             <?php else : ?>
-                <p class="kt-empty">Diese Seite hat noch keinen Inhalt.</p>
+                <p class="kt-empty"><?php echo theme_v4_e(theme_v4_t('Diese Seite hat noch keinen Inhalt.', 'This page has no content yet.')); ?></p>
             <?php endif; ?>
         </div>
     </article>

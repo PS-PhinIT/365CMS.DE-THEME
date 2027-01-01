@@ -16,17 +16,24 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (!isset($page) || !is_array($page)) {
     require __DIR__ . '/404.php';
     return;
 }
 
 $title = trim((string) ($page['title'] ?? ''));
+// Angaben nach „Seiten“ im Theme-Editor; Ansichten der Core-Module (id 0) bleiben unverändert.
+$isListed = static fn(string $key): bool => (int) ($page['id'] ?? 0) < 1 || theme_v4_flag('pages', $key, true);
 $content = (string) ($page['content'] ?? '');
-$lead = trim((string) ($page['meta_description'] ?? $page['excerpt'] ?? ''));
+$lead = $isListed('show_description') ? trim((string) ($page['meta_description'] ?? $page['excerpt'] ?? '')) : '';
 $hideTitle = !empty($page['hide_title']);
-$image = feder_media_url($page['featured_image'] ?? '');
-$updated = (string) ($page['content_updated_at'] ?? $page['updated_at'] ?? '');
+$image = $isListed('show_image') ? feder_media_url($page['featured_image'] ?? '') : '';
+$updated = $isListed('show_updated') ? ((string) ($page['content_updated_at'] ?? $page['updated_at'] ?? '')) : '';
 ?>
 
 <article class="fdr-page"<?php echo $title !== '' ? ' aria-label="' . feder_e($title) . '"' : ''; ?>>

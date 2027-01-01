@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $safe    = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $siteUrl = rtrim((string) SITE_URL, '/');
 $bizLocale = theme_v4_locale($contentLocale ?? null);
@@ -58,9 +63,19 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                 <?php echo $postContent; // Core-HTML unverändert (bereits bereinigt) ?>
             </div>
         <?php endif; ?>
+        <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>
         <?php echo theme_v4_flag('posts', 'show_terms', true) ? theme_v4_post_terms($post) : ''; // Kategorie und Schlagwörter, maskiert ?>
-        <p><a href="<?php echo $safe($blogUrl); ?>" class="btn-biz btn-biz-ghost"><span aria-hidden="true">←</span> <?php echo $safe($t('Alle Beiträge', 'All posts')); ?></a></p>
+        <?php theme_v4_box('share'); ?>
+        <?php echo theme_v4_share($post); // maskiert ?>
+        <?php theme_v4_box('back'); ?>
+        <?php if (theme_v4_flag('posts', 'show_back', true)) : ?>
+            <p><a href="<?php echo $safe($blogUrl); ?>" class="btn-biz btn-biz-ghost"><span aria-hidden="true">←</span> <?php echo $safe($t('Alle Beiträge', 'All posts')); ?></a></p>
+        <?php endif; ?>
+        <?php theme_v4_box('related'); ?>
+        <?php echo theme_v4_related($post); // maskiert ?>
+        <?php theme_v4_box('comments'); ?>
         <?php echo theme_v4_comments($post, theme_v4_flag('article', 'show_comments')); // Kommentare, maskiert ?>
+        <?php theme_v4_box(null); ?>
     </div>
 </div>
 <?php else : ?>

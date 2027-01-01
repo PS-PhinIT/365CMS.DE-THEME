@@ -14,6 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Header in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_HEADER_RENDERED')) {
     return;
@@ -113,7 +118,7 @@ $bodyClasses = 'rundschau' . ($isArticle ? ' is-article' : '') . (isset($page) &
             <button type="button" class="rs-icon-button rs-menu-toggle" data-rs-toggle="menu" aria-controls="rs-menu-panel" aria-expanded="false">
                 <span class="rs-menu-toggle__open"><?php echo rundschau_icon('menu'); ?></span>
                 <span class="rs-menu-toggle__close"><?php echo rundschau_icon('close'); ?></span>
-                <span class="rs-visually-hidden">Ressorts und Menü</span>
+                <span class="rs-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Ressorts und Menü', 'Sections and menu')); ?></span>
             </button>
 
             <a class="rs-brand" href="<?php echo rundschau_e(rundschau_url('/')); ?>" rel="home">
@@ -132,7 +137,7 @@ $bodyClasses = 'rundschau' . ($isArticle ? ' is-article' : '') . (isset($page) &
                     <?php rundschau_search_form('rs-header-search', '', 'rs-searchform--header'); ?>
                 </div>
                 <button type="button" class="rs-icon-button rs-search-toggle" data-rs-toggle="search" aria-controls="rs-search-panel" aria-expanded="false">
-                    <?php echo rundschau_icon('search'); ?><span class="rs-visually-hidden">Suche öffnen</span>
+                    <?php echo rundschau_icon('search'); ?><span class="rs-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suche öffnen', 'Open search')); ?></span>
                 </button>
             <?php endif; ?>
         </div>
@@ -147,7 +152,7 @@ $bodyClasses = 'rundschau' . ($isArticle ? ' is-article' : '') . (isset($page) &
     <?php endif; ?>
 
     <div class="rs-panel rs-panel--menu" id="rs-menu-panel" hidden>
-        <nav class="rs-container" aria-label="Ressorts (mobil)">
+        <nav class="rs-container" aria-label="<?php echo theme_v4_e(theme_v4_t('Ressorts (mobil)', 'Sections (mobile)')); ?>">
             <?php // Mobile Navigation: Core-Hook main_nav im Kontext `mobile` direkt nach den Ressorts. ?>
             <?php rundschau_nav_menu('primary', 'rs-mobile-nav', rundschau_default_menu('primary'), $appendRessorts, 'mobile'); ?>
             <?php rundschau_nav_menu('service-nav', 'rs-mobile-nav rs-mobile-nav--service', rundschau_default_menu('service-nav')); ?>
@@ -155,7 +160,7 @@ $bodyClasses = 'rundschau' . ($isArticle ? ' is-article' : '') . (isset($page) &
     </div>
 </header>
 
-<nav class="rs-navbar" aria-label="Ressorts">
+<nav class="rs-navbar" aria-label="<?php echo theme_v4_e(theme_v4_t('Ressorts', 'Sections')); ?>">
     <div class="rs-container rs-navbar__inner" data-rs-scroll-shadow>
         <?php // Desktop-Ressortleiste: Core-Hook main_nav im Kontext `desktop` (Downloads, Knowledgebase, Newsletter). ?>
         <?php rundschau_nav_menu('primary', 'rs-navbar__list', rundschau_default_menu('primary'), $appendRessorts, 'desktop'); ?>
@@ -184,7 +189,7 @@ $bodyClasses = 'rundschau' . ($isArticle ? ' is-article' : '') . (isset($page) &
             <button type="button" class="rs-ticker__toggle" data-rs-ticker-toggle>
                 <span class="rs-ticker__pause"><?php echo rundschau_icon('pause'); ?></span>
                 <span class="rs-ticker__play"><?php echo rundschau_icon('play'); ?></span>
-                <span class="rs-visually-hidden">Ticker anhalten</span>
+                <span class="rs-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Ticker anhalten', 'Pause ticker')); ?></span>
             </button>
         </div>
     </div>

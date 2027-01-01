@@ -13,6 +13,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $siteUrl = ptc_site_url();
 // Customizer-URLs nur als http(s), wurzelrelativer Pfad, Anker, mailto: oder tel: ausgeben (kein javascript:/data:).
 $ptcUrl = static fn(mixed $url): string => ptc_safe_url((string) $url, '#');
@@ -293,7 +298,7 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
                         <p><?php echo htmlspecialchars($card['text'], ENT_QUOTES, 'UTF-8'); ?></p>
                     <?php endif; ?>
                     <?php if ($card['url'] !== ''): ?>
-                        <a href="<?php echo htmlspecialchars($card['url'], ENT_QUOTES, 'UTF-8'); ?>" class="ptc-service-link">Mehr erfahren<span class="theme-v4-sr-only">: <?php echo htmlspecialchars($card['title'], ENT_QUOTES, 'UTF-8'); ?></span> <span aria-hidden="true">→</span></a>
+                        <a href="<?php echo htmlspecialchars($card['url'], ENT_QUOTES, 'UTF-8'); ?>" class="ptc-service-link"><?php echo theme_v4_e(theme_v4_t('Mehr erfahren', 'Learn more')); ?><span class="theme-v4-sr-only">: <?php echo htmlspecialchars($card['title'], ENT_QUOTES, 'UTF-8'); ?></span> <span aria-hidden="true">→</span></a>
                     <?php endif; ?>
                 </div>
             </article>
@@ -404,7 +409,7 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
                             <strong><?php
                                 $eventDate = (string) ($event['event_date'] ?? '');
                                 if ($eventDate === '') {
-                                    echo 'Demnächst';
+                                    echo theme_v4_e(theme_v4_t('Demnächst', 'Coming soon'));
                                 } elseif (!empty($event['is_manual'])) {
                                     echo htmlspecialchars($eventDate, ENT_QUOTES, 'UTF-8');
                                 } else {
@@ -437,7 +442,7 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
                 <article class="ptc-event-card">
                     <div class="ptc-event-date">
                         <span class="ptc-event-icon" aria-hidden="true">📅</span>
-                        <strong>Demnächst</strong>
+                        <strong><?php echo theme_v4_e(theme_v4_t('Demnächst', 'Coming soon')); ?></strong>
                     </div>
                     <h3 class="ptc-event-title"><?php echo htmlspecialchars($eventsEmptyText, ENT_QUOTES, 'UTF-8'); ?></h3>
                     <?php if ($eventsEmptyHint !== ''): ?>
@@ -473,7 +478,7 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
             <?php endif; ?>
             <a href="<?php echo htmlspecialchars($bookingUrl, ENT_QUOTES, 'UTF-8'); ?>"
                class="btn-ptc btn-ptc-primary" target="_blank" rel="noopener noreferrer">
-                <span aria-hidden="true">📅</span> <?php echo htmlspecialchars($bookingTitle !== '' ? $bookingTitle : 'Online-Termin buchen', ENT_QUOTES, 'UTF-8'); ?> (öffnet in neuem Fenster)
+                <span aria-hidden="true">📅</span> <?php echo htmlspecialchars($bookingTitle !== '' ? $bookingTitle : theme_v4_t('Online-Termin buchen', 'Book an online appointment'), ENT_QUOTES, 'UTF-8'); ?> <?php echo theme_v4_e(theme_v4_t('(öffnet in neuem Fenster)', '(opens in a new window)')); ?>
             </a>
         </div>
         <?php endif; ?>

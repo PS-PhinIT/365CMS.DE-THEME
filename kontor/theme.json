@@ -1,10 +1,10 @@
 {
     "name": "Kontor",
     "slug": "kontor",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
-    "tested_up_to": "4.3.8",
+    "tested_up_to": "4.5.1",
     "author": "PHINIT.DE",
     "description": "Business-Theme für Mittelstand, Kanzleien, Beratungen und Dienstleister – Tannengrün mit Mint-Akzent, Manrope-Typografie, vollständig pflegbare Startseite (Hero, Leistungen, Über uns, Kennzahlen, Ablauf, Referenz, FAQ, Aktuelles, Kontakt-CTA) und seriöse Unterseiten mit Kontaktkarte.",
     "textdomain": "kontor",
@@ -295,13 +295,26 @@
                 "show_date": {"label": "Datum anzeigen", "type": "checkbox", "default": true},
                 "show_author": {"label": "Autor anzeigen", "type": "checkbox", "default": true},
                 "show_terms": {"label": "Kategorie und Schlagwörter anzeigen", "type": "checkbox", "default": true},
-                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 150, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."}
+                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 150, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."},
+                "card_ratio": {"label": "Bildformat der Karten", "type": "select", "options": {"theme": "Wie im Theme", "16-9": "Breit (16:9)", "3-2": "Foto (3:2)", "4-3": "Klassisch (4:3)", "1-1": "Quadrat (1:1)"}, "default": "theme", "description": "Gilt für die Beitragsbilder in Übersichten und auf der Startseite."},
+                "card_order": {"label": "Reihenfolge in den Karten", "type": "widget_order", "options": {"meta": "Datum und Kategorie", "title": "Titel", "excerpt": "Textauszug", "more": "Link „Weiterlesen“", "hidden": "Ausgeblendet"}, "default": "meta title excerpt more hidden", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"], "fixed": {"title": [0]}}, "description": "Ziehen Sie eine Angabe unter „Ausgeblendet“, wenn sie nicht erscheinen soll."},
+                "box_order": {"label": "Reihenfolge der Boxen", "type": "widget_order", "options": {"footer": "Schlagwörter und Teilen", "comments": "Kommentare"}, "default": "footer comments", "zones": {"dividers": []}, "description": "Ausgeschaltete Boxen behalten ihren Platz."},
+                "show_share": {"label": "Teilen anzeigen", "type": "checkbox", "default": true},
+                "share_targets": {"label": "Ziele zum Teilen", "type": "widget_order", "options": {"linkedin": "LinkedIn", "xing": "XING", "mail": "E-Mail", "facebook": "Facebook", "x": "X", "bluesky": "Bluesky", "whatsapp": "WhatsApp", "hidden": "Ausgeblendet"}, "default": "linkedin xing mail hidden facebook x bluesky whatsapp", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"]}, "description": "Einfache Links ohne fremde Skripte. Daten fließen erst beim Anklicken."}
             }
         },
         "home": {
             "label": "Startseite",
             "settings": {
                 "section_order": {"label": "Reihenfolge der Abschnitte", "type": "widget_order", "options": {"trust": "Referenzen", "services": "Leistungen", "about": "Über uns", "stats": "Kennzahlen", "process": "Ablauf", "testimonial": "Kundenstimme", "faq": "Häufige Fragen", "news": "Aktuelles"}, "default": "trust services about stats process testimonial faq news", "zones": {"dividers": [], "switches": {"trust": "kt_trust.show_trust", "about": "kt_about.show_about", "stats": "kt_stats.show_stats", "process": "kt_process.show_process", "testimonial": "kt_testimonial.show_testimonial", "faq": "kt_faq.show_faq", "news": "kt_news.show_news"}}, "description": "Der Kopfbereich steht immer oben."}
+            }
+        },
+        "pages": {
+            "label": "Seiten",
+            "settings": {
+                "show_description": {"label": "Beschreibung unter dem Titel", "type": "checkbox", "default": true, "description": "Die Kurzbeschreibung aus den SEO-Angaben der Seite."},
+                "show_image": {"label": "Seitenbild anzeigen", "type": "checkbox", "default": true},
+                "show_updated": {"label": "Datum der letzten Änderung anzeigen", "type": "checkbox", "default": false}
             }
         },
         "texts": {
@@ -321,7 +334,17 @@
                 "notfound_title": {"label": "Fehlerseite: Titel", "type": "text", "default": "Diese Seite gibt es leider nicht.", "default_en": "Sorry, this page does not exist."},
                 "notfound_text": {"label": "Fehlerseite: Text", "type": "textarea", "default": "Vielleicht wurde sie verschoben oder die Adresse ist nicht mehr aktuell. Nutzen Sie die Suche oder starten Sie auf der Startseite.", "default_en": "It may have been moved or the address is no longer valid. Use the search or start from the home page."},
                 "notfound_button": {"label": "Fehlerseite: Button zur Startseite", "type": "text", "default": "Zur Startseite", "default_en": "Back to home"},
-                "notfound_services": {"label": "Fehlerseite: Überschrift der Leistungen", "type": "text", "default": "Unsere Leistungen im Überblick", "default_en": "Our services at a glance"}
+                "notfound_services": {"label": "Fehlerseite: Überschrift der Leistungen", "type": "text", "default": "Unsere Leistungen im Überblick", "default_en": "Our services at a glance"},
+                "home_services_eyebrow": {"label": "Leistungen: kleine Zeile", "type": "text", "default": "Leistungen", "default_en": "Services"},
+                "home_news_link": {"label": "Aktuelles: Link", "type": "text", "default": "Alle Beiträge", "default_en": "All posts"},
+                "home_steps_eyebrow": {"label": "Ablauf: kleine Zeile", "type": "text", "default": "Ablauf", "default_en": "Process"},
+                "home_faq_text": {"label": "Fragen: Text", "type": "text", "default": "Ihre Frage ist nicht dabei? Wir antworten gern persönlich.", "default_en": "Your question is not listed? We are happy to answer it in person."},
+                "post_share_label": {"label": "Teilen: Beschriftung", "type": "text", "default": "Beitrag teilen:", "default_en": "Share this post:"},
+                "post_latest_heading": {"label": "Neueste Beiträge: Überschrift", "type": "text", "default": "Neueste Beiträge", "default_en": "Latest posts"},
+                "footer_menu_heading": {"label": "Menüspalte: Überschrift", "type": "text", "default": "Unternehmen", "default_en": "Company"},
+                "footer_contact_heading": {"label": "Spalte Kontakt: Überschrift", "type": "text", "default": "Kontakt", "default_en": "Contact"},
+                "footer_services_heading": {"label": "Spalte Dienstleistungen: Überschrift", "type": "text", "default": "Leistungen", "default_en": "Services"},
+                "post_related_heading": {"label": "Ähnliche Beiträge: Überschrift", "type": "text", "default": "Das könnte Sie auch interessieren", "default_en": "You may also be interested in"}
             }
         }
     }

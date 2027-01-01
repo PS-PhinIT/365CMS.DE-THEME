@@ -19,6 +19,7 @@ const SHARED = [
     'admin/customizer-tools.php',
     'admin/customizer-values.php',
     'admin/customizer-view.php',
+    'css/cms-v4.css',
     'css/customizer-admin.css',
     'includes/cms-v4-compat.php',
     'includes/cms-v4-content.php',

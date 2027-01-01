@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $safe    = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $siteUrl = rtrim((string) SITE_URL, '/');
 $safeUrl = static function (string $url, string $fallback = '') use ($siteUrl): string {
@@ -61,14 +66,20 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                 $itemMeta  = $formatDate($item->published_at ?? $item->created_at ?? '');
             ?>
                 <article class="news-card">
+                    <?php theme_v4_card('meta'); // Reihenfolge: Theme-Editor, Übersichten ?>
                     <?php if ($itemMeta !== '') : ?>
                         <p class="news-meta"><?php echo $safe($itemMeta); ?></p>
                     <?php endif; ?>
+                    <?php theme_v4_card('title'); ?>
                     <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                     <h2 class="news-card-title"><a href="<?php echo $safe($itemUrl); ?>"><?php echo $safe($itemTitle); ?></a></h2>
+                    <?php theme_v4_card('excerpt'); ?>
                     <?php if ($itemText !== '') : ?>
                         <p class="news-card-excerpt"><?php echo $safe($itemText); ?></p>
                     <?php endif; ?>
+                    <?php theme_v4_card('image'); ?>
+                    <?php echo theme_v4_card_image($item); // maskiert ?>
+                    <?php theme_v4_card(null); ?>
                 </article>
             <?php endforeach; ?>
         </div>

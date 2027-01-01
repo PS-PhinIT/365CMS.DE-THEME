@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 $safe       = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $homeUrl    = $safe(theme_route_url('home'));
@@ -27,9 +32,9 @@ $doctorsUrl = theme_v4_link_available(theme_route_url('doctors')) ? $safe(theme_
             <div class="mc-status-actions">
                 <a href="<?php echo $homeUrl; ?>" class="mc-btn mc-btn-primary"><?php echo theme_v4_e(theme_v4_copy('notfound_button', 'Zur Startseite', 'Back to home')); ?></a>
                 <?php if ($doctorsUrl !== '') : ?>
-                <a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-outline">Arzt suchen</a>
+                <a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-outline"><?php echo theme_v4_e(theme_v4_t('Arzt suchen', 'Find a doctor')); ?></a>
                 <?php else : ?>
-                <a href="<?php echo $searchUrl; ?>" class="mc-btn mc-btn-outline">Suche öffnen</a>
+                <a href="<?php echo $searchUrl; ?>" class="mc-btn mc-btn-outline"><?php echo theme_v4_e(theme_v4_t('Suche öffnen', 'Open search')); ?></a>
                 <?php endif; ?>
             </div>
         </div>

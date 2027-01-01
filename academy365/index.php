@@ -5,6 +5,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Fallback-Template (z. B. Blog, Kategorie, Schlagwort): Der Core übergibt $posts (Objekte)
 // sowie $currentPage/$totalPages; bei Archiven zusätzlich $category bzw. $tag.
 // Kit 1.3.0: Überschrift, Beschreibung und Übersichten (/kategorie, /tag, /autoren, /sitemap) aus dem Datenvertrag des Cores.
@@ -36,16 +41,22 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                     $excerpt   = theme_v4_list_excerpt($post, 220);
                 ?>
                     <article class="ac-card">
-                        <div class="ac-card-thumb"></div>
+                        <div class="ac-card-thumb"><?php echo theme_v4_flag('posts', 'show_card_image') ? theme_v4_card_image($post) : ''; // maskiert ?></div>
                         <div class="ac-card-body">
+                            <?php theme_v4_card('title'); // Reihenfolge: Theme-Editor, Übersichten ?>
                             <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                             <h2 class="ac-card-title">
                                 <a href="<?php echo $safe($postUrl); ?>"><?php echo $safe($postTitle); ?></a>
                             </h2>
+                            <?php theme_v4_card('excerpt'); ?>
                             <?php if ($excerpt !== '') : ?>
                                 <div class="ac-card-excerpt"><?php echo $safe($excerpt); ?></div>
                             <?php endif; ?>
+                            <?php theme_v4_card('more'); ?>
                             <a href="<?php echo $safe($postUrl); ?>" class="ac-btn ac-btn-secondary ac-btn-sm"><?php echo $safe(theme_v4_copy('blog_more', 'Weiterlesen', 'Read more')); ?></a>
+                            <?php theme_v4_card('meta'); ?>
+                            <?php echo theme_v4_card_meta($post); // maskiert ?>
+                            <?php theme_v4_card(null); ?>
                         </div>
                     </article>
                 <?php endforeach; ?>

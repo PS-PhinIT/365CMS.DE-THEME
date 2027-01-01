@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 // Der Core übergibt die Beiträge ($posts, Objekte) samt Pagination-Daten an das Template.
 // Kit 1.3.0: Überschrift, Beschreibung und Übersichten (/kategorie, /tag, /autoren, /sitemap) aus dem Datenvertrag des Cores.
@@ -44,21 +49,28 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                     $pIsoDate = $pTs !== false ? gmdate('Y-m-d', $pTs) : '';
                 ?>
                     <article class="tech-card tn-post-card">
+                        <?php theme_v4_card('meta'); // Reihenfolge: Theme-Editor, Übersichten ?>
+                        <?php if ($pDate !== '') : ?>
+                            <time class="tn-post-card__date" datetime="<?php echo tn_html_attr($pIsoDate); ?>">
+                                <?php echo $pDate; ?>
+                            </time>
+                        <?php endif; ?>
+                        <?php theme_v4_card('title'); ?>
                         <header>
-                            <?php if ($pDate !== '') : ?>
-                                <time class="tn-post-card__date" datetime="<?php echo tn_html_attr($pIsoDate); ?>">
-                                    <?php echo $pDate; ?>
-                                </time>
-                            <?php endif; ?>
                             <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                             <h2 class="tn-post-card__title">
                                 <a href="<?php echo $pUrl; ?>"><?php echo $pTitle; ?></a>
                             </h2>
                         </header>
+                        <?php theme_v4_card('excerpt'); ?>
                         <?php if ($pExcerpt !== '') : ?>
                             <p class="tech-card__meta"><?php echo $pExcerpt; ?></p>
                         <?php endif; ?>
+                        <?php theme_v4_card('more'); ?>
                         <a href="<?php echo $pUrl; ?>" class="tech-badge tn-read-more"><?php echo theme_v4_e(theme_v4_copy('blog_more', 'Weiterlesen', 'Read more')); ?><span class="tn-visually-hidden">: <?php echo $pTitle; ?></span></a>
+                        <?php theme_v4_card('image'); ?>
+                        <?php echo theme_v4_card_image($post); // maskiert ?>
+                        <?php theme_v4_card(null); ?>
                     </article>
                 <?php endforeach; ?>
             </div>

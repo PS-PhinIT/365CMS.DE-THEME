@@ -11,12 +11,17 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 http_response_code(404);
 
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 ?>
 
-<section class="news-page-hero" aria-label="Fehler 404">
+<section class="news-page-hero" aria-label="<?php echo theme_v4_e(theme_v4_t('Fehler 404', 'Error 404')); ?>">
     <div class="news-container">
         <span class="news-kicker"><?php echo theme_v4_e(theme_v4_copy('notfound_eyebrow', 'Fehler 404', 'Error 404')); ?></span>
         <h1><?php echo theme_v4_e(theme_v4_copy('notfound_title', 'Seite nicht gefunden', 'Page not found')); ?></h1>
@@ -34,7 +39,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
             </p>
             <div class="news-error-actions">
                 <a href="<?php echo $safe(news_href('/')); ?>" class="news-btn news-btn-primary"><?php echo theme_v4_e(theme_v4_copy('notfound_button', 'Zur Startseite', 'Back to home')); ?></a>
-                <a href="<?php echo $safe(theme_route_url('search')); ?>" class="news-btn news-btn-ghost">Artikel suchen</a>
+                <a href="<?php echo $safe(theme_route_url('search')); ?>" class="news-btn news-btn-ghost"><?php echo theme_v4_e(theme_v4_t('Artikel suchen', 'Search articles')); ?></a>
             </div>
         </div>
     </div>

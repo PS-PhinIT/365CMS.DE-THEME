@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('RUNDSCHAU_THEME_VERSION')) {
-    define('RUNDSCHAU_THEME_VERSION', '2.5.0');
+    define('RUNDSCHAU_THEME_VERSION', '2.6.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Module und Fehlerseiten setzen kein zweites <main>.
@@ -28,7 +28,7 @@ if (!defined('THEME_V4_MAIN_ID')) {
 require_once __DIR__ . '/includes/cms-v4-compat.php';
 
 // Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
-if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+if (!function_exists('theme_v4_page_intro') && PHP_SAPI !== 'cli') {
     if (!headers_sent()) {
         http_response_code(503);
         header('Retry-After: 60');
@@ -271,7 +271,7 @@ final class Rundschau_Theme
 Rundschau_Theme::instance();
 
 if (function_exists('theme_editor_boot')) {
-    theme_editor_boot('.rs-prose');
+    theme_editor_boot('.rs-prose', '.rs-teaser__media');
 }
 
 // ── Einstellungen & Ausgabe-Helfer ─────────────────────────────────────────────
@@ -505,6 +505,16 @@ if (!function_exists('rundschau_format_date')) {
         $ts = is_int($value) ? $value : rundschau_timestamp($value);
         if ($ts === null) {
             return '';
+        }
+
+        if (theme_v4_locale() === 'en') {
+            return match ($format) {
+                'weekday'  => date('l, F j, Y', $ts),
+                'datetime' => date('F j, Y, H:i', $ts),
+                'short'    => date('Y-m-d', $ts),
+                'iso'      => date('c', $ts),
+                default    => date('F j, Y', $ts),
+            };
         }
 
         $months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -849,7 +859,7 @@ if (!function_exists('rundschau_get_posts')) {
                 "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
                         p.created_at, p.updated_at, p.category_id, p.author_id, p.views, {$contentColumn},
                         {$sponsored}, c.name AS category_name, c.slug AS category_slug,
-                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), 'Redaktion') AS author_name
+                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), '" . theme_v4_t('Redaktion', 'Editorial team') . "') AS author_name
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
                  LEFT JOIN {$prefix}users u ON u.id = p.author_id
@@ -983,7 +993,7 @@ if (!function_exists('rundschau_default_menu')) {
     function rundschau_default_menu(string $location): array
     {
         if ($location === 'primary') {
-            $items = [['label' => 'Startseite', 'url' => '/']];
+            $items = [['label' => theme_v4_t('Startseite', 'Home'), 'url' => '/']];
             $top = array_values(array_filter(rundschau_categories(), static fn(array $c): bool => $c['parent_id'] === 0 && $c['total'] > 0));
             foreach (array_slice($top, 0, 7) as $category) {
                 $items[] = ['label' => $category['name'], 'url' => $category['url'], 'class' => rundschau_ressort_class($category['slug'])];
@@ -995,22 +1005,22 @@ if (!function_exists('rundschau_default_menu')) {
         // Fallback-Links nur zu vorhandenen Routen bzw. veröffentlichten Seiten (365CMS 4.0.0).
         return theme_v4_filter_links(match ($location) {
             'service-nav' => [
-                ['label' => 'Alle Meldungen', 'url' => '/blog'],
-                ['label' => 'Themen A–Z', 'url' => rundschau_archive_url('tag')],
+                ['label' => theme_v4_t('Alle Meldungen', 'All news'), 'url' => '/blog'],
+                ['label' => theme_v4_t('Themen A–Z', 'Topics A–Z'), 'url' => rundschau_archive_url('tag')],
                 ['label' => 'RSS', 'url' => '/feed'],
             ],
             'footer-nav' => [
-                ['label' => 'Alle Meldungen', 'url' => '/blog'],
-                ['label' => 'Ressorts', 'url' => rundschau_archive_url('category')],
-                ['label' => 'Themen A–Z', 'url' => rundschau_archive_url('tag')],
-                ['label' => 'Suche', 'url' => theme_v4_localized_url('/search')],
+                ['label' => theme_v4_t('Alle Meldungen', 'All news'), 'url' => '/blog'],
+                ['label' => theme_v4_t('Ressorts', 'Sections'), 'url' => rundschau_archive_url('category')],
+                ['label' => theme_v4_t('Themen A–Z', 'Topics A–Z'), 'url' => rundschau_archive_url('tag')],
+                ['label' => theme_v4_t('Suche', 'Search'), 'url' => theme_v4_localized_url('/search')],
                 // 365CMS 4.2.0: Leserforum nur bei aktivem Community-Modul (sonst herausgefiltert).
                 ['label' => 'Leserforum', 'url' => '/' . theme_v4_community_base_path()],
                 ['label' => 'RSS-Feed', 'url' => '/feed'],
             ],
             'footer-legal' => [
-                ['label' => 'Impressum', 'url' => '/impressum'],
-                ['label' => 'Datenschutz', 'url' => '/datenschutz'],
+                ['label' => theme_v4_t('Impressum', 'Legal notice'), 'url' => '/impressum'],
+                ['label' => theme_v4_t('Datenschutz', 'Privacy'), 'url' => '/datenschutz'],
             ],
             default => [],
         });
@@ -1063,9 +1073,9 @@ if (!function_exists('rundschau_pagination')) {
         $pages = array_values(array_unique($pages));
         sort($pages);
 
-        echo '<nav class="rs-pagination" aria-label="Seitennavigation">';
+        echo '<nav class="rs-pagination" aria-label="' . theme_v4_e(theme_v4_t('Seitennavigation', 'Pagination')) . '">';
         if ($current > 1) {
-            echo '<a class="rs-pagination__step" href="' . rundschau_e($build($current - 1)) . '" rel="prev">' . rundschau_icon('arrow-left') . '<span>Zurück</span></a>';
+            echo '<a class="rs-pagination__step" href="' . rundschau_e($build($current - 1)) . '" rel="prev">' . rundschau_icon('arrow-left') . '<span>' . theme_v4_e(theme_v4_t('Zurück', 'Back')) . '</span></a>';
         }
         echo '<ol class="rs-pagination__pages">';
         $last = 0;
@@ -1080,7 +1090,7 @@ if (!function_exists('rundschau_pagination')) {
         }
         echo '</ol>';
         if ($current < $total) {
-            echo '<a class="rs-pagination__step" href="' . rundschau_e($build($current + 1)) . '" rel="next"><span>Weiter</span>' . rundschau_icon('arrow') . '</a>';
+            echo '<a class="rs-pagination__step" href="' . rundschau_e($build($current + 1)) . '" rel="next"><span>' . theme_v4_e(theme_v4_t('Weiter', 'Next')) . '</span>' . rundschau_icon('arrow') . '</a>';
         }
         echo '</nav>';
     }
@@ -1140,18 +1150,23 @@ if (!function_exists('rundschau_teaser')) {
                 </a>
             <?php endif; ?>
             <div class="rs-teaser__body">
+                <?php theme_v4_card('terms'); // Reihenfolge: Theme-Editor, Übersichten ?>
                 <?php echo rundschau_kicker($post); ?>
+                <?php theme_v4_card('title'); ?>
                 <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <<?php echo $headingTag; ?> class="rs-teaser__title"><a href="<?php echo rundschau_e($url); ?>"><?php echo rundschau_e((string) ($post->title ?? '')); ?></a></<?php echo $headingTag; ?>>
+                <?php theme_v4_card('excerpt'); ?>
                 <?php if ($excerpt !== '') : ?>
                     <p class="rs-teaser__excerpt"><?php echo rundschau_e($excerpt); ?></p>
                 <?php endif; ?>
+                <?php theme_v4_card('meta'); ?>
                 <p class="rs-meta">
                     <time datetime="<?php echo rundschau_e(rundschau_format_date($date, 'iso')); ?>"><?php echo rundschau_e(rundschau_time_label($date)); ?></time>
                     <?php if ($variant === 'lead' && trim((string) ($post->author_name ?? '')) !== '') : ?>
                         <span class="rs-meta__sep" aria-hidden="true"></span><span><?php echo rundschau_e((string) $post->author_name); ?></span>
                     <?php endif; ?>
                 </p>
+                <?php theme_v4_card(null); ?>
             </div>
         </article>
         <?php
@@ -1185,18 +1200,18 @@ if (!function_exists('rundschau_page_title')) {
         } elseif (in_array(($listing = theme_v4_listing($context))['kind'], ['authors', 'sitemap', 'categories', 'tags'], true)) {
             $label = $listing['title'];
         } elseif (isset($context['author']) && is_array($context['author'])) {
-            $label = 'Beiträge von ' . trim((string) ($context['author']['display_name'] ?? ''));
+            $label = theme_v4_t('Beiträge von ', 'Posts by ') . trim((string) ($context['author']['display_name'] ?? ''));
         } elseif (isset($context['category']) && is_array($context['category'])) {
             $label = trim((string) ($context['category']['name'] ?? ''));
         } elseif (isset($context['tag']) && is_array($context['tag'])) {
-            $label = 'Thema: ' . trim((string) ($context['tag']['name'] ?? ''));
+            $label = theme_v4_t('Thema: ', 'Topic: ') . trim((string) ($context['tag']['name'] ?? ''));
         } elseif (array_key_exists('results', $context)) {
             $query = trim((string) ($context['query'] ?? ''));
-            $label = $query !== '' ? 'Suche: ' . $query : 'Suche';
+            $label = $query !== '' ? theme_v4_t('Suche: ', 'Search: ') . $query : theme_v4_t('Suche', 'Search');
         } elseif (isset($context['posts'])) {
-            $label = 'Alle Meldungen';
+            $label = theme_v4_t('Alle Meldungen', 'All news');
         } elseif (http_response_code() === 404) {
-            $label = 'Seite nicht gefunden';
+            $label = theme_v4_t('Seite nicht gefunden', 'Page not found');
         }
 
         $pageNumber = is_scalar($context['currentPage'] ?? null) ? (int) $context['currentPage'] : 1;

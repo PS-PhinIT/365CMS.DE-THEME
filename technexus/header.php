@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Header in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_HEADER_RENDERED')) {
     return;
@@ -142,7 +147,7 @@ $tnHtmlTheme   = $tnPrefersDark ? 'dark' : 'light';
                     <button class="search-toggle tn-icon-btn tn-focus-shadow"
                             id="searchToggle"
                             type="button"
-                            aria-label="Suche öffnen"
+                            aria-label="<?php echo theme_v4_e(theme_v4_t('Suche öffnen', 'Open search')); ?>"
                             aria-expanded="false"
                             aria-controls="searchPanel">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -159,12 +164,12 @@ $tnHtmlTheme   = $tnPrefersDark ? 'dark' : 'light';
                     <?php else : ?>
                         <a href="<?php echo $tnLoginUrl; ?>"
                            class="btn btn-outline btn-header">
-                            Anmelden
+                            <?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?>
                         </a>
                         <?php if (theme_v4_registration_enabled()) : ?>
                         <a href="<?php echo $tnRegUrl; ?>"
                            class="btn btn-primary btn-header">
-                            Registrieren
+                            <?php echo theme_v4_e(theme_v4_t('Registrieren', 'Sign up')); ?>
                         </a>
                         <?php endif; ?>
                     <?php endif; ?>
@@ -172,7 +177,7 @@ $tnHtmlTheme   = $tnPrefersDark ? 'dark' : 'light';
                     <button class="mobile-menu-toggle tn-icon-btn tn-focus-shadow"
                             id="mobileMenuToggle"
                             type="button"
-                            aria-label="Menü öffnen"
+                            aria-label="<?php echo theme_v4_e(theme_v4_t('Menü öffnen', 'Open menu')); ?>"
                             aria-expanded="false"
                             aria-controls="site-navigation">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -191,19 +196,19 @@ $tnHtmlTheme   = $tnPrefersDark ? 'dark' : 'light';
     <div id="searchPanel" class="search-panel" hidden>
         <div class="search-panel-inner">
             <form action="<?php echo $tnSearchUrl; ?>" method="get" class="search-form" role="search" aria-label="<?php echo tn_html_attr(theme_v4_t('Suche', 'Search', $tnLocale)); ?>">
-                <label for="tn-search-input" class="tn-visually-hidden">Suche</label>
+                <label for="tn-search-input" class="tn-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suche', 'Search')); ?></label>
                 <input id="tn-search-input"
                        type="search"
                        name="q"
-                       placeholder="IT-Experten, Tech-Skills, Firmen suchen…"
+                       placeholder="<?php echo theme_v4_e(theme_v4_t('IT-Experten, Tech-Skills, Firmen suchen…', 'Search IT experts, tech skills, companies…')); ?>"
                        class="search-input tn-focus-shadow"
                        autocomplete="off">
-                <button type="submit" class="btn btn-primary" aria-label="Suchen">Suchen</button>
+                <button type="submit" class="btn btn-primary" aria-label="<?php echo theme_v4_e(theme_v4_t('Suchen', 'Search')); ?>"><?php echo theme_v4_e(theme_v4_t('Suchen', 'Search')); ?></button>
             </form>
             <button class="search-close tn-icon-btn tn-focus-shadow"
                     id="searchClose"
                     type="button"
-                    aria-label="Suche schließen">
+                    aria-label="<?php echo theme_v4_e(theme_v4_t('Suche schließen', 'Close search')); ?>">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false" aria-hidden="true">
                     <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                 </svg>

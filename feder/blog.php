@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $posts = isset($posts) && is_array($posts) ? theme_v4_localize_posts($posts, $contentLocale ?? null) : [];
 $currentPage = max(1, (int) ($currentPage ?? 1));
 $totalPages = max(1, (int) ($totalPages ?? 1));
@@ -123,6 +128,7 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
                     <li class="fdr-card<?php echo $itemImage !== '' ? ' fdr-card--media' : ''; ?>">
                         <article>
                             <div class="fdr-card__body">
+                                <?php theme_v4_card('meta'); // Reihenfolge: Theme-Editor, Übersichten ?>
                                 <p class="fdr-meta">
                                     <time datetime="<?php echo feder_e(feder_format_date($itemDate, 'iso')); ?>"><?php echo feder_e(feder_format_date($itemDate)); ?></time>
                                     <?php if ($itemCategory !== '') : ?>
@@ -130,14 +136,18 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
                                         <a href="<?php echo feder_e(feder_archive_url('category', (string) ($item->category_slug ?? ''))); ?>"><?php echo feder_e($itemCategory); ?></a>
                                     <?php endif; ?>
                                 </p>
+                                <?php theme_v4_card('title'); ?>
                                 <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                                 <h2 class="fdr-card__title"><a href="<?php echo feder_e($itemUrl); ?>"><?php echo feder_e((string) ($item->title ?? '')); ?></a></h2>
+                                <?php theme_v4_card('excerpt'); ?>
                                 <?php if ($itemExcerpt !== '') : ?>
                                     <p class="fdr-card__excerpt"><?php echo feder_e($itemExcerpt); ?></p>
                                 <?php endif; ?>
+                                <?php theme_v4_card('reading'); ?>
                                 <?php if ($showReadingTime && isset($item->content)) : ?>
                                     <p class="fdr-meta"><?php echo feder_icon('clock'); ?><span><?php echo feder_e(sprintf(feder_t('%d Min. Lesezeit', '%d min read'), feder_reading_time((string) $item->content))); ?></span></p>
                                 <?php endif; ?>
+                                <?php theme_v4_card(null); ?>
                             </div>
                             <?php if ($itemImage !== '') : ?>
                                 <a class="fdr-card__media" href="<?php echo feder_e($itemUrl); ?>" tabindex="-1" aria-hidden="true">

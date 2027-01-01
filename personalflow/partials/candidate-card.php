@@ -113,7 +113,7 @@ $profileHref = ($pfCandProfileUrl !== '#' && theme_v4_link_available($profileRaw
     <?php if ($profileHref !== '') : ?>
     <div class="pf-talent-actions">
         <a href="<?php echo $profileHref; ?>" class="pf-btn pf-btn-secondary pf-btn-sm pf-focus-shadow">
-            Profil ansehen<span class="pf-visually-hidden">: <?php echo $safe($pfCandName); ?></span>
+            <?php echo theme_v4_e(theme_v4_t('Profil ansehen', 'View profile')); ?><span class="pf-visually-hidden">: <?php echo $safe($pfCandName); ?></span>
         </a>
         <?php // „Kontakt aufnehmen“ (GET `?action=contact`) entfernt: kein Handler, der Link lud nur das Profil neu. ?>
     </div>

@@ -1,7 +1,7 @@
 # LogiLink Theme
 
-Version: 2.6.0
-Target: 365CMS 4.0.0 – 4.3.8, PHP 8.4.1+
+Version: 2.7.0
+Target: 365CMS 4.0.0 – 4.5.1, PHP 8.4.1+
 Constant: `LOGILINK_THEME_VERSION`
 
 LogiLink ist ein Logistik- & Transport-Theme für 365CMS. Es ist gebaut für
@@ -37,7 +37,7 @@ Last-Mile-Zustellinformationen.
 
 ## Customizer
 
-Der Theme-Editor (`/admin/theme-editor`) ist in allen Public Themes gleich aufgebaut: links ein kurzes Menü mit den Bereichen Design, Website, Inhalte und Technik, darüber Reiter oder eine Auswahlliste. Deutsch und Englisch lassen sich getrennt pflegen, dazu kommen Vorschau ohne Speichern, Farbpaletten, Verlauf mit „Rückgängig“ sowie Export und Import. Felder stehen in `theme.json` (`customization`), ihre Anordnung in `admin/customizer-schema.php`. Zusätzlich zu den Gruppen unten gibt es `content` (Links, Bilder, Zitate, Code, Tabellen), `texts` (Texte von Übersichten, Suche und Fehlerseite), `posts` (Angaben zum Beitrag, Länge der Auszüge) und `home` (Reihenfolge der Startseite). Regeln: [Richtlinie](../DOC/THEME-EDITOR-RICHTLINIE.md).
+Der Theme-Editor (`/admin/theme-editor`) ist in allen Public Themes gleich aufgebaut: links ein kurzes Menü mit den Bereichen Design, Website, Inhalte und Technik, darüber Reiter oder eine Auswahlliste. Deutsch und Englisch lassen sich getrennt pflegen, dazu kommen Vorschau ohne Speichern, Farbpaletten, Verlauf mit „Rückgängig“ sowie Export und Import. Felder stehen in `theme.json` (`customization`), ihre Anordnung in `admin/customizer-schema.php`. Zusätzlich zu den Gruppen unten gibt es `content` (Links, Bilder, Zitate, Code, Tabellen), `texts` (Texte von Übersichten, Suche und Fehlerseite), `posts` (Angaben zum Beitrag, Beitragskarten, Boxen unter dem Text, Ziele zum Teilen), `pages` (Angaben auf Seiten) und `home` (Reihenfolge der Startseite). Regeln: [Richtlinie](../DOC/THEME-EDITOR-RICHTLINIE.md).
 
 Vollständig per Customizer angebunden – jeder Schlüssel aus `theme.json`
 wird tatsächlich als CSS-Variable ausgegeben oder im Template gerendert:
@@ -147,8 +147,8 @@ Stellt das vollständige Theme-Helper-Set bereit:
 ## Versionsabgleich
 
 - `theme.json` → `"version": "2.0.0"`, `requires_cms` 4.0.0, `requires_php` 8.4.1,
-  `tested_up_to` 4.3.8
+  `tested_up_to` 4.5.1
 - `style.css` → `Version: 2.0.0`, `Requires PHP: 8.4.1`, `Requires CMS: 4.0.0`,
-  `Tested up to: 4.3.8`, `License: GPL-2.0-or-later`, `Text Domain: logilink`
+  `Tested up to: 4.5.1`, `License: GPL-2.0-or-later`, `Text Domain: logilink`
 - `update.json` → `"version": "2.0.0"`
 - `functions.php` → `define('LOGILINK_THEME_VERSION', '2.0.0')`

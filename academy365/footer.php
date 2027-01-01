@@ -5,6 +5,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -45,6 +50,12 @@ $copyrightLine = str_replace(
         </div>
         <?php
         // Standardspalten: nur Ziele verlinken, die als Route oder veröffentlichte Seite existieren (365CMS 4.0.0).
+        $acFooterHeadings = [ // Überschriften: Theme-Editor, Footer
+            'Für Lernende' => theme_v4_copy('footer_learners_heading', 'Für Lernende', 'For learners'),
+            'Für Tutoren' => theme_v4_copy('footer_tutors_heading', 'Für Tutoren', 'For tutors'),
+            'Unternehmen' => theme_v4_copy('footer_business_heading', 'Unternehmen', 'Business'),
+            'Plattform' => theme_v4_copy('footer_platform_heading', 'Plattform', 'Platform'),
+        ];
         $acFooterColumns = [
             'Für Lernende' => [
                 ['label' => 'Alle Kurse', 'url' => $siteUrl . '/courses'],
@@ -76,12 +87,13 @@ $copyrightLine = str_replace(
         ?>
         <nav class="ac-footer-nav" aria-label="<?php echo $safe(theme_v4_t('Fußzeilen-Navigation', 'Footer navigation', $acLocale)); ?>">
             <?php foreach ($acFooterColumns as $acColumnTitle => $acColumnLinks) :
+                $acColumnTitle = $acFooterHeadings[$acColumnTitle] ?? $acColumnTitle;
                 $acColumnLinks = theme_v4_filter_links($acColumnLinks);
                 if ($acColumnLinks === []) {
                     continue;
                 } ?>
             <div class="ac-footer-col">
-                <h2 class="ac-footer-heading"><?php echo $safe($acFooterT((string) $acColumnTitle)); ?></h2>
+                <h2 class="ac-footer-heading"><?php echo $safe((string) $acColumnTitle); ?></h2>
                 <ul>
                     <?php foreach ($acColumnLinks as $acLink) : ?>
                     <li><a href="<?php echo $safe(academy365_safe_url($acLink['url'], $siteUrl)); ?>"><?php echo $safe($acFooterT($acLink['label'])); ?></a></li>

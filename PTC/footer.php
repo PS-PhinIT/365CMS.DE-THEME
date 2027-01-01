@@ -10,6 +10,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -96,7 +101,7 @@ $hasContact         = $address !== '' || $phone !== '' || filter_var($email, FIL
                         <div class="ptc-social">
                             <?php foreach ($activeSocials as $social): ?>
                                 <a href="<?php echo htmlspecialchars($social['url'], ENT_QUOTES, 'UTF-8'); ?>"
-                                   aria-label="<?php echo htmlspecialchars($social['label'] . ' (öffnet in neuem Fenster)', ENT_QUOTES, 'UTF-8'); ?>"
+                                   aria-label="<?php echo htmlspecialchars($social['label'] . ' ' . theme_v4_t('(öffnet in neuem Fenster)', '(opens in a new window)'), ENT_QUOTES, 'UTF-8'); ?>"
                                    target="_blank" rel="noopener noreferrer">
                                     <span aria-hidden="true"><?php echo htmlspecialchars($social['icon'], ENT_QUOTES, 'UTF-8'); ?></span>
                                 </a>
@@ -108,7 +113,7 @@ $hasContact         = $address !== '' || $phone !== '' || filter_var($email, FIL
                 <!-- Navigation -->
                 <?php if ($footerNavHtml !== ''): ?>
                 <nav class="ptc-footer-col" aria-labelledby="ptc-footer-nav-title">
-                    <h2 class="ptc-footer-heading" id="ptc-footer-nav-title">Navigation</h2>
+                    <h2 class="ptc-footer-heading" id="ptc-footer-nav-title"><?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Navigation', 'Navigation')); ?></h2>
                     <?php echo $footerNavHtml; // theme_nav_menu(): alle Werte escaped ?>
                 </nav>
                 <?php endif; ?>
@@ -116,7 +121,7 @@ $hasContact         = $address !== '' || $phone !== '' || filter_var($email, FIL
                 <!-- Dienstleistungen -->
                 <?php if ($footerServicesHtml !== ''): ?>
                 <nav class="ptc-footer-col" aria-labelledby="ptc-footer-services-title">
-                    <h2 class="ptc-footer-heading" id="ptc-footer-services-title">Dienstleistungen</h2>
+                    <h2 class="ptc-footer-heading" id="ptc-footer-services-title"><?php echo theme_v4_e(theme_v4_copy('footer_services_heading', 'Dienstleistungen', 'Services')); ?></h2>
                     <?php echo $footerServicesHtml; // theme_nav_menu(): alle Werte escaped ?>
                 </nav>
                 <?php endif; ?>
@@ -124,7 +129,7 @@ $hasContact         = $address !== '' || $phone !== '' || filter_var($email, FIL
                 <!-- Kontakt -->
                 <?php if ($hasContact): ?>
                 <div class="ptc-footer-col">
-                    <h2 class="ptc-footer-heading">Kontakt</h2>
+                    <h2 class="ptc-footer-heading"><?php echo theme_v4_e(theme_v4_copy('footer_contact_heading', 'Kontakt', 'Contact')); ?></h2>
                     <ul class="ptc-footer-contact">
                         <?php if ($address !== ''): ?>
                             <li class="ptc-footer-address"><?php echo nl2br(htmlspecialchars($address, ENT_QUOTES, 'UTF-8')); ?></li>
@@ -149,7 +154,7 @@ $hasContact         = $address !== '' || $phone !== '' || filter_var($email, FIL
             <div class="ptc-footer-bottom">
                 <span><?php echo $copyrightText; // oben escaped ?></span>
                 <?php if ($footerLegalHtml !== ''): ?>
-                <nav class="ptc-footer-legal" aria-label="Rechtliche Links">
+                <nav class="ptc-footer-legal" aria-label="<?php echo theme_v4_e(theme_v4_t('Rechtliche Links', 'Legal links')); ?>">
                     <?php echo $footerLegalHtml; // theme_nav_menu(): alle Werte escaped ?>
                 </nav>
                 <?php endif; ?>
@@ -184,7 +189,7 @@ $hasContact         = $address !== '' || $phone !== '' || filter_var($email, FIL
                         <?php foreach ($nbLinks as $link): ?>
                             <a href="<?php echo htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8'); ?>"
                                target="_blank" rel="noopener noreferrer">
-                                <?php echo htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8'); ?><span class="theme-v4-sr-only"> (öffnet in neuem Fenster)</span>
+                                <?php echo htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8'); ?><span class="theme-v4-sr-only"> <?php echo theme_v4_e(theme_v4_t('(öffnet in neuem Fenster)', '(opens in a new window)')); ?></span>
                             </a>
                         <?php endforeach; ?>
                     </div>

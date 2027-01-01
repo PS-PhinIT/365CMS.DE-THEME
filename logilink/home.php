@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 
 // Hero (logistics_hero)
@@ -72,57 +77,57 @@ $demoShipments = [
     [
         'tracking' => 'LL-2407-8821-DE',
         'origin'   => 'Hamburg',
-        'dest'     => 'München',
+        'dest'     => theme_v4_t('München', 'Munich'),
         'status'   => 'transit',
         'eta'      => 'ETA 18:45',
         'leg'      => 'Leg 02 / Hub Frankfurt',
     ],
     [
         'tracking' => 'LL-2407-8854-AT',
-        'origin'   => 'Wien',
+        'origin'   => theme_v4_t('Wien', 'Vienna'),
         'dest'     => 'Salzburg',
         'status'   => 'picked',
-        'eta'      => 'ETA Morgen 09:30',
-        'leg'      => 'Pick-up bestätigt',
+        'eta'      => theme_v4_t('ETA Morgen 09:30', 'ETA tomorrow 09:30'),
+        'leg'      => theme_v4_t('Pick-up bestätigt', 'Pick-up confirmed'),
     ],
     [
         'tracking' => 'LL-2407-8867-CH',
         'origin'   => 'Zürich',
         'dest'     => 'Genève',
         'status'   => 'delivered',
-        'eta'      => 'Geliefert 16:12',
+        'eta'      => theme_v4_t('Geliefert 16:12', 'Delivered 16:12'),
         'leg'      => 'POD signed',
     ],
     [
         'tracking' => 'LL-2407-8901-DE',
         'origin'   => 'Berlin',
-        'dest'     => 'Köln',
+        'dest'     => theme_v4_t('Köln', 'Cologne'),
         'status'   => 'delayed',
-        'eta'      => 'Verzug +90 min',
-        'leg'      => 'Verkehr A2',
+        'eta'      => theme_v4_t('Verzug +90 min', 'Delay +90 min'),
+        'leg'      => theme_v4_t('Verkehr A2', 'Traffic on A2'),
     ],
 ];
 
 $services = [
     [
         'icon' => 'truck',
-        'title' => 'Stückgut & Teilladungen',
-        'desc'  => 'Direktbuchung von Stückgut bis Komplettladung – ab 1 Palette, bundesweit unter 24h.',
+        'title' => theme_v4_copy('home_service_1_title', 'Stückgut & Teilladungen', 'Groupage and part loads'),
+        'desc'  => theme_v4_copy('home_service_1_text', 'Direktbuchung von Stückgut bis Komplettladung – ab 1 Palette, bundesweit unter 24h.', 'Direct booking from groupage to full truckload, from 1 pallet, nationwide in under 24 hours.'),
     ],
     [
         'icon' => 'cube',
-        'title' => 'Kontraktlogistik',
-        'desc'  => 'Lager, Kommissionierung, Wertschöpfung. Vollintegrierte Prozesse mit Echtzeit-Status.',
+        'title' => theme_v4_copy('home_service_2_title', 'Kontraktlogistik', 'Contract logistics'),
+        'desc'  => theme_v4_copy('home_service_2_text', 'Lager, Kommissionierung, Wertschöpfung. Vollintegrierte Prozesse mit Echtzeit-Status.', 'Warehousing, picking, value added. Fully integrated processes with real-time status.'),
     ],
     [
         'icon' => 'route',
-        'title' => 'Last-Mile-Delivery',
-        'desc'  => 'Hyperlokales Zustellnetz mit Live-Tracking und Empfänger-Reschedule.',
+        'title' => theme_v4_copy('home_service_3_title', 'Last-Mile-Delivery', 'Last-mile delivery'),
+        'desc'  => theme_v4_copy('home_service_3_text', 'Hyperlokales Zustellnetz mit Live-Tracking und Empfänger-Reschedule.', 'Hyperlocal delivery network with live tracking and rescheduling by the recipient.'),
     ],
     [
         'icon' => 'globe',
-        'title' => 'International & Customs',
-        'desc'  => 'Grenzüberschreitende Sendungen mit Zollabwicklung und Multimodal-Optionen.',
+        'title' => theme_v4_copy('home_service_4_title', 'International & Customs', 'International & customs'),
+        'desc'  => theme_v4_copy('home_service_4_text', 'Grenzüberschreitende Sendungen mit Zollabwicklung und Multimodal-Optionen.', 'Cross-border shipments with customs clearance and multimodal options.'),
     ],
 ];
 
@@ -141,7 +146,7 @@ $serviceIcon = static function (string $key): string {
     <!-- ════════════════════════════════════════════════════
          Hero — operativ, route-line statt SaaS-Gradient
          ════════════════════════════════════════════════════ -->
-    <section class="ll-hero" aria-label="Übersicht">
+    <section class="ll-hero" aria-label="<?php echo theme_v4_e(theme_v4_t('Übersicht', 'Overview')); ?>">
         <div class="ll-container">
             <div class="ll-hero-grid">
 
@@ -166,7 +171,7 @@ $serviceIcon = static function (string $key): string {
                         <?php endif; ?>
                     </div>
                     <?php if ($heroStats !== []) : ?>
-                    <div class="ll-stats-row" role="group" aria-label="Plattform-Eckdaten">
+                    <div class="ll-stats-row" role="group" aria-label="<?php echo theme_v4_e(theme_v4_t('Plattform-Eckdaten', 'Platform key figures')); ?>">
                         <?php foreach ($heroStats as $heroStat) : ?>
                         <div class="ll-stat">
                             <span class="ll-stat-number"><?php echo $safe($heroStat['value']); ?></span>
@@ -179,9 +184,9 @@ $serviceIcon = static function (string $key): string {
 
                 <?php if ($showDemo) : ?>
                 <!-- Route-Line Visual (signaturhaftes Logistik-Element) -->
-                <div class="ll-route" role="img" aria-label="Beispielroute: Hamburg via Frankfurt nach München, aktuell im Hauptlauf.">
+                <div class="ll-route" role="img" aria-label="<?php echo theme_v4_e(theme_v4_t('Beispielroute: Hamburg via Frankfurt nach München, aktuell im Hauptlauf.', 'Example route: Hamburg via Frankfurt to Munich, currently in main haul.')); ?>">
                     <div class="ll-route-meta">
-                        <span>Route 47 · Beispiel</span>
+                        <span><?php echo theme_v4_e(theme_v4_t('Route 47 · Beispiel', 'Route 47 · Example')); ?></span>
                         <span class="ll-status-pill"><?php echo $safe($statusLabels['transit']); ?></span>
                     </div>
                     <div class="ll-route-line">
@@ -194,7 +199,7 @@ $serviceIcon = static function (string $key): string {
                             <span class="ll-route-time">14:30 · HUB</span>
                         </div>
                         <div class="ll-route-stop is-future">
-                            <span class="ll-route-city">München</span>
+                            <span class="ll-route-city"><?php echo theme_v4_e(theme_v4_t('München', 'Munich')); ?></span>
                             <span class="ll-route-time">ETA 18:45</span>
                         </div>
                     </div>
@@ -209,15 +214,15 @@ $serviceIcon = static function (string $key): string {
     <!-- ════════════════════════════════════════════════════
          Status-Stepper & Legende
          ════════════════════════════════════════════════════ -->
-    <section class="ll-section" aria-label="Sendungsstatus-System">
+    <section class="ll-section" aria-label="<?php echo theme_v4_e(theme_v4_t('Sendungsstatus-System', 'Shipment status system')); ?>">
         <div class="ll-container">
             <div class="ll-section-header">
-                <span class="ll-eyebrow">Status-System</span>
+                <span class="ll-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_status_eyebrow', 'Status-System', 'Status system')); ?></span>
                 <h2><?php echo $safe($trackingTitle); ?></h2>
-                <p>Sechsstufiges Status-Modell – jede Stufe semantisch farbcodiert, in Tracking-IDs konsistent gespiegelt.</p>
+                <p><?php echo theme_v4_e(theme_v4_copy('home_status_text', 'Sechsstufiges Status-Modell – jede Stufe semantisch farbcodiert, in Tracking-IDs konsistent gespiegelt.', 'Six-stage status model: every stage is colour-coded and matched to the tracking IDs.')); ?></p>
             </div>
 
-            <ol class="ll-stepper" aria-label="Status-Stufen einer Sendung">
+            <ol class="ll-stepper" aria-label="<?php echo theme_v4_e(theme_v4_t('Status-Stufen einer Sendung', 'Status stages of a shipment')); ?>">
                 <li class="ll-stepper-step ll-stepper-step--warehouse">
                     <span class="ll-step-num">01</span>
                     <span class="ll-step-label"><?php echo $safe($statusLabels['warehouse']); ?></span>
@@ -244,7 +249,7 @@ $serviceIcon = static function (string $key): string {
                 </li>
             </ol>
 
-            <div class="ll-status-legend-row" role="group" aria-label="Status-Badge-Übersicht">
+            <div class="ll-status-legend-row" role="group" aria-label="<?php echo theme_v4_e(theme_v4_t('Status-Badge-Übersicht', 'Overview of status badges')); ?>">
                 <?php foreach ($statusLabels as $key => $label) : ?>
                     <span class="ll-status-badge ll-status--<?php echo $safe($key); ?>"><?php echo $safe($label); ?></span>
                 <?php endforeach; ?>
@@ -257,12 +262,12 @@ $serviceIcon = static function (string $key): string {
     <!-- ════════════════════════════════════════════════════
          Demo-Sendungen — Card-Pattern (links-anchored Status)
          ════════════════════════════════════════════════════ -->
-    <section class="ll-section ll-section--alt" aria-label="Aktuelle Sendungen (Demo)">
+    <section class="ll-section ll-section--alt" aria-label="<?php echo theme_v4_e(theme_v4_t('Aktuelle Sendungen (Demo)', 'Current shipments (demo)')); ?>">
         <div class="ll-container">
             <div class="ll-section-header">
-                <span class="ll-eyebrow">Demo</span>
-                <h2>Sendungen im Überblick<?php echo $demoChip; ?></h2>
-                <p>Card-Layout für Scan-Lesbarkeit: Status links, Tracking-ID in Monospace, Route + ETA als operative Kerninfo.</p>
+                <span class="ll-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_shipments_eyebrow', 'Demo', 'Demo')); ?></span>
+                <h2><?php echo theme_v4_e(theme_v4_copy('home_shipments_heading', 'Sendungen im Überblick', 'Shipments at a glance')); ?><?php echo $demoChip; ?></h2>
+                <p><?php echo theme_v4_e(theme_v4_copy('home_shipments_text', 'Card-Layout für Scan-Lesbarkeit: Status links, Tracking-ID in Monospace, Route + ETA als operative Kerninfo.', 'Easy to scan: status on the left, tracking ID in monospace, route and ETA as key information.')); ?></p>
             </div>
 
             <div class="ll-shipment-grid">
@@ -295,12 +300,12 @@ $serviceIcon = static function (string $key): string {
     <!-- ════════════════════════════════════════════════════
          KPI Dashboard
          ════════════════════════════════════════════════════ -->
-    <section class="ll-section ll-section-dark" aria-label="Plattform-Kennzahlen">
+    <section class="ll-section ll-section-dark" aria-label="<?php echo theme_v4_e(theme_v4_t('Plattform-Kennzahlen', 'Platform figures')); ?>">
         <div class="ll-container">
             <div class="ll-section-header">
-                <span class="ll-eyebrow">Operational Metrics</span>
-                <h2>Plattform-Performance<?php echo $demoChip; ?></h2>
-                <p>Live-Indikatoren aller verbundenen Carrier – aktualisiert je Sendungs-Event.</p>
+                <span class="ll-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_stats_eyebrow', 'Operational Metrics', 'Operational metrics')); ?></span>
+                <h2><?php echo theme_v4_e(theme_v4_copy('home_stats_heading', 'Plattform-Performance', 'Platform performance')); ?><?php echo $demoChip; ?></h2>
+                <p><?php echo theme_v4_e(theme_v4_copy('home_stats_text', 'Live-Indikatoren aller verbundenen Carrier – aktualisiert je Sendungs-Event.', 'Live indicators from all connected carriers, updated with every shipment event.')); ?></p>
             </div>
 
             <div class="ll-kpi-grid">
@@ -325,8 +330,8 @@ $serviceIcon = static function (string $key): string {
                 <div class="ll-kpi-card ll-reveal">
                     <div class="ll-kpi-kicker">Active</div>
                     <div class="ll-kpi-number">1.247</div>
-                    <div class="ll-kpi-label">Sendungen im Hauptlauf</div>
-                    <div class="ll-kpi-delta ll-kpi-delta--flat">— stabil</div>
+                    <div class="ll-kpi-label"><?php echo theme_v4_e(theme_v4_t('Sendungen im Hauptlauf', 'Shipments in main haul')); ?></div>
+                    <div class="ll-kpi-delta ll-kpi-delta--flat"><?php echo theme_v4_e(theme_v4_t('— stabil', '— stable')); ?></div>
                 </div>
             </div>
         </div>
@@ -337,12 +342,12 @@ $serviceIcon = static function (string $key): string {
     <!-- ════════════════════════════════════════════════════
          Services
          ════════════════════════════════════════════════════ -->
-    <section class="ll-section" aria-label="Logistik-Dienstleistungen">
+    <section class="ll-section" aria-label="<?php echo theme_v4_e(theme_v4_t('Logistik-Dienstleistungen', 'Logistics services')); ?>">
         <div class="ll-container">
             <div class="ll-section-header">
-                <span class="ll-eyebrow">Services</span>
+                <span class="ll-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_services_eyebrow', 'Services', 'Services')); ?></span>
                 <h2><?php echo $safe($servicesTitle); ?></h2>
-                <p>Vier Kernbereiche – modular kombinierbar je Sendung, je Lane, je Kunde.</p>
+                <p><?php echo theme_v4_e(theme_v4_copy('home_services_text', 'Vier Kernbereiche – modular kombinierbar je Sendung, je Lane, je Kunde.', 'Four core areas that can be combined per shipment, lane and customer.')); ?></p>
             </div>
 
             <div class="ll-service-grid">
@@ -368,34 +373,34 @@ $serviceIcon = static function (string $key): string {
     <!-- ════════════════════════════════════════════════════
          Kapazitätsanfrage
          ════════════════════════════════════════════════════ -->
-    <section class="ll-section ll-section--alt" aria-label="Kapazität buchen">
+    <section class="ll-section ll-section--alt" aria-label="<?php echo theme_v4_e(theme_v4_t('Kapazität buchen', 'Book capacity')); ?>">
         <div class="ll-container">
             <div class="ll-section-header">
-                <span class="ll-eyebrow">Anfrage</span>
+                <span class="ll-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_capacity_eyebrow', 'Anfrage', 'Request')); ?></span>
                 <h2><?php echo $safe($capacityTitle); ?></h2>
-                <p>Nenne uns Strecke, Menge und Wunschtermin. Im nächsten Schritt ergänzt du deine Kontaktdaten und sendest die Anfrage ab.</p>
+                <p><?php echo theme_v4_e(theme_v4_copy('home_capacity_text', 'Nenne uns Strecke, Menge und Wunschtermin. Im nächsten Schritt ergänzt du deine Kontaktdaten und sendest die Anfrage ab.', 'Tell us the route, volume and preferred date. In the next step you add your contact details and send the request.')); ?></p>
             </div>
 
             <?php // GET ohne Personendaten: contact.php setzt die Angaben in Betreff und Nachricht ein, gesendet wird erst dort. ?>
-            <form class="ll-capacity-form ll-reveal" method="get" action="<?php echo $capacityUrl; ?>" aria-label="Kapazitätsanfrage">
+            <form class="ll-capacity-form ll-reveal" method="get" action="<?php echo $capacityUrl; ?>" aria-label="<?php echo theme_v4_e(theme_v4_t('Kapazitätsanfrage', 'Capacity request')); ?>">
                 <div class="ll-form-field">
-                    <label for="ll-cap-origin">Von</label>
-                    <input id="ll-cap-origin" type="text" name="origin" maxlength="120" placeholder="z. B. Hamburg" autocomplete="off">
+                    <label for="ll-cap-origin"><?php echo theme_v4_e(theme_v4_t('Von', 'From')); ?></label>
+                    <input id="ll-cap-origin" type="text" name="origin" maxlength="120" placeholder="<?php echo theme_v4_e(theme_v4_t('z. B. Hamburg', 'e.g. Hamburg')); ?>" autocomplete="off">
                 </div>
                 <div class="ll-form-field">
-                    <label for="ll-cap-dest">Nach</label>
-                    <input id="ll-cap-dest" type="text" name="dest" maxlength="120" placeholder="z. B. München" autocomplete="off">
+                    <label for="ll-cap-dest"><?php echo theme_v4_e(theme_v4_t('Nach', 'To')); ?></label>
+                    <input id="ll-cap-dest" type="text" name="dest" maxlength="120" placeholder="<?php echo theme_v4_e(theme_v4_t('z. B. München', 'e.g. Munich')); ?>" autocomplete="off">
                 </div>
                 <div class="ll-form-field">
                     <label for="ll-cap-units"><?php echo $safe($capacityUnits); ?></label>
-                    <input id="ll-cap-units" type="text" name="units" maxlength="120" placeholder="4 Paletten · 850 kg · 6,4 m³" autocomplete="off">
+                    <input id="ll-cap-units" type="text" name="units" maxlength="120" placeholder="<?php echo theme_v4_e(theme_v4_t('4 Paletten · 850 kg · 6,4 m³', '4 pallets · 850 kg · 6.4 m³')); ?>" autocomplete="off">
                 </div>
                 <div class="ll-form-field">
-                    <label for="ll-cap-date">Abholtermin</label>
+                    <label for="ll-cap-date"><?php echo theme_v4_e(theme_v4_t('Abholtermin', 'Pick-up date')); ?></label>
                     <input id="ll-cap-date" type="date" name="pickup_date">
                 </div>
                 <div class="ll-form-actions">
-                    <button type="submit" class="ll-btn ll-btn-accent">Anfrage starten</button>
+                    <button type="submit" class="ll-btn ll-btn-accent"><?php echo theme_v4_e(theme_v4_t('Anfrage starten', 'Start request')); ?></button>
                 </div>
             </form>
         </div>
@@ -407,12 +412,12 @@ $serviceIcon = static function (string $key): string {
     <!-- ════════════════════════════════════════════════════
          Partner Netzwerk
          ════════════════════════════════════════════════════ -->
-    <section class="ll-section" aria-label="Logistik-Partner">
+    <section class="ll-section" aria-label="<?php echo theme_v4_e(theme_v4_t('Logistik-Partner', 'Logistics partners')); ?>">
         <div class="ll-container">
             <div class="ll-section-header">
-                <span class="ll-eyebrow">Network</span>
+                <span class="ll-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_partners_eyebrow', 'Network', 'Network')); ?></span>
                 <h2><?php echo $safe($networkTitle), $demoChip; ?></h2>
-                <p>Carrier, Spediteure und Lagerbetreiber – europaweit verbunden über ein gemeinsames Status-Protokoll.</p>
+                <p><?php echo theme_v4_e(theme_v4_copy('home_partners_text', 'Carrier, Spediteure und Lagerbetreiber – europaweit verbunden über ein gemeinsames Status-Protokoll.', 'Carriers, forwarders and warehouse operators, connected across Europe through a shared status protocol.')); ?></p>
             </div>
 
             <div class="ll-partner-row">
@@ -432,14 +437,14 @@ $serviceIcon = static function (string $key): string {
          CTA – Registrierung
          ════════════════════════════════════════════════════ -->
     <?php if (!$isLoggedIn && $regUrl !== '' && $ctaTitle !== '') : ?>
-        <section class="ll-section--network-cta" aria-label="Registrierungsaufruf">
+        <section class="ll-section--network-cta" aria-label="<?php echo theme_v4_e(theme_v4_t('Registrierungsaufruf', 'Sign-up prompt')); ?>">
             <div class="ll-container">
                 <h2 class="ll-network-cta-title"><?php echo $safe($ctaTitle); ?></h2>
                 <?php if ($ctaText !== '') : ?>
                     <p class="ll-network-cta-text"><?php echo $safe($ctaText); ?></p>
                 <?php endif; ?>
                 <a href="<?php echo $regUrl; ?>" class="ll-btn ll-btn-accent ll-btn-lg ll-network-cta-button">
-                    Kostenlos registrieren
+                    <?php echo theme_v4_e(theme_v4_t('Kostenlos registrieren', 'Sign up for free')); ?>
                 </a>
             </div>
         </section>
