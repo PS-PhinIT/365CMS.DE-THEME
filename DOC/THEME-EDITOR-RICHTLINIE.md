@@ -2,7 +2,7 @@
 
 Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 01.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.0.
 
-**Vorlage zum Übernehmen:** `cms-showcase` (ab 1.13.0). Das Theme enthält den vollständigen Editor ohne Sonderfälle. `cms-phinit` nutzt denselben Aufbau und zusätzlich Menüs und Feeds im Editor.
+**Vorlage zum Übernehmen:** `cms-showcase` (ab 1.13.0) für Felder, Speichern, Vorschau und Verlauf: Das Theme enthält den vollständigen Editor ohne Sonderfälle. Für die Anordnung mit Menü, Reitern und Auswahlliste nach [Abschnitt 4](#4-aufbau-der-oberfläche) ist `cms-phinit` (ab 1.28.0) die Vorlage; `cms-showcase` listet noch alle Seiten einzeln im Menü und wird angeglichen.
 
 **Muss**, **soll** und **kann** sind wörtlich gemeint: Muss gilt immer, von Soll wird nur mit Begründung im Changelog des Themes abgewichen.
 
@@ -31,6 +31,7 @@ Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-show
 4. **Eine Quelle je Angabe.** Typ, Vorgabe, Grenzen und Optionen stehen nur in der `theme.json`, die Anordnung nur im Schema.
 5. **Der Server prüft.** Prüfungen im Browser helfen beim Ausfüllen, ersetzen die Prüfung in PHP aber nicht.
 6. **Gleiche Bedienung in allen Themes.** Wer einen Editor kennt, kennt alle.
+7. **Das Menü bleibt kurz.** Zusammengehörige Seiten stehen unter einem Menüpunkt als Reiter, nicht einzeln in der Navigation.
 
 ## 2. Dateien und Zuständigkeiten
 
@@ -38,7 +39,7 @@ Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-show
 |---|---|
 | `theme.json` → `customization` | Alle Felder mit Typ, Vorgabe, Grenzen und Optionen |
 | `admin/customizer.php` | Einstieg: Rechte prüfen, Dateien laden, Anfragen verteilen |
-| `admin/customizer-schema.php` | Bereiche, Seiten, Gruppen, alte Lesezeichen, Kontrastpaare, Paletten |
+| `admin/customizer-schema.php` | Menü, Seiten, Gruppen, alte Lesezeichen, Kontrastpaare, Paletten |
 | `admin/customizer-config-builder.php` | Felder aufbereiten, Seiten zusammensetzen, Vorschauseiten, lokale Schriften |
 | `admin/customizer-values.php` | Werte prüfen und normalisieren |
 | `admin/customizer-storage.php` | Lesen, Schreiben, Sprachen, Verlauf, Export |
@@ -92,23 +93,68 @@ Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-show
 
 **Kopfleiste:** Titel mit Zahl der offenen Änderungen, Sprache, Vorschau, Verwerfen, Speichern. Sie bleibt beim Scrollen stehen.
 
-**Navigation links:** Suche, Filter „Angepasst“, darunter die Bereiche. Diese Reihenfolge ist für alle Themes verbindlich; Bereiche ohne Inhalt entfallen:
+Der Editor hat drei Ebenen: **Menüpunkt** links, **Seite** als Reiter oder Auswahlliste darüber, **Gruppe** als Karte mit Feldern.
 
-| Bereich | Typische Seiten |
-|---|---|
-| Design | Farben, Dunkles Design, Schrift, Layout, Beitragskarten |
-| Kopf und Fuß | Header, Footer, Nach-oben-Knopf, Cookie-Hinweis |
-| Startseite | Aufbau, danach eine Seite je Abschnitt in der Reihenfolge der Website |
-| Übersichten | Blog und Kategorien, Suche, Seite nicht gefunden, Seitenübersicht |
-| Beiträge und Seiten | Beiträge, Boxen unter Beiträgen, Seiten, Inhaltsverzeichnis, Gestaltung der Inhalte |
-| Community | Forum, Mitgliederbereich |
-| System | Statistik, Eigener Code, Sichern und Verlauf |
+### Menü links
+
+Suche, Filter „Angepasst“, darunter höchstens 18 Menüpunkte in vier Bereichen. Diese Reihenfolge ist für alle Themes verbindlich; Menüpunkte ohne Inhalt entfallen:
+
+| Bereich | Menüpunkt | Seiten darunter |
+|---|---|---|
+| Design | Marke | Logo & Marke, Social Media |
+| | Farben | Hell & allgemein, Dark Mode, Badges |
+| | Schrift & Layout | Schrift, Layout |
+| Website | Header & Menüs | Header, Englische Menüs |
+| | Footer & Hinweise | Footer, Cookie-Hinweis, Nach-oben-Knopf |
+| | Startseite | Aufbau, danach die Abschnitte in der Reihenfolge der Website |
+| Inhalte | Beiträge | Aufbau, Seitenleiste, Artikelinhalt |
+| | Beitragsvorlagen | Auswahlliste, ein Eintrag je Vorlage |
+| | Seiten | Seiten, Fehlerseiten |
+| | Übersichten | Liste, Artikel-Archiv, Kategorien, Schlagwörter, Suche, Autoren & Sitemap |
+| | Boxen | Bei Beiträgen, Bei Seiten, Inhalte, Gestaltung, Autor & Dienstleistung |
+| | Downloads | Übersicht, Detailseite, Weiterleitung, Farben |
+| | Forum | nur eine Seite |
+| | Mitgliederbereich | nur eine Seite |
+| Technik | SEO & Sprache | SEO & Statistik, Sprache |
+| | Performance & Code | Performance, Eigener Code |
+| | Sichern & Verlauf | nur eine Seite |
+
+### Regeln für neue Seiten
+
+1. **Zuerst einen vorhandenen Menüpunkt nutzen.** Ein neuer Menüpunkt ist nur zulässig, wenn die Seite zu keinem passt und ein eigener Teil der Website ist (Beispiel: Downloads).
+2. **Zwei bis sieben Seiten: Reiter.** Ihre Namen sind kurz, ein bis zwei Wörter, und wiederholen den Menüpunkt nicht („Detailseite“, nicht „Download-Detailseite“).
+3. **Mehr als sieben oder viele gleichartige Seiten: Auswahlliste** (`select`), etwa Beitragsvorlagen. Die Namen der Vorlagen stehen nie im Menü.
+4. **Eine Seite: weder Reiter noch Auswahlliste.**
+5. **Aufbau einer Seite mit Layouts:** zuerst „Layout“ (Layout, Seitentitel, Breite), dann Inhalt mit Schaltern, dann Texte. Farben, die für mehrere Seiten gelten, bekommen einen eigenen Reiter „Farben“.
+6. **Felder, die nur bei einer bestimmten Auswahl wirken,** nennen sie in der `theme.json` mit `when` und sind sonst ausgeblendet.
+
+### Verhalten
+
+- Offene Änderungen stehen als Zahl am Menüpunkt, am Reiter und in der Auswahlliste, damit auch verdeckte Seiten auffallen.
+- Ein Klick auf einen Menüpunkt öffnet seine erste Seite.
+- Die Adresse enthält die geöffnete Seite (`?section=…`), damit Neuladen und Lesezeichen sie wieder öffnen.
+- Die Suche findet Felder aller Seiten und nennt Menüpunkt und Seite.
+- Auf schmalen Bildschirmen ersetzt eine Auswahlliste der Menüpunkte das Menü; Reiter und Auswahlliste der Seiten bleiben.
+- **Kennungen bleiben.** Wird eine Seite verschoben, behält sie ihre Kennung. Fällt sie weg oder wird zusammengelegt, zeigt ein Eintrag in `aliases` auf die neue.
+
+### Schema
+
+Die Anordnung steht in `menu`, der Inhalt der Seiten in `sections`. Eine Seite nennt ihren Menüpunkt nicht selbst; so lässt sich die Anordnung ändern, ohne die Seiten anzufassen:
+
+```php
+'menu' => [
+    'Inhalte' => [
+        'templates' => ['title' => 'Beitragsvorlagen', 'select' => true, 'label' => 'Vorlage', 'sections' => ['tpl_news' => 'News', 'tpl_guide' => 'Anleitung']],
+        'downloads' => ['title' => 'Downloads', 'sections' => ['downloads' => 'Übersicht', 'downloads-single' => 'Detailseite']],
+    ],
+],
+```
 
 Eine Seite im Schema:
 
 ```php
 'boxes' => [
-    'area' => 'content', 'title' => 'Boxen unter Beiträgen', 'preview' => 'post',
+    'title' => 'Boxen unter Beiträgen', 'preview' => 'post',
     'description' => 'Was nach dem Text folgt und in welcher Reihenfolge.',
     'groups' => [
         ['title' => 'Reihenfolge', 'fields' => ['posts.post_boxes']],
@@ -117,7 +163,7 @@ Eine Seite im Schema:
 ],
 ```
 
-- Jedes Feld **muss** genau einmal im Schema stehen. Der Test bricht sonst ab.
+- Jedes Feld **muss** genau einmal in `sections` stehen, jede Seite genau einmal in `menu`. Der Test bricht sonst ab.
 - Eine Seite behandelt ein Thema. Mehr als etwa 25 Felder **sollen** aufgeteilt werden, außer bei gleichartigen Reihen wie Kacheln oder Fragen.
 - Der Hauptschalter einer Gruppe steht als `toggle` in ihrem Kopf. Ist er aus, sind die übrigen Felder ausgeblendet.
 - `strip` entfernt Wörter aus der Beschriftung, die schon im Gruppentitel stehen. In der Suche bleibt die volle Beschriftung.
@@ -141,6 +187,7 @@ Was ein Theme zeigt, **muss** sich auch einstellen lassen. Mindestens:
 | Beiträge | Angaben unter dem Titel, Boxen unter dem Text mit Reihenfolge, Ziele zum Teilen, weitere Beiträge |
 | Seiten | Beschreibung, Bild, Datum der letzten Änderung |
 | Inhalte | Links, Bilder, Zitate, Code, Tabellen |
+| Downloads | Layout von Übersicht, Detailseite und Weiterleitung, sichtbare Angaben, Texte der Weiterleitung, Farben, falls das Theme die Download-Seiten des Cores gestaltet |
 | Forum | Titel, Text, Farben, falls das Theme eigene Vorlagen für das Modul Community hat |
 | Eigener Code | CSS, Code im `<head>` und vor `</body>`, freigegebene Hosts |
 
@@ -208,7 +255,7 @@ Themes werden auch per FTP aktualisiert. Währenddessen sind alte und neue Datei
 
 `php tests/run-all.php` und `node tests/customizer-admin.test.js` **müssen** ohne Datenbank laufen. Sie prüfen mindestens:
 
-- jedes Feld steht genau einmal im Editor, alte Lesezeichen und Paletten führen nicht ins Leere
+- jedes Feld und jede Seite stehen genau einmal im Editor, das Menü hat höchstens 18 Punkte, alte Lesezeichen und Paletten führen nicht ins Leere
 - jede Vorgabe besteht die eigene Prüfung
 - nur Abweichungen werden gespeichert, bei Fehlern nichts
 - Deutsch und Englisch samt Rückfall
@@ -229,7 +276,7 @@ Die Themes in diesem Repository haben noch einen Editor in einer einzigen `admin
 
 1. Ausgangszustand sichern: HTML aller Seitentypen und die gespeicherten Werte einer Testinstallation.
 2. Dateien aus `cms-showcase` nach Abschnitt 2 übernehmen und das Präfix `showcase_`/`SHOWCASE_` ersetzen. `includes/text-helpers.php` mit `data/former-defaults.php` nur übernehmen, wenn es frühere Vorgaben gibt, sonst die Aufrufe von `showcase_current_text()` entfernen.
-3. `customizer-schema.php` aus den vorhandenen Gruppen der `theme.json` anlegen, bisherige `?tab=`-Namen als `aliases` eintragen. Gruppen und Felder **nicht** umbenennen.
+3. `customizer-schema.php` aus den vorhandenen Gruppen der `theme.json` anlegen, Anordnung nach Abschnitt 4 (Ansicht und JavaScript dafür aus `cms-phinit`), bisherige `?tab=`-Namen als `aliases` eintragen. Gruppen und Felder **nicht** umbenennen.
 4. Lesefunktion des Themes auf `…_customizer_value()` umstellen. Damit gelten Sprache und Vorschau überall.
 5. Test übernehmen und laufen lassen. Bis hier darf sich die Website nicht ändern.
 6. Fehlende Einstellungen nach Abschnitt 5 ergänzen, Vorgabe gleich heutigem Aussehen.
@@ -239,6 +286,7 @@ Die Themes in diesem Repository haben noch einen Editor in einer einzigen `admin
 
 - [ ] Website ohne Anpassung unverändert
 - [ ] Jedes neue Feld hat eine Wirkung, eine Vorgabe und einen Platz im Schema
+- [ ] Neue Seite unter einem vorhandenen Menüpunkt, sonst Begründung im Pull Request
 - [ ] Oberflächentexte mit `default_en`
 - [ ] Gespeicherte Werte der Vorversion gelten weiter
 - [ ] Prüfung auf dem Server, Maskierung bei der Ausgabe
