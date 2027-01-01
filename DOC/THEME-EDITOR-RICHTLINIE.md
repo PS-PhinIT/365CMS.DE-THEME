@@ -2,7 +2,7 @@
 
 Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 01.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.0.
 
-**Vorlage zum Übernehmen:** `cms-showcase` (ab 1.12.0). Das Theme enthält den vollständigen Editor ohne Sonderfälle. `cms-phinit` nutzt denselben Aufbau und zusätzlich Menüs und Feeds im Editor.
+**Vorlage zum Übernehmen:** `cms-showcase` (ab 1.13.0). Das Theme enthält den vollständigen Editor ohne Sonderfälle. `cms-phinit` nutzt denselben Aufbau und zusätzlich Menüs und Feeds im Editor.
 
 **Muss**, **soll** und **kann** sind wörtlich gemeint: Muss gilt immer, von Soll wird nur mit Begründung im Changelog des Themes abgewichen.
 
