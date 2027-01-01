@@ -173,6 +173,7 @@ Die Entwicklerdokumentation für Themes liegt im Core-Repository unter `DOC/them
 
 | Dokument | Inhalt |
 |---|---|
+| [DOC/THEME-EDITOR-RICHTLINIE.md](DOC/THEME-EDITOR-RICHTLINIE.md) | Verbindliche Regeln für den Theme-Editor: Aufbau, Felder, Sprachen, Sicherheit, Tests, Umstellung bestehender Themes |
 | [DOC/audit/THEMES-V4.3.8-2026-12-28.md](DOC/audit/THEMES-V4.3.8-2026-12-28.md) | Audit aller Themes gegen 365CMS 4.3.8: Sicherheit, Werbekennzeichnung, Kontaktangaben, Theme-Vertrag |
 | [DOC/audit/THEMES-V4.3.x-2026-12-22.md](DOC/audit/THEMES-V4.3.x-2026-12-22.md) | Audit aller Themes gegen 365CMS 4.3.1 in laufenden Installationen: Sicherheit, Geschwindigkeit, Fehler, Einstellungen, Barrierefreiheit |
 | [DOC/audit/THEMES-V4.2.24-2026-12-13.md](DOC/audit/THEMES-V4.2.24-2026-12-13.md) | Abgleich mit 365CMS 4.2.24: Zeitleiste, Vorfallsanzeige, Kontrastwerte je Theme |
