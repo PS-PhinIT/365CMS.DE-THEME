@@ -40,6 +40,11 @@ $postDate    = is_object($post) ? $formatDate($post->published_at ?? $post->crea
 $postAuthor  = is_object($post) ? trim((string) ($post->author_name ?? '')) : '';
 $postCat     = is_object($post) ? trim((string) ($post->category_name ?? '')) : '';
 $postImage   = is_object($post) ? $safeUrl((string) ($post->featured_image ?? '')) : '';
+// Angaben nach „Beiträge“ im Theme-Editor
+$postDate    = theme_v4_flag('posts', 'show_date', true) ? $postDate : '';
+$postAuthor  = theme_v4_flag('posts', 'show_author', true) ? $postAuthor : '';
+$postCat     = theme_v4_flag('posts', 'show_terms', true) ? $postCat : '';
+$postImage   = theme_v4_flag('posts', 'show_image', true) ? $postImage : '';
 $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], static fn(string $v): bool => $v !== ''));
 ?>
 <main id="main" class="site-main tn-section">
@@ -62,7 +67,7 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                         <?php echo $postContent; ?>
                     </div>
                 <?php endif; ?>
-                <?php echo theme_v4_post_terms($post); // Kategorie und Schlagwörter, maskiert ?>
+                <?php echo theme_v4_flag('posts', 'show_terms', true) ? theme_v4_post_terms($post) : ''; // Kategorie und Schlagwörter, maskiert ?>
                 <p><a href="<?php echo $safe($blogUrl); ?>" class="btn btn-outline"><span aria-hidden="true">←</span> <?php echo $safe(theme_v4_t('Alle Beiträge', 'All posts')); ?></a></p>
                 <?php echo theme_v4_comments($post, theme_v4_flag('article', 'show_comments')); // Kommentare, maskiert ?>
             </article>

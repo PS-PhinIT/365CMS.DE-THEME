@@ -29,12 +29,12 @@ $notice    = theme_v4_search_notice(get_defined_vars());
         <?php if ($query !== '') : ?>
             <h1><?php echo $safe($t('Suchergebnisse für', 'Search results for')); ?> „<?php echo $safe($query); ?>“<?php if ($results !== []) : ?> (<?php echo count($results); ?>)<?php endif; ?></h1>
         <?php else : ?>
-            <h1><?php echo $safe($t('Suche', 'Search')); ?></h1>
+            <h1><?php echo $safe(theme_v4_copy('search_title', 'Suche', 'Search')); ?></h1>
         <?php endif; ?>
         <form role="search" method="get" action="<?php echo $safe($searchUrl); ?>" class="bb-search-form">
             <label for="cms-search-q" class="cms-visually-hidden"><?php echo $safe($t('Suchbegriff', 'Search term')); ?></label>
-            <input id="cms-search-q" type="search" name="q" value="<?php echo $safe($query); ?>" placeholder="<?php echo $safe($t('Suchbegriff eingeben …', 'Enter a search term …')); ?>" class="bb-input" maxlength="120">
-            <button type="submit" class="bb-btn bb-btn-primary"><?php echo $safe($t('Suchen', 'Search')); ?></button>
+            <input id="cms-search-q" type="search" name="q" value="<?php echo $safe($query); ?>" placeholder="<?php echo $safe(theme_v4_copy('search_placeholder', 'Suchbegriff eingeben …', 'Enter a search term …')); ?>" class="bb-input" maxlength="120">
+            <button type="submit" class="bb-btn bb-btn-primary"><?php echo $safe(theme_v4_copy('search_button', 'Suchen', 'Search')); ?></button>
         </form>
         <?php if ($notice !== '') : ?>
             <p class="theme-v4-notice" role="status"><?php echo $safe($notice); ?></p>
@@ -59,7 +59,7 @@ $notice    = theme_v4_search_notice(get_defined_vars());
             <?php endforeach; ?>
         </div>
         <?php elseif ($query !== '') : ?>
-            <p class="bb-empty"><?php echo $safe($t('Keine Treffer. Bitte versuchen Sie einen anderen Suchbegriff.', 'No results. Please try a different search term.')); ?></p>
+            <p class="bb-empty"><?php echo $safe(theme_v4_copy('search_empty', 'Keine Treffer. Bitte versuchen Sie einen anderen Suchbegriff.', 'No results. Please try a different search term.')); ?></p>
         <?php endif; ?>
     </div>
 </main>

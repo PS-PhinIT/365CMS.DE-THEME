@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('ACADEMY365_THEME_VERSION')) {
-    define('ACADEMY365_THEME_VERSION', '4.4.1');
+    define('ACADEMY365_THEME_VERSION', '4.5.0');
 }
 if (!defined('ACADEMY365_THEME_SLUG')) {
     define('ACADEMY365_THEME_SLUG', 'academy365');
@@ -22,6 +22,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 final class Academy365_Theme {
     private static ?self $instance = null;
@@ -45,9 +55,8 @@ final class Academy365_Theme {
 
     /** Memberdashboard (inkl. Newsletter-Widget) in der Academy365-Palette. */
     public function outputMemberTokens(): void {
-        try { $c = \CMS\Services\ThemeCustomizer::instance(); } catch (\Throwable) { $c = null; }
-        $color = static function (string $key, string $default) use ($c): string {
-            return academy365_css_color($c ? (string) $c->get('colors', $key, $default) : $default, $default);
+        $color = static function (string $key, string $default): string {
+            return academy365_css_color((string) theme_v4_setting('colors', $key, $default), $default);
         };
         echo theme_v4_member_tokens_style([
             'primary'    => $color('primary_color', '#7c3aed'),
@@ -104,25 +113,23 @@ final class Academy365_Theme {
     }
 
     public function outputCustomStyles(): void {
-        try { $c = \CMS\Services\ThemeCustomizer::instance(); } catch (\Throwable $e) { return; }
-
-        $color  = static function (string $section, string $key, string $default) use ($c): string {
-            return academy365_css_color((string) $c->get($section, $key, $default), $default);
+        $color  = static function (string $section, string $key, string $default): string {
+            return academy365_css_color((string) theme_v4_setting($section, $key, $default), $default);
         };
-        $num  = static function (string $section, string $key, string $default, float $min, float $max) use ($c): string {
-            return academy365_css_number($c->get($section, $key, $default), (float) $default, $min, $max);
+        $num  = static function (string $section, string $key, string $default, float $min, float $max): string {
+            return academy365_css_number(theme_v4_setting($section, $key, $default), (float) $default, $min, $max);
         };
-        $choice = static function (string $section, string $key, array $allowed, string $default) use ($c): string {
-            return academy365_css_choice((string) $c->get($section, $key, $default), $allowed, $default);
+        $choice = static function (string $section, string $key, array $allowed, string $default): string {
+            return academy365_css_choice((string) theme_v4_setting($section, $key, $default), $allowed, $default);
         };
-        $bool = static function (string $section, string $key, bool $default) use ($c): bool {
-            return filter_var($c->get($section, $key, $default), FILTER_VALIDATE_BOOLEAN);
+        $bool = static function (string $section, string $key, bool $default): bool {
+            return filter_var(theme_v4_setting($section, $key, $default), FILTER_VALIDATE_BOOLEAN);
         };
 
         // Typography
-        $bodyFontChoice    = (string) $c->get('typography', 'font_family_base',    'open-sans');
-        $headingFontChoice = (string) $c->get('typography', 'font_family_heading', 'raleway');
-        $displayFontChoice = (string) $c->get('typography', 'font_family_display', 'plus-jakarta-sans');
+        $bodyFontChoice    = (string) theme_v4_setting('typography', 'font_family_base',    'open-sans');
+        $headingFontChoice = (string) theme_v4_setting('typography', 'font_family_heading', 'raleway');
+        $displayFontChoice = (string) theme_v4_setting('typography', 'font_family_display', 'plus-jakarta-sans');
         // Font-Stacks stammen ausschließlich aus mapFontChoice() (feste Werte) und dürfen nicht HTML-escaped werden:
         // `&quot;` im <style> machte die ganze font-family-Deklaration ungültig.
         $bodyFont    = $this->mapFontChoice($bodyFontChoice,    '"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif');
@@ -194,7 +201,7 @@ final class Academy365_Theme {
         echo '--header-position:'  . ($stickyHeader ? 'fixed' : 'absolute') . ';';
         echo '}';
 
-        $custom = academy365_sanitize_custom_css((string) $c->get('advanced', 'custom_css', ''));
+        $custom = academy365_sanitize_custom_css((string) theme_v4_setting('advanced', 'custom_css', ''));
         if (trim($custom) !== '') {
             echo $custom;
         }
@@ -208,6 +215,10 @@ final class Academy365_Theme {
     }
 }
 Academy365_Theme::instance();
+
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.ac-page-body');
+}
 
 function academy365_css_color(string $value, string $fallback): string
 {

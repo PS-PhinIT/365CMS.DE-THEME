@@ -1,6 +1,6 @@
 # MedCare Pro – Theme für 365 CMS
 
-**Version:** 2.5.1
+**Version:** 2.6.0
 **Autor:** PHINIT.DE
 **Lizenz:** GPL-2.0-or-later
 **Requires PHP:** 8.4.1
@@ -131,6 +131,8 @@ medcarepro/
 ---
 
 ## Customizer-Sektionen (`theme.json`)
+
+Der Theme-Editor (`/admin/theme-editor`) ist in allen Public Themes gleich aufgebaut: links ein kurzes Menü mit den Bereichen Design, Website, Inhalte und Technik, darüber Reiter oder eine Auswahlliste. Deutsch und Englisch lassen sich getrennt pflegen, dazu kommen Vorschau ohne Speichern, Farbpaletten, Verlauf mit „Rückgängig“ sowie Export und Import. Felder stehen in `theme.json` (`customization`), ihre Anordnung in `admin/customizer-schema.php`. Zusätzlich zu den Gruppen unten gibt es `content` (Links, Bilder, Zitate, Code, Tabellen), `texts` (Texte von Übersichten, Suche und Fehlerseite), `posts` (Angaben zum Beitrag, Länge der Auszüge) und `home` (Reihenfolge der Startseite). Regeln: [Richtlinie](../DOC/THEME-EDITOR-RICHTLINIE.md).
 
 | Sektion | Inhalt | Wirkt auf |
 |---|---|---|

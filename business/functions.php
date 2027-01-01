@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('BUSINESS_THEME_VERSION')) {
-    define('BUSINESS_THEME_VERSION', '4.4.2');
+    define('BUSINESS_THEME_VERSION', '4.5.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">, footer.php schließt es.
@@ -25,6 +25,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main-content');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 /**
  * Business Theme Singleton
@@ -283,11 +293,7 @@ final class IT_Business_Theme
 
     private function customizerGet(string $group, string $key, mixed $default = null): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($group, $key, $default);
     }
 
     private function mapFontChoice(string $choice, string $fallback): string
@@ -321,6 +327,10 @@ final class IT_Business_Theme
 }
 
 IT_Business_Theme::instance();
+
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.biz-prose');
+}
 
 // ── Global Helper ──────────────────────────────────────────────────────────────
 
@@ -538,7 +548,7 @@ if (!function_exists('biz_config')) {
         $group = isset($heroKeys[$key]) ? 'biz_hero' : 'biz_content';
 
         try {
-            $val = \CMS\Services\ThemeCustomizer::instance()->get($group, $key, null);
+            $val = theme_v4_setting($group, $key, null);
             if ($val !== null) {
                 return $val; // auch leer: Ein geleertes Feld blendet den Text aus, statt den Beispieltext zurückzuholen
             }
@@ -577,7 +587,7 @@ if (!function_exists('biz_body_class')) {
 
         try {
             $sticky = filter_var(
-                \CMS\Services\ThemeCustomizer::instance()->get('header', 'enable_sticky_header', true),
+                theme_v4_setting('header', 'enable_sticky_header', true),
                 FILTER_VALIDATE_BOOLEAN
             );
         } catch (\Throwable) {

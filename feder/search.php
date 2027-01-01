@@ -23,12 +23,12 @@ $topics = $count === 0 ? feder_get_categories(8) : [];
 ?>
 
 <header class="fdr-archive-head fdr-measure">
-    <p class="fdr-kicker"><?php echo feder_e(feder_t('Suche', 'Search')); ?></p>
+    <p class="fdr-kicker"><?php echo feder_e(theme_v4_copy('search_eyebrow', 'Suche', 'Search')); ?></p>
     <h1 class="fdr-archive-head__title">
         <?php if ($searchQuery !== '') : ?>
             <?php echo feder_e(feder_t(sprintf('%d Treffer für „%s“', $count, $searchQuery), sprintf($count === 1 ? '%d result for “%s”' : '%d results for “%s”', $count, $searchQuery))); ?>
         <?php else : ?>
-            <?php echo feder_e(feder_t('Was möchten Sie lesen?', 'What would you like to read?')); ?>
+            <?php echo feder_e(theme_v4_copy('search_title', 'Was möchten Sie lesen?', 'What would you like to read?')); ?>
         <?php endif; ?>
     </h1>
     <?php feder_search_form('fdr-search-page', $searchQuery, 'fdr-searchform--large'); ?>
@@ -66,7 +66,7 @@ $topics = $count === 0 ? feder_get_categories(8) : [];
         <p class="theme-v4-notice" role="status"><?php echo feder_e($searchNotice); ?></p>
     <?php elseif ($searchQuery !== '') : ?>
         <div class="fdr-empty">
-            <p><?php echo feder_e(sprintf(feder_t('Zu „%s“ wurde nichts gefunden. Versuchen Sie einen anderen Begriff oder stöbern Sie in den Themen.', 'Nothing found for “%s”. Try a different term or browse the topics.'), $searchQuery)); ?></p>
+            <p><?php echo feder_e(str_replace('{query}', $searchQuery, theme_v4_copy('search_empty', 'Zu „{query}“ wurde nichts gefunden. Versuchen Sie einen anderen Begriff oder stöbern Sie in den Themen.', 'Nothing found for “{query}”. Try a different term or browse the topics.'))); ?></p>
         </div>
     <?php endif; ?>
 

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('BUILDBASE_THEME_VERSION')) {
-    define('BUILDBASE_THEME_VERSION', '4.4.1');
+    define('BUILDBASE_THEME_VERSION', '4.5.0');
 }
 if (!defined('BUILDBASE_THEME_SLUG')) {
     define('BUILDBASE_THEME_SLUG', 'buildbase');
@@ -31,6 +31,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 final class BuildBase_Theme {
     private static ?self $instance = null;
@@ -63,13 +73,8 @@ final class BuildBase_Theme {
 
     /** Memberdashboard (inkl. Newsletter-Widget) in der BuildBase-Palette; das Theme hat keinen Dark Mode. */
     public function outputMemberTokens(): void {
-        try {
-            $c = \CMS\Services\ThemeCustomizer::instance();
-        } catch (\Throwable) {
-            $c = null;
-        }
         $color = static fn(string $key, string $default): string =>
-            buildbase_css_color($c !== null ? (string) $c->get('colors', $key, $default) : $default, $default);
+            buildbase_css_color((string) theme_v4_setting('colors', $key, $default), $default);
 
         echo theme_v4_member_tokens_style([
             'primary'    => $color('primary_color', '#b45309'),
@@ -80,8 +85,8 @@ final class BuildBase_Theme {
             'text_muted' => $color('muted_color', '#6b645f'),
             'border'     => $color('border_color', '#d6d3d1'),
             'focus'      => $color('secondary_color', '#92400e'),
-            'radius'     => buildbase_css_number($c !== null ? $c->get('layout', 'border_radius', '4') : '4', 4, 0, 16) . 'px',
-            'font'       => $this->mapFontChoice($c !== null ? (string) $c->get('typography', 'font_family_base', 'roboto') : 'roboto', self::FONT_SANS),
+            'radius'     => buildbase_css_number(theme_v4_setting('layout', 'border_radius', '4'), 4, 0, 16) . 'px',
+            'font'       => $this->mapFontChoice((string) theme_v4_setting('typography', 'font_family_base', 'roboto'), self::FONT_SANS),
         ]);
     }
 
@@ -143,22 +148,17 @@ final class BuildBase_Theme {
     }
 
     public function outputCustomStyles(): void {
-        try {
-            $c = \CMS\Services\ThemeCustomizer::instance();
-        } catch (\Throwable $e) {
-            return;
-        }
 
         $color = fn(string $s, string $k, string $d): string =>
-            buildbase_css_color((string) $c->get($s, $k, $d), $d);
+            buildbase_css_color((string) theme_v4_setting($s, $k, $d), $d);
         $num = fn(string $s, string $k, string $d, float $min, float $max): string =>
-            buildbase_css_number($c->get($s, $k, $d), (float) $d, $min, $max);
+            buildbase_css_number(theme_v4_setting($s, $k, $d), (float) $d, $min, $max);
         $choice = fn(string $s, string $k, array $allowed, string $d): string =>
-            buildbase_css_choice((string) $c->get($s, $k, $d), $allowed, $d);
+            buildbase_css_choice((string) theme_v4_setting($s, $k, $d), $allowed, $d);
 
-        $baseFontChoice    = (string) $c->get('typography', 'font_family_base',    'roboto');
-        $headingFontChoice = (string) $c->get('typography', 'font_family_heading', 'roboto-condensed');
-        $badgeFontChoice   = (string) $c->get('typography', 'font_family_badge',   'oswald');
+        $baseFontChoice    = (string) theme_v4_setting('typography', 'font_family_base',    'roboto');
+        $headingFontChoice = (string) theme_v4_setting('typography', 'font_family_heading', 'roboto-condensed');
+        $badgeFontChoice   = (string) theme_v4_setting('typography', 'font_family_badge',   'oswald');
 
         // Feste Stacks aus mapFontChoice() – nicht HTML-escapen: &quot; im <style> machte die Deklaration
         // ungültig (die Überschriften fielen auf die geerbte Schrift zurück).
@@ -224,7 +224,7 @@ final class BuildBase_Theme {
         echo '--font-weight-heading:'. $choice('typography', 'font_weight_heading', ['700', '800', '900'], '800') . ';';
         echo '}';
 
-        $custom = (string) $c->get('advanced', 'custom_css', '');
+        $custom = (string) theme_v4_setting('advanced', 'custom_css', '');
         $safeCustom = $this->sanitizeCustomCss($custom);
         if ($safeCustom !== '') {
             echo $safeCustom;
@@ -244,6 +244,10 @@ final class BuildBase_Theme {
 }
 
 BuildBase_Theme::instance();
+
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.prose');
+}
 
 /** Datum je Seitensprache: deutsch `02.11.2026`, englisch `Nov 2, 2026`; ungültige Werte ergeben einen leeren String. */
 function buildbase_format_date(mixed $value, string $locale = 'de'): string

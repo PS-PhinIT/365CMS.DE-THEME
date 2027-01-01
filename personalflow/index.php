@@ -18,14 +18,14 @@ $listing     = theme_v4_listing(get_defined_vars());
 $listingHtml = theme_v4_listing_index(get_defined_vars());
 $pagination  = theme_v4_pagination(get_defined_vars(), 'pf-btn pf-btn-ghost');
 $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
-$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_t('Beiträge', 'Posts');
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_copy('blog_title', 'Beiträge', 'Posts');
 
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 ?>
 <main id="main" class="pf-main pf-page-shell">
     <div class="pf-container">
         <div class="pf-section-header">
-            <span class="pf-section-eyebrow"><?php echo $safe(theme_v4_t('Magazin', 'Magazine')); ?></span>
+            <span class="pf-section-eyebrow"><?php echo $safe(theme_v4_copy('blog_eyebrow', 'Magazin', 'Magazine')); ?></span>
             <h1><?php echo $safe($archiveTitle); ?></h1>
             <?php if ($listing['description'] !== '') : ?><p class="theme-v4-lead"><?php echo $safe($listing['description']); ?></p><?php endif; ?>
         </div>
@@ -37,7 +37,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
             <div class="pf-grid-3">
                 <?php foreach ($posts as $post) :
                     $title   = (string) ($post->title   ?? '');
-                    $excerpt = theme_v4_excerpt($post);
+                    $excerpt = theme_v4_list_excerpt($post, 220);
                     $url     = theme_post_url($post);
                     $created = (string) ($post->published_at ?? $post->created_at ?? '');
                     $dateStr = '';
@@ -65,7 +65,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
             <?php echo $pagination; // maskiert ?>
         <?php else : ?>
             <div class="pf-card pf-prose-wrap">
-                <p><?php echo $safe(theme_v4_t('Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
+                <p><?php echo $safe(theme_v4_copy('blog_empty', 'Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
             </div>
         <?php endif; ?>
     </div>

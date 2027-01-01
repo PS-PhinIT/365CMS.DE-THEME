@@ -101,6 +101,11 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
         </section>
     <?php endif; ?>
 
+</div>
+
+<?php theme_v4_section('ressorts'); // Reihenfolge: Theme-Editor, Startseite ?>
+<?php if ($ressortBlocks !== []) : ?>
+<div class="rs-container">
     <?php foreach ($ressortBlocks as $index => $block) :
         $ressort = $block['ressort'];
         $items = $block['items'];
@@ -126,7 +131,9 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
         </section>
     <?php endforeach; ?>
 </div>
+<?php endif; ?>
 
+<?php theme_v4_section('focus'); ?>
 <?php if ($focusItems !== []) : ?>
     <section class="rs-focus" aria-labelledby="rs-focus-title">
         <div class="rs-container">
@@ -143,6 +150,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('newsletter'); ?>
 <?php if (rundschau_flag('rs_home', 'show_newsletter', true)) :
     // Newsletter-Link: Standard ist das Core-Modul /newsletter; Button nur, wenn das Ziel existiert (Route aktiv bzw. Seite veröffentlicht).
     $nlUrl = rundschau_safe_url(rundschau_text('rs_home', 'newsletter_cta_url', '/newsletter'));
@@ -164,3 +172,4 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
         </div>
     </section>
 <?php endif; ?>
+<?php theme_v4_section(null); ?>

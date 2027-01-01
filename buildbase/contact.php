@@ -38,21 +38,17 @@ $bbIntro = $isContactPage
 // Kontaktdaten aus dem Customizer-Bereich „contact“; Telefon-Fallback: Notfall-Nummer aus dem Header.
 // Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $bbContact = [];
-try {
-    $bbCustomizer = \CMS\Services\ThemeCustomizer::instance();
-    foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $bbKey) {
-        $bbValue = trim((string) $bbCustomizer->get('contact', $bbKey, ''));
-        if ($bbValue !== '') {
-            $bbContact[$bbKey] = $bbValue;
-        }
+foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $bbKey) {
+    $bbValue = trim((string) theme_v4_setting('contact', $bbKey, ''));
+    if ($bbValue !== '') {
+        $bbContact[$bbKey] = $bbValue;
     }
-    if (!isset($bbContact['contact_phone'])) {
-        $bbEmergency = trim((string) $bbCustomizer->get('header', 'emergency_phone', ''));
-        if ($bbEmergency !== '') {
-            $bbContact['contact_phone'] = $bbEmergency;
-        }
+}
+if (!isset($bbContact['contact_phone'])) {
+    $bbEmergency = trim((string) theme_v4_setting('header', 'emergency_phone', ''));
+    if ($bbEmergency !== '') {
+        $bbContact['contact_phone'] = $bbEmergency;
     }
-} catch (\Throwable) {
 }
 $bbContact = array_filter(theme_v4_contact_details($bbContact), static fn (string $value): bool => $value !== '');
 $bbEmail = $bbContact['contact_email'] ?? '';

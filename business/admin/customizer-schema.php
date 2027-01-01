@@ -1,0 +1,334 @@
+<?php
+declare(strict_types=1);
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Aufbau des Theme-Editors.
+ *
+ * Typ, Vorgabe, Grenzen und Optionen eines Feldes stehen ausschließlich in `theme.json` (`customization`). Diese Datei
+ * beschreibt nur, wo ein Feld im Editor steht:
+ *
+ * - `menu`     Navigation: je Bereich die Menüpunkte und darunter die Seiten. Mehrere Seiten erscheinen als Reiter, mit
+ *              `select` als Auswahlliste. Neue Seiten gehören unter einen vorhandenen Menüpunkt.
+ * - `sections` Seiten des Editors. Eine Gruppe listet Felder als `kategorie.feld` (am Ende auch mit `*`), `toggle` ist der
+ *              Schalter im Kopf der Gruppe, `strip` entfernt einen Präfix, der durch die Gruppe schon klar ist.
+ * - `aliases`  frühere `?tab=`-Werte.
+ * - `contrast` Textfarbe => Hintergrundfarbe für die Kontrastanzeige.
+ * - `presets`  Farbpaletten; nicht genannte Farben behalten ihren Wert. `swatches` nennt die vier Farben im Muster.
+ * - `colorVars` Farbe => CSS-Variable, damit die Vorschau sofort reagiert.
+ * - `fontAliases`, `systemFonts` Schriften, die im Schrift-Manager des Cores anders heißen oder keine Datei brauchen.
+ *
+ * `DOC/tools/theme-editor-tests/` (Repository der Public Themes) stellt sicher, dass jedes Feld genau einmal vorkommt.
+ */
+return [
+    'menu' => [
+        'Design' => [
+            'colors' => ['title' => 'Farben', 'sections' => ['colors' => 'Farben']],
+            'layout' => ['title' => 'Schrift & Layout', 'sections' => ['typography' => 'Schrift', 'layout' => 'Layout']],
+            'content' => ['title' => 'Artikelinhalt', 'sections' => ['content' => 'Artikelinhalt']],
+        ],
+        'Website' => [
+            'header' => ['title' => 'Header & Menü', 'sections' => ['header' => 'Header']],
+            'footer' => ['title' => 'Footer', 'sections' => ['footer' => 'Footer']],
+            'home' => [
+                'title' => 'Startseite',
+                'label' => 'Abschnitt',
+                'select' => true,
+                'sections' => [
+                    'home' => 'Aufbau',
+                    'hero' => 'Kopfbereich',
+                    'leistungen' => 'Leistungen',
+                    'about' => 'Über uns',
+                    'facts' => 'Zahlen und Fakten',
+                    'cta' => 'Abschluss',
+                ],
+            ],
+            'contact' => ['title' => 'Kontakt', 'sections' => ['contact' => 'Kontakt']],
+        ],
+        'Inhalte' => [
+            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge']],
+            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'search' => 'Suche']],
+            'pages' => ['title' => 'Seiten', 'sections' => ['notfound' => 'Fehlerseite']],
+        ],
+        'Technik' => [
+            'code' => ['title' => 'Eigener Code', 'sections' => ['code' => 'Eigener Code', 'services_ext' => 'Externe Dienste']],
+            'tools' => ['title' => 'Sichern & Verlauf', 'sections' => ['tools' => 'Sichern & Verlauf']],
+        ],
+    ],
+    'sections' => [
+        'colors' => [
+            'title' => 'Farben',
+            'preview' => '/',
+            'description' => 'Palette des Themes. Eine Farbpalette setzt alle Farben auf einmal, danach lässt sich jede einzeln anpassen.',
+            'widget' => 'presets',
+            'groups' => [
+                ['title' => 'Marke', 'fields' => ['colors.primary_color', 'colors.primary_hover']],
+                ['title' => 'Texte und Links', 'fields' => ['colors.ink_color', 'colors.ink_soft', 'colors.text_color', 'colors.muted_color']],
+                ['title' => 'Flächen und Linien', 'fields' => ['colors.paper_color', 'colors.border_color']],
+            ],
+        ],
+        'typography' => [
+            'title' => 'Schrift',
+            'preview' => 'post',
+            'description' => 'Schriftarten und Größen für die ganze Website.',
+            'groups' => [
+                ['title' => 'Schriftarten', 'fields' => ['typography.font_family_base', 'typography.font_family_heading']],
+                ['title' => 'Größe und Abstand', 'fields' => ['typography.font_size_base', 'typography.line_height_base']],
+            ],
+        ],
+        'layout' => [
+            'title' => 'Layout',
+            'preview' => '/',
+            'description' => 'Breiten, Abstände und Ecken.',
+            'groups' => [
+                ['title' => 'Aufbau', 'fields' => ['layout.container_width', 'layout.section_spacing', 'layout.border_radius']],
+            ],
+        ],
+        'header' => [
+            'title' => 'Header und Menü',
+            'preview' => '/',
+            'description' => 'Logo, Farben und Bedienelemente im Kopf der Seite.',
+            'widget' => 'menus',
+            'groups' => [
+                ['title' => 'Logo und Verhalten', 'fields' => ['header.*']],
+            ],
+        ],
+        'footer' => [
+            'title' => 'Footer',
+            'preview' => '/',
+            'description' => 'Texte, Links und Farben im Fuß der Seite.',
+            'groups' => [
+                ['title' => 'Texte', 'fields' => ['biz_content.footer_tagline', 'footer.footer_copyright']],
+            ],
+        ],
+        'home' => [
+            'title' => 'Aufbau der Startseite',
+            'preview' => '/',
+            'description' => 'Reihenfolge der Abschnitte. Inhalte stehen in den Abschnitten selbst.',
+            'groups' => [
+                ['title' => 'Reihenfolge', 'fields' => ['home.section_order']],
+            ],
+        ],
+        'hero' => [
+            'title' => 'Kopfbereich',
+            'preview' => '/',
+            'description' => 'Oberster Abschnitt der Startseite.',
+            'groups' => [
+                ['title' => 'Texte', 'strip' => ['Hero '], 'fields' => ['biz_hero.hero_badge', 'biz_hero.hero_headline', 'biz_hero.hero_text']],
+                ['title' => 'Buttons', 'fields' => ['biz_hero.hero_cta_*']],
+            ],
+        ],
+        'leistungen' => [
+            'title' => 'Leistungen',
+            'preview' => '/',
+            'description' => 'Liste Ihrer Leistungen. Ohne Einträge entfällt der Abschnitt.',
+            'groups' => [
+                ['title' => 'Inhalt', 'fields' => ['biz_content.services_list']],
+            ],
+        ],
+        'about' => [
+            'title' => 'Über uns',
+            'preview' => '/',
+            'description' => 'Text, Aufzählung und Bild.',
+            'groups' => [
+                ['title' => 'Inhalt', 'strip' => ['Über uns – '], 'fields' => ['biz_content.about_*']],
+            ],
+        ],
+        'facts' => [
+            'title' => 'Zahlen und Fakten',
+            'preview' => '/',
+            'description' => 'Ohne Einträge entfällt der Abschnitt.',
+            'groups' => [
+                ['title' => 'Inhalt', 'fields' => ['biz_content.facts_list']],
+            ],
+        ],
+        'cta' => [
+            'title' => 'Abschluss',
+            'preview' => '/',
+            'description' => 'Band am Ende der Startseite.',
+            'groups' => [
+                ['title' => 'Inhalt', 'strip' => ['CTA – '], 'fields' => ['biz_content.cta_*']],
+            ],
+        ],
+        'contact' => [
+            'title' => 'Kontakt',
+            'preview' => 'contact',
+            'description' => 'Angaben auf der Kontaktseite. Leere Felder werden nicht angezeigt.',
+            'groups' => [
+                ['title' => 'Kontaktdaten', 'fields' => ['contact.*']],
+            ],
+        ],
+        'posts' => [
+            'title' => 'Beiträge',
+            'preview' => 'post',
+            'description' => 'Aufbau einzelner Beiträge.',
+            'groups' => [
+                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_*']],
+                ['title' => 'Unter dem Beitrag', 'fields' => ['article.*']],
+            ],
+        ],
+        'archive' => [
+            'title' => 'Blog, Kategorien und Schlagwörter',
+            'preview' => 'blog',
+            'description' => 'Texte der Beitragsübersicht und Länge der Textauszüge.',
+            'groups' => [
+                ['title' => 'Texte', 'strip' => ['Übersicht: '], 'fields' => ['texts.blog_title', 'texts.blog_empty']],
+                ['title' => 'Textauszug', 'fields' => ['posts.excerpt_length']],
+            ],
+        ],
+        'content' => [
+            'title' => 'Gestaltung der Inhalte',
+            'preview' => 'post',
+            'description' => 'Links, Bilder, Zitate, Code und Tabellen im Text. Ohne eigene Angabe gilt die Gestaltung des Themes.',
+            'groups' => [
+                ['title' => 'Links', 'fields' => ['content.link_color', 'content.link_underline']],
+                ['title' => 'Bilder', 'fields' => ['content.image_radius']],
+                ['title' => 'Zitate', 'fields' => ['content.quote_color']],
+                ['title' => 'Code', 'fields' => ['content.code_*']],
+                ['title' => 'Tabellen', 'fields' => ['content.table_*']],
+            ],
+        ],
+        'search' => [
+            'title' => 'Suche',
+            'preview' => 'search',
+            'description' => 'Texte der Suchseite und des Suchfelds.',
+            'groups' => [
+                [
+                    'title' => 'Texte',
+                    'strip' => ['Suche: '],
+                    'fields' => ['texts.search_title', 'texts.search_placeholder', 'texts.search_button', 'texts.search_empty'],
+                ],
+            ],
+        ],
+        'notfound' => [
+            'title' => 'Fehlerseite',
+            'preview' => 'notfound',
+            'description' => 'Erscheint, wenn eine Adresse nicht existiert.',
+            'groups' => [
+                [
+                    'title' => 'Texte',
+                    'strip' => ['Fehlerseite: '],
+                    'fields' => ['texts.notfound_eyebrow', 'texts.notfound_title', 'texts.notfound_heading', 'texts.notfound_text', 'texts.notfound_hint', 'texts.notfound_button'],
+                ],
+            ],
+        ],
+        'code' => [
+            'title' => 'Eigener Code',
+            'preview' => '/',
+            'widget' => 'code',
+            'description' => 'Zusätzliches CSS und eigener Code für alle Seiten.',
+            'groups' => [
+                ['title' => 'CSS', 'fields' => ['advanced.custom_css']],
+                ['title' => 'Code im Seitenkopf und am Seitenende', 'fields' => ['advanced.custom_head_code', 'advanced.custom_footer_code']],
+            ],
+        ],
+        'tools' => [
+            'title' => 'Sichern und Verlauf',
+            'preview' => '',
+            'widget' => 'tools',
+            'description' => 'Einstellungen sichern, übertragen und frühere Stände zurückholen.',
+            'groups' => [],
+        ],
+        'services_ext' => [
+            'title' => 'Externe Dienste',
+            'preview' => '',
+            'description' => 'Adressen, von denen eigener Code Skripte, Bilder oder Daten laden darf.',
+            'groups' => [
+                ['title' => 'Freigaben', 'fields' => ['advanced.tracking_csp_hosts']],
+            ],
+        ],
+    ],
+    'aliases' => ['biz_hero' => 'hero', 'biz_content' => 'footer', 'article' => 'posts', 'advanced' => 'code', 'texts' => 'archive'],
+    'contrast' => [
+        'colors.text_color' => 'colors.paper_color',
+        'colors.muted_color' => 'colors.paper_color',
+        'colors.ink_color' => 'colors.paper_color',
+        'content.link_color' => 'colors.paper_color',
+        'content.code_text' => 'content.code_bg',
+        'content.table_head_text' => 'content.table_head_bg',
+    ],
+    'swatches' => ['colors.primary_color', 'colors.primary_hover', 'colors.ink_color', 'colors.text_color'],
+    'presets' => [
+        'default' => ['label' => 'Business Presentation', 'colors' => []],
+        'ocean' => [
+            'label' => 'Ozean',
+            'colors' => [
+                'colors.primary_color' => '#419ed9',
+                'colors.primary_hover' => '#23709b',
+                'colors.ink_color' => '#1c1005',
+                'colors.ink_soft' => '#331f0a',
+                'colors.paper_color' => '#f2f6fa',
+                'colors.text_color' => '#2a1e0f',
+                'colors.muted_color' => '#72614e',
+                'colors.border_color' => '#d4dae1',
+            ],
+        ],
+        'forest' => [
+            'label' => 'Wald',
+            'colors' => [
+                'colors.primary_color' => '#57aa6c',
+                'colors.primary_hover' => '#3b7847',
+                'colors.ink_color' => '#1b0e18',
+                'colors.ink_soft' => '#321b2d',
+                'colors.paper_color' => '#f1f7f4',
+                'colors.text_color' => '#2b1a25',
+                'colors.muted_color' => '#725c6b',
+                'colors.border_color' => '#d3dcd7',
+            ],
+        ],
+        'berry' => [
+            'label' => 'Beere',
+            'colors' => [
+                'colors.primary_color' => '#d07499',
+                'colors.primary_hover' => '#944f6d',
+                'colors.ink_color' => '#031714',
+                'colors.ink_soft' => '#032b25',
+                'colors.paper_color' => '#faf3f4',
+                'colors.text_color' => '#0c2523',
+                'colors.muted_color' => '#4d6b66',
+                'colors.border_color' => '#e0d6d8',
+            ],
+        ],
+        'violet' => [
+            'label' => 'Violett',
+            'colors' => [
+                'colors.primary_color' => '#9b85d9',
+                'colors.primary_hover' => '#6c5c9d',
+                'colors.ink_color' => '#111506',
+                'colors.ink_soft' => '#21270d',
+                'colors.paper_color' => '#f6f4f9',
+                'colors.text_color' => '#1c2312',
+                'colors.muted_color' => '#606851',
+                'colors.border_color' => '#dbd7df',
+            ],
+        ],
+        'graphite' => [
+            'label' => 'Graphit',
+            'colors' => [
+                'colors.primary_color' => '#8e96a3',
+                'colors.primary_hover' => '#616976',
+                'colors.ink_color' => '#0d131d',
+                'colors.ink_soft' => '#1e252f',
+                'colors.paper_color' => '#f2f5fa',
+                'colors.text_color' => '#1a212b',
+                'colors.muted_color' => '#5d6471',
+                'colors.border_color' => '#d5d9e1',
+            ],
+        ],
+    ],
+    'colorVars' => [
+        'colors.primary_color' => '--biz-accent',
+        'colors.primary_hover' => '--biz-accent-hover',
+        'colors.ink_color' => '--biz-ink',
+        'colors.ink_soft' => '--biz-ink-soft',
+        'colors.paper_color' => '--biz-paper',
+        'colors.text_color' => '--biz-text',
+        'colors.muted_color' => '--biz-text-mute',
+        'colors.border_color' => '--biz-rule',
+    ],
+    'fontAliases' => ['source-sans-3' => 'source-sans', 'source-serif-4' => 'source-serif'],
+    'systemFonts' => ['system'],
+];

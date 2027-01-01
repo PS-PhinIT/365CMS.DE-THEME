@@ -25,7 +25,7 @@ $bodyCls      = biz_body_class($bizIsPreview ? 'is-preview' : '');
 $bizContact   = biz_href('/contact'); // Core-Route (365CMS 4.0.0) mit Kontaktformular
 
 try {
-    $_logoUrl = (string) \CMS\Services\ThemeCustomizer::instance()->get('header', 'logo_url', '');
+    $_logoUrl = (string) theme_v4_setting('header', 'logo_url', '');
 } catch (\Throwable) {
     $_logoUrl = '';
 }

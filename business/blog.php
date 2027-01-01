@@ -22,7 +22,7 @@ $listing     = theme_v4_listing(get_defined_vars());
 $listingHtml = theme_v4_listing_index(get_defined_vars());
 $pagination  = theme_v4_pagination(get_defined_vars(), 'btn-biz btn-biz-ghost');
 $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
-$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_t('Beiträge', 'Posts');
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_copy('blog_title', 'Beiträge', 'Posts');
 ?>
 <section class="biz-page-hero">
     <div class="biz-container">
@@ -42,7 +42,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                 $item    = is_array($item) ? (object) $item : $item;
                 $itemUrl = $safeUrl(theme_post_url($item), $siteUrl . '/blog');
                 $itemTitle = (string) ($item->title ?? '');
-                $itemText  = theme_v4_excerpt($item);
+                $itemText  = theme_v4_list_excerpt($item, 220);
                 $itemMeta  = biz_format_date($item->published_at ?? $item->created_at ?? '', $bizLocale);
             ?>
                 <article class="biz-card">
@@ -59,7 +59,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
         </div>
         <?php echo $pagination; // maskiert ?>
         <?php else : ?>
-            <p class="biz-prose-empty"><?php echo $safe($t('Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
+            <p class="biz-prose-empty"><?php echo $safe(theme_v4_copy('blog_empty', 'Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
         <?php endif; ?>
     </div>
 </div>

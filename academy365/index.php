@@ -16,7 +16,7 @@ $safe        = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 
 $acLocale    = theme_v4_locale($contentLocale ?? null);
 $t           = static fn(string $de, string $en): string => theme_v4_t($de, $en, $acLocale);
 $siteUrl     = academy365_safe_url(rtrim((string) SITE_URL, '/') . '/', '/');
-$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : $t('Beiträge', 'Posts');
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_copy('blog_title', 'Beiträge', 'Posts');
 ?>
 <main id="main" class="ac-main-content ac-archive-content" role="main">
     <div class="ac-container">
@@ -33,7 +33,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                     $post      = is_array($post) ? (object) $post : $post;
                     $postUrl   = academy365_safe_url(theme_post_url($post), $siteUrl);
                     $postTitle = (string) ($post->title ?? '');
-                    $excerpt   = theme_v4_excerpt($post);
+                    $excerpt   = theme_v4_list_excerpt($post, 220);
                 ?>
                     <article class="ac-card">
                         <div class="ac-card-thumb"></div>
@@ -45,7 +45,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                             <?php if ($excerpt !== '') : ?>
                                 <div class="ac-card-excerpt"><?php echo $safe($excerpt); ?></div>
                             <?php endif; ?>
-                            <a href="<?php echo $safe($postUrl); ?>" class="ac-btn ac-btn-secondary ac-btn-sm"><?php echo $safe($t('Weiterlesen', 'Read more')); ?></a>
+                            <a href="<?php echo $safe($postUrl); ?>" class="ac-btn ac-btn-secondary ac-btn-sm"><?php echo $safe(theme_v4_copy('blog_more', 'Weiterlesen', 'Read more')); ?></a>
                         </div>
                     </article>
                 <?php endforeach; ?>
@@ -54,7 +54,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
         <?php else : ?>
             <div class="ac-empty-state">
                 <span class="ac-empty-emoji" aria-hidden="true">📚</span>
-                <p><?php echo $safe($t('Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
+                <p><?php echo $safe(theme_v4_copy('blog_empty', 'Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
                 <a href="<?php echo $safe($siteUrl); ?>" class="ac-btn ac-btn-primary"><?php echo $safe($t('Zurück zur Startseite', 'Back to home')); ?></a>
             </div>
         <?php endif; ?>

@@ -40,12 +40,12 @@ $total      = (int) ($total ?? count($results));
 
         <div class="mc-card mc-search-form-card">
             <form role="search" method="get" action="<?php echo $searchUrl; ?>" class="mc-search-form" aria-label="Suche">
-                <label for="search-input" class="mc-visually-hidden">Suchbegriff eingeben</label>
+                <label for="search-input" class="mc-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suchbegriff eingeben', 'Enter a search term')); ?></label>
                 <input id="search-input"
                        type="search"
                        name="q"
                        value="<?php echo $queryEsc; ?>"
-                       placeholder="Arzt, Fachgebiet, Diagnose …"
+                       placeholder="<?php echo theme_v4_e(theme_v4_copy('search_placeholder', 'Arzt, Fachgebiet, Diagnose …', 'Doctor, specialty, diagnosis …')); ?>"
                        class="mc-input mc-search-form__input"
                        maxlength="120"<?php echo $query === '' ? ' autofocus' : ''; ?>>
                 <button type="submit" class="mc-btn mc-btn-primary">
@@ -54,17 +54,17 @@ $total      = (int) ($total ?? count($results));
                         <circle cx="11" cy="11" r="8"/>
                         <path d="M21 21l-4.35-4.35"/>
                     </svg>
-                    Suchen
+                    <?php echo theme_v4_e(theme_v4_copy('search_button', 'Suchen', 'Search')); ?>
                 </button>
             </form>
         </div>
 
         <?php if ($query !== '') : ?>
         <h1 id="search-results-heading" class="mc-search-results__heading">
-            Suchergebnisse für
+            <?php echo theme_v4_e(theme_v4_t('Suchergebnisse für', 'Search results for')) . "\n"; ?>
             <em class="mc-search-results__term">&ldquo;<?php echo $queryEsc; ?>&rdquo;</em>
             <?php if (($total ?? 0) > 0) : ?>
-                <span class="mc-search-results__count">(<?php echo (int) $total; ?> Treffer)</span>
+                <span class="mc-search-results__count">(<?php echo (int) $total; ?> <?php echo theme_v4_e(theme_v4_t('Treffer', (int) $total === 1 ? 'result' : 'results')); ?>)</span>
             <?php endif; ?>
         </h1>
 
@@ -117,9 +117,9 @@ $total      = (int) ($total ?? count($results));
         <?php else : ?>
         <div class="mc-card mc-empty-state">
             <div class="mc-empty-state__icon" aria-hidden="true">🔍</div>
-            <h2 class="mc-empty-state__title">Kein Ergebnis gefunden</h2>
+            <h2 class="mc-empty-state__title"><?php echo theme_v4_e(theme_v4_copy('search_empty_title', 'Kein Ergebnis gefunden', 'No results found')); ?></h2>
             <p class="mc-empty-state__text">
-                Zu <strong><?php echo $queryEsc; ?></strong> wurde nichts gefunden. Bitte versuchen Sie andere Suchbegriffe oder durchsuchen Sie direkt unsere Ärzteliste.
+                <?php echo str_replace('{query}', '<strong>' . $queryEsc . '</strong>', theme_v4_e(theme_v4_copy('search_empty', 'Zu {query} wurde nichts gefunden. Bitte versuchen Sie andere Suchbegriffe oder durchsuchen Sie direkt unsere Ärzteliste.', 'Nothing found for {query}. Please try other search terms or browse our list of doctors.'))); ?>
             </p>
             <?php if ($doctorsUrl !== '') : ?><a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-primary mc-empty-state__action">Arzt suchen</a><?php endif; ?>
         </div>
@@ -130,7 +130,7 @@ $total      = (int) ($total ?? count($results));
             <h1 id="search-results-heading" class="mc-search-results__heading">
                 <span class="mc-search-results__title-eyebrow">Arzt &amp; Ratgeber-Suche</span>
             </h1>
-            <p>Geben Sie einen Suchbegriff ein, um Ärzte, Fachgebiete oder Gesundheitsartikel zu finden.</p>
+            <p><?php echo theme_v4_e(theme_v4_copy('search_intro', 'Geben Sie einen Suchbegriff ein, um Ärzte, Fachgebiete oder Gesundheitsartikel zu finden.', 'Enter a search term to find doctors, specialties or health articles.')); ?></p>
         </div>
         <?php endif; ?>
 

@@ -205,6 +205,7 @@ $serviceIcon = static function (string $key): string {
         </div>
     </section>
 
+    <?php theme_v4_section('status'); // Reihenfolge: Theme-Editor, Startseite ?>
     <!-- ════════════════════════════════════════════════════
          Status-Stepper & Legende
          ════════════════════════════════════════════════════ -->
@@ -251,6 +252,7 @@ $serviceIcon = static function (string $key): string {
         </div>
     </section>
 
+    <?php theme_v4_section('shipments'); ?>
     <?php if ($showDemo) : ?>
     <!-- ════════════════════════════════════════════════════
          Demo-Sendungen — Card-Pattern (links-anchored Status)
@@ -288,6 +290,7 @@ $serviceIcon = static function (string $key): string {
     </section>
     <?php endif; ?>
 
+    <?php theme_v4_section('stats'); ?>
     <?php if ($showDemo) : ?>
     <!-- ════════════════════════════════════════════════════
          KPI Dashboard
@@ -330,6 +333,7 @@ $serviceIcon = static function (string $key): string {
     </section>
     <?php endif; ?>
 
+    <?php theme_v4_section('services'); ?>
     <!-- ════════════════════════════════════════════════════
          Services
          ════════════════════════════════════════════════════ -->
@@ -359,6 +363,7 @@ $serviceIcon = static function (string $key): string {
         </div>
     </section>
 
+    <?php theme_v4_section('capacity'); ?>
     <?php if ($capacityUrl !== '') : ?>
     <!-- ════════════════════════════════════════════════════
          Kapazitätsanfrage
@@ -397,6 +402,7 @@ $serviceIcon = static function (string $key): string {
     </section>
     <?php endif; ?>
 
+    <?php theme_v4_section('partners'); ?>
     <?php if ($showDemo) : ?>
     <!-- ════════════════════════════════════════════════════
          Partner Netzwerk
@@ -421,6 +427,7 @@ $serviceIcon = static function (string $key): string {
     </section>
     <?php endif; ?>
 
+    <?php theme_v4_section('cta'); ?>
     <!-- ════════════════════════════════════════════════════
          CTA – Registrierung
          ════════════════════════════════════════════════════ -->
@@ -438,4 +445,5 @@ $serviceIcon = static function (string $key): string {
         </section>
     <?php endif; ?>
 
+    <?php theme_v4_section(null); ?>
 </main>

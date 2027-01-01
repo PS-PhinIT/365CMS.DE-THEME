@@ -1,7 +1,7 @@
 {
     "name": "Kompass",
     "slug": "kompass",
-    "version": "2.4.1",
+    "version": "2.5.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
     "tested_up_to": "4.3.8",
@@ -55,182 +55,216 @@
             "label": "Farben",
             "description": "Ruhiges Nordblau für Orientierung, Signalgelb für Hinweise und den Tastaturfokus. Alle Standardfarben erfüllen WCAG 2.2 AA.",
             "settings": {
-                "brand_color": { "label": "Markenfarbe (Blau)", "type": "color", "default": "#1a4d8f" },
-                "brand_dark": { "label": "Markenfarbe dunkel", "type": "color", "default": "#10345f" },
-                "accent_color": { "label": "Signalfarbe (Hinweise & Fokus)", "type": "color", "default": "#ffcc33" },
-                "text_color": { "label": "Text", "type": "color", "default": "#1b2430" },
-                "muted_color": { "label": "Gedämpfter Text", "type": "color", "default": "#4b5868" },
-                "paper_color": { "label": "Hintergrund", "type": "color", "default": "#ffffff" },
-                "surface_color": { "label": "Flächen", "type": "color", "default": "#f2f5f9" },
-                "border_color": { "label": "Linien & Rahmen", "type": "color", "default": "#d3dbe6" }
+                "brand_color": {"label": "Markenfarbe (Blau)", "type": "color", "default": "#1a4d8f"},
+                "brand_dark": {"label": "Markenfarbe dunkel", "type": "color", "default": "#10345f"},
+                "accent_color": {"label": "Signalfarbe (Hinweise & Fokus)", "type": "color", "default": "#ffcc33"},
+                "text_color": {"label": "Text", "type": "color", "default": "#1b2430"},
+                "muted_color": {"label": "Gedämpfter Text", "type": "color", "default": "#4b5868"},
+                "paper_color": {"label": "Hintergrund", "type": "color", "default": "#ffffff"},
+                "surface_color": {"label": "Flächen", "type": "color", "default": "#f2f5f9"},
+                "border_color": {"label": "Linien & Rahmen", "type": "color", "default": "#d3dbe6"}
             }
         },
         "typography": {
             "label": "Typografie",
             "settings": {
-                "font_heading": {
-                    "label": "Schrift für Überschriften",
-                    "type": "select",
-                    "options": {
-                        "public-sans": "Public Sans (Standard)",
-                        "atkinson": "Atkinson Hyperlegible",
-                        "source-sans": "Source Sans 3",
-                        "inter": "Inter",
-                        "system": "System-Sans (ohne Webfonts)"
-                    },
-                    "default": "public-sans"
-                },
-                "font_body": {
-                    "label": "Schrift für Fließtext",
-                    "type": "select",
-                    "options": {
-                        "atkinson": "Atkinson Hyperlegible (Standard, besonders gut lesbar)",
-                        "public-sans": "Public Sans",
-                        "source-sans": "Source Sans 3",
-                        "inter": "Inter",
-                        "system": "System-Sans (ohne Webfonts)"
-                    },
-                    "default": "atkinson"
-                },
-                "font_size_base": { "label": "Basis-Schriftgröße (px)", "type": "number", "default": 18, "min": 16, "max": 21 }
+                "font_heading": {"label": "Schrift für Überschriften", "type": "select", "options": {"public-sans": "Public Sans (Standard)", "atkinson": "Atkinson Hyperlegible", "source-sans": "Source Sans 3", "inter": "Inter", "system": "System-Sans (ohne Webfonts)"}, "default": "public-sans"},
+                "font_body": {"label": "Schrift für Fließtext", "type": "select", "options": {"atkinson": "Atkinson Hyperlegible (Standard, besonders gut lesbar)", "public-sans": "Public Sans", "source-sans": "Source Sans 3", "inter": "Inter", "system": "System-Sans (ohne Webfonts)"}, "default": "atkinson"},
+                "font_size_base": {"label": "Basis-Schriftgröße (px)", "type": "number", "default": 18, "min": 16, "max": 21, "step": 1}
             }
         },
         "layout": {
             "label": "Layout",
             "settings": {
-                "container_width": { "label": "Maximale Seitenbreite (px)", "type": "number", "default": 1200, "min": 1040, "max": 1400 },
-                "border_radius": { "label": "Eckenradius (px)", "type": "number", "default": 8, "min": 0, "max": 20 },
-                "show_toc": { "label": "Inhaltsverzeichnis „Auf dieser Seite“ anzeigen", "type": "checkbox", "default": true, "description": "Wird automatisch aus den Zwischenüberschriften (H2/H3) von Seiten und Beiträgen erzeugt." },
-                "toc_min_headings": { "label": "Inhaltsverzeichnis ab … Überschriften", "type": "number", "default": 3, "min": 2, "max": 8 }
+                "container_width": {"label": "Maximale Seitenbreite (px)", "type": "number", "default": 1200, "min": 1040, "max": 1400, "step": 1},
+                "border_radius": {"label": "Eckenradius (px)", "type": "number", "default": 8, "min": 0, "max": 20, "step": 1},
+                "show_toc": {"label": "Inhaltsverzeichnis „Auf dieser Seite“ anzeigen", "type": "checkbox", "default": true, "description": "Wird automatisch aus den Zwischenüberschriften (H2/H3) von Seiten und Beiträgen erzeugt."},
+                "toc_min_headings": {"label": "Inhaltsverzeichnis ab … Überschriften", "type": "number", "default": 3, "min": 2, "max": 8, "step": 1}
             }
         },
         "header": {
             "label": "Header & Barrierefreiheit",
             "settings": {
-                "logo_url": { "label": "Logo (optional)", "type": "image", "default": "", "description": "Ohne Logo erscheint ein Kompass-Symbol mit dem Seitentitel." },
-                "show_a11y_bar": { "label": "Leiste mit Barrierefreiheits-Werkzeugen anzeigen", "type": "checkbox", "default": true },
-                "show_textsize": { "label": "Schriftgröße umschaltbar (A / A+ / A++)", "type": "checkbox", "default": true },
-                "show_contrast": { "label": "Hoher Kontrast umschaltbar", "type": "checkbox", "default": true },
-                "easy_language_url": { "label": "Link „Leichte Sprache“ (optional)", "type": "text", "default": "" },
-                "sign_language_url": { "label": "Link „Gebärdensprache“ (optional)", "type": "text", "default": "" },
-                "show_search": { "label": "Suchfeld im Header", "type": "checkbox", "default": true }
+                "logo_url": {"label": "Logo (optional)", "type": "image", "default": "", "description": "Ohne Logo erscheint ein Kompass-Symbol mit dem Seitentitel."},
+                "show_a11y_bar": {"label": "Leiste mit Barrierefreiheits-Werkzeugen anzeigen", "type": "checkbox", "default": true},
+                "show_textsize": {"label": "Schriftgröße umschaltbar (A / A+ / A++)", "type": "checkbox", "default": true},
+                "show_contrast": {"label": "Hoher Kontrast umschaltbar", "type": "checkbox", "default": true},
+                "easy_language_url": {"label": "Link „Leichte Sprache“ (optional)", "type": "url", "default": ""},
+                "sign_language_url": {"label": "Link „Gebärdensprache“ (optional)", "type": "url", "default": ""},
+                "show_search": {"label": "Suchfeld im Header", "type": "checkbox", "default": true}
             }
         },
         "kp_notice": {
             "label": "Hinweisbanner",
             "settings": {
-                "show_notice": { "label": "Hinweisbanner anzeigen", "type": "checkbox", "default": false },
-                "notice_type": {
-                    "label": "Art des Hinweises",
-                    "type": "select",
-                    "options": { "info": "Information (blau)", "warning": "Wichtig (gelb)", "success": "Erledigt/Positiv (grün)" },
-                    "default": "info"
-                },
-                "notice_title": { "label": "Titel", "type": "text", "default": "Geänderte Öffnungszeiten" },
-                "notice_text": { "label": "Text", "type": "textarea", "default": "Am Freitag, 3. Oktober, bleibt das Servicebüro geschlossen. Online-Anträge sind weiterhin möglich." },
-                "notice_link_label": { "label": "Link: Text", "type": "text", "default": "Mehr erfahren" },
-                "notice_link_url": { "label": "Link: Ziel", "type": "text", "default": "" },
-                "notice_home_only": { "label": "Nur auf der Startseite anzeigen", "type": "checkbox", "default": false }
+                "show_notice": {"label": "Hinweisbanner anzeigen", "type": "checkbox", "default": false},
+                "notice_type": {"label": "Art des Hinweises", "type": "select", "options": {"info": "Information (blau)", "warning": "Wichtig (gelb)", "success": "Erledigt/Positiv (grün)"}, "default": "info"},
+                "notice_title": {"label": "Titel", "type": "text", "default": "Geänderte Öffnungszeiten"},
+                "notice_text": {"label": "Text", "type": "textarea", "default": "Am Freitag, 3. Oktober, bleibt das Servicebüro geschlossen. Online-Anträge sind weiterhin möglich."},
+                "notice_link_label": {"label": "Link: Text", "type": "text", "default": "Mehr erfahren"},
+                "notice_link_url": {"label": "Link: Ziel", "type": "url", "default": ""},
+                "notice_home_only": {"label": "Nur auf der Startseite anzeigen", "type": "checkbox", "default": false}
             }
         },
         "kp_hero": {
             "label": "Startseite: Suche",
             "settings": {
-                "hero_title": { "label": "Überschrift", "type": "text", "default": "Wie können wir Ihnen helfen?" },
-                "hero_text": { "label": "Text unter der Überschrift", "type": "textarea", "default": "Finden Sie Informationen, Anleitungen und Ansprechpersonen – schnell, verständlich und barrierearm." },
-                "popular_terms": { "label": "Häufig gesucht (kommagetrennt)", "type": "text", "default": "Anträge, Öffnungszeiten, Datenschutz, Förderung, Anleitung" }
+                "hero_title": {"label": "Überschrift", "type": "text", "default": "Wie können wir Ihnen helfen?"},
+                "hero_text": {"label": "Text unter der Überschrift", "type": "textarea", "default": "Finden Sie Informationen, Anleitungen und Ansprechpersonen – schnell, verständlich und barrierearm."},
+                "popular_terms": {"label": "Häufig gesucht (kommagetrennt)", "type": "text", "default": "Anträge, Öffnungszeiten, Datenschutz, Förderung, Anleitung"}
             }
         },
         "kp_quick": {
             "label": "Startseite: Schnellzugriff",
             "description": "Bis zu sechs Kacheln zu häufig genutzten Seiten. Leere Kacheln werden ausgeblendet.",
             "settings": {
-                "quick_heading": { "label": "Überschrift", "type": "text", "default": "Schnellzugriff" },
-                "quick_1_label": { "label": "Kachel 1: Text", "type": "text", "default": "Hilfe & häufige Fragen" },
-                "quick_1_url": { "label": "Kachel 1: Link", "type": "text", "default": "/hilfe-und-faq" },
-                "quick_1_icon": { "label": "Kachel 1: Symbol", "type": "select", "options": { "help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief" }, "default": "help" },
-                "quick_2_label": { "label": "Kachel 2: Text", "type": "text", "default": "Anträge & Formulare" },
-                "quick_2_url": { "label": "Kachel 2: Link", "type": "text", "default": "/search?q=Antrag" },
-                "quick_2_icon": { "label": "Kachel 2: Symbol", "type": "select", "options": { "help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief" }, "default": "document" },
-                "quick_3_label": { "label": "Kachel 3: Text", "type": "text", "default": "Termine & Fristen" },
-                "quick_3_url": { "label": "Kachel 3: Link", "type": "text", "default": "/search?q=Frist" },
-                "quick_3_icon": { "label": "Kachel 3: Symbol", "type": "select", "options": { "help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief" }, "default": "calendar" },
-                "quick_4_label": { "label": "Kachel 4: Text", "type": "text", "default": "Ansprechpersonen" },
-                "quick_4_url": { "label": "Kachel 4: Link", "type": "text", "default": "/ueber-uns" },
-                "quick_4_icon": { "label": "Kachel 4: Symbol", "type": "select", "options": { "help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief" }, "default": "people" },
-                "quick_5_label": { "label": "Kachel 5: Text", "type": "text", "default": "Datenschutz" },
-                "quick_5_url": { "label": "Kachel 5: Link", "type": "text", "default": "/datenschutz" },
-                "quick_5_icon": { "label": "Kachel 5: Symbol", "type": "select", "options": { "help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief" }, "default": "shield" },
-                "quick_6_label": { "label": "Kachel 6: Text", "type": "text", "default": "Kontakt" },
-                "quick_6_url": { "label": "Kachel 6: Link", "type": "text", "default": "/kontakt" },
-                "quick_6_icon": { "label": "Kachel 6: Symbol", "type": "select", "options": { "help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief" }, "default": "phone" }
+                "quick_heading": {"label": "Überschrift", "type": "text", "default": "Schnellzugriff"},
+                "quick_1_label": {"label": "Kachel 1: Text", "type": "text", "default": "Hilfe & häufige Fragen"},
+                "quick_1_url": {"label": "Kachel 1: Link", "type": "url", "default": "/hilfe-und-faq"},
+                "quick_1_icon": {"label": "Kachel 1: Symbol", "type": "select", "options": {"help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief"}, "default": "help"},
+                "quick_2_label": {"label": "Kachel 2: Text", "type": "text", "default": "Anträge & Formulare"},
+                "quick_2_url": {"label": "Kachel 2: Link", "type": "url", "default": "/search?q=Antrag"},
+                "quick_2_icon": {"label": "Kachel 2: Symbol", "type": "select", "options": {"help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief"}, "default": "document"},
+                "quick_3_label": {"label": "Kachel 3: Text", "type": "text", "default": "Termine & Fristen"},
+                "quick_3_url": {"label": "Kachel 3: Link", "type": "url", "default": "/search?q=Frist"},
+                "quick_3_icon": {"label": "Kachel 3: Symbol", "type": "select", "options": {"help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief"}, "default": "calendar"},
+                "quick_4_label": {"label": "Kachel 4: Text", "type": "text", "default": "Ansprechpersonen"},
+                "quick_4_url": {"label": "Kachel 4: Link", "type": "url", "default": "/ueber-uns"},
+                "quick_4_icon": {"label": "Kachel 4: Symbol", "type": "select", "options": {"help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief"}, "default": "people"},
+                "quick_5_label": {"label": "Kachel 5: Text", "type": "text", "default": "Datenschutz"},
+                "quick_5_url": {"label": "Kachel 5: Link", "type": "url", "default": "/datenschutz"},
+                "quick_5_icon": {"label": "Kachel 5: Symbol", "type": "select", "options": {"help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief"}, "default": "shield"},
+                "quick_6_label": {"label": "Kachel 6: Text", "type": "text", "default": "Kontakt"},
+                "quick_6_url": {"label": "Kachel 6: Link", "type": "url", "default": "/kontakt"},
+                "quick_6_icon": {"label": "Kachel 6: Symbol", "type": "select", "options": {"help": "Fragezeichen", "document": "Dokument", "calendar": "Kalender", "people": "Personen", "phone": "Telefon", "pin": "Ort", "money": "Geld", "home": "Haus", "shield": "Schild", "info": "Info", "download": "Download", "mail": "Brief"}, "default": "phone"}
             }
         },
         "kp_home": {
             "label": "Startseite: Themen & Aktuelles",
             "settings": {
-                "topics_heading": { "label": "Überschrift Themenbereiche", "type": "text", "default": "Themenbereiche" },
-                "topics_count": { "label": "Anzahl Themenkacheln (0 = alle)", "type": "number", "default": 0, "min": 0, "max": 24 },
-                "latest_heading": { "label": "Überschrift Aktuelles", "type": "text", "default": "Aktuelle Informationen" },
-                "latest_count": { "label": "Anzahl aktueller Beiträge", "type": "number", "default": 4, "min": 0, "max": 10 }
+                "topics_heading": {"label": "Überschrift Themenbereiche", "type": "text", "default": "Themenbereiche"},
+                "topics_count": {"label": "Anzahl Themenkacheln (0 = alle)", "type": "number", "default": 0, "min": 0, "max": 24, "step": 1},
+                "latest_heading": {"label": "Überschrift Aktuelles", "type": "text", "default": "Aktuelle Informationen"},
+                "latest_count": {"label": "Anzahl aktueller Beiträge", "type": "number", "default": 4, "min": 0, "max": 10, "step": 1}
             }
         },
         "kp_faq": {
             "label": "Startseite: FAQ",
             "settings": {
-                "show_faq": { "label": "FAQ anzeigen", "type": "checkbox", "default": true },
-                "faq_heading": { "label": "Überschrift", "type": "text", "default": "Häufige Fragen" },
-                "faq_more_label": { "label": "Link zu allen Fragen: Text", "type": "text", "default": "Alle Fragen und Antworten" },
-                "faq_more_url": { "label": "Link zu allen Fragen: Ziel", "type": "text", "default": "/hilfe-und-faq" },
-                "faq_1_q": { "label": "Frage 1", "type": "text", "default": "" },
-                "faq_1_a": { "label": "Antwort 1", "type": "textarea", "default": "" },
-                "faq_2_q": { "label": "Frage 2", "type": "text", "default": "" },
-                "faq_2_a": { "label": "Antwort 2", "type": "textarea", "default": "" },
-                "faq_3_q": { "label": "Frage 3", "type": "text", "default": "" },
-                "faq_3_a": { "label": "Antwort 3", "type": "textarea", "default": "" },
-                "faq_4_q": { "label": "Frage 4", "type": "text", "default": "" },
-                "faq_4_a": { "label": "Antwort 4", "type": "textarea", "default": "" },
-                "faq_5_q": { "label": "Frage 5", "type": "text", "default": "" },
-                "faq_5_a": { "label": "Antwort 5", "type": "textarea", "default": "" },
-                "faq_6_q": { "label": "Frage 6", "type": "text", "default": "" },
-                "faq_6_a": { "label": "Antwort 6", "type": "textarea", "default": "" }
+                "show_faq": {"label": "FAQ anzeigen", "type": "checkbox", "default": true},
+                "faq_heading": {"label": "Überschrift", "type": "text", "default": "Häufige Fragen"},
+                "faq_more_label": {"label": "Link zu allen Fragen: Text", "type": "text", "default": "Alle Fragen und Antworten"},
+                "faq_more_url": {"label": "Link zu allen Fragen: Ziel", "type": "url", "default": "/hilfe-und-faq"},
+                "faq_1_q": {"label": "Frage 1", "type": "text", "default": ""},
+                "faq_1_a": {"label": "Antwort 1", "type": "textarea", "default": ""},
+                "faq_2_q": {"label": "Frage 2", "type": "text", "default": ""},
+                "faq_2_a": {"label": "Antwort 2", "type": "textarea", "default": ""},
+                "faq_3_q": {"label": "Frage 3", "type": "text", "default": ""},
+                "faq_3_a": {"label": "Antwort 3", "type": "textarea", "default": ""},
+                "faq_4_q": {"label": "Frage 4", "type": "text", "default": ""},
+                "faq_4_a": {"label": "Antwort 4", "type": "textarea", "default": ""},
+                "faq_5_q": {"label": "Frage 5", "type": "text", "default": ""},
+                "faq_5_a": {"label": "Antwort 5", "type": "textarea", "default": ""},
+                "faq_6_q": {"label": "Frage 6", "type": "text", "default": ""},
+                "faq_6_a": {"label": "Antwort 6", "type": "textarea", "default": ""}
             }
         },
         "kp_service": {
             "label": "Service & Kontakt",
             "description": "Erscheint auf der Startseite, der Kontaktseite (/kontakt), in der 404-Seite und im Footer. Das Kontaktformular selbst wird unter Inhalte → Formulare gepflegt.",
             "settings": {
-                "service_heading": { "label": "Überschrift", "type": "text", "default": "Service & Kontakt" },
-                "service_text": { "label": "Text", "type": "textarea", "default": "Sie haben Ihre Antwort nicht gefunden? Wir helfen Ihnen gern persönlich weiter." },
-                "organisation": { "label": "Name der Organisation", "type": "text", "default": "", "description": "Leer = Seitentitel." },
-                "address": { "label": "Anschrift", "type": "textarea", "default": "", "description": "Leer = wird nicht angezeigt." },
-                "phone": { "label": "Telefon", "type": "text", "default": "", "description": "Leer = wird nicht angezeigt." },
-                "email": { "label": "E-Mail", "type": "text", "default": "", "description": "Leer = wird nicht angezeigt (auch keine Feedback-Box)." },
-                "hours": { "label": "Sprechzeiten", "type": "textarea", "default": "", "description": "Leer = wird nicht angezeigt." },
-                "cta_label": { "label": "Button: Text", "type": "text", "default": "Anliegen online melden" },
-                "cta_url": { "label": "Button: Link", "type": "text", "default": "/kontakt" },
-                "feedback": { "label": "„War diese Seite hilfreich?“ unter Inhalten anzeigen", "type": "checkbox", "default": true, "description": "Rückmeldungen gehen per E-Mail an die oben hinterlegte Adresse." }
+                "service_heading": {"label": "Überschrift", "type": "text", "default": "Service & Kontakt"},
+                "service_text": {"label": "Text", "type": "textarea", "default": "Sie haben Ihre Antwort nicht gefunden? Wir helfen Ihnen gern persönlich weiter."},
+                "organisation": {"label": "Name der Organisation", "type": "text", "default": "", "description": "Leer = Seitentitel."},
+                "address": {"label": "Anschrift", "type": "textarea", "default": "", "description": "Leer = wird nicht angezeigt."},
+                "phone": {"label": "Telefon", "type": "text", "default": "", "description": "Leer = wird nicht angezeigt."},
+                "email": {"label": "E-Mail", "type": "text", "default": "", "description": "Leer = wird nicht angezeigt (auch keine Feedback-Box)."},
+                "hours": {"label": "Sprechzeiten", "type": "textarea", "default": "", "description": "Leer = wird nicht angezeigt."},
+                "cta_label": {"label": "Button: Text", "type": "text", "default": "Anliegen online melden"},
+                "cta_url": {"label": "Button: Link", "type": "url", "default": "/kontakt"},
+                "feedback": {"label": "„War diese Seite hilfreich?“ unter Inhalten anzeigen", "type": "checkbox", "default": true, "description": "Rückmeldungen gehen per E-Mail an die oben hinterlegte Adresse."}
             }
         },
         "footer": {
             "label": "Footer",
             "settings": {
-                "footer_tagline": { "label": "Kurzbeschreibung", "type": "textarea", "default": "Informationen, Service und Ansprechpersonen – verständlich und barrierearm." },
-                "accessibility_url": { "label": "Link zur Erklärung zur Barrierefreiheit", "type": "text", "default": "/barrierefreiheit" },
-                "footer_copyright": { "label": "Copyright-Text", "type": "text", "default": "© {year} {site_title}", "description": "Platzhalter: {year}, {site_title}" }
+                "footer_tagline": {"label": "Kurzbeschreibung", "type": "textarea", "default": "Informationen, Service und Ansprechpersonen – verständlich und barrierearm."},
+                "accessibility_url": {"label": "Link zur Erklärung zur Barrierefreiheit", "type": "url", "default": "/barrierefreiheit"},
+                "footer_copyright": {"label": "Copyright-Text", "type": "text", "default": "© {year} {site_title}", "description": "Platzhalter: {year}, {site_title}"}
             }
         },
         "article": {
             "label": "Beiträge",
             "description": "Darstellung einzelner Blogbeiträge.",
             "settings": {
-                "show_comments": { "label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe." }
+                "show_comments": {"label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe."}
             }
         },
         "advanced": {
             "label": "Erweitert",
             "settings": {
-                "custom_css": { "label": "Eigenes CSS", "type": "textarea", "default": "", "description": "Wird nach dem Theme-CSS geladen. <style>-Tags, @import, expression() und Script-URLs werden entfernt." }
+                "custom_css": {"label": "Eigenes CSS", "type": "textarea", "default": "", "description": "Wird nach dem Theme-CSS geladen. <style>-Tags, @import, expression() und javascript:-URLs werden entfernt.", "format": "css", "allow_raw": true},
+                "custom_head_code": {"label": "Tracking-/Zusatzcode im <head>", "type": "textarea", "default": "", "description": "Wird unverändert vor </head> ausgegeben, z. B. Matomo-, Plausible- oder Verifizierungs-Code. <script>- und <style>-Tags erhalten automatisch die CSP-Nonce; Inline-Event-Handler (onclick=…) blockiert die CSP weiterhin. Tracking mit Cookies nur mit Einwilligung einsetzen.", "allow_raw": true},
+                "custom_footer_code": {"label": "Tracking-/Zusatzcode vor </body>", "type": "textarea", "default": "", "description": "Wird unverändert am Seitenende ausgegeben. <script>- und <style>-Tags erhalten automatisch die CSP-Nonce.", "allow_raw": true},
+                "tracking_csp_hosts": {"label": "Freigegebene Tracking-Hosts (CSP)", "type": "textarea", "default": "", "description": "Eine Adresse je Zeile, z. B. https://matomo.example.de oder https://*.example.com. Wird für script-src, connect-src und img-src der Content-Security-Policy freigegeben, damit externe Tracking-Skripte laden dürfen.", "format": "hosts"}
+            }
+        },
+        "content": {
+            "label": "Gestaltung der Inhalte",
+            "description": "Gilt für den Text in Beiträgen und Seiten. Ohne eigene Farbe folgt das Theme der Farbpalette.",
+            "settings": {
+                "link_color": {"label": "Linkfarbe", "type": "color", "default": ""},
+                "link_underline": {"label": "Unterstreichung der Links", "type": "select", "options": {"theme": "Wie im Theme", "always": "Immer", "hover": "Nur beim Überfahren"}, "default": "theme", "description": "Ohne Unterstreichung sind Links nur an der Farbe zu erkennen."},
+                "image_radius": {"label": "Eckenradius der Bilder (px)", "type": "text", "default": "", "pattern": "^(?:[0-9]|[1-3][0-9]|40)$", "pattern_error": "Bitte eine Zahl von 0 bis 40 eingeben.", "global": true, "description": "Leer = wie im Theme."},
+                "quote_color": {"label": "Farbe der Linie", "type": "color", "default": ""},
+                "code_bg": {"label": "Hintergrund", "type": "color", "default": ""},
+                "code_text": {"label": "Schrift", "type": "color", "default": ""},
+                "code_radius": {"label": "Eckenradius (px)", "type": "text", "default": "", "pattern": "^(?:[0-9]|[1-3][0-9]|40)$", "pattern_error": "Bitte eine Zahl von 0 bis 40 eingeben.", "global": true, "description": "Leer = wie im Theme."},
+                "table_head_bg": {"label": "Hintergrund der Kopfzeile", "type": "color", "default": ""},
+                "table_head_text": {"label": "Schrift der Kopfzeile", "type": "color", "default": ""},
+                "table_striped": {"label": "Zeilen abwechselnd tönen", "type": "checkbox", "default": false}
+            }
+        },
+        "posts": {
+            "label": "Beiträge",
+            "settings": {
+                "show_image": {"label": "Beitragsbild anzeigen", "type": "checkbox", "default": true},
+                "show_date": {"label": "Datum anzeigen", "type": "checkbox", "default": true},
+                "show_author": {"label": "Autor anzeigen", "type": "checkbox", "default": true},
+                "show_terms": {"label": "Kategorie und Schlagwörter anzeigen", "type": "checkbox", "default": true},
+                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 190, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."}
+            }
+        },
+        "home": {
+            "label": "Startseite",
+            "settings": {
+                "section_order": {"label": "Reihenfolge der Abschnitte", "type": "widget_order", "options": {"quick": "Schnellzugriff", "topics": "Themenbereiche", "news": "Aktuelles und Fragen", "service": "Kontaktbox", "hidden": "Ausgeblendet"}, "default": "quick topics news service hidden", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"]}, "description": "Der Kopfbereich steht immer oben."}
+            }
+        },
+        "texts": {
+            "label": "Texte der Seiten",
+            "description": "Texte von Übersichten, Suche und Fehlerseite in beiden Sprachen.",
+            "settings": {
+                "blog_text": {"label": "Übersicht: Text", "type": "text", "default": "Neuigkeiten, Hinweise und Änderungen im Überblick.", "default_en": "News, notices and changes at a glance."},
+                "blog_empty": {"label": "Übersicht: ohne Beiträge", "type": "text", "default": "Hier sind noch keine Informationen veröffentlicht.", "default_en": "No information has been published here yet."},
+                "topics_title": {"label": "Themenübersicht: Titel", "type": "text", "default": "Themenbereiche", "default_en": "Topics"},
+                "topics_text": {"label": "Themenübersicht: Text", "type": "text", "default": "Alle Themen im Überblick.", "default_en": "All topics at a glance."},
+                "tags_title": {"label": "Stichwörter: Titel", "type": "text", "default": "Themen A–Z", "default_en": "Topics A–Z"},
+                "tags_text": {"label": "Stichwörter: Text", "type": "textarea", "default": "Alle Stichwörter alphabetisch geordnet – vom Antrag bis zur Zuständigkeit.", "default_en": "All keywords in alphabetical order."},
+                "search_title": {"label": "Suche: Titel", "type": "text", "default": "Suche", "default_en": "Search"},
+                "search_label": {"label": "Suche: Beschriftung des Felds", "type": "text", "default": "Suchbegriff eingeben", "default_en": "Enter a search term"},
+                "search_placeholder": {"label": "Suche: Platzhalter im Feld", "type": "text", "default": "z. B. Antrag, Öffnungszeiten, Formular", "default_en": "e.g. application, opening hours, form"},
+                "search_button": {"label": "Suche: Button", "type": "text", "default": "Suchen", "default_en": "Search"},
+                "search_intro": {"label": "Suche: Hinweis ohne Suchbegriff", "type": "textarea", "default": "Geben Sie einen Suchbegriff ein – zum Beispiel ein Anliegen, ein Formular oder eine Frage.", "default_en": "Enter a search term, for example a request, a form or a question."},
+                "search_empty": {"label": "Suche: Text ohne Treffer", "type": "text", "default": "Zu „{query}“ wurde nichts gefunden.", "default_en": "Nothing found for “{query}”.", "description": "{query} steht für den Suchbegriff."},
+                "search_tips_title": {"label": "Suche: Überschrift der Tipps", "type": "text", "default": "So finden Sie trotzdem, was Sie suchen:", "default_en": "How to find what you are looking for:"},
+                "search_tips": {"label": "Suche: Tipps ohne Treffer", "type": "textarea", "default": "Prüfen Sie die Schreibweise.\nVerwenden Sie allgemeinere oder weniger Suchbegriffe.\nProbieren Sie ein anderes Wort mit gleicher Bedeutung (z. B. „Formular“ statt „Vordruck“).\nStöbern Sie in den Themenbereichen oder fragen Sie uns direkt.", "default_en": "Check the spelling.\nUse fewer or more general search terms.\nTry another word with the same meaning.\nBrowse the topics or ask us directly.", "description": "Ein Tipp je Zeile."},
+                "notfound_eyebrow": {"label": "Fehlerseite: Zeile über dem Titel", "type": "text", "default": "Fehler 404", "default_en": "Error 404"},
+                "notfound_title": {"label": "Fehlerseite: Titel", "type": "text", "default": "Diese Seite wurde nicht gefunden.", "default_en": "This page was not found."},
+                "notfound_text": {"label": "Fehlerseite: Text", "type": "textarea", "default": "Die Adresse ist möglicherweise veraltet oder falsch geschrieben. Nutzen Sie die Suche oder einen der Einstiege unten.", "default_en": "The address may be outdated or misspelled. Use the search or one of the links below."},
+                "notfound_button": {"label": "Fehlerseite: Button zur Startseite", "type": "text", "default": "Zur Startseite", "default_en": "Back to home"},
+                "notfound_topics": {"label": "Fehlerseite: Button zu den Themen", "type": "text", "default": "Alle Themen", "default_en": "All topics"},
+                "notfound_quick": {"label": "Fehlerseite: Überschrift der Links", "type": "text", "default": "Häufig genutzt", "default_en": "Frequently used"}
             }
         }
     }

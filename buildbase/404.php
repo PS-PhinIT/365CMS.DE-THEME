@@ -20,10 +20,10 @@ $bbNotFoundLinks = theme_v4_filter_links([
 <main id="main" class="bb-main bb-error-screen" role="main">
     <div class="bb-card bb-error-card">
         <p class="bb-error-code" aria-hidden="true">404</p>
-        <h1 class="bb-error-title"><?php echo $safe(theme_v4_t('Seite nicht gefunden', 'Page not found', $bbLocale)); ?></h1>
-        <p class="bb-error-text"><?php echo $safe(theme_v4_t('Die gesuchte Seite existiert nicht oder wurde verschoben.', 'The requested page does not exist or has been moved.', $bbLocale)); ?></p>
+        <h1 class="bb-error-title"><?php echo $safe(theme_v4_copy('notfound_title', 'Seite nicht gefunden', 'Page not found')); ?></h1>
+        <p class="bb-error-text"><?php echo $safe(theme_v4_copy('notfound_text', 'Die gesuchte Seite existiert nicht oder wurde verschoben.', 'The requested page does not exist or has been moved.')); ?></p>
         <div class="bb-error-actions">
-            <a href="<?php echo $safe($siteUrl); ?>" class="bb-btn bb-btn-primary"><?php echo $safe(theme_v4_t('Zur Startseite', 'Back to home', $bbLocale)); ?></a>
+            <a href="<?php echo $safe($siteUrl); ?>" class="bb-btn bb-btn-primary"><?php echo $safe(theme_v4_copy('notfound_button', 'Zur Startseite', 'Back to home')); ?></a>
             <?php foreach ($bbNotFoundLinks as $bbLink) : ?>
             <a href="<?php echo $safe(buildbase_safe_url($bbLink['url'], $siteUrl)); ?>" class="bb-btn bb-btn-outline"><?php echo $safe($bbLink['label']); ?></a>
             <?php endforeach; ?>

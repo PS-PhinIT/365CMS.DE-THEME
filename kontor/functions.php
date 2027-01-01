@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KONTOR_THEME_VERSION')) {
-    define('KONTOR_THEME_VERSION', '2.4.1');
+    define('KONTOR_THEME_VERSION', '2.5.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -26,6 +26,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main-content');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 final class Kontor_Theme
 {
@@ -267,16 +277,16 @@ final class Kontor_Theme
 
 Kontor_Theme::instance();
 
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.kt-prose');
+}
+
 // ── Einstellungen & Ausgabe-Helfer ─────────────────────────────────────────────
 
 if (!function_exists('kontor_setting')) {
     function kontor_setting(string $group, string $key, mixed $default = null): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($group, $key, $default);
     }
 }
 
@@ -964,9 +974,9 @@ if (!function_exists('kontor_search_form')) {
     {
         ?>
         <form role="search" method="get" action="<?php echo kontor_e(kontor_search_url()); ?>" class="kt-searchform">
-            <label for="<?php echo kontor_e($id); ?>" class="kt-visually-hidden">Suchbegriff</label>
-            <input id="<?php echo kontor_e($id); ?>" type="search" name="q" value="<?php echo kontor_e($value); ?>" placeholder="Website durchsuchen …" maxlength="120" autocomplete="off">
-            <button type="submit" class="kt-button kt-button--primary" aria-label="Suchen"><?php echo kontor_icon('search'); ?><span>Suchen</span></button>
+            <label for="<?php echo kontor_e($id); ?>" class="kt-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suchbegriff', 'Search term')); ?></label>
+            <input id="<?php echo kontor_e($id); ?>" type="search" name="q" value="<?php echo kontor_e($value); ?>" placeholder="<?php echo theme_v4_e(theme_v4_copy('search_placeholder', 'Website durchsuchen …', 'Search this website …')); ?>" maxlength="120" autocomplete="off">
+            <button type="submit" class="kt-button kt-button--primary" aria-label="<?php echo theme_v4_e(theme_v4_copy('search_button', 'Suchen', 'Search')); ?>"><?php echo kontor_icon('search'); ?><span><?php echo theme_v4_e(theme_v4_copy('search_button', 'Suchen', 'Search')); ?></span></button>
         </form>
         <?php
     }
@@ -996,7 +1006,7 @@ if (!function_exists('kontor_post_card')) {
         $image = kontor_media_url($post->featured_image ?? '');
         $date = (string) ($post->published_at ?? $post->created_at ?? '');
         $category = trim((string) ($post->category_name ?? ''));
-        $excerpt = kontor_excerpt($post, 150);
+        $excerpt = theme_v4_list_excerpt($post, 150);
         $headingTag = in_array($headingTag, ['h2', 'h3'], true) ? $headingTag : 'h3';
         ?>
         <article class="kt-postcard">

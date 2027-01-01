@@ -1,7 +1,7 @@
 {
   "name": "MedCare Pro",
   "slug": "medcarepro",
-  "version": "2.5.1",
+  "version": "2.6.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
   "tested_up_to": "4.3.8",
@@ -41,7 +41,6 @@
   "supports": ["custom-logo", "sticky-header", "custom-css", "booking", "accessibility", "dsgvo-medical"],
 
   "customization": {
-
     "colors": {
       "label": "Farben",
       "description": "Ruhige Klinik-Palette – tiefes Teal als Marken-Anker, Grün für Bestätigung, Rot nur für Notfälle. Alle Standardwerte erfüllen WCAG 2.1 AA (Text ≥ 4,5:1).",
@@ -138,7 +137,6 @@
         }
       }
     },
-
     "typography": {
       "label": "Typografie",
       "description": "Autoritative, sehr gut lesbare Schriften für medizinische Fachtexte.",
@@ -186,7 +184,8 @@
           "default": 17,
           "min": 14,
           "max": 24,
-          "description": "Größere Schrift für Barrierefreiheit und ältere Patienten"
+          "description": "Größere Schrift für Barrierefreiheit und ältere Patienten",
+          "step": 1
         },
         "line_height_base": {
           "label": "Zeilenhöhe",
@@ -209,7 +208,6 @@
         }
       }
     },
-
     "layout": {
       "label": "Layout",
       "description": "Viel Weißraum für beruhigende, klare Darstellung.",
@@ -220,7 +218,8 @@
           "default": 1100,
           "min": 800,
           "max": 1400,
-          "description": "Schmalerer Container für bessere Lesbarkeit"
+          "description": "Schmalerer Container für bessere Lesbarkeit",
+          "step": 1
         },
         "border_radius": {
           "label": "Eckenradius (px)",
@@ -228,7 +227,8 @@
           "default": 10,
           "min": 0,
           "max": 24,
-          "description": "Sanft gerundete Kanten für beruhigende Wirkung"
+          "description": "Sanft gerundete Kanten für beruhigende Wirkung",
+          "step": 1
         },
         "section_spacing": {
           "label": "Sektionsabstand (rem)",
@@ -246,7 +246,6 @@
         }
       }
     },
-
     "header": {
       "label": "Header",
       "description": "Heller, vertrauenswürdiger Header mit optionalem Notfall-Banner.",
@@ -280,14 +279,16 @@
           "type": "number",
           "default": 76,
           "min": 48,
-          "max": 120
+          "max": 120,
+          "step": 1
         },
         "logo_max_height": {
           "label": "Logo-Maximalhöhe (px)",
           "type": "number",
           "default": 52,
           "min": 24,
-          "max": 100
+          "max": 100,
+          "step": 1
         },
         "show_emergency_banner": {
           "label": "Notfallnummer-Banner anzeigen",
@@ -315,7 +316,6 @@
         }
       }
     },
-
     "footer": {
       "label": "Footer",
       "description": "Footer mit medizinischen Pflichtangaben und Datenschutzhinweisen.",
@@ -354,11 +354,12 @@
           "label": "Copyright-Text",
           "type": "text",
           "default": "&copy; {year} {site_title}. Alle Rechte vorbehalten.",
-          "description": "Copyright-Zeile. Platzhalter: {year}, {site_title}"
+          "description": "Copyright-Zeile. Platzhalter: {year}, {site_title}",
+          "default_en": "&copy; {year} {site_title}. All rights reserved.",
+          "default_en_strict": true
         }
       }
     },
-
     "buttons": {
       "label": "Buttons",
       "description": "Zugängliche, gut klickbare Buttons für alle Altersgruppen.",
@@ -368,7 +369,8 @@
           "type": "number",
           "default": 8,
           "min": 0,
-          "max": 50
+          "max": 50,
+          "step": 1
         },
         "button_padding_x": {
           "label": "Button-Padding horizontal (rem)",
@@ -408,7 +410,6 @@
         }
       }
     },
-
     "medical_hero": {
       "label": "Hero-Bereich",
       "description": "Texte für den Praxis/Klinik-Einstiegsbereich.",
@@ -439,7 +440,7 @@
         },
         "hero_cta_url": {
           "label": "Primärer CTA URL",
-          "type": "text",
+          "type": "url",
           "default": "/aerzte",
           "description": "Ziel-URL des primären Hero-Buttons"
         },
@@ -451,7 +452,7 @@
         },
         "hero_secondary_cta_url": {
           "label": "Sekundärer CTA URL",
-          "type": "text",
+          "type": "url",
           "default": "/termin",
           "description": "Ziel-URL des sekundären Hero-Buttons"
         },
@@ -490,7 +491,6 @@
         }
       }
     },
-
     "medical_content": {
       "label": "Seiteninhalte / Texte",
       "description": "Texte für Praxis-Profile, Terminbuchung und medizinische Informationsseiten.",
@@ -562,7 +562,6 @@
         }
       }
     },
-
     "dsgvo_medical": {
       "label": "DSGVO & Datenschutz",
       "description": "Datenschutz-Einstellungen speziell für medizinische Websites (verschärfte Anforderungen).",
@@ -587,7 +586,6 @@
         }
       }
     },
-
     "accessibility": {
       "label": "Barrierefreiheit",
       "description": "Einstellungen für WCAG 2.2 AA Compliance und erweiterte Barrierefreiheit.",
@@ -598,7 +596,8 @@
           "default": 16,
           "min": 14,
           "max": 24,
-          "description": "Mindestgröße für Textelemente"
+          "description": "Mindestgröße für Textelemente",
+          "step": 1
         },
         "enable_font_size_toggle": {
           "label": "Schriftgrößen-Toggle aktivieren",
@@ -614,12 +613,16 @@
         }
       }
     },
-
     "article": {
       "label": "Beiträge",
       "description": "Darstellung einzelner Blogbeiträge.",
       "settings": {
-        "show_comments": { "label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe." }
+        "show_comments": {
+          "label": "Kommentare unter Beiträgen anzeigen",
+          "type": "checkbox",
+          "default": false,
+          "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe."
+        }
       }
     },
     "advanced": {
@@ -630,11 +633,33 @@
           "label": "Eigenes CSS",
           "type": "textarea",
           "default": "",
-          "description": "Zusätzliches CSS das am Ende angehängt wird."
+          "description": "Wird nach dem Theme-CSS geladen. <style>-Tags, @import, expression() und javascript:-URLs werden entfernt.",
+          "format": "css",
+          "allow_raw": true
+        },
+        "custom_head_code": {
+          "label": "Tracking-/Zusatzcode im <head>",
+          "type": "textarea",
+          "default": "",
+          "description": "Wird unverändert vor </head> ausgegeben, z. B. Matomo-, Plausible- oder Verifizierungs-Code. <script>- und <style>-Tags erhalten automatisch die CSP-Nonce; Inline-Event-Handler (onclick=…) blockiert die CSP weiterhin. Tracking mit Cookies nur mit Einwilligung einsetzen.",
+          "allow_raw": true
+        },
+        "custom_footer_code": {
+          "label": "Tracking-/Zusatzcode vor </body>",
+          "type": "textarea",
+          "default": "",
+          "description": "Wird unverändert am Seitenende ausgegeben. <script>- und <style>-Tags erhalten automatisch die CSP-Nonce.",
+          "allow_raw": true
+        },
+        "tracking_csp_hosts": {
+          "label": "Freigegebene Tracking-Hosts (CSP)",
+          "type": "textarea",
+          "default": "",
+          "description": "Eine Adresse je Zeile, z. B. https://matomo.example.de oder https://*.example.com. Wird für script-src, connect-src und img-src der Content-Security-Policy freigegeben, damit externe Tracking-Skripte laden dürfen.",
+          "format": "hosts"
         }
       }
     },
-
     "contact": {
       "label": "Kontakt",
       "description": "Praxiskontakt neben dem Core-Kontaktformular (/kontakt, /contact). Das Formular selbst wird unter Inhalte → Formulare gepflegt.",
@@ -662,7 +687,217 @@
           "default": ""
         }
       }
+    },
+    "content": {
+      "label": "Gestaltung der Inhalte",
+      "description": "Gilt für den Text in Beiträgen und Seiten. Ohne eigene Farbe folgt das Theme der Farbpalette.",
+      "settings": {
+        "link_color": {
+          "label": "Linkfarbe",
+          "type": "color",
+          "default": ""
+        },
+        "link_underline": {
+          "label": "Unterstreichung der Links",
+          "type": "select",
+          "options": {
+            "theme": "Wie im Theme",
+            "always": "Immer",
+            "hover": "Nur beim Überfahren"
+          },
+          "default": "theme",
+          "description": "Ohne Unterstreichung sind Links nur an der Farbe zu erkennen."
+        },
+        "image_radius": {
+          "label": "Eckenradius der Bilder (px)",
+          "type": "text",
+          "default": "",
+          "pattern": "^(?:[0-9]|[1-3][0-9]|40)$",
+          "pattern_error": "Bitte eine Zahl von 0 bis 40 eingeben.",
+          "global": true,
+          "description": "Leer = wie im Theme."
+        },
+        "quote_color": {
+          "label": "Farbe der Linie",
+          "type": "color",
+          "default": ""
+        },
+        "code_bg": {
+          "label": "Hintergrund",
+          "type": "color",
+          "default": ""
+        },
+        "code_text": {
+          "label": "Schrift",
+          "type": "color",
+          "default": ""
+        },
+        "code_radius": {
+          "label": "Eckenradius (px)",
+          "type": "text",
+          "default": "",
+          "pattern": "^(?:[0-9]|[1-3][0-9]|40)$",
+          "pattern_error": "Bitte eine Zahl von 0 bis 40 eingeben.",
+          "global": true,
+          "description": "Leer = wie im Theme."
+        },
+        "table_head_bg": {
+          "label": "Hintergrund der Kopfzeile",
+          "type": "color",
+          "default": ""
+        },
+        "table_head_text": {
+          "label": "Schrift der Kopfzeile",
+          "type": "color",
+          "default": ""
+        },
+        "table_striped": {
+          "label": "Zeilen abwechselnd tönen",
+          "type": "checkbox",
+          "default": false
+        }
+      }
+    },
+    "posts": {
+      "label": "Beiträge",
+      "settings": {
+        "show_image": {
+          "label": "Beitragsbild anzeigen",
+          "type": "checkbox",
+          "default": true
+        },
+        "show_date": {
+          "label": "Datum anzeigen",
+          "type": "checkbox",
+          "default": true
+        },
+        "show_author": {
+          "label": "Autor anzeigen",
+          "type": "checkbox",
+          "default": true
+        },
+        "show_terms": {
+          "label": "Kategorie und Schlagwörter anzeigen",
+          "type": "checkbox",
+          "default": true
+        },
+        "excerpt_length": {
+          "label": "Länge des Textauszugs in Übersichten (Zeichen)",
+          "type": "number",
+          "default": 220,
+          "min": 0,
+          "max": 600,
+          "step": 10,
+          "description": "0 blendet den Auszug aus."
+        }
+      }
+    },
+    "home": {
+      "label": "Startseite",
+      "settings": {
+        "section_order": {
+          "label": "Reihenfolge der Abschnitte",
+          "type": "widget_order",
+          "options": {
+            "specialties": "Fachgebiete",
+            "doctors": "Ärzte",
+            "booking": "Termin",
+            "trust": "Vertrauen",
+            "cta": "Registrierung",
+            "hidden": "Ausgeblendet"
+          },
+          "default": "specialties doctors booking trust cta hidden",
+          "zones": {
+            "dividers": [
+              "hidden"
+            ],
+            "labels": [
+              "Sichtbar",
+              "Ausgeblendet"
+            ]
+          },
+          "description": "Der Kopfbereich steht immer oben."
+        }
+      }
+    },
+    "texts": {
+      "label": "Texte der Seiten",
+      "description": "Texte von Übersichten, Suche und Fehlerseite in beiden Sprachen.",
+      "settings": {
+        "blog_eyebrow": {
+          "label": "Übersicht: Zeile über dem Titel",
+          "type": "text",
+          "default": "Gesundheitsratgeber",
+          "default_en": "Health guide"
+        },
+        "blog_title": {
+          "label": "Übersicht: Titel",
+          "type": "text",
+          "default": "Medizinische Informationen & Praxistipps",
+          "default_en": "Medical information & practical tips"
+        },
+        "blog_text": {
+          "label": "Übersicht: Text",
+          "type": "textarea",
+          "default": "Beiträge von zertifizierten Experten – kuratiert für Patienten und Praxisteams.",
+          "default_en": "Articles for patients and practice teams."
+        },
+        "blog_more": {
+          "label": "Übersicht: Text der Links",
+          "type": "text",
+          "default": "Weiterlesen",
+          "default_en": "Read more"
+        },
+        "search_placeholder": {
+          "label": "Suche: Platzhalter im Feld",
+          "type": "text",
+          "default": "Arzt, Fachgebiet, Diagnose …",
+          "default_en": "Doctor, specialty, diagnosis …"
+        },
+        "search_button": {
+          "label": "Suche: Button",
+          "type": "text",
+          "default": "Suchen",
+          "default_en": "Search"
+        },
+        "search_intro": {
+          "label": "Suche: Hinweis ohne Suchbegriff",
+          "type": "textarea",
+          "default": "Geben Sie einen Suchbegriff ein, um Ärzte, Fachgebiete oder Gesundheitsartikel zu finden.",
+          "default_en": "Enter a search term to find doctors, specialties or health articles."
+        },
+        "search_empty_title": {
+          "label": "Suche: Überschrift ohne Treffer",
+          "type": "text",
+          "default": "Kein Ergebnis gefunden",
+          "default_en": "No results found"
+        },
+        "search_empty": {
+          "label": "Suche: Text ohne Treffer",
+          "type": "textarea",
+          "default": "Zu {query} wurde nichts gefunden. Bitte versuchen Sie andere Suchbegriffe oder durchsuchen Sie direkt unsere Ärzteliste.",
+          "default_en": "Nothing found for {query}. Please try other search terms or browse our list of doctors.",
+          "description": "{query} steht für den Suchbegriff."
+        },
+        "notfound_title": {
+          "label": "Fehlerseite: Titel",
+          "type": "text",
+          "default": "Seite nicht gefunden",
+          "default_en": "Page not found"
+        },
+        "notfound_text": {
+          "label": "Fehlerseite: Text",
+          "type": "text",
+          "default": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+          "default_en": "The page you are looking for does not exist or has been moved."
+        },
+        "notfound_button": {
+          "label": "Fehlerseite: Button zur Startseite",
+          "type": "text",
+          "default": "Zur Startseite",
+          "default_en": "Back to home"
+        }
+      }
     }
-
   }
 }

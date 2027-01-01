@@ -1,7 +1,7 @@
 {
     "name": "Rundschau",
     "slug": "rundschau",
-    "version": "2.4.1",
+    "version": "2.5.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
     "tested_up_to": "4.3.8",
@@ -56,150 +56,166 @@
             "label": "Farben",
             "description": "Petrol als Markenfarbe, Signal-Orange für Eilmeldungen und Live-Hinweise. Ressortfarben werden automatisch je Kategorie vergeben.",
             "settings": {
-                "brand_color": { "label": "Markenfarbe (Petrol)", "type": "color", "default": "#0b3c49", "description": "Service-Leiste, Ressort-Navigation und Footer." },
-                "brand_dark": { "label": "Markenfarbe dunkel", "type": "color", "default": "#072a33" },
-                "accent_color": { "label": "Signalfarbe (Eilmeldung/Live)", "type": "color", "default": "#c2410c", "description": "Auch Textfarbe (Uhrzeiten, Ticker) und Fokusrahmen – für WCAG AA mindestens 4,5:1 auf Weiß wählen." },
-                "link_color": { "label": "Linkfarbe", "type": "color", "default": "#0b5566" },
-                "text_color": { "label": "Text", "type": "color", "default": "#14181c" },
-                "muted_color": { "label": "Gedämpfter Text (Meta)", "type": "color", "default": "#5b6670" },
-                "paper_color": { "label": "Seitenhintergrund", "type": "color", "default": "#ffffff" },
-                "surface_color": { "label": "Flächen (Kästen, Leisten)", "type": "color", "default": "#f2f4f5" },
-                "border_color": { "label": "Linien", "type": "color", "default": "#dde2e5" },
-                "use_ressort_colors": { "label": "Ressortfarben verwenden", "type": "checkbox", "default": true, "description": "Jede Kategorie erhält automatisch eine eigene Kennfarbe für Kicker und Rubrikenlinien." }
+                "brand_color": {"label": "Markenfarbe (Petrol)", "type": "color", "default": "#0b3c49", "description": "Service-Leiste, Ressort-Navigation und Footer."},
+                "brand_dark": {"label": "Markenfarbe dunkel", "type": "color", "default": "#072a33"},
+                "accent_color": {"label": "Signalfarbe (Eilmeldung/Live)", "type": "color", "default": "#c2410c", "description": "Auch Textfarbe (Uhrzeiten, Ticker) und Fokusrahmen – für WCAG AA mindestens 4,5:1 auf Weiß wählen."},
+                "link_color": {"label": "Linkfarbe", "type": "color", "default": "#0b5566"},
+                "text_color": {"label": "Text", "type": "color", "default": "#14181c"},
+                "muted_color": {"label": "Gedämpfter Text (Meta)", "type": "color", "default": "#5b6670"},
+                "paper_color": {"label": "Seitenhintergrund", "type": "color", "default": "#ffffff"},
+                "surface_color": {"label": "Flächen (Kästen, Leisten)", "type": "color", "default": "#f2f4f5"},
+                "border_color": {"label": "Linien", "type": "color", "default": "#dde2e5"},
+                "use_ressort_colors": {"label": "Ressortfarben verwenden", "type": "checkbox", "default": true, "description": "Jede Kategorie erhält automatisch eine eigene Kennfarbe für Kicker und Rubrikenlinien."}
             }
         },
         "typography": {
             "label": "Typografie",
             "settings": {
-                "font_headline": {
-                    "label": "Schrift für Schlagzeilen & Navigation",
-                    "type": "select",
-                    "options": {
-                        "archivo": "Archivo (Standard, kräftige Grotesk)",
-                        "roboto-condensed": "Roboto Condensed",
-                        "oswald": "Oswald",
-                        "source-serif": "Source Serif 4 (Serifen-Schlagzeilen)",
-                        "merriweather": "Merriweather",
-                        "system": "System-Sans (ohne Webfonts)"
-                    },
-                    "default": "archivo"
-                },
-                "font_body": {
-                    "label": "Schrift für Artikeltext",
-                    "type": "select",
-                    "options": {
-                        "source-serif": "Source Serif 4 (Standard)",
-                        "merriweather": "Merriweather",
-                        "lora": "Lora",
-                        "source-sans": "Source Sans 3 (serifenlos)",
-                        "inter": "Inter (serifenlos)",
-                        "system-serif": "System-Serif (ohne Webfonts)",
-                        "system": "System-Sans (ohne Webfonts)"
-                    },
-                    "default": "source-serif"
-                },
-                "font_size_article": { "label": "Schriftgröße Artikeltext (px)", "type": "number", "default": 19, "min": 16, "max": 22 },
-                "condensed_headlines": { "label": "Schlagzeilen leicht schmal setzen", "type": "checkbox", "default": true, "description": "Nutzt die Breitenachse von Archivo für kompakte Zeitungs-Schlagzeilen." }
+                "font_headline": {"label": "Schrift für Schlagzeilen & Navigation", "type": "select", "options": {"archivo": "Archivo (Standard, kräftige Grotesk)", "roboto-condensed": "Roboto Condensed", "oswald": "Oswald", "source-serif": "Source Serif 4 (Serifen-Schlagzeilen)", "merriweather": "Merriweather", "system": "System-Sans (ohne Webfonts)"}, "default": "archivo"},
+                "font_body": {"label": "Schrift für Artikeltext", "type": "select", "options": {"source-serif": "Source Serif 4 (Standard)", "merriweather": "Merriweather", "lora": "Lora", "source-sans": "Source Sans 3 (serifenlos)", "inter": "Inter (serifenlos)", "system-serif": "System-Serif (ohne Webfonts)", "system": "System-Sans (ohne Webfonts)"}, "default": "source-serif"},
+                "font_size_article": {"label": "Schriftgröße Artikeltext (px)", "type": "number", "default": 19, "min": 16, "max": 22, "step": 1},
+                "condensed_headlines": {"label": "Schlagzeilen leicht schmal setzen", "type": "checkbox", "default": true, "description": "Nutzt die Breitenachse von Archivo für kompakte Zeitungs-Schlagzeilen."}
             }
         },
         "layout": {
             "label": "Layout",
             "settings": {
-                "container_width": { "label": "Maximale Seitenbreite (px)", "type": "number", "default": 1280, "min": 1080, "max": 1480 },
-                "border_radius": { "label": "Eckenradius für Bilder & Kästen (px)", "type": "number", "default": 4, "min": 0, "max": 14 },
-                "show_sidebar": { "label": "Seitenleiste in Archiven & Artikeln", "type": "checkbox", "default": true }
+                "container_width": {"label": "Maximale Seitenbreite (px)", "type": "number", "default": 1280, "min": 1080, "max": 1480, "step": 1},
+                "border_radius": {"label": "Eckenradius für Bilder & Kästen (px)", "type": "number", "default": 4, "min": 0, "max": 14, "step": 1},
+                "show_sidebar": {"label": "Seitenleiste in Archiven & Artikeln", "type": "checkbox", "default": true}
             }
         },
         "header": {
             "label": "Header",
             "settings": {
-                "logo_url": { "label": "Logo (optional)", "type": "image", "default": "", "description": "Ohne Logo wird der Seitentitel als Wortmarke gesetzt." },
-                "brand_claim": { "label": "Claim unter der Wortmarke", "type": "text", "default": "Nachrichten und Hintergründe" },
-                "show_topbar": { "label": "Service-Leiste anzeigen", "type": "checkbox", "default": true },
-                "topbar_label": { "label": "Text in der Service-Leiste", "type": "text", "default": "" },
-                "show_date": { "label": "Aktuelles Datum anzeigen", "type": "checkbox", "default": true },
-                "show_search": { "label": "Suche im Header", "type": "checkbox", "default": true },
-                "enable_sticky_nav": { "label": "Ressort-Navigation beim Scrollen fixieren", "type": "checkbox", "default": true },
-                "nav_append_ressorts": { "label": "Ressorts automatisch in der Navigation ergänzen", "type": "checkbox", "default": true, "description": "Hängt Hauptkategorien mit Beiträgen an die Ressort-Navigation an, sofern sie dort noch nicht verlinkt sind." }
+                "logo_url": {"label": "Logo (optional)", "type": "image", "default": "", "description": "Ohne Logo wird der Seitentitel als Wortmarke gesetzt."},
+                "brand_claim": {"label": "Claim unter der Wortmarke", "type": "text", "default": "Nachrichten und Hintergründe"},
+                "show_topbar": {"label": "Service-Leiste anzeigen", "type": "checkbox", "default": true},
+                "topbar_label": {"label": "Text in der Service-Leiste", "type": "text", "default": ""},
+                "show_date": {"label": "Aktuelles Datum anzeigen", "type": "checkbox", "default": true},
+                "show_search": {"label": "Suche im Header", "type": "checkbox", "default": true},
+                "enable_sticky_nav": {"label": "Ressort-Navigation beim Scrollen fixieren", "type": "checkbox", "default": true},
+                "nav_append_ressorts": {"label": "Ressorts automatisch in der Navigation ergänzen", "type": "checkbox", "default": true, "description": "Hängt Hauptkategorien mit Beiträgen an die Ressort-Navigation an, sofern sie dort noch nicht verlinkt sind."}
             }
         },
         "rs_ticker": {
             "label": "Nachrichten-Ticker",
             "settings": {
-                "show_ticker": { "label": "Ticker unter der Navigation anzeigen", "type": "checkbox", "default": true },
-                "ticker_label": { "label": "Bezeichnung", "type": "text", "default": "Aktuell" },
-                "ticker_source": {
-                    "label": "Quelle",
-                    "type": "select",
-                    "options": {
-                        "latest": "Neueste Beiträge",
-                        "tag": "Beiträge mit Schlagwort (z. B. „eilmeldung“)"
-                    },
-                    "default": "latest"
-                },
-                "ticker_tag": { "label": "Schlagwort-Slug für den Ticker", "type": "text", "default": "eilmeldung", "description": "Nur für Quelle „Schlagwort“. Ohne passende Beiträge werden die neuesten gezeigt." },
-                "ticker_count": { "label": "Anzahl Meldungen", "type": "number", "default": 6, "min": 3, "max": 12 },
-                "ticker_speed": {
-                    "label": "Geschwindigkeit",
-                    "type": "select",
-                    "options": { "slow": "Langsam", "normal": "Normal", "fast": "Schnell" },
-                    "default": "normal"
-                }
+                "show_ticker": {"label": "Ticker unter der Navigation anzeigen", "type": "checkbox", "default": true},
+                "ticker_label": {"label": "Bezeichnung", "type": "text", "default": "Aktuell"},
+                "ticker_source": {"label": "Quelle", "type": "select", "options": {"latest": "Neueste Beiträge", "tag": "Beiträge mit Schlagwort (z. B. „eilmeldung“)"}, "default": "latest"},
+                "ticker_tag": {"label": "Schlagwort-Slug für den Ticker", "type": "text", "default": "eilmeldung", "description": "Nur für Quelle „Schlagwort“. Ohne passende Beiträge werden die neuesten gezeigt."},
+                "ticker_count": {"label": "Anzahl Meldungen", "type": "number", "default": 6, "min": 3, "max": 12, "step": 1},
+                "ticker_speed": {"label": "Geschwindigkeit", "type": "select", "options": {"slow": "Langsam", "normal": "Normal", "fast": "Schnell"}, "default": "normal"}
             }
         },
         "rs_home": {
             "label": "Startseite",
             "settings": {
-                "top_heading": { "label": "Überschrift Top-Themen", "type": "text", "default": "Top-Themen" },
-                "latest_heading": { "label": "Überschrift Neueste Meldungen", "type": "text", "default": "Neueste Meldungen" },
-                "latest_count": { "label": "Anzahl neueste Meldungen", "type": "number", "default": 8, "min": 4, "max": 15 },
-                "popular_heading": { "label": "Überschrift Meistgelesen", "type": "text", "default": "Meistgelesen" },
-                "popular_count": { "label": "Anzahl Meistgelesen", "type": "number", "default": 5, "min": 3, "max": 10 },
-                "popular_days": { "label": "Meistgelesen: Zeitraum in Tagen (0 = gesamt)", "type": "number", "default": 30, "min": 0, "max": 365 },
-                "ressort_count": { "label": "Anzahl Ressort-Blöcke", "type": "number", "default": 4, "min": 0, "max": 8 },
-                "ressort_slugs": { "label": "Ressorts (Kategorie-Slugs, kommagetrennt)", "type": "text", "default": "", "description": "Optional: legt Auswahl und Reihenfolge fest, z. B. „politik, wirtschaft, sport“. Leer = Kategorien mit den meisten Beiträgen." },
-                "focus_tag": { "label": "Im Fokus: Schlagwort-Slug", "type": "text", "default": "", "description": "Optionaler dunkler Themenblock mit Beiträgen zu einem Schlagwort, z. B. „sicherheit“." },
-                "focus_heading": { "label": "Im Fokus: Überschrift", "type": "text", "default": "Im Fokus" },
-                "show_newsletter": { "label": "Newsletter-Band anzeigen", "type": "checkbox", "default": true },
-                "newsletter_heading": { "label": "Newsletter: Überschrift", "type": "text", "default": "Newsletter" },
-                "newsletter_text": { "label": "Newsletter: Text", "type": "textarea", "default": "Neue Beiträge regelmäßig per E-Mail in Ihrem Postfach." },
-                "newsletter_cta_label": { "label": "Newsletter: Button-Text", "type": "text", "default": "Kostenlos abonnieren" },
-                "newsletter_cta_url": { "label": "Newsletter: Button-Link", "type": "text", "default": "/newsletter", "description": "Standard: Newsletter-Modul des Cores. Der Button erscheint nur, wenn das Ziel existiert." }
+                "top_heading": {"label": "Überschrift Top-Themen", "type": "text", "default": "Top-Themen"},
+                "latest_heading": {"label": "Überschrift Neueste Meldungen", "type": "text", "default": "Neueste Meldungen"},
+                "latest_count": {"label": "Anzahl neueste Meldungen", "type": "number", "default": 8, "min": 4, "max": 15, "step": 1},
+                "popular_heading": {"label": "Überschrift Meistgelesen", "type": "text", "default": "Meistgelesen"},
+                "popular_count": {"label": "Anzahl Meistgelesen", "type": "number", "default": 5, "min": 3, "max": 10, "step": 1},
+                "popular_days": {"label": "Meistgelesen: Zeitraum in Tagen (0 = gesamt)", "type": "number", "default": 30, "min": 0, "max": 365, "step": 1},
+                "ressort_count": {"label": "Anzahl Ressort-Blöcke", "type": "number", "default": 4, "min": 0, "max": 8, "step": 1},
+                "ressort_slugs": {"label": "Ressorts (Kategorie-Slugs, kommagetrennt)", "type": "text", "default": "", "description": "Optional: legt Auswahl und Reihenfolge fest, z. B. „politik, wirtschaft, sport“. Leer = Kategorien mit den meisten Beiträgen."},
+                "focus_tag": {"label": "Im Fokus: Schlagwort-Slug", "type": "text", "default": "", "description": "Optionaler dunkler Themenblock mit Beiträgen zu einem Schlagwort, z. B. „sicherheit“."},
+                "focus_heading": {"label": "Im Fokus: Überschrift", "type": "text", "default": "Im Fokus"},
+                "show_newsletter": {"label": "Newsletter-Band anzeigen", "type": "checkbox", "default": true},
+                "newsletter_heading": {"label": "Newsletter: Überschrift", "type": "text", "default": "Newsletter"},
+                "newsletter_text": {"label": "Newsletter: Text", "type": "textarea", "default": "Neue Beiträge regelmäßig per E-Mail in Ihrem Postfach."},
+                "newsletter_cta_label": {"label": "Newsletter: Button-Text", "type": "text", "default": "Kostenlos abonnieren"},
+                "newsletter_cta_url": {"label": "Newsletter: Button-Link", "type": "url", "default": "/newsletter", "description": "Standard: Newsletter-Modul des Cores. Der Button erscheint nur, wenn das Ziel existiert."}
             }
         },
         "rs_article": {
             "label": "Artikel",
             "settings": {
-                "show_reading_time": { "label": "Lesezeit anzeigen", "type": "checkbox", "default": true },
-                "show_updated": { "label": "Aktualisierungszeitpunkt anzeigen", "type": "checkbox", "default": true },
-                "show_share": { "label": "Teilen-Leiste anzeigen", "type": "checkbox", "default": true },
-                "show_related": { "label": "„Mehr zum Thema“ anzeigen", "type": "checkbox", "default": true },
-                "related_heading": { "label": "Überschrift „Mehr zum Thema“", "type": "text", "default": "Mehr zum Thema" },
-                "show_comments": { "label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe." }
+                "show_reading_time": {"label": "Lesezeit anzeigen", "type": "checkbox", "default": true},
+                "show_updated": {"label": "Aktualisierungszeitpunkt anzeigen", "type": "checkbox", "default": true},
+                "show_share": {"label": "Teilen-Leiste anzeigen", "type": "checkbox", "default": true},
+                "show_related": {"label": "„Mehr zum Thema“ anzeigen", "type": "checkbox", "default": true},
+                "related_heading": {"label": "Überschrift „Mehr zum Thema“", "type": "text", "default": "Mehr zum Thema"},
+                "show_comments": {"label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe."}
             }
         },
         "footer": {
             "label": "Footer",
             "settings": {
-                "footer_tagline": { "label": "Kurzbeschreibung", "type": "textarea", "default": "Nachrichten, Hintergründe und Service." },
-                "show_ressorts": { "label": "Ressorts im Footer auflisten", "type": "checkbox", "default": true },
-                "footer_copyright": { "label": "Copyright-Text", "type": "text", "default": "© {year} {site_title}", "description": "Platzhalter: {year}, {site_title}" }
+                "footer_tagline": {"label": "Kurzbeschreibung", "type": "textarea", "default": "Nachrichten, Hintergründe und Service."},
+                "show_ressorts": {"label": "Ressorts im Footer auflisten", "type": "checkbox", "default": true},
+                "footer_copyright": {"label": "Copyright-Text", "type": "text", "default": "© {year} {site_title}", "description": "Platzhalter: {year}, {site_title}"}
             }
         },
         "advanced": {
             "label": "Erweitert",
             "settings": {
-                "custom_css": { "label": "Eigenes CSS", "type": "textarea", "default": "", "description": "Wird nach dem Theme-CSS geladen. <style>-Tags, @import, expression() und javascript:-URLs werden entfernt." }
+                "custom_css": {"label": "Eigenes CSS", "type": "textarea", "default": "", "description": "Wird nach dem Theme-CSS geladen. <style>-Tags, @import, expression() und javascript:-URLs werden entfernt.", "format": "css", "allow_raw": true},
+                "custom_head_code": {"label": "Tracking-/Zusatzcode im <head>", "type": "textarea", "default": "", "description": "Wird unverändert vor </head> ausgegeben, z. B. Matomo-, Plausible- oder Verifizierungs-Code. <script>- und <style>-Tags erhalten automatisch die CSP-Nonce; Inline-Event-Handler (onclick=…) blockiert die CSP weiterhin. Tracking mit Cookies nur mit Einwilligung einsetzen.", "allow_raw": true},
+                "custom_footer_code": {"label": "Tracking-/Zusatzcode vor </body>", "type": "textarea", "default": "", "description": "Wird unverändert am Seitenende ausgegeben. <script>- und <style>-Tags erhalten automatisch die CSP-Nonce.", "allow_raw": true},
+                "tracking_csp_hosts": {"label": "Freigegebene Tracking-Hosts (CSP)", "type": "textarea", "default": "", "description": "Eine Adresse je Zeile, z. B. https://matomo.example.de oder https://*.example.com. Wird für script-src, connect-src und img-src der Content-Security-Policy freigegeben, damit externe Tracking-Skripte laden dürfen.", "format": "hosts"}
             }
         },
         "contact": {
             "label": "Kontakt",
             "description": "Redaktionskontakt neben dem Core-Kontaktformular (/kontakt, /contact). Das Formular selbst wird unter Inhalte → Formulare gepflegt.",
             "settings": {
-                "contact_email": { "label": "Angezeigte E-Mail-Adresse", "type": "text", "default": "", "description": "Leer = E-Mail aus den allgemeinen Einstellungen (Kontaktangaben)" },
-                "contact_phone": { "label": "Telefon", "type": "text", "default": "" },
-                "contact_address": { "label": "Adresse", "type": "textarea", "default": "" },
-                "contact_hours": { "label": "Erreichbarkeit", "type": "textarea", "default": "" }
+                "contact_email": {"label": "Angezeigte E-Mail-Adresse", "type": "text", "default": "", "description": "Leer = E-Mail aus den allgemeinen Einstellungen (Kontaktangaben)"},
+                "contact_phone": {"label": "Telefon", "type": "text", "default": ""},
+                "contact_address": {"label": "Adresse", "type": "textarea", "default": ""},
+                "contact_hours": {"label": "Erreichbarkeit", "type": "textarea", "default": ""}
+            }
+        },
+        "content": {
+            "label": "Gestaltung der Inhalte",
+            "description": "Gilt für den Text in Beiträgen und Seiten. Ohne eigene Farbe folgt das Theme der Farbpalette.",
+            "settings": {
+                "link_color": {"label": "Linkfarbe", "type": "color", "default": ""},
+                "link_underline": {"label": "Unterstreichung der Links", "type": "select", "options": {"theme": "Wie im Theme", "always": "Immer", "hover": "Nur beim Überfahren"}, "default": "theme", "description": "Ohne Unterstreichung sind Links nur an der Farbe zu erkennen."},
+                "image_radius": {"label": "Eckenradius der Bilder (px)", "type": "text", "default": "", "pattern": "^(?:[0-9]|[1-3][0-9]|40)$", "pattern_error": "Bitte eine Zahl von 0 bis 40 eingeben.", "global": true, "description": "Leer = wie im Theme."},
+                "quote_color": {"label": "Farbe der Linie", "type": "color", "default": ""},
+                "code_bg": {"label": "Hintergrund", "type": "color", "default": ""},
+                "code_text": {"label": "Schrift", "type": "color", "default": ""},
+                "code_radius": {"label": "Eckenradius (px)", "type": "text", "default": "", "pattern": "^(?:[0-9]|[1-3][0-9]|40)$", "pattern_error": "Bitte eine Zahl von 0 bis 40 eingeben.", "global": true, "description": "Leer = wie im Theme."},
+                "table_head_bg": {"label": "Hintergrund der Kopfzeile", "type": "color", "default": ""},
+                "table_head_text": {"label": "Schrift der Kopfzeile", "type": "color", "default": ""},
+                "table_striped": {"label": "Zeilen abwechselnd tönen", "type": "checkbox", "default": false}
+            }
+        },
+        "posts": {
+            "label": "Beiträge",
+            "settings": {
+                "show_image": {"label": "Beitragsbild anzeigen", "type": "checkbox", "default": true},
+                "show_date": {"label": "Datum anzeigen", "type": "checkbox", "default": true},
+                "show_author": {"label": "Autor anzeigen", "type": "checkbox", "default": true},
+                "show_terms": {"label": "Kategorie und Schlagwörter anzeigen", "type": "checkbox", "default": true},
+                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 170, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."}
+            }
+        },
+        "home": {
+            "label": "Startseite",
+            "settings": {
+                "section_order": {"label": "Reihenfolge der Abschnitte", "type": "widget_order", "options": {"ressorts": "Ressorts", "focus": "Im Fokus", "newsletter": "Newsletter-Band", "hidden": "Ausgeblendet"}, "default": "ressorts focus newsletter hidden", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"]}, "description": "Die Top-Themen stehen immer oben."}
+            }
+        },
+        "texts": {
+            "label": "Texte der Seiten",
+            "description": "Texte von Übersichten, Suche und Fehlerseite in beiden Sprachen.",
+            "settings": {
+                "blog_eyebrow": {"label": "Übersicht: Zeile über dem Titel", "type": "text", "default": "Archiv", "default_en": "Archive"},
+                "blog_title": {"label": "Übersicht: Titel", "type": "text", "default": "Alle Meldungen", "default_en": "All news"},
+                "blog_empty": {"label": "Übersicht: ohne Beiträge", "type": "text", "default": "In diesem Bereich sind noch keine Meldungen erschienen.", "default_en": "No news has been published in this section yet."},
+                "latest_heading": {"label": "Überschrift über den neuesten Meldungen", "type": "text", "default": "Neueste Meldungen", "default_en": "Latest news"},
+                "search_eyebrow": {"label": "Suche: Zeile über dem Titel", "type": "text", "default": "Suche", "default_en": "Search"},
+                "search_title": {"label": "Suche: Titel", "type": "text", "default": "Nachrichten durchsuchen", "default_en": "Search the news"},
+                "search_placeholder": {"label": "Suche: Platzhalter im Feld", "type": "text", "default": "Nachrichten durchsuchen …", "default_en": "Search the news …"},
+                "search_button": {"label": "Suche: Button", "type": "text", "default": "Suchen", "default_en": "Search"},
+                "search_empty": {"label": "Suche: Text ohne Treffer", "type": "textarea", "default": "Zu „{query}“ haben wir leider nichts gefunden. Prüfen Sie die Schreibweise oder versuchen Sie einen allgemeineren Begriff.", "default_en": "We found nothing for “{query}”. Check the spelling or try a more general term.", "description": "{query} steht für den Suchbegriff."},
+                "notfound_eyebrow": {"label": "Fehlerseite: Zeile über dem Titel", "type": "text", "default": "Fehler 404", "default_en": "Error 404"},
+                "notfound_title": {"label": "Fehlerseite: Titel", "type": "text", "default": "Diese Meldung gibt es nicht (mehr).", "default_en": "This story does not exist (any more)."},
+                "notfound_text": {"label": "Fehlerseite: Text", "type": "textarea", "default": "Der Link ist veraltet oder die Seite wurde verschoben. Suchen Sie nach einem Stichwort oder lesen Sie die neuesten Nachrichten.", "default_en": "The link is outdated or the page has been moved. Search for a keyword or read the latest news."},
+                "notfound_button": {"label": "Fehlerseite: Button zur Startseite", "type": "text", "default": "Zur Startseite", "default_en": "Back to home"}
             }
         }
     }

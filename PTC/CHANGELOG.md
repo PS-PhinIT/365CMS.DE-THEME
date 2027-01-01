@@ -1,5 +1,33 @@
 # PTC Theme – Changelog
 
+## 4.5.0 - 2027-01-01
+
+### Neuer Theme-Editor
+
+- Aufbau nach der [Richtlinie](../DOC/THEME-EDITOR-RICHTLINIE.md): kurzes Menü mit Reitern und Auswahlliste, Suche, Zahl der offenen Änderungen, Vorschau ohne Speichern.
+- Deutsch und Englisch getrennt pflegbar. Ohne eigenen englischen Text gilt die Übersetzung des Themes.
+- Farbpaletten, Kontrastanzeige, Verlauf mit „Rückgängig“, Export und Import.
+- Gespeichert wird nur, was von der Vorgabe abweicht. Bisherige Einstellungen gelten weiter.
+
+### Neu einstellbar
+
+- Reihenfolge der Abschnitte auf der Startseite.
+- Texte von Übersichten, Suche und Fehlerseite in beiden Sprachen.
+- Länge der Textauszüge in Übersichten.
+- Links, Bilder, Zitate, Code und Tabellen im Text.
+- Abschnitt „Ablauf“ auf der Startseite: Texte einstellbar und abschaltbar, auf Englisch jetzt übersetzt.
+- Vier Auswahlfelder (Header-Animation, Footer-Breite, Blog-Layout, Spalten) haben wieder Optionen.
+
+### Behoben
+
+- Englische Seiten zeigen Copyright, Suche, Übersichten und Fehlerseite auf Englisch, soweit sie bisher deutsch blieben.
+
+### Hinweise zum Update
+
+- Deutsche Seiten sehen ohne Änderung im Editor aus wie vorher.
+- Beim Upload per FTP zuerst `includes/` übertragen. Bis alles vollständig ist, zeigt die Website kurz einen Wartungshinweis.
+- Gemeinsame Schicht 1.6.0.
+
 ## 4.4.2 - 2026-12-28
 
 - Autor ist jetzt PHINIT.DE, Autoren- und Projektadressen verweisen auf phinit.de und 365cms.de. Keine Änderung an Funktionen.

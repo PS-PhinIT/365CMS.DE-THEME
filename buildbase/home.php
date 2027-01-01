@@ -11,27 +11,22 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-try {
-    $c = \CMS\Services\ThemeCustomizer::instance();
-} catch (\Throwable $e) {
-    $c = null;
-}
 
 $bbLocale = theme_v4_locale($contentLocale ?? null);
 $t = static fn(string $de, string $en): string => theme_v4_t($de, $en, $bbLocale);
 
-$heroBadge    = (string) ($c?->get('build_hero', 'hero_badge',              '🔨 Handwerk trifft Qualität')                                       ?? '🔨 Handwerk trifft Qualität');
-$heroHeadline = (string) ($c?->get('build_hero', 'hero_headline',           'Ihr Bau- & Handwerker-Verzeichnis')                                 ?? 'Ihr Bau- & Handwerker-Verzeichnis');
-$heroSubline  = (string) ($c?->get('build_hero', 'hero_subline',            'Finden Sie qualifizierte Handwerker und Baufirmen in Ihrer Region.') ?? '');
-$heroCta      = (string) ($c?->get('build_hero', 'hero_cta_label',          'Handwerker finden')                                                 ?? 'Handwerker finden');
-$heroSecCta   = (string) ($c?->get('build_hero', 'hero_quote_request_label','Kostenvoranschlag anfordern')                                       ?? 'Kostenvoranschlag anfordern');
+$heroBadge    = (string) (theme_v4_setting('build_hero', 'hero_badge',              '🔨 Handwerk trifft Qualität')                                       ?? '🔨 Handwerk trifft Qualität');
+$heroHeadline = (string) (theme_v4_setting('build_hero', 'hero_headline',           'Ihr Bau- & Handwerker-Verzeichnis')                                 ?? 'Ihr Bau- & Handwerker-Verzeichnis');
+$heroSubline  = (string) (theme_v4_setting('build_hero', 'hero_subline',            'Finden Sie qualifizierte Handwerker und Baufirmen in Ihrer Region.') ?? '');
+$heroCta      = (string) (theme_v4_setting('build_hero', 'hero_cta_label',          'Handwerker finden')                                                 ?? 'Handwerker finden');
+$heroSecCta   = (string) (theme_v4_setting('build_hero', 'hero_quote_request_label','Kostenvoranschlag anfordern')                                       ?? 'Kostenvoranschlag anfordern');
 
 // Kennzahlen nur mit eigenen, belegbaren Werten: keine erfundenen Standardzahlen oder Bewertungen.
-$showStats    = filter_var($c?->get('build_hero', 'show_hero_stats', false) ?? false, FILTER_VALIDATE_BOOLEAN);
+$showStats    = filter_var(theme_v4_setting('build_hero', 'show_hero_stats', false) ?? false, FILTER_VALIDATE_BOOLEAN);
 $heroStats    = [];
 foreach ([1 => ['Handwerker im Netzwerk', 'Tradespeople in the network'], 2 => ['Abgeschlossene Projekte', 'Completed projects'], 3 => ['Ø Kundenbewertung', 'Avg. customer rating']] as $statNo => $statDefaults) {
-    $statValue = trim((string) ($c?->get('build_hero', 'hero_stat_' . $statNo . '_value', '') ?? ''));
-    $statLabel = trim((string) ($c?->get('build_hero', 'hero_stat_' . $statNo . '_label', $statDefaults[0]) ?? ''));
+    $statValue = trim((string) (theme_v4_setting('build_hero', 'hero_stat_' . $statNo . '_value', '') ?? ''));
+    $statLabel = trim((string) (theme_v4_setting('build_hero', 'hero_stat_' . $statNo . '_label', $statDefaults[0]) ?? ''));
     if ($bbLocale === 'en' && $statLabel === $statDefaults[0]) {
         $statLabel = $statDefaults[1]; // unveränderter deutscher Standardtext
     }
@@ -40,11 +35,11 @@ foreach ([1 => ['Handwerker im Netzwerk', 'Tradespeople in the network'], 2 => [
     }
 }
 
-$portfolioTitle = (string) ($c?->get('build_content', 'portfolio_section_title',    'Referenz-Projekte')                       ?? 'Referenz-Projekte');
-$portfolioSub   = (string) ($c?->get('build_content', 'portfolio_section_subtitle', 'Realisierte Projekte mit Qualitätsnachweis') ?? '');
-$ctaTitle       = (string) ($c?->get('build_content', 'cta_section_title',          'Qualität statt Kompromisse')              ?? 'Qualität statt Kompromisse');
-$ctaText        = (string) ($c?->get('build_content', 'cta_section_text',           'Registrieren Sie Ihren Betrieb kostenlos und werden Sie sichtbar für Kunden in Ihrer Region.') ?? '');
-$ctaBtnLabel    = (string) ($c?->get('build_content', 'cta_button_label',           'Jetzt Betrieb registrieren')              ?? 'Jetzt Betrieb registrieren');
+$portfolioTitle = (string) (theme_v4_setting('build_content', 'portfolio_section_title',    'Referenz-Projekte')                       ?? 'Referenz-Projekte');
+$portfolioSub   = (string) (theme_v4_setting('build_content', 'portfolio_section_subtitle', 'Realisierte Projekte mit Qualitätsnachweis') ?? '');
+$ctaTitle       = (string) (theme_v4_setting('build_content', 'cta_section_title',          'Qualität statt Kompromisse')              ?? 'Qualität statt Kompromisse');
+$ctaText        = (string) (theme_v4_setting('build_content', 'cta_section_text',           'Registrieren Sie Ihren Betrieb kostenlos und werden Sie sichtbar für Kunden in Ihrer Region.') ?? '');
+$ctaBtnLabel    = (string) (theme_v4_setting('build_content', 'cta_button_label',           'Jetzt Betrieb registrieren')              ?? 'Jetzt Betrieb registrieren');
 
 $siteUrl    = buildbase_safe_url((string) SITE_URL, '/');
 $isLoggedIn = theme_is_logged_in();
@@ -109,6 +104,7 @@ $showProjects = theme_v4_link_available($projectsUrl);
         </div>
     </section>
 
+    <?php theme_v4_section('portfolio'); // Reihenfolge: Theme-Editor, Startseite ?>
     <?php if ($showProjects) : ?>
     <section class="bb-section" aria-label="<?php echo $safe($portfolioTitle); ?>">
         <div class="bb-container">
@@ -129,6 +125,7 @@ $showProjects = theme_v4_link_available($projectsUrl);
     </section>
     <?php endif; ?>
 
+    <?php theme_v4_section('cta'); ?>
     <?php if (!$isLoggedIn && theme_v4_registration_enabled()) : ?>
         <section class="bb-section bb-section--alt" aria-label="<?php echo $safe($t('Betrieb registrieren', 'Register your business')); ?>">
             <div class="bb-container bb-section-center">
@@ -141,4 +138,5 @@ $showProjects = theme_v4_link_available($projectsUrl);
         </section>
     <?php endif; ?>
 
+    <?php theme_v4_section(null); ?>
 </main>

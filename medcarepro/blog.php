@@ -34,10 +34,10 @@ $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $post
                 <?php if ($listing['description'] !== '') : ?><p><?php echo $safe($listing['description']); ?></p><?php endif; ?>
                 <?php else : ?>
                 <h1 id="blog-heading" class="mc-blog-title">
-                    <span class="mc-blog-title-eyebrow">Gesundheitsratgeber</span>
-                    <span class="mc-blog-title-line">Medizinische Informationen &amp; Praxistipps</span>
+                    <span class="mc-blog-title-eyebrow"><?php echo theme_v4_e(theme_v4_copy('blog_eyebrow', 'Gesundheitsratgeber', 'Health guide')); ?></span>
+                    <span class="mc-blog-title-line"><?php echo theme_v4_e(theme_v4_copy('blog_title', 'Medizinische Informationen & Praxistipps', 'Medical information & practical tips')); ?></span>
                 </h1>
-                <p>Beiträge von zertifizierten Experten – kuratiert für Patienten und Praxisteams.</p>
+                <p><?php echo theme_v4_e(theme_v4_copy('blog_text', 'Beiträge von zertifizierten Experten – kuratiert für Patienten und Praxisteams.', 'Articles for patients and practice teams.')); ?></p>
                 <?php endif; ?>
             </div>
 
@@ -49,7 +49,7 @@ $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $post
                     $p        = is_array($p) ? (object) $p : $p;
                     $url      = $safe(theme_post_url($p));
                     $title    = $safe((string) ($p->title ?? ''));
-                    $excerpt  = $safe(theme_v4_excerpt($p));
+                    $excerpt  = $safe(theme_v4_list_excerpt($p, 220));
                     $rawDate  = (string) ($p->published_at ?? $p->created_at ?? '');
                     $date     = mc_format_date($rawDate);
                     $dateIso  = mc_format_date($rawDate, 'Y-m-d');
@@ -82,7 +82,7 @@ $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $post
                             <?php if ($author !== '') : ?><span class="mc-post-card__author"><?php echo $author; ?></span><?php endif; ?>
                             <?php if ($date !== '') : ?><time class="mc-post-card__date" datetime="<?php echo $safe($dateIso); ?>"><?php echo $safe($date); ?></time><?php endif; ?>
                             <a href="<?php echo $url; ?>" class="mc-btn mc-btn-outline mc-btn-sm mc-post-card__more">
-                                Weiterlesen
+                                <?php echo theme_v4_e(theme_v4_copy('blog_more', 'Weiterlesen', 'Read more')); ?>
                             </a>
                         </footer>
                     </div>

@@ -1,6 +1,6 @@
 # academy365 Theme
 
-Version: 4.4.1
+Version: 4.5.0
 Target: 365CMS 4.0.0 – 4.3.8, PHP 8.4.1+
 
 ## Focus
@@ -17,6 +17,8 @@ E-Learning- und Weiterbildungs-Theme: Kurskatalog, Dozenten-Profile, Fortschritt
 - `js/navigation.js` — Vanilla-JS: Sticky-Header, Mobile-Nav, Suchpanel mit `aria-hidden`/Fokus-Rückgabe, Progress-Bar-Animation (IntersectionObserver + Reduced-Motion-Fallback), Counter-Animation, Rating-Sterne aus `data-rating`.
 
 ## Customizer-Mapping
+
+Der Theme-Editor (`/admin/theme-editor`) ist in allen Public Themes gleich aufgebaut: links ein kurzes Menü mit den Bereichen Design, Website, Inhalte und Technik, darüber Reiter oder eine Auswahlliste. Deutsch und Englisch lassen sich getrennt pflegen, dazu kommen Vorschau ohne Speichern, Farbpaletten, Verlauf mit „Rückgängig“ sowie Export und Import. Felder stehen in `theme.json` (`customization`), ihre Anordnung in `admin/customizer-schema.php`. Zusätzlich zu den Gruppen unten gibt es `content` (Links, Bilder, Zitate, Code, Tabellen), `texts` (Texte von Übersichten, Suche und Fehlerseite), `posts` (Angaben zum Beitrag, Länge der Auszüge) und `home` (Reihenfolge der Startseite). Regeln: [Richtlinie](../DOC/THEME-EDITOR-RICHTLINIE.md).
 
 `theme.json` ist Single Source of Truth. `functions.php::outputCustomStyles()` mappt:
 

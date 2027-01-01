@@ -24,8 +24,8 @@ $isOverview = !empty($isOverview);
 $overviewItems = isset($overviewItems) && is_array($overviewItems) ? $overviewItems : [];
 $showSidebar = rundschau_flag('layout', 'show_sidebar', true);
 
-$kicker = 'Archiv';
-$title = 'Alle Meldungen';
+$kicker = theme_v4_copy('blog_eyebrow', 'Archiv', 'Archive');
+$title = theme_v4_copy('blog_title', 'Alle Meldungen', 'All news');
 $description = '';
 $ressortClass = '';
 $searchable = false;
@@ -124,7 +124,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
             <?php endif; ?>
         <?php elseif ($posts === []) : ?>
             <div class="rs-empty">
-                <p><?php echo $archiveQuery !== '' ? 'Keine Meldungen zu „' . rundschau_e($archiveQuery) . '“.' : 'In diesem Bereich sind noch keine Meldungen erschienen.'; ?></p>
+                <p><?php echo $archiveQuery !== '' ? 'Keine Meldungen zu „' . rundschau_e($archiveQuery) . '“.' : theme_v4_e(theme_v4_copy('blog_empty', 'In diesem Bereich sind noch keine Meldungen erschienen.', 'No news has been published in this section yet.')); ?></p>
                 <a class="rs-more" href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>">Alle Meldungen<?php echo rundschau_icon('arrow'); ?></a>
             </div>
         <?php else : ?>

@@ -23,10 +23,10 @@ $trackUrl  = theme_v4_link_available(theme_route_url('tracking'))
     <div class="ll-container">
         <div class="ll-card ll-error-card">
             <p class="ll-error-code" aria-hidden="true">404</p>
-            <h1><?php echo theme_v4_e(theme_v4_t('Seite nicht gefunden', 'Page not found', $llLocale)); ?></h1>
-            <p><?php echo theme_v4_e(theme_v4_t('Die gesuchte Seite existiert nicht oder wurde verschoben.', 'The page you are looking for does not exist or has been moved.', $llLocale)); ?></p>
+            <h1><?php echo theme_v4_e(theme_v4_copy('notfound_title', 'Seite nicht gefunden', 'Page not found')); ?></h1>
+            <p><?php echo theme_v4_e(theme_v4_copy('notfound_text', 'Die gesuchte Seite existiert nicht oder wurde verschoben.', 'The page you are looking for does not exist or has been moved.')); ?></p>
             <div class="ll-error-actions">
-                <a href="<?php echo $homeUrl; ?>"  class="ll-btn ll-btn-primary"><?php echo theme_v4_e(theme_v4_t('Zur Startseite', 'Back to home', $llLocale)); ?></a>
+                <a href="<?php echo $homeUrl; ?>"  class="ll-btn ll-btn-primary"><?php echo theme_v4_e(theme_v4_copy('notfound_button', 'Zur Startseite', 'Back to home')); ?></a>
                 <a href="<?php echo $searchUrl; ?>" class="ll-btn ll-btn-ghost"><?php echo theme_v4_e(theme_v4_t('Suche öffnen', 'Open search', $llLocale)); ?></a>
                 <?php if ($trackUrl !== '') : ?>
                 <a href="<?php echo $trackUrl; ?>" class="ll-btn ll-btn-accent">Sendung verfolgen</a>

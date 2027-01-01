@@ -32,8 +32,11 @@ $updated = theme_v4_updated_at($post);
 $authorName = trim((string) ($post->author_name ?? ''));
 $categoryName = trim((string) ($post->category_name ?? ''));
 $categorySlug = trim((string) ($post->category_slug ?? ''));
-$image = kompass_media_url($post->featured_image ?? '');
-$tags = kompass_post_tags($post);
+// Angaben nach „Beiträge“ im Theme-Editor
+$image = theme_v4_flag('posts', 'show_image', true) ? kompass_media_url($post->featured_image ?? '') : '';
+$tags = theme_v4_flag('posts', 'show_terms', true) ? kompass_post_tags($post) : [];
+$showAuthor = theme_v4_flag('posts', 'show_author', true) && $authorName !== '';
+$showDate = theme_v4_flag('posts', 'show_date', true);
 $postId = (int) ($post->id ?? 0);
 $readingTime = kompass_reading_time($content);
 
@@ -75,17 +78,17 @@ if (count($related) < 3) {
             <p class="kp-pagehead__lead"><?php echo kompass_e($lead); ?></p>
         <?php endif; ?>
         <ul class="kp-meta">
-            <?php if (kompass_format_date($published) !== '') : ?>
+            <?php if ($showDate && kompass_format_date($published) !== '') : ?>
                 <li><?php echo kompass_icon('calendar'); ?><span>Veröffentlicht am <time datetime="<?php echo kompass_e(kompass_format_date($published, 'iso')); ?>"><?php echo kompass_e(kompass_format_date($published)); ?></time></span></li>
             <?php endif; ?>
-            <?php if ($showUpdated) : ?>
+            <?php if ($showDate && $showUpdated) : ?>
                 <li><?php echo kompass_icon('success'); ?><span>Aktualisiert am <time datetime="<?php echo kompass_e(kompass_format_date($updated, 'iso')); ?>"><?php echo kompass_e(kompass_format_date($updated)); ?></time></span></li>
             <?php endif; ?>
             <li><?php echo kompass_icon('clock'); ?><span><?php echo $readingTime; ?> Min. Lesezeit</span></li>
-            <?php if ($authorName !== '') : ?>
+            <?php if ($showAuthor) : ?>
                 <li><?php echo kompass_icon('people'); ?><span><?php echo kompass_e($authorName); ?></span></li>
             <?php endif; ?>
-            <?php if ($categoryName !== '' && $categorySlug !== '') : ?>
+            <?php if (theme_v4_flag('posts', 'show_terms', true) && $categoryName !== '' && $categorySlug !== '') : ?>
                 <li><?php echo kompass_icon(kompass_topic_icon($categorySlug)); ?><span>Thema: <a href="<?php echo kompass_e(kompass_archive_url('category', $categorySlug)); ?>"><?php echo kompass_e($categoryName); ?></a></span></li>
             <?php endif; ?>
         </ul>

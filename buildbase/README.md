@@ -1,6 +1,6 @@
 # BuildBase Theme
 
-**Version:** 4.4.1
+**Version:** 4.5.0
 **Target:** 365CMS 4.0.0 – 4.3.8, PHP 8.4.1+
 **Identität:** Bau & Handwerk, Projektabwicklung, Handwerksbetriebe.
 
@@ -10,6 +10,10 @@ Verzeichnis- und Portfolio-Theme für Handwerksbetriebe, Baufirmen und Architekt
 Robuster, eckiger Look mit erdiger Amber-Braun Palette, Sicherheits-Amber Akzentlinie
 und Blueprint-Rasterung im Hero. Keine Trend-Glassmorphism, keine generischen
 blau-violetten Verläufe – jede Designentscheidung ist auf das Gewerk abgestimmt.
+
+## Theme-Editor
+
+Der Theme-Editor (`/admin/theme-editor`) ist in allen Public Themes gleich aufgebaut: links ein kurzes Menü mit den Bereichen Design, Website, Inhalte und Technik, darüber Reiter oder eine Auswahlliste. Deutsch und Englisch lassen sich getrennt pflegen, dazu kommen Vorschau ohne Speichern, Farbpaletten, Verlauf mit „Rückgängig“ sowie Export und Import. Felder stehen in `theme.json` (`customization`), ihre Anordnung in `admin/customizer-schema.php`. Neu sind die Gruppen `content` (Links, Bilder, Zitate, Code, Tabellen), `texts` (Texte von Übersichten, Suche und Fehlerseite), `posts` (Angaben zum Beitrag, Länge der Auszüge) und `home` (Reihenfolge der Startseite). Regeln: [Richtlinie](../DOC/THEME-EDITOR-RICHTLINIE.md).
 
 ## Architektur
 

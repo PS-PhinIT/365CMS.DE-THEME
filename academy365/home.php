@@ -38,53 +38,37 @@ $routeUrl = static function (string $route, string $fallbackPath) use ($buildUrl
 $coursesUrl  = $linkIf($routeUrl('courses',  'courses'));
 $registerUrl = theme_v4_registration_enabled() ? $routeUrl('register', 'cms-register') : ''; // leer blendet die Buttons aus
 $tutorsUrl   = $linkIf($routeUrl('tutors',   'tutors'));
-try {
-    $c = \CMS\Services\ThemeCustomizer::instance();
-    // --- learning_hero ---
-    $heroBadge       = $c->get('learning_hero', 'hero_badge',             'Die #1 Lernplattform');
-    $heroHeadline    = $c->get('learning_hero', 'hero_headline',          'Lerne neue Skills.<br>Starte deine Karriere.');
-    $heroSubline     = $c->get('learning_hero', 'hero_subline',           'Tausende Kurse von echten Experten – jederzeit und überall verfügbar.');
-    $heroCta         = $c->get('learning_hero', 'hero_cta_courses',         'Kurskatalog entdecken');
-    $heroCtaUrl      = $coursesUrl;
-    $heroSecCta      = $c->get('learning_hero', 'hero_cta_start', 'Kostenlos starten');
-    $heroSecCtaUrl   = $registerUrl;
-    $coursesLabel    = $c->get('learning_hero', 'hero_stat_courses',  '2.400+ Kurse');
-    $studentsLabel   = $c->get('learning_hero', 'hero_stat_students', '185.000 Lernende');
-    $tutorsLabel     = $c->get('learning_hero', 'hero_stat_tutors',   '620 Dozenten');
-    // --- learning_courses ---
-    $coursesSectionTitle = $c->get('learning_courses', 'featured_courses_title', 'Empfohlene Kurse');
-    $labelFree       = $c->get('learning_courses', 'free_label',   'Kostenlos');
-    $labelCert       = $c->get('learning_courses', 'certificate_label',   'Mit Zertifikat');
-    $labelNew        = $c->get('learning_courses', 'new_badge_label',    'Neu');
-    $labelBest       = $c->get('learning_courses', 'bestseller_label',   'Bestseller');
-    $showRating      = filter_var($c->get('learning_courses', 'show_course_rating', true), FILTER_VALIDATE_BOOLEAN);
-    $showParticipants= filter_var($c->get('learning_courses', 'show_participant_count', true), FILTER_VALIDATE_BOOLEAN);
-    $showDuration    = filter_var($c->get('learning_courses', 'show_duration', true), FILTER_VALIDATE_BOOLEAN);
-    $showProgress    = filter_var($c->get('layout', 'show_progress_bars', true), FILTER_VALIDATE_BOOLEAN);
-    $enableGami      = filter_var($c->get('advanced', 'enable_gamification', false), FILTER_VALIDATE_BOOLEAN);
-    $showDemoCourses = filter_var($c->get('learning_courses', 'show_demo_courses', true), FILTER_VALIDATE_BOOLEAN);
-    $showDemoTutors  = filter_var($c->get('learning_content', 'show_demo_tutors', true), FILTER_VALIDATE_BOOLEAN);
-    // --- learning_content ---
-    $tutorTitle      = $c->get('learning_content', 'tutors_section_title', 'Unsere Experten-Dozenten');
-    $tutorSubline    = 'Unsere Dozenten verbinden Praxiswissen mit didaktischer Erfahrung.';
-    $subscriptionCta = $c->get('learning_content', 'cta_section_title', 'Starte Deine Weiterbildung heute');
-    $subscriptionSub = $c->get('learning_content', 'cta_section_text', 'Registriere Dich kostenlos und starte mit ausgewählten Kursen.');
-    $subscriptionBtn = $c->get('learning_content', 'subscription_cta_label', 'Premium 7 Tage gratis testen');
-    $subscriptionUrl = $registerUrl;
-} catch (\Throwable $e) {
-    $heroBadge = ''; $heroHeadline = 'Lerne neue Skills.<br>Starte deine Karriere.';
-    // Ohne Customizer: neutrale Texte, keine erfundenen Kennzahlen oder Superlative.
-    $heroSubline = 'Lerne von erfahrenen Expertinnen und Experten.'; $heroCta = 'Kurse entdecken';
-    $heroCtaUrl = $coursesUrl; $heroSecCta = 'Kostenlos starten'; $heroSecCtaUrl = $registerUrl;
-    $coursesLabel = ''; $studentsLabel = ''; $tutorsLabel = '';
-    $coursesSectionTitle = 'Beliebte Kurse'; $labelFree = 'Kostenlos'; $labelCert = 'Zertifikat';
-    $labelNew = 'Neu'; $labelBest = 'Bestseller';
-    $showRating = true; $showParticipants = true; $showDuration = true; $showProgress = false; $enableGami = false;
-    $showDemoCourses = true; $showDemoTutors = true;
-    $tutorTitle = 'Unsere Dozentinnen und Dozenten'; $tutorSubline = '';
-    $subscriptionCta = 'Starte deine Weiterbildung heute'; $subscriptionSub = '';
-    $subscriptionBtn = 'Kostenlos starten'; $subscriptionUrl = $registerUrl;
-}
+// --- learning_hero ---
+$heroBadge       = theme_v4_setting('learning_hero', 'hero_badge',             'Die #1 Lernplattform');
+$heroHeadline    = theme_v4_setting('learning_hero', 'hero_headline',          'Lerne neue Skills.<br>Starte deine Karriere.');
+$heroSubline     = theme_v4_setting('learning_hero', 'hero_subline',           'Tausende Kurse von echten Experten – jederzeit und überall verfügbar.');
+$heroCta         = theme_v4_setting('learning_hero', 'hero_cta_courses',         'Kurskatalog entdecken');
+$heroCtaUrl      = $coursesUrl;
+$heroSecCta      = theme_v4_setting('learning_hero', 'hero_cta_start', 'Kostenlos starten');
+$heroSecCtaUrl   = $registerUrl;
+$coursesLabel    = theme_v4_setting('learning_hero', 'hero_stat_courses',  '2.400+ Kurse');
+$studentsLabel   = theme_v4_setting('learning_hero', 'hero_stat_students', '185.000 Lernende');
+$tutorsLabel     = theme_v4_setting('learning_hero', 'hero_stat_tutors',   '620 Dozenten');
+// --- learning_courses ---
+$coursesSectionTitle = theme_v4_setting('learning_courses', 'featured_courses_title', 'Empfohlene Kurse');
+$labelFree       = theme_v4_setting('learning_courses', 'free_label',   'Kostenlos');
+$labelCert       = theme_v4_setting('learning_courses', 'certificate_label',   'Mit Zertifikat');
+$labelNew        = theme_v4_setting('learning_courses', 'new_badge_label',    'Neu');
+$labelBest       = theme_v4_setting('learning_courses', 'bestseller_label',   'Bestseller');
+$showRating      = filter_var(theme_v4_setting('learning_courses', 'show_course_rating', true), FILTER_VALIDATE_BOOLEAN);
+$showParticipants= filter_var(theme_v4_setting('learning_courses', 'show_participant_count', true), FILTER_VALIDATE_BOOLEAN);
+$showDuration    = filter_var(theme_v4_setting('learning_courses', 'show_duration', true), FILTER_VALIDATE_BOOLEAN);
+$showProgress    = filter_var(theme_v4_setting('layout', 'show_progress_bars', true), FILTER_VALIDATE_BOOLEAN);
+$enableGami      = filter_var(theme_v4_setting('advanced', 'enable_gamification', false), FILTER_VALIDATE_BOOLEAN);
+$showDemoCourses = filter_var(theme_v4_setting('learning_courses', 'show_demo_courses', true), FILTER_VALIDATE_BOOLEAN);
+$showDemoTutors  = filter_var(theme_v4_setting('learning_content', 'show_demo_tutors', true), FILTER_VALIDATE_BOOLEAN);
+// --- learning_content ---
+$tutorTitle      = theme_v4_setting('learning_content', 'tutors_section_title', 'Unsere Experten-Dozenten');
+$tutorSubline    = 'Unsere Dozenten verbinden Praxiswissen mit didaktischer Erfahrung.';
+$subscriptionCta = theme_v4_setting('learning_content', 'cta_section_title', 'Starte Deine Weiterbildung heute');
+$subscriptionSub = theme_v4_setting('learning_content', 'cta_section_text', 'Registriere Dich kostenlos und starte mit ausgewählten Kursen.');
+$subscriptionBtn = theme_v4_setting('learning_content', 'subscription_cta_label', 'Premium 7 Tage gratis testen');
+$subscriptionUrl = $registerUrl;
 ?>
 
 <!-- HERO -->
@@ -116,6 +100,7 @@ try {
     <?php endif; ?>
 </section>
 
+<?php theme_v4_section('courses'); // Reihenfolge: Theme-Editor, Startseite ?>
 <!-- COURSES -->
 <?php if ($showDemoCourses) : // Beispielkarten mit erfundenen Werten: Schalter „Beispielkurse anzeigen“ im Customizer ?>
 <section class="ac-section ac-courses-section" aria-labelledby="courses-heading" data-demo-content="courses">
@@ -194,6 +179,7 @@ try {
 
 <?php endif; // $showDemoCourses ?>
 
+<?php theme_v4_section('tutors'); ?>
 <!-- TUTORS -->
 <?php if ($showDemoTutors) : // Platzhalter-Dozenten: Schalter „Beispiel-Dozenten anzeigen“ im Customizer ?>
 <section class="ac-section ac-tutors-section ac-bg-light" aria-labelledby="tutors-heading" data-demo-content="tutors">
@@ -232,6 +218,7 @@ try {
 
 <?php endif; // $showDemoTutors ?>
 
+<?php theme_v4_section('cta'); ?>
 <!-- SUBSCRIPTION CTA -->
 <section class="ac-cta-section" aria-labelledby="cta-heading">
     <div class="ac-container ac-cta-section-inner">
@@ -248,4 +235,5 @@ try {
     </div>
 </section>
 
+    <?php theme_v4_section(null); ?>
 </main>

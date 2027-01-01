@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('PTC_THEME_VERSION')) {
-    define('PTC_THEME_VERSION', '4.4.2');
+    define('PTC_THEME_VERSION', '4.5.0');
 }
 
 if (!defined('PTC_THEME_SLUG')) {
@@ -27,6 +27,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main-content');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 /**
  * Theme bootstrap (singleton).
@@ -355,11 +365,7 @@ final class PTC_Theme
 
     private function customizerGet(string $group, string $key, mixed $default = null): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($group, $key, $default);
     }
 
     private function mapFontChoice(string $choice, string $fallback): string
@@ -400,6 +406,10 @@ final class PTC_Theme
 }
 
 PTC_Theme::instance();
+
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.ptc-prose');
+}
 
 // ── Theme helpers ─────────────────────────────────────────────────────────────
 
@@ -521,11 +531,7 @@ if (!function_exists('ptc_safe_url')) {
 if (!function_exists('ptc_get_setting')) {
     function ptc_get_setting(string $section, string $key, mixed $default = ''): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($section, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($section, $key, $default);
     }
 }
 
@@ -539,11 +545,17 @@ if (!function_exists('ptc_customizer_get')) {
 if (!function_exists('ptc_customizer_category')) {
     function ptc_customizer_category(string $section): array
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->getCategory($section) ?: [];
-        } catch (\Throwable) {
-            return [];
+        static $keys = null;
+        $keys ??= (json_decode((string) file_get_contents(__DIR__ . '/theme.json'), true) ?: [])['customization'] ?? [];
+        $values = [];
+        foreach (array_keys($keys[$section]['settings'] ?? []) as $key) {
+            $value = ptc_get_setting($section, (string) $key, null);
+            if ($value !== null) {
+                $values[$key] = $value;
+            }
         }
+
+        return $values;
     }
 }
 

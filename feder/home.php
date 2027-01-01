@@ -67,6 +67,7 @@ $socialLinks = feder_social_links();
     <?php endif; ?>
 </section>
 
+<?php theme_v4_section('featured'); // Reihenfolge: Theme-Editor, Startseite ?>
 <?php if ($featured !== null) :
     $featuredUrl = feder_post_link($featured);
     $featuredImage = feder_media_url($featured->featured_image ?? '');
@@ -105,6 +106,7 @@ $socialLinks = feder_social_links();
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('stream'); ?>
 <section class="fdr-stream fdr-measure" aria-labelledby="fdr-stream-title">
     <h2 class="fdr-section-title" id="fdr-stream-title"><?php echo feder_e(feder_text_t('feder_home', 'stream_heading', 'Neueste Texte', 'Latest posts')); ?></h2>
 
@@ -162,6 +164,7 @@ $socialLinks = feder_social_links();
     <?php endif; ?>
 </section>
 
+<?php theme_v4_section('topics'); ?>
 <?php if ($topics !== []) : ?>
     <section class="fdr-topics fdr-measure" aria-labelledby="fdr-topics-title">
         <h2 class="fdr-section-title" id="fdr-topics-title"><?php echo feder_e(feder_text_t('feder_home', 'topics_heading', 'Themen', 'Topics')); ?></h2>
@@ -173,6 +176,7 @@ $socialLinks = feder_social_links();
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('newsletter'); ?>
 <?php if (feder_flag('feder_home', 'show_newsletter', true)) :
     $boxHeading = feder_text_t('feder_home', 'newsletter_heading', 'Neue Texte per E-Mail', 'New posts by email');
     $boxText = feder_text('feder_home', 'newsletter_text');
@@ -196,3 +200,4 @@ $socialLinks = feder_social_links();
         </div>
     </aside>
 <?php endif; ?>
+<?php theme_v4_section(null); ?>

@@ -28,8 +28,11 @@ $published = (string) ($post->published_at ?? $post->created_at ?? '');
 $authorName = trim((string) ($post->author_name ?? ''));
 $categoryName = trim((string) ($post->category_name ?? ''));
 $categorySlug = trim((string) ($post->category_slug ?? ''));
-$image = kontor_media_url($post->featured_image ?? '');
-$tags = kontor_post_tags($post);
+// Angaben nach „Beiträge“ im Theme-Editor
+$image = theme_v4_flag('posts', 'show_image', true) ? kontor_media_url($post->featured_image ?? '') : '';
+$tags = theme_v4_flag('posts', 'show_terms', true) ? kontor_post_tags($post) : [];
+$showAuthor = theme_v4_flag('posts', 'show_author', true) && $authorName !== '';
+$showDate = theme_v4_flag('posts', 'show_date', true);
 $postId = (int) ($post->id ?? 0);
 $showSidebar = kontor_flag('layout', 'page_sidebar', true);
 $permalink = kontor_post_link($post);
@@ -52,7 +55,7 @@ $recent = $showSidebar ? kontor_get_posts(['limit' => 4, 'exclude' => [$postId]]
                 <?php endif; ?>
             </ol>
         </nav>
-        <?php if ($categoryName !== '') : ?>
+        <?php if (theme_v4_flag('posts', 'show_terms', true) && $categoryName !== '') : ?>
             <p><a class="kt-tag kt-tag--link" href="<?php echo kontor_e(kontor_archive_url('category', $categorySlug)); ?>"><?php echo kontor_e($categoryName); ?></a></p>
         <?php endif; ?>
         <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
@@ -61,8 +64,9 @@ $recent = $showSidebar ? kontor_get_posts(['limit' => 4, 'exclude' => [$postId]]
             <p class="kt-pagehero__text"><?php echo kontor_e($lead); ?></p>
         <?php endif; ?>
         <p class="kt-article-meta">
-            <?php if ($authorName !== '') : ?><span class="kt-article-meta__author"><span class="kt-avatar" aria-hidden="true"><?php echo kontor_e(kontor_initials($authorName)); ?></span><?php echo kontor_e($authorName); ?></span><?php endif; ?>
-            <span><?php echo kontor_icon('clock'); ?><time datetime="<?php echo kontor_e(kontor_format_date($published, 'iso')); ?>"><?php echo kontor_e(kontor_format_date($published)); ?></time></span>
+            <?php if ($showAuthor) : ?><span class="kt-article-meta__author"><span class="kt-avatar" aria-hidden="true"><?php echo kontor_e(kontor_initials($authorName)); ?></span><?php echo kontor_e($authorName); ?></span><?php endif; ?>
+            <?php if ($showDate) : ?><span><?php echo kontor_icon('clock'); ?><time datetime="<?php echo kontor_e(kontor_format_date($published, 'iso')); ?>"><?php echo kontor_e(kontor_format_date($published)); ?></time></span><?php endif; ?>
+
             <span><?php echo kontor_reading_time($content); ?> Min. Lesezeit</span>
         </p>
     </div>

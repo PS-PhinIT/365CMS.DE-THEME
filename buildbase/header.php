@@ -11,20 +11,11 @@ if (defined('CMS_THEME_HEADER_RENDERED')) {
 }
 define('CMS_THEME_HEADER_RENDERED', true);
 
-try {
-    $c = \CMS\Services\ThemeCustomizer::instance();
-    $showEmBanner   = filter_var($c->get('header', 'show_emergency_banner', false), FILTER_VALIDATE_BOOLEAN);
-    $emergencyPhone = (string) $c->get('header', 'emergency_phone', '');
-    $emergencyLabel = (string) $c->get('header', 'emergency_label', '24h Notfall-Service');
-    $logoUrl        = (string) $c->get('header', 'logo_url', '');
-    $showSearch     = filter_var($c->get('header', 'show_search_btn', true), FILTER_VALIDATE_BOOLEAN);
-} catch (\Throwable $e) {
-    $showEmBanner   = false;
-    $emergencyPhone = '';
-    $emergencyLabel = '';
-    $logoUrl        = '';
-    $showSearch     = true;
-}
+$showEmBanner   = filter_var(theme_v4_setting('header', 'show_emergency_banner', false), FILTER_VALIDATE_BOOLEAN);
+$emergencyPhone = (string) theme_v4_setting('header', 'emergency_phone', '');
+$emergencyLabel = (string) theme_v4_setting('header', 'emergency_label', '24h Notfall-Service');
+$logoUrl        = (string) theme_v4_setting('header', 'logo_url', '');
+$showSearch     = filter_var(theme_v4_setting('header', 'show_search_btn', true), FILTER_VALIDATE_BOOLEAN);
 
 $themeManager = \CMS\ThemeManager::instance();
 $siteTitle    = (string) $themeManager->getSiteTitle();

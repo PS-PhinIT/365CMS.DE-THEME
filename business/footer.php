@@ -24,7 +24,7 @@ $bizT      = static fn(string $de, string $en): string => theme_v4_t($de, $en, $
 $tagline   = (string) biz_config('footer_tagline', 'Ihr Partner für digitale Innovation.');
 
 try {
-    $copyRaw = (string) \CMS\Services\ThemeCustomizer::instance()->get(
+    $copyRaw = (string) theme_v4_setting(
         'footer',
         'footer_copyright',
         '© {year} {site_title}. Alle Rechte vorbehalten.'

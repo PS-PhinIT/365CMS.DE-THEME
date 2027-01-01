@@ -19,7 +19,7 @@ $t = static fn(string $de, string $en): string => theme_v4_t($de, $en, $bbLocale
 $siteUrl = buildbase_safe_url((string) SITE_URL, '/');
 
 $bbPrefix = ['category' => $t('Kategorie', 'Category') . ': ', 'tag' => $t('Schlagwort', 'Tag') . ': '][$listing['kind']] ?? '';
-$bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : $t('Beiträge', 'Posts');
+$bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : theme_v4_copy('blog_title', 'Beiträge', 'Posts');
 ?>
 <main id="main" class="bb-main bb-page-section" role="main">
     <div class="bb-container">
@@ -35,7 +35,7 @@ $bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : $t('Beitr
                     $postObj   = is_array($post) ? (object) $post : $post;
                     $postUrl   = buildbase_safe_url(theme_post_url($post), $siteUrl);
                     $postTitle = isset($postObj->title)   ? (string) $postObj->title   : '';
-                    $excerpt   = theme_v4_excerpt($postObj);
+                    $excerpt   = theme_v4_list_excerpt($postObj, 220);
                 ?>
                     <article class="bb-card">
                         <?php echo theme_v4_sponsored($postObj); // Kennzeichnung bezahlter Beiträge, maskiert ?>
@@ -51,7 +51,7 @@ $bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : $t('Beitr
 
             <?php echo $pagination; // maskiert ?>
         <?php else : ?>
-            <p class="bb-empty"><?php echo $safe($t('Noch keine Beiträge.', 'No posts yet.')); ?></p>
+            <p class="bb-empty"><?php echo $safe(theme_v4_copy('blog_empty', 'Noch keine Beiträge.', 'No posts yet.')); ?></p>
         <?php endif; ?>
     </div>
 </main>

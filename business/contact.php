@@ -39,15 +39,11 @@ $bizIntro = $isContactPage
 
 // Kontaktdaten aus dem Customizer-Bereich „contact“. Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $bizContact = [];
-try {
-    $bizCustomizer = \CMS\Services\ThemeCustomizer::instance();
-    foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $bizKey) {
-        $bizValue = trim((string) $bizCustomizer->get('contact', $bizKey, ''));
-        if ($bizValue !== '') {
-            $bizContact[$bizKey] = $bizValue;
-        }
+foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $bizKey) {
+    $bizValue = trim((string) theme_v4_setting('contact', $bizKey, ''));
+    if ($bizValue !== '') {
+        $bizContact[$bizKey] = $bizValue;
     }
-} catch (\Throwable) {
 }
 $bizContact = array_filter(theme_v4_contact_details($bizContact), static fn (string $value): bool => $value !== '');
 $bizEmail = $bizContact['contact_email'] ?? '';

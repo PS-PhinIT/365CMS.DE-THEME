@@ -23,10 +23,10 @@ $archiveQuery = isset($query) && is_string($query) ? trim($query) : '';
 $isOverview = !empty($isOverview);
 $overviewItems = isset($overviewItems) && is_array($overviewItems) ? $overviewItems : [];
 
-$eyebrow = 'Blog';
+$eyebrow = theme_v4_copy('blog_eyebrow', 'Blog', 'Blog');
 $title = kontor_text('kt_news', 'news_heading', 'Aktuelles & Insights');
 $title = str_replace('*', '', $title);
-$description = 'Neuigkeiten, Praxistipps und Hintergründe aus unserer Arbeit.';
+$description = theme_v4_copy('blog_text', 'Neuigkeiten, Praxistipps und Hintergründe aus unserer Arbeit.', 'News, practical tips and background from our work.');
 $activeSlug = '';
 
 if (isset($author) && is_array($author)) {
@@ -113,7 +113,7 @@ $searchable = isset($category) || isset($tag);
         <?php endif; ?>
     <?php elseif ($posts === []) : ?>
         <div class="kt-empty">
-            <p><?php echo $archiveQuery !== '' ? 'Keine Beiträge zu „' . kontor_e($archiveQuery) . '“ gefunden.' : 'Hier sind noch keine Beiträge erschienen.'; ?></p>
+            <p><?php echo $archiveQuery !== '' ? 'Keine Beiträge zu „' . kontor_e($archiveQuery) . '“ gefunden.' : theme_v4_e(theme_v4_copy('blog_empty', 'Hier sind noch keine Beiträge erschienen.', 'No posts have been published here yet.')); ?></p>
             <a class="kt-link-arrow" href="<?php echo kontor_e(theme_v4_localized_url('/blog')); ?>">Alle Beiträge<?php echo kontor_icon('arrow'); ?></a>
         </div>
     <?php else : ?>

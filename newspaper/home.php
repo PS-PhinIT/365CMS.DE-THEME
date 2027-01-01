@@ -249,6 +249,7 @@ $feedRight = [
         <?php endif; ?>
     </section>
 
+    <?php theme_v4_section('breaking'); // Reihenfolge: Theme-Editor, Startseite ?>
     <!-- ██ BREAKING STACK ████████████████████████████████████████████████ -->
     <h2 class="news-section-hdr">
         <?php echo $safe($breakingHeading); ?>
@@ -293,6 +294,7 @@ $feedRight = [
         <?php endforeach; ?>
     </div>
 
+    <?php theme_v4_section('info'); ?>
     <!-- ██ INFO-BOXEN (2-Spalter) ████████████████████████████████████████ -->
     <div class="news-info-grid">
         <div class="news-info-box news-reveal">
@@ -325,6 +327,7 @@ $feedRight = [
         </div>
     </div>
 
+    <?php theme_v4_section('archive'); ?>
     <!-- ██ ARCHIVE GRID (Broadsheet 3-col) ███████████████████████████████ -->
     <?php if ($archive !== []) : ?>
     <h2 class="news-section-hdr"><?php echo $safe($archiveHeading); ?></h2>
@@ -361,6 +364,7 @@ $feedRight = [
     </div>
     <?php endif; ?>
 
+    <?php theme_v4_section('feeds'); ?>
     <!-- ██ FEED-GRID (Externe RSS-Highlights) ████████████████████████████ -->
     <?php // Statische Demo-Schlagzeilen fremder Medien nur ohne eigene Beiträge (Demo-Modus) zeigen. ?>
     <?php if ($newsPosts === []) : ?>
@@ -398,5 +402,6 @@ $feedRight = [
 
     </div>
     <?php endif; ?>
+    <?php theme_v4_section(null); ?>
 
 </div>

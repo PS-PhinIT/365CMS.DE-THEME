@@ -57,6 +57,7 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
     </div>
 </section>
 
+<?php theme_v4_section('quick'); // Reihenfolge: Theme-Editor, Startseite ?>
 <?php if ($quickLinks !== []) : ?>
     <section class="kp-section kp-section--quick" aria-labelledby="kp-quick-title">
         <div class="kp-container">
@@ -76,6 +77,7 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('topics'); ?>
 <?php if ($topics !== []) : ?>
     <section class="kp-section kp-section--surface" aria-labelledby="kp-topics-title">
         <div class="kp-container">
@@ -106,6 +108,7 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('news'); ?>
 <?php if ($latest !== [] || $faqs !== []) : ?>
     <div class="kp-section">
         <div class="kp-container kp-split<?php echo $latest !== [] && $faqs !== [] ? '' : ' kp-split--single'; ?>">
@@ -145,8 +148,10 @@ $faqMoreUrl = $faqMoreUrl !== '' && theme_v4_link_available(kompass_url($faqMore
     </div>
 <?php endif; ?>
 
+<?php theme_v4_section('service'); ?>
 <div class="kp-section kp-section--service">
     <div class="kp-container">
         <?php kompass_service_box('h2'); ?>
     </div>
 </div>
+<?php theme_v4_section(null); ?>

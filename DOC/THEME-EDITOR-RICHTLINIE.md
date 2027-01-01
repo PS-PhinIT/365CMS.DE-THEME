@@ -2,7 +2,7 @@
 
 Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 01.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.0.
 
-**Vorlage zum Übernehmen:** `cms-showcase` (ab 1.13.0) für Felder, Speichern, Vorschau und Verlauf: Das Theme enthält den vollständigen Editor ohne Sonderfälle. Für die Anordnung mit Menü, Reitern und Auswahlliste nach [Abschnitt 4](#4-aufbau-der-oberfläche) ist `cms-phinit` (ab 1.28.0) die Vorlage; `cms-showcase` listet noch alle Seiten einzeln im Menü und wird angeglichen.
+**Vorlage zum Übernehmen:** Für Themes in diesem Repository ist es `kontor/`, der Editor ist dort wie in allen 13 Public Themes derselbe ([Abschnitt 2](#2-dateien-und-zuständigkeiten)). Für eigenständige Themes ist es `cms-showcase` (ab 1.14.0). Beispiele für viele Seiten unter einem Menüpunkt, Beitragsvorlagen und Downloads zeigt `cms-phinit` (ab 1.28.0).
 
 **Muss**, **soll** und **kann** sind wörtlich gemeint: Muss gilt immer, von Soll wird nur mit Begründung im Changelog des Themes abgewichen.
 
@@ -51,7 +51,8 @@ Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-show
 | `css/customizer-admin.css`, `js/customizer-admin.js` | Gestaltung und Verhalten des Editors |
 | `tests/customizer-editor.php`, `tests/customizer-admin.test.js`, `tests/run-all.php` | Tests |
 
-- Funktionen, Konstanten und Sitzungsschlüssel **müssen** das Präfix des Themes tragen (`kontor_…`, `KONTOR_…`).
+- **Public Themes:** Alle Dateien der Tabelle außer `theme.json` und `admin/customizer-schema.php` sind in allen Themes byte-gleich und nutzen das Präfix `theme_editor_`. Geändert werden sie nur in `kontor/`, danach überträgt `php DOC/tools/sync-theme-editor.php` sie in die übrigen Themes; `--check` meldet Abweichungen. Die Tests liegen einmal unter `DOC/tools/theme-editor-tests/`.
+- **Eigenständige Themes:** Funktionen, Konstanten und Sitzungsschlüssel **müssen** das Präfix des Themes tragen (`showcase_…`, `SHOWCASE_…`).
 - Der Core lädt die `functions.php` im Editor nicht. Was Website und Editor brauchen, **muss** in `includes/` stehen.
 - Liegen CSS und JavaScript eines Themes woanders (etwa `assets/`), bleiben die Dateinamen gleich.
 
@@ -124,7 +125,7 @@ Suche, Filter „Angepasst“, darunter höchstens 18 Menüpunkte in vier Bereic
 1. **Zuerst einen vorhandenen Menüpunkt nutzen.** Ein neuer Menüpunkt ist nur zulässig, wenn die Seite zu keinem passt und ein eigener Teil der Website ist (Beispiel: Downloads).
 2. **Zwei bis sieben Seiten: Reiter.** Ihre Namen sind kurz, ein bis zwei Wörter, und wiederholen den Menüpunkt nicht („Detailseite“, nicht „Download-Detailseite“).
 3. **Mehr als sieben oder viele gleichartige Seiten: Auswahlliste** (`select`), etwa Beitragsvorlagen. Die Namen der Vorlagen stehen nie im Menü.
-4. **Eine Seite: weder Reiter noch Auswahlliste.**
+4. **Eine Seite: weder Reiter noch Auswahlliste.** Der Menüpunkt darf dann so heißen wie die Seite („Kontakt“).
 5. **Aufbau einer Seite mit Layouts:** zuerst „Layout“ (Layout, Seitentitel, Breite), dann Inhalt mit Schaltern, dann Texte. Farben, die für mehrere Seiten gelten, bekommen einen eigenen Reiter „Farben“.
 6. **Felder, die nur bei einer bestimmten Auswahl wirken,** nennen sie in der `theme.json` mit `when` und sind sonst ausgeblendet.
 
@@ -207,7 +208,7 @@ Die Seiten für Serverfehler und Wartung bleiben ohne Einstellungen: Sie müssen
 
 ## 7. Werte im Theme verwenden
 
-- Vorlagen lesen Werte nur über die Helfer des Themes (`showcase_text()`, `showcase_flag()`, `showcase_int()`, `showcase_order()`). Nur so gelten Sprache und Vorschau.
+- Vorlagen lesen Werte nur über die Helfer des Themes (`showcase_text()`, `showcase_flag()`, `showcase_int()`, `showcase_order()`). Nur so gelten Sprache und Vorschau. In den Public Themes sind es `theme_v4_setting()`, `theme_v4_flag()`, `theme_v4_copy('schlüssel', 'Deutsch', 'English')` für Texte der Gruppe `texts` und `theme_v4_section('kennung')` vor jedem Abschnitt der Startseite.
 - **Ausgabe:** Text immer maskieren, Adressen zusätzlich prüfen, Farben und Zahlen vor der Ausgabe im CSS erneut prüfen. Werte können älter sein als die heutige Prüfung.
 - **CSS:** `includes/customizer-styles.php` gibt nur Regeln für abweichende Werte aus, in einem `<style>` mit CSP-Nonce. Die Vorgaben stehen in der `style.css`.
 - **Leere Texte:** Das Element entfällt samt Abstand. Überschriften der Ebene 1 haben einen Ersatztext.
@@ -253,7 +254,7 @@ Themes werden auch per FTP aktualisiert. Währenddessen sind alte und neue Datei
 
 ## 12. Tests
 
-`php tests/run-all.php` und `node tests/customizer-admin.test.js` **müssen** ohne Datenbank laufen. Sie prüfen mindestens:
+`php tests/run-all.php` und `node tests/customizer-admin.test.js` **müssen** ohne Datenbank laufen. In diesem Repository sind es `php DOC/tools/theme-editor-tests/customizer-editor.php [theme]` und `node DOC/tools/theme-editor-tests/customizer-admin.test.js [theme]`. Sie prüfen mindestens:
 
 - jedes Feld und jede Seite stehen genau einmal im Editor, das Menü hat höchstens 18 Punkte, alte Lesezeichen und Paletten führen nicht ins Leere
 - jede Vorgabe besteht die eigene Prüfung
@@ -272,15 +273,26 @@ Zusätzlich in einer laufenden Installation, mit der ältesten und der neuesten 
 
 ## 13. Ein bestehendes Theme umstellen
 
-Die Themes in diesem Repository haben noch einen Editor in einer einzigen `admin/customizer.php`. Umstellung je Theme in einem eigenen Pull Request:
+Die Public Themes sind seit 01.01.2027 umgestellt. Für ein neues oder fremdes Theme gilt:
 
 1. Ausgangszustand sichern: HTML aller Seitentypen und die gespeicherten Werte einer Testinstallation.
-2. Dateien aus `cms-showcase` nach Abschnitt 2 übernehmen und das Präfix `showcase_`/`SHOWCASE_` ersetzen. `includes/text-helpers.php` mit `data/former-defaults.php` nur übernehmen, wenn es frühere Vorgaben gibt, sonst die Aufrufe von `showcase_current_text()` entfernen.
-3. `customizer-schema.php` aus den vorhandenen Gruppen der `theme.json` anlegen, Anordnung nach Abschnitt 4 (Ansicht und JavaScript dafür aus `cms-phinit`), bisherige `?tab=`-Namen als `aliases` eintragen. Gruppen und Felder **nicht** umbenennen.
-4. Lesefunktion des Themes auf `…_customizer_value()` umstellen. Damit gelten Sprache und Vorschau überall.
-5. Test übernehmen und laufen lassen. Bis hier darf sich die Website nicht ändern.
+2. Dateien übernehmen: in diesem Repository mit `DOC/tools/sync-theme-editor.php`, sonst aus `cms-showcase` mit eigenem Präfix. `includes/text-helpers.php` mit `data/former-defaults.php` nur, wenn es frühere Vorgaben gibt.
+3. `customizer-schema.php` aus den vorhandenen Gruppen der `theme.json` anlegen, Anordnung nach Abschnitt 4, bisherige `?tab=`-Namen als `aliases` eintragen. Gruppen und Felder **nicht** umbenennen.
+4. Lesefunktion des Themes auf den Helfer aus Abschnitt 7 umstellen. Damit gelten Sprache und Vorschau überall.
+5. Tests laufen lassen. Bis hier darf sich die Website nicht ändern.
 6. Fehlende Einstellungen nach Abschnitt 5 ergänzen, Vorgabe gleich heutigem Aussehen.
 7. README, Changelog, Version und Katalog aktualisieren.
+
+### Noch offen in den Public Themes
+
+Aus dem Pflichtumfang in Abschnitt 5 fehlen dort noch:
+
+- Beitragskarten: Bildformat und Reihenfolge der Angaben
+- Beiträge: Reihenfolge der Boxen unter dem Text und Auswahl der Ziele zum Teilen
+- Seiten: Beschreibung, Bild und Datum der letzten Änderung (nur PTC hat diese Schalter)
+- Footer: Überschriften der Spalten
+- Einige feste deutsche Texte, etwa „Alle Meldungen“ in Kompass und Rundschau oder die Beispieldaten in LogiLink
+- Schutz jeder einzelnen Vorlage bei halb übertragenen Updates. Die `functions.php` fängt den häufigsten Fall ab.
 
 ## 14. Checkliste vor dem Pull Request
 

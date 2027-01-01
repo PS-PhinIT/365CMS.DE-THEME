@@ -131,6 +131,7 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
         </div>
     </section><!-- /.mc-hero -->
 
+    <?php theme_v4_section('specialties'); // Reihenfolge: Theme-Editor, Startseite ?>
     <!-- ═══ Fachgebiete ════════════════════════════════════════════════════ -->
     <section class="mc-section mc-section--specialties" aria-labelledby="specialties-heading">
         <div class="mc-container">
@@ -184,6 +185,7 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
         </div>
     </section><!-- /.mc-specialties -->
 
+    <?php theme_v4_section('doctors'); ?>
     <!-- ═══ Ärzte ══════════════════════════════════════════════════════════ -->
     <section class="mc-section mc-section--doctors" aria-labelledby="doctors-heading">
         <div class="mc-container">
@@ -217,6 +219,7 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
         </div>
     </section><!-- /.mc-doctors -->
 
+    <?php theme_v4_section('booking'); ?>
     <!-- ═══ Termin-CTA ═════════════════════════════════════════════════════ -->
     <?php if (!$isLoggedIn) : ?>
     <section class="mc-section mc-section--booking" aria-labelledby="booking-heading">
@@ -255,6 +258,7 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
     </section><!-- /.mc-booking-cta -->
     <?php endif; ?>
 
+    <?php theme_v4_section('trust'); ?>
     <!-- ═══ Trust ═════════════════════════════════════════════════════════ -->
     <?php // Aussagen wie „Geprüfte Ärzte“ kann das Theme nicht belegen: „Beispiel“, bis der Betrieb sie im Customizer bestätigt. ?>
     <?php if ($trustMode !== 'off') : ?>
@@ -312,6 +316,7 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
     </section><!-- /.mc-trust -->
     <?php endif; ?>
 
+    <?php theme_v4_section('cta'); ?>
     <!-- ═══ Registrierungs-CTA ═════════════════════════════════════════════ -->
     <?php if (!$isLoggedIn && trim($ctaTitle) !== '') : ?>
     <section class="mc-section mc-section--cta" aria-labelledby="cta-heading">
@@ -340,4 +345,5 @@ $searchActionUrl = $doctorsUrl !== '' ? $doctorsUrl : $safe(theme_route_url('sea
     </section><!-- /.mc-cta-section -->
     <?php endif; ?>
 
+    <?php theme_v4_section(null); ?>
 </main><!-- #main -->

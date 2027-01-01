@@ -33,8 +33,11 @@ $authorName = trim((string) ($post->author_name ?? ''));
 $authorUrl = rundschau_author_url((int) ($post->author_id ?? 0));
 $categoryName = trim((string) ($post->category_name ?? ''));
 $categorySlug = trim((string) ($post->category_slug ?? ''));
-$image = rundschau_media_url($post->featured_image ?? '');
-$tags = rundschau_post_tags($post);
+// Angaben nach „Beiträge“ im Theme-Editor
+$image = theme_v4_flag('posts', 'show_image', true) ? rundschau_media_url($post->featured_image ?? '') : '';
+$tags = theme_v4_flag('posts', 'show_terms', true) ? rundschau_post_tags($post) : [];
+$showAuthor = theme_v4_flag('posts', 'show_author', true) && $authorName !== '';
+$showDate = theme_v4_flag('posts', 'show_date', true);
 $permalink = rundschau_post_link($post);
 $showSidebar = rundschau_flag('layout', 'show_sidebar', true);
 $postId = (int) ($post->id ?? 0);
@@ -74,7 +77,7 @@ $shareLinks = [
             </nav>
 
             <header class="rs-article__head">
-                <?php if ($categoryName !== '') : ?>
+                <?php if (theme_v4_flag('posts', 'show_terms', true) && $categoryName !== '') : ?>
                     <?php echo rundschau_kicker($post); ?>
                 <?php endif; ?>
                 <?php echo theme_v4_sponsored($post, 'single'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
@@ -85,14 +88,17 @@ $shareLinks = [
 
                 <div class="rs-article__meta">
                     <p class="rs-byline">
+                        <?php if ($showAuthor || $authorName === '') : ?>
                         <span class="rs-byline__avatar" aria-hidden="true"><?php echo rundschau_e(rundschau_initials($authorName !== '' ? $authorName : 'Redaktion')); ?></span>
+                        <?php endif; ?>
                         <span class="rs-byline__text">
-                            <?php if ($authorName !== '') : ?>
+                            <?php if ($showAuthor) : ?>
                                 <span class="rs-byline__author">Von <?php if ($authorUrl !== '') : ?><a href="<?php echo rundschau_e($authorUrl); ?>" rel="author"><?php echo rundschau_e($authorName); ?></a><?php else : ?><?php echo rundschau_e($authorName); ?><?php endif; ?></span>
                             <?php endif; ?>
                             <span class="rs-byline__date">
-                                <time datetime="<?php echo rundschau_e(rundschau_format_date($published, 'iso')); ?>"><?php echo rundschau_e(rundschau_format_date($published, 'datetime')); ?></time>
-                                <?php if ($showUpdated) : ?>
+                                <?php if ($showDate) : ?><time datetime="<?php echo rundschau_e(rundschau_format_date($published, 'iso')); ?>"><?php echo rundschau_e(rundschau_format_date($published, 'datetime')); ?></time><?php endif; ?>
+
+                                <?php if ($showDate && $showUpdated) : ?>
                                     · aktualisiert <time datetime="<?php echo rundschau_e(rundschau_format_date($updated, 'iso')); ?>"><?php echo rundschau_e(rundschau_format_date($updated, 'datetime')); ?></time>
                                 <?php endif; ?>
                                 <?php if (rundschau_flag('rs_article', 'show_reading_time', true)) : ?>
