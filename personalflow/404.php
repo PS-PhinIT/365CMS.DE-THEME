@@ -20,10 +20,10 @@ $pfJobsUrl = theme_v4_link_available(theme_route_url('jobs')) ? theme_route_url(
     <div class="pf-container">
         <div class="pf-error-card">
             <p class="pf-error-code" aria-hidden="true">404</p>
-            <h1><?php echo $safe(theme_v4_t('Seite nicht gefunden', 'Page not found', $pfLocale)); ?></h1>
-            <p><?php echo $safe(theme_v4_t('Diese Seite oder dieses Profil existiert nicht (mehr) oder wurde an einen anderen Pfad verschoben.', 'This page or profile no longer exists or has been moved.', $pfLocale)); ?></p>
+            <h1><?php echo $safe(theme_v4_copy('notfound_title', 'Seite nicht gefunden', 'Page not found')); ?></h1>
+            <p><?php echo $safe(theme_v4_copy('notfound_text', 'Diese Seite oder dieses Profil existiert nicht (mehr) oder wurde an einen anderen Pfad verschoben.', 'This page or profile no longer exists or has been moved.')); ?></p>
             <div class="pf-error-actions">
-                <a href="<?php echo $safe(theme_route_url('home')); ?>" class="pf-btn pf-btn-primary"><?php echo $safe(theme_v4_t('Zur Startseite', 'Back to home', $pfLocale)); ?></a>
+                <a href="<?php echo $safe(theme_route_url('home')); ?>" class="pf-btn pf-btn-primary"><?php echo $safe(theme_v4_copy('notfound_button', 'Zur Startseite', 'Back to home')); ?></a>
                 <a href="<?php echo $safe(theme_route_url('search')); ?>" class="pf-btn pf-btn-ghost"><?php echo $safe(theme_v4_t('Suche öffnen', 'Open search', $pfLocale)); ?></a>
                 <?php if ($pfJobsUrl !== '') : ?>
                 <a href="<?php echo $safe($pfJobsUrl); ?>" class="pf-btn pf-btn-ghost">Offene Stellen</a>

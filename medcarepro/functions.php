@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('MEDCAREPRO_THEME_VERSION')) {
-    define('MEDCAREPRO_THEME_VERSION', '2.5.1');
+    define('MEDCAREPRO_THEME_VERSION', '2.6.0');
 }
 
 if (!defined('MEDCAREPRO_THEME_SLUG')) {
@@ -29,6 +29,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 /**
  * Theme bootstrap (singleton).
@@ -296,11 +306,7 @@ final class MedCarePro_Theme
 
     private function customizerGet(string $group, string $key, mixed $default = null): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($group, $key, $default);
     }
 
     /**
@@ -351,6 +357,10 @@ final class MedCarePro_Theme
 }
 
 MedCarePro_Theme::instance();
+
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.prose');
+}
 
 // ── Theme Helper Functions ──────────────────────────────────────────────────
 
@@ -566,15 +576,11 @@ if (!function_exists('mc_registration_enabled')) {
 
 if (!function_exists('mc_get_setting')) {
     /**
-     * Shorthand for ThemeCustomizer::get() with safe fallback.
+     * Wert aus dem Theme-Editor, in der Sprache der Seite und mit dem Entwurf der Vorschau.
      */
     function mc_get_setting(string $section, string $key, mixed $default = ''): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($section, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($section, $key, $default);
     }
 }
 

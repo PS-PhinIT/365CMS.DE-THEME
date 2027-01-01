@@ -1,7 +1,7 @@
 {
     "name": "Feder",
     "slug": "feder",
-    "version": "2.4.1",
+    "version": "2.5.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
     "tested_up_to": "4.3.8",
@@ -54,166 +54,176 @@
             "label": "Farben",
             "description": "Papier-Palette für den Hellmodus und abgestimmte Werte für den Dunkelmodus. Der Akzent färbt Links, Kicker und Hervorhebungen.",
             "settings": {
-                "accent_color": { "label": "Akzent (Bordeaux)", "type": "color", "default": "#8e2c3a", "description": "Links, Kategorie-Kicker, Zitate und Hervorhebungen." },
-                "accent_hover": { "label": "Akzent Hover", "type": "color", "default": "#6e1f2b" },
-                "ink_color": { "label": "Überschriften (Tinte)", "type": "color", "default": "#211c19" },
-                "text_color": { "label": "Fließtext", "type": "color", "default": "#322b26" },
-                "muted_color": { "label": "Gedämpfter Text (Meta)", "type": "color", "default": "#6d6258" },
-                "paper_color": { "label": "Seitenhintergrund (Papier)", "type": "color", "default": "#fbf8f3" },
-                "surface_color": { "label": "Flächen (Karten, Boxen)", "type": "color", "default": "#ffffff" },
-                "border_color": { "label": "Linien & Rahmen", "type": "color", "default": "#e6ddd0" },
-                "dark_paper_color": { "label": "Dunkelmodus: Hintergrund", "type": "color", "default": "#15120f" },
-                "dark_surface_color": { "label": "Dunkelmodus: Flächen", "type": "color", "default": "#1f1a16" },
-                "dark_text_color": { "label": "Dunkelmodus: Text", "type": "color", "default": "#ece4d8" },
-                "dark_muted_color": { "label": "Dunkelmodus: gedämpfter Text", "type": "color", "default": "#a99d8f" },
-                "dark_accent_color": { "label": "Dunkelmodus: Akzent", "type": "color", "default": "#e8909b" },
-                "dark_border_color": { "label": "Dunkelmodus: Linien", "type": "color", "default": "#352d27" }
+                "accent_color": {"label": "Akzent (Bordeaux)", "type": "color", "default": "#8e2c3a", "description": "Links, Kategorie-Kicker, Zitate und Hervorhebungen."},
+                "accent_hover": {"label": "Akzent Hover", "type": "color", "default": "#6e1f2b"},
+                "ink_color": {"label": "Überschriften (Tinte)", "type": "color", "default": "#211c19"},
+                "text_color": {"label": "Fließtext", "type": "color", "default": "#322b26"},
+                "muted_color": {"label": "Gedämpfter Text (Meta)", "type": "color", "default": "#6d6258"},
+                "paper_color": {"label": "Seitenhintergrund (Papier)", "type": "color", "default": "#fbf8f3"},
+                "surface_color": {"label": "Flächen (Karten, Boxen)", "type": "color", "default": "#ffffff"},
+                "border_color": {"label": "Linien & Rahmen", "type": "color", "default": "#e6ddd0"},
+                "dark_paper_color": {"label": "Dunkelmodus: Hintergrund", "type": "color", "default": "#15120f"},
+                "dark_surface_color": {"label": "Dunkelmodus: Flächen", "type": "color", "default": "#1f1a16"},
+                "dark_text_color": {"label": "Dunkelmodus: Text", "type": "color", "default": "#ece4d8"},
+                "dark_muted_color": {"label": "Dunkelmodus: gedämpfter Text", "type": "color", "default": "#a99d8f"},
+                "dark_accent_color": {"label": "Dunkelmodus: Akzent", "type": "color", "default": "#e8909b"},
+                "dark_border_color": {"label": "Dunkelmodus: Linien", "type": "color", "default": "#352d27"}
             }
         },
         "typography": {
             "label": "Typografie",
             "description": "Überschriften, Lesetext und Bedienelemente lassen sich getrennt wählen. System-Schriften laden keine Webfonts.",
             "settings": {
-                "font_heading": {
-                    "label": "Schrift für Überschriften",
-                    "type": "select",
-                    "options": {
-                        "fraunces": "Fraunces (Standard, weiche Serifenschrift)",
-                        "playfair-display": "Playfair Display",
-                        "source-serif": "Source Serif 4",
-                        "lora": "Lora",
-                        "system-serif": "System-Serif (ohne Webfonts)",
-                        "system": "System-Sans (ohne Webfonts)"
-                    },
-                    "default": "fraunces"
-                },
-                "font_body": {
-                    "label": "Schrift für Lesetext",
-                    "type": "select",
-                    "options": {
-                        "literata": "Literata (Standard, für langes Lesen)",
-                        "source-serif": "Source Serif 4",
-                        "lora": "Lora",
-                        "merriweather": "Merriweather",
-                        "inter": "Inter (serifenlos)",
-                        "system-serif": "System-Serif (ohne Webfonts)",
-                        "system": "System-Sans (ohne Webfonts)"
-                    },
-                    "default": "literata"
-                },
-                "font_ui": {
-                    "label": "Schrift für Navigation & Metadaten",
-                    "type": "select",
-                    "options": {
-                        "inter": "Inter (Standard)",
-                        "source-sans": "Source Sans 3",
-                        "system": "System-UI (ohne Webfonts)"
-                    },
-                    "default": "inter"
-                },
-                "font_size_base": { "label": "Basis-Schriftgröße Lesetext (px)", "type": "number", "default": 19, "min": 16, "max": 22 },
-                "line_height_base": { "label": "Zeilenhöhe Lesetext", "type": "number", "default": 1.72, "min": 1.4, "max": 2.0, "step": 0.02 },
-                "enable_dropcap": { "label": "Initiale im ersten Absatz", "type": "checkbox", "default": true, "description": "Großer Anfangsbuchstabe in Beiträgen." }
+                "font_heading": {"label": "Schrift für Überschriften", "type": "select", "options": {"fraunces": "Fraunces (Standard, weiche Serifenschrift)", "playfair-display": "Playfair Display", "source-serif": "Source Serif 4", "lora": "Lora", "system-serif": "System-Serif (ohne Webfonts)", "system": "System-Sans (ohne Webfonts)"}, "default": "fraunces"},
+                "font_body": {"label": "Schrift für Lesetext", "type": "select", "options": {"literata": "Literata (Standard, für langes Lesen)", "source-serif": "Source Serif 4", "lora": "Lora", "merriweather": "Merriweather", "inter": "Inter (serifenlos)", "system-serif": "System-Serif (ohne Webfonts)", "system": "System-Sans (ohne Webfonts)"}, "default": "literata"},
+                "font_ui": {"label": "Schrift für Navigation & Metadaten", "type": "select", "options": {"inter": "Inter (Standard)", "source-sans": "Source Sans 3", "system": "System-UI (ohne Webfonts)"}, "default": "inter"},
+                "font_size_base": {"label": "Basis-Schriftgröße Lesetext (px)", "type": "number", "default": 19, "min": 16, "max": 22, "step": 1},
+                "line_height_base": {"label": "Zeilenhöhe Lesetext", "type": "number", "default": 1.72, "min": 1.4, "max": 2.0, "step": 0.02},
+                "enable_dropcap": {"label": "Initiale im ersten Absatz", "type": "checkbox", "default": true, "description": "Großer Anfangsbuchstabe in Beiträgen."}
             }
         },
         "layout": {
             "label": "Layout",
             "settings": {
-                "content_width": { "label": "Breite der Lesespalte (px)", "type": "number", "default": 690, "min": 580, "max": 820 },
-                "wide_width": { "label": "Breite für Bilder & Übersichten (px)", "type": "number", "default": 1120, "min": 900, "max": 1320 },
-                "border_radius": { "label": "Eckenradius (px)", "type": "number", "default": 6, "min": 0, "max": 18 }
+                "content_width": {"label": "Breite der Lesespalte (px)", "type": "number", "default": 690, "min": 580, "max": 820, "step": 1},
+                "wide_width": {"label": "Breite für Bilder & Übersichten (px)", "type": "number", "default": 1120, "min": 900, "max": 1320, "step": 1},
+                "border_radius": {"label": "Eckenradius (px)", "type": "number", "default": 6, "min": 0, "max": 18, "step": 1}
             }
         },
         "header": {
             "label": "Header",
             "settings": {
-                "logo_url": { "label": "Logo (optional)", "type": "image", "default": "", "description": "Ohne Logo erscheint ein Monogramm mit dem Seitentitel." },
-                "show_tagline": { "label": "Untertitel (Seitenbeschreibung) anzeigen", "type": "checkbox", "default": true },
-                "enable_sticky_header": { "label": "Header beim Scrollen fixieren", "type": "checkbox", "default": false },
-                "show_search": { "label": "Suche im Header anzeigen", "type": "checkbox", "default": true },
-                "show_darkmode_toggle": { "label": "Schalter Hell/Dunkel anzeigen", "type": "checkbox", "default": true },
-                "color_scheme": {
-                    "label": "Farbschema",
-                    "type": "select",
-                    "options": {
-                        "auto": "Automatisch (Systemeinstellung der Besucher)",
-                        "light": "Immer hell",
-                        "dark": "Immer dunkel"
-                    },
-                    "default": "auto",
-                    "description": "Besucher können mit dem Schalter jederzeit selbst wechseln."
-                }
+                "logo_url": {"label": "Logo (optional)", "type": "image", "default": "", "description": "Ohne Logo erscheint ein Monogramm mit dem Seitentitel."},
+                "show_tagline": {"label": "Untertitel (Seitenbeschreibung) anzeigen", "type": "checkbox", "default": true},
+                "enable_sticky_header": {"label": "Header beim Scrollen fixieren", "type": "checkbox", "default": false},
+                "show_search": {"label": "Suche im Header anzeigen", "type": "checkbox", "default": true},
+                "show_darkmode_toggle": {"label": "Schalter Hell/Dunkel anzeigen", "type": "checkbox", "default": true},
+                "color_scheme": {"label": "Farbschema", "type": "select", "options": {"auto": "Automatisch (Systemeinstellung der Besucher)", "light": "Immer hell", "dark": "Immer dunkel"}, "default": "auto", "description": "Besucher können mit dem Schalter jederzeit selbst wechseln."}
             }
         },
         "feder_author": {
             "label": "Autor:in",
             "description": "Angaben für die Vorstellung auf der Startseite und die Autorenbox unter Beiträgen.",
             "settings": {
-                "author_name": { "label": "Name", "type": "text", "default": "" , "description": "Leer = Seitentitel verwenden."},
-                "author_role": { "label": "Rolle / Kurzbeschreibung", "type": "text", "default": "", "description": "Leer = keine Angabe. Bis 2.1.0 stand hier „Autorin & Redakteurin“." },
-                "author_bio": { "label": "Kurzbiografie", "type": "textarea", "default": "", "description": "Leer = Autorenbox ohne Text. Bis 2.1.0 stand hier ein Beispieltext über Technik, Arbeit und Alltag." },
-                "author_image": { "label": "Portrait (Bild-URL)", "type": "image", "default": "" },
-                "author_url": { "label": "Link „Mehr über mich“", "type": "text", "default": "/ueber-uns" },
-                "social_mastodon": { "label": "Mastodon-Profil (URL)", "type": "text", "default": "" },
-                "social_linkedin": { "label": "LinkedIn-Profil (URL)", "type": "text", "default": "" },
-                "social_github": { "label": "GitHub-Profil (URL)", "type": "text", "default": "" },
-                "social_email": { "label": "E-Mail-Adresse", "type": "text", "default": "" },
-                "show_rss": { "label": "RSS-Feed verlinken", "type": "checkbox", "default": true }
+                "author_name": {"label": "Name", "type": "text", "default": "", "description": "Leer = Seitentitel verwenden."},
+                "author_role": {"label": "Rolle / Kurzbeschreibung", "type": "text", "default": "", "description": "Leer = keine Angabe. Bis 2.1.0 stand hier „Autorin & Redakteurin“."},
+                "author_bio": {"label": "Kurzbiografie", "type": "textarea", "default": "", "description": "Leer = Autorenbox ohne Text. Bis 2.1.0 stand hier ein Beispieltext über Technik, Arbeit und Alltag."},
+                "author_image": {"label": "Portrait (Bild-URL)", "type": "image", "default": ""},
+                "author_url": {"label": "Link „Mehr über mich“", "type": "url", "default": "/ueber-uns"},
+                "social_mastodon": {"label": "Mastodon-Profil (URL)", "type": "text", "default": ""},
+                "social_linkedin": {"label": "LinkedIn-Profil (URL)", "type": "text", "default": ""},
+                "social_github": {"label": "GitHub-Profil (URL)", "type": "text", "default": ""},
+                "social_email": {"label": "E-Mail-Adresse", "type": "text", "default": ""},
+                "show_rss": {"label": "RSS-Feed verlinken", "type": "checkbox", "default": true}
             }
         },
         "feder_home": {
             "label": "Startseite",
             "settings": {
-                "intro_kicker": { "label": "Intro: Kicker", "type": "text", "default": "Willkommen im Blog" },
-                "intro_headline": { "label": "Intro: Überschrift", "type": "text", "default": "", "description": "Leer = Seitentitel." },
-                "intro_text": { "label": "Intro: Text", "type": "textarea", "default": "", "description": "Leer = kein Einleitungstext. Bis 2.1.0 stand hier ein Beispieltext mit der Angabe „etwa zweimal im Monat“." },
-                "show_featured": { "label": "Neuesten Beitrag hervorheben", "type": "checkbox", "default": true },
-                "stream_heading": { "label": "Überschrift der Beitragsliste", "type": "text", "default": "Neueste Texte" },
-                "stream_count": { "label": "Anzahl Beiträge in der Liste", "type": "number", "default": 8, "min": 3, "max": 20 },
-                "show_topics": { "label": "Themen (Kategorien) anzeigen", "type": "checkbox", "default": true },
-                "topics_heading": { "label": "Überschrift Themen", "type": "text", "default": "Themen" },
-                "show_newsletter": { "label": "Newsletter-/Kontaktbox anzeigen", "type": "checkbox", "default": true },
-                "newsletter_heading": { "label": "Box: Überschrift", "type": "text", "default": "Neue Texte per E-Mail" },
-                "newsletter_text": { "label": "Box: Text", "type": "textarea", "default": "", "description": "Leer = nur Überschrift und Button. Bis 2.1.0 stand hier „Einmal im Monat … Kein Spam, jederzeit abbestellbar“ – eine Zusage, die nur Betreiber machen können." },
-                "newsletter_cta_label": { "label": "Box: Button-Text", "type": "text", "default": "Newsletter abonnieren" },
-                "newsletter_cta_url": { "label": "Box: Button-Link", "type": "text", "default": "/newsletter", "description": "Standard: Core-Newsletter. Der Button erscheint nur, wenn die Seite bzw. das Modul existiert." }
+                "intro_kicker": {"label": "Intro: Kicker", "type": "text", "default": "Willkommen im Blog", "default_en": "Welcome to the blog", "default_en_strict": true},
+                "intro_headline": {"label": "Intro: Überschrift", "type": "text", "default": "", "description": "Leer = Seitentitel."},
+                "intro_text": {"label": "Intro: Text", "type": "textarea", "default": "", "description": "Leer = kein Einleitungstext. Bis 2.1.0 stand hier ein Beispieltext mit der Angabe „etwa zweimal im Monat“."},
+                "show_featured": {"label": "Neuesten Beitrag hervorheben", "type": "checkbox", "default": true},
+                "stream_heading": {"label": "Überschrift der Beitragsliste", "type": "text", "default": "Neueste Texte", "default_en": "Latest posts", "default_en_strict": true},
+                "stream_count": {"label": "Anzahl Beiträge in der Liste", "type": "number", "default": 8, "min": 3, "max": 20, "step": 1},
+                "show_topics": {"label": "Themen (Kategorien) anzeigen", "type": "checkbox", "default": true},
+                "topics_heading": {"label": "Überschrift Themen", "type": "text", "default": "Themen", "default_en": "Topics", "default_en_strict": true},
+                "show_newsletter": {"label": "Newsletter-/Kontaktbox anzeigen", "type": "checkbox", "default": true},
+                "newsletter_heading": {"label": "Box: Überschrift", "type": "text", "default": "Neue Texte per E-Mail", "default_en": "New posts by email", "default_en_strict": true},
+                "newsletter_text": {"label": "Box: Text", "type": "textarea", "default": "", "description": "Leer = nur Überschrift und Button. Bis 2.1.0 stand hier „Einmal im Monat … Kein Spam, jederzeit abbestellbar“ – eine Zusage, die nur Betreiber machen können."},
+                "newsletter_cta_label": {"label": "Box: Button-Text", "type": "text", "default": "Newsletter abonnieren", "default_en": "Subscribe to the newsletter", "default_en_strict": true},
+                "newsletter_cta_url": {"label": "Box: Button-Link", "type": "url", "default": "/newsletter", "description": "Standard: Core-Newsletter. Der Button erscheint nur, wenn die Seite bzw. das Modul existiert."}
             }
         },
         "feder_article": {
             "label": "Beiträge",
             "settings": {
-                "show_reading_time": { "label": "Lesezeit anzeigen", "type": "checkbox", "default": true },
-                "show_progress_bar": { "label": "Lesefortschritt anzeigen", "type": "checkbox", "default": true },
-                "show_share": { "label": "Teilen-Links anzeigen", "type": "checkbox", "default": true },
-                "show_author_box": { "label": "Autorenbox unter Beiträgen", "type": "checkbox", "default": true },
-                "show_post_navigation": { "label": "Vorheriger/nächster Beitrag", "type": "checkbox", "default": true },
-                "show_related": { "label": "Verwandte Beiträge anzeigen", "type": "checkbox", "default": true },
-                "related_heading": { "label": "Überschrift verwandte Beiträge", "type": "text", "default": "Weiterlesen" },
-                "show_comments": { "label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe." }
+                "show_reading_time": {"label": "Lesezeit anzeigen", "type": "checkbox", "default": true},
+                "show_progress_bar": {"label": "Lesefortschritt anzeigen", "type": "checkbox", "default": true},
+                "show_share": {"label": "Teilen-Links anzeigen", "type": "checkbox", "default": true},
+                "show_author_box": {"label": "Autorenbox unter Beiträgen", "type": "checkbox", "default": true},
+                "show_post_navigation": {"label": "Vorheriger/nächster Beitrag", "type": "checkbox", "default": true},
+                "show_related": {"label": "Verwandte Beiträge anzeigen", "type": "checkbox", "default": true},
+                "related_heading": {"label": "Überschrift verwandte Beiträge", "type": "text", "default": "Weiterlesen", "default_en": "Keep reading", "default_en_strict": true},
+                "show_comments": {"label": "Kommentare unter Beiträgen anzeigen", "type": "checkbox", "default": false, "description": "Zeigt freigegebene Kommentare und das Formular unter Beiträgen. Gilt nur, wenn Kommentare auch unter Einstellungen › Allgemein und am Beitrag erlaubt sind. Neue Kommentare erscheinen erst nach Freigabe."}
             }
         },
         "footer": {
             "label": "Footer",
             "settings": {
-                "footer_tagline": { "label": "Kurzbeschreibung", "type": "textarea", "default": "", "description": "Leer = keine Kurzbeschreibung. Bis 2.1.0 stand hier „Ein persönliches Blog über Technik, Arbeit und Alltag.“" },
-                "footer_copyright": { "label": "Copyright-Text", "type": "text", "default": "© {year} {site_title}", "description": "Platzhalter: {year}, {site_title}" },
-                "show_back_to_top": { "label": "Link „Nach oben“ anzeigen", "type": "checkbox", "default": true }
+                "footer_tagline": {"label": "Kurzbeschreibung", "type": "textarea", "default": "", "description": "Leer = keine Kurzbeschreibung. Bis 2.1.0 stand hier „Ein persönliches Blog über Technik, Arbeit und Alltag.“"},
+                "footer_copyright": {"label": "Copyright-Text", "type": "text", "default": "© {year} {site_title}", "description": "Platzhalter: {year}, {site_title}"},
+                "show_back_to_top": {"label": "Link „Nach oben“ anzeigen", "type": "checkbox", "default": true}
             }
         },
         "advanced": {
             "label": "Erweitert",
             "settings": {
-                "custom_css": { "label": "Eigenes CSS", "type": "textarea", "default": "", "description": "Wird nach dem Theme-CSS geladen. <style>-Tags, @import, expression() und Script-URLs werden entfernt." }
+                "custom_css": {"label": "Eigenes CSS", "type": "textarea", "default": "", "description": "Wird nach dem Theme-CSS geladen. <style>-Tags, @import, expression() und javascript:-URLs werden entfernt.", "format": "css", "allow_raw": true},
+                "custom_head_code": {"label": "Tracking-/Zusatzcode im <head>", "type": "textarea", "default": "", "description": "Wird unverändert vor </head> ausgegeben, z. B. Matomo-, Plausible- oder Verifizierungs-Code. <script>- und <style>-Tags erhalten automatisch die CSP-Nonce; Inline-Event-Handler (onclick=…) blockiert die CSP weiterhin. Tracking mit Cookies nur mit Einwilligung einsetzen.", "allow_raw": true},
+                "custom_footer_code": {"label": "Tracking-/Zusatzcode vor </body>", "type": "textarea", "default": "", "description": "Wird unverändert am Seitenende ausgegeben. <script>- und <style>-Tags erhalten automatisch die CSP-Nonce.", "allow_raw": true},
+                "tracking_csp_hosts": {"label": "Freigegebene Tracking-Hosts (CSP)", "type": "textarea", "default": "", "description": "Eine Adresse je Zeile, z. B. https://matomo.example.de oder https://*.example.com. Wird für script-src, connect-src und img-src der Content-Security-Policy freigegeben, damit externe Tracking-Skripte laden dürfen.", "format": "hosts"}
             }
         },
         "contact": {
             "label": "Kontakt",
             "description": "Kontaktdaten neben dem Core-Kontaktformular (/kontakt). Das Formular selbst wird unter Inhalte → Formulare gepflegt.",
             "settings": {
-                "contact_email": { "label": "Angezeigte E-Mail-Adresse", "type": "text", "default": "", "description": "Leer = E-Mail aus „Autor:in“, sonst die Kontaktangaben aus den allgemeinen Einstellungen." },
-                "contact_phone": { "label": "Telefon", "type": "text", "default": "" },
-                "contact_address": { "label": "Adresse", "type": "textarea", "default": "" },
-                "contact_hours": { "label": "Erreichbarkeit", "type": "textarea", "default": "" }
+                "contact_email": {"label": "Angezeigte E-Mail-Adresse", "type": "text", "default": "", "description": "Leer = E-Mail aus „Autor:in“, sonst die Kontaktangaben aus den allgemeinen Einstellungen."},
+                "contact_phone": {"label": "Telefon", "type": "text", "default": ""},
+                "contact_address": {"label": "Adresse", "type": "textarea", "default": ""},
+                "contact_hours": {"label": "Erreichbarkeit", "type": "textarea", "default": ""}
+            }
+        },
+        "content": {
+            "label": "Gestaltung der Inhalte",
+            "description": "Gilt für den Text in Beiträgen und Seiten. Ohne eigene Farbe folgt das Theme der Farbpalette.",
+            "settings": {
+                "link_color": {"label": "Linkfarbe", "type": "color", "default": ""},
+                "link_underline": {"label": "Unterstreichung der Links", "type": "select", "options": {"theme": "Wie im Theme", "always": "Immer", "hover": "Nur beim Überfahren"}, "default": "theme", "description": "Ohne Unterstreichung sind Links nur an der Farbe zu erkennen."},
+                "image_radius": {"label": "Eckenradius der Bilder (px)", "type": "text", "default": "", "pattern": "^(?:[0-9]|[1-3][0-9]|40)$", "pattern_error": "Bitte eine Zahl von 0 bis 40 eingeben.", "global": true, "description": "Leer = wie im Theme."},
+                "quote_color": {"label": "Farbe der Linie", "type": "color", "default": ""},
+                "code_bg": {"label": "Hintergrund", "type": "color", "default": ""},
+                "code_text": {"label": "Schrift", "type": "color", "default": ""},
+                "code_radius": {"label": "Eckenradius (px)", "type": "text", "default": "", "pattern": "^(?:[0-9]|[1-3][0-9]|40)$", "pattern_error": "Bitte eine Zahl von 0 bis 40 eingeben.", "global": true, "description": "Leer = wie im Theme."},
+                "table_head_bg": {"label": "Hintergrund der Kopfzeile", "type": "color", "default": ""},
+                "table_head_text": {"label": "Schrift der Kopfzeile", "type": "color", "default": ""},
+                "table_striped": {"label": "Zeilen abwechselnd tönen", "type": "checkbox", "default": false}
+            }
+        },
+        "posts": {
+            "label": "Beiträge",
+            "settings": {
+                "show_image": {"label": "Beitragsbild anzeigen", "type": "checkbox", "default": true},
+                "show_date": {"label": "Datum anzeigen", "type": "checkbox", "default": true},
+                "show_author": {"label": "Autor anzeigen", "type": "checkbox", "default": true},
+                "show_terms": {"label": "Kategorie und Schlagwörter anzeigen", "type": "checkbox", "default": true},
+                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 200, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."}
+            }
+        },
+        "home": {
+            "label": "Startseite",
+            "settings": {
+                "section_order": {"label": "Reihenfolge der Abschnitte", "type": "widget_order", "options": {"featured": "Hervorgehobener Beitrag", "stream": "Beitragsliste", "topics": "Themen", "newsletter": "Newsletter-Box"}, "default": "featured stream topics newsletter", "zones": {"dividers": [], "switches": {"featured": "feder_home.show_featured", "topics": "feder_home.show_topics", "newsletter": "feder_home.show_newsletter"}}, "description": "Die Vorstellung steht immer oben."}
+            }
+        },
+        "texts": {
+            "label": "Texte der Seiten",
+            "description": "Texte von Übersichten, Suche und Fehlerseite in beiden Sprachen.",
+            "settings": {
+                "blog_eyebrow": {"label": "Übersicht: Zeile über dem Titel", "type": "text", "default": "Archiv", "default_en": "Archive"},
+                "blog_title": {"label": "Übersicht: Titel", "type": "text", "default": "Alle Texte", "default_en": "All posts"},
+                "blog_empty": {"label": "Übersicht: ohne Beiträge", "type": "text", "default": "Hier ist noch nichts erschienen.", "default_en": "Nothing has been published here yet."},
+                "search_eyebrow": {"label": "Suche: Zeile über dem Titel", "type": "text", "default": "Suche", "default_en": "Search"},
+                "search_title": {"label": "Suche: Titel", "type": "text", "default": "Was möchten Sie lesen?", "default_en": "What would you like to read?"},
+                "search_placeholder": {"label": "Suche: Platzhalter im Feld", "type": "text", "default": "Wonach suchen Sie?", "default_en": "What are you looking for?"},
+                "search_button": {"label": "Suche: Button", "type": "text", "default": "Suchen", "default_en": "Search"},
+                "search_empty": {"label": "Suche: Text ohne Treffer", "type": "textarea", "default": "Zu „{query}“ wurde nichts gefunden. Versuchen Sie einen anderen Begriff oder stöbern Sie in den Themen.", "default_en": "Nothing found for “{query}”. Try a different term or browse the topics.", "description": "{query} steht für den Suchbegriff."},
+                "notfound_eyebrow": {"label": "Fehlerseite: Zeile über dem Titel", "type": "text", "default": "Seite nicht gefunden", "default_en": "Page not found"},
+                "notfound_title": {"label": "Fehlerseite: Titel", "type": "text", "default": "Diese Seite ist wohl zwischen den Zeilen verloren gegangen.", "default_en": "This page seems to have gone missing between the lines."},
+                "notfound_text": {"label": "Fehlerseite: Text", "type": "textarea", "default": "Vielleicht wurde der Text verschoben oder die Adresse hat sich geändert. Die Suche oder einer der neuesten Beiträge helfen weiter.", "default_en": "The text may have been moved or the address has changed. The search or one of the latest posts may help."},
+                "notfound_button": {"label": "Fehlerseite: Button zur Startseite", "type": "text", "default": "Zur Startseite", "default_en": "Back to home"},
+                "notfound_latest": {"label": "Fehlerseite: Überschrift der neuesten Beiträge", "type": "text", "default": "Zuletzt erschienen", "default_en": "Recently published"}
             }
         }
     }

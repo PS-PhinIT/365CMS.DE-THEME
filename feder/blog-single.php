@@ -32,8 +32,11 @@ $authorName = trim((string) ($post->author_name ?? ''));
 $authorUrl = feder_author_url((int) ($post->author_id ?? 0));
 $categoryName = trim((string) ($post->category_name ?? ''));
 $categorySlug = trim((string) ($post->category_slug ?? ''));
-$image = feder_media_url($post->featured_image ?? '');
-$tags = feder_post_tags($post);
+// Angaben nach „Beiträge“ im Theme-Editor
+$image = theme_v4_flag('posts', 'show_image', true) ? feder_media_url($post->featured_image ?? '') : '';
+$tags = theme_v4_flag('posts', 'show_terms', true) ? feder_post_tags($post) : [];
+$showAuthor = theme_v4_flag('posts', 'show_author', true) && $authorName !== '';
+$showDate = theme_v4_flag('posts', 'show_date', true);
 $permalink = feder_post_link($post);
 
 $showReadingTime = feder_flag('feder_article', 'show_reading_time', true);
@@ -73,18 +76,21 @@ $shareLinks = [
             <p class="fdr-article__dek"><?php echo feder_e($excerpt); ?></p>
         <?php endif; ?>
         <div class="fdr-byline">
+            <?php if ($showAuthor || $authorName === '') : ?>
             <span class="fdr-byline__avatar" aria-hidden="true"><?php echo feder_e(feder_initials($authorName !== '' ? $authorName : feder_site_title())); ?></span>
+            <?php endif; ?>
             <p class="fdr-byline__text">
-                <?php if ($authorName !== '') : ?>
+                <?php if ($showAuthor) : ?>
                     <span><?php echo feder_e(feder_t('von', 'by')); ?> <?php if ($authorUrl !== '') : ?><a href="<?php echo feder_e($authorUrl); ?>" rel="author"><?php echo feder_e($authorName); ?></a><?php else : ?><?php echo feder_e($authorName); ?><?php endif; ?></span>
                 <?php endif; ?>
                 <span class="fdr-byline__meta">
-                    <time datetime="<?php echo feder_e(feder_format_date($published, 'iso')); ?>"><?php echo feder_e(feder_format_date($published)); ?></time>
-                    <?php if ($showUpdated) : ?>
+                    <?php if ($showDate) : ?><time datetime="<?php echo feder_e(feder_format_date($published, 'iso')); ?>"><?php echo feder_e(feder_format_date($published)); ?></time><?php endif; ?>
+
+                    <?php if ($showDate && $showUpdated) : ?>
                         <span class="fdr-dot" aria-hidden="true">·</span><span><?php echo feder_e(feder_t('aktualisiert am', 'updated on')); ?> <time datetime="<?php echo feder_e(feder_format_date($updated, 'iso')); ?>"><?php echo feder_e(feder_format_date($updated)); ?></time></span>
                     <?php endif; ?>
                     <?php if ($showReadingTime) : ?>
-                        <span class="fdr-dot" aria-hidden="true">·</span><span><?php echo feder_e(sprintf(feder_t('%d Min. Lesezeit', '%d min read'), feder_reading_time($content))); ?></span>
+                        <?php if ($showDate) : ?><span class="fdr-dot" aria-hidden="true">·</span><?php endif; ?><span><?php echo feder_e(sprintf(feder_t('%d Min. Lesezeit', '%d min read'), feder_reading_time($content))); ?></span>
                     <?php endif; ?>
                 </span>
             </p>

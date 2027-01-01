@@ -18,14 +18,14 @@ $listing     = theme_v4_listing(get_defined_vars());
 $listingHtml = theme_v4_listing_index(get_defined_vars());
 $pagination  = theme_v4_pagination(get_defined_vars(), 'll-btn ll-btn-ghost');
 $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
-$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_t('Beiträge', 'Posts');
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_copy('blog_title', 'Beiträge', 'Posts');
 
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 ?>
 <main id="main" class="ll-main ll-prose-wrap">
     <div class="ll-container">
         <header class="ll-section-header">
-            <span class="ll-eyebrow"><?php echo $safe(theme_v4_t('Übersicht', 'Overview')); ?></span>
+            <span class="ll-eyebrow"><?php echo $safe(theme_v4_copy('blog_eyebrow', 'Übersicht', 'Overview')); ?></span>
             <h1><?php echo $safe($archiveTitle); ?></h1>
             <?php if ($listing['description'] !== '') : ?><p class="theme-v4-lead"><?php echo $safe($listing['description']); ?></p><?php endif; ?>
         </header>
@@ -38,7 +38,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
                 <?php foreach ($posts as $p) :
                     $url      = theme_post_url($p);
                     $title    = (string) ($p->title   ?? '');
-                    $excerpt  = theme_v4_excerpt($p);
+                    $excerpt  = theme_v4_list_excerpt($p, 220);
                 ?>
                     <article class="ll-card ll-reveal">
                         <?php echo theme_v4_sponsored($p); // Kennzeichnung bezahlter Beiträge, maskiert ?>
@@ -51,7 +51,7 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
             </div>
             <?php echo $pagination; // maskiert ?>
         <?php else : ?>
-            <p class="ll-card-list-empty"><?php echo $safe(theme_v4_t('Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
+            <p class="ll-card-list-empty"><?php echo $safe(theme_v4_copy('blog_empty', 'Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
         <?php endif; ?>
     </div>
 </main>

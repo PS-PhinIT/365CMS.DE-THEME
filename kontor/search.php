@@ -23,12 +23,12 @@ $services = $count === 0 ? kontor_services() : [];
 
 <header class="kt-pagehero">
     <div class="kt-container">
-        <p class="kt-eyebrow">Suche</p>
+        <p class="kt-eyebrow"><?php echo theme_v4_e(theme_v4_copy('search_eyebrow', 'Suche', 'Search')); ?></p>
         <h1 class="kt-pagehero__title">
             <?php if ($searchQuery !== '') : ?>
-                <?php echo $count; ?> <?php echo $count === 1 ? 'Ergebnis' : 'Ergebnisse'; ?> für „<?php echo kontor_e($searchQuery); ?>“
+                <?php echo $count; ?> <?php echo theme_v4_e($count === 1 ? theme_v4_t('Ergebnis für', 'result for') : theme_v4_t('Ergebnisse für', 'results for')); ?> „<?php echo kontor_e($searchQuery); ?>“
             <?php else : ?>
-                Wonach suchen Sie?
+                <?php echo theme_v4_e(theme_v4_copy('search_title', 'Wonach suchen Sie?', 'What are you looking for?')); ?>
             <?php endif; ?>
         </h1>
         <div class="kt-pagehero__search">
@@ -64,12 +64,12 @@ $services = $count === 0 ? kontor_services() : [];
             <p class="theme-v4-notice" role="status"><?php echo kontor_e($searchNotice); ?></p>
         <?php elseif ($searchQuery !== '') : ?>
             <div class="kt-empty">
-                <p>Zu „<?php echo kontor_e($searchQuery); ?>“ haben wir nichts gefunden. Vielleicht hilft Ihnen einer unserer Leistungsbereiche weiter – oder Sie fragen uns direkt.</p>
+                <p><?php echo kontor_e(str_replace('{query}', $searchQuery, theme_v4_copy('search_empty', 'Zu „{query}“ haben wir nichts gefunden. Vielleicht hilft Ihnen einer unserer Leistungsbereiche weiter – oder Sie fragen uns direkt.', 'We found nothing for “{query}”. One of our services may help, or ask us directly.'))); ?></p>
             </div>
         <?php endif; ?>
 
         <?php if ($services !== []) : ?>
-            <h2 class="kt-subheading">Unsere Leistungen</h2>
+            <h2 class="kt-subheading"><?php echo theme_v4_e(theme_v4_copy('search_services', 'Unsere Leistungen', 'Our services')); ?></h2>
             <ul class="kt-services kt-services--compact">
                 <?php foreach ($services as $service) : ?>
                     <li class="kt-service">

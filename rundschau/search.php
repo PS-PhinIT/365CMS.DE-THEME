@@ -24,12 +24,12 @@ $latest = $count === 0 ? rundschau_get_posts(['limit' => 6]) : [];
 
 <header class="rs-pagehead">
     <div class="rs-container">
-        <p class="rs-pagehead__kicker">Suche</p>
+        <p class="rs-pagehead__kicker"><?php echo theme_v4_e(theme_v4_copy('search_eyebrow', 'Suche', 'Search')); ?></p>
         <h1 class="rs-pagehead__title">
             <?php if ($searchQuery !== '') : ?>
-                <?php echo $count; ?> Treffer für „<?php echo rundschau_e($searchQuery); ?>“
+                <?php echo $count; ?> <?php echo theme_v4_e(theme_v4_t('Treffer für', $count === 1 ? 'result for' : 'results for')); ?> „<?php echo rundschau_e($searchQuery); ?>“
             <?php else : ?>
-                Nachrichten durchsuchen
+                <?php echo theme_v4_e(theme_v4_copy('search_title', 'Nachrichten durchsuchen', 'Search the news')); ?>
             <?php endif; ?>
         </h1>
         <?php rundschau_search_form('rs-search-page', $searchQuery, 'rs-searchform--large'); ?>
@@ -67,12 +67,12 @@ $latest = $count === 0 ? rundschau_get_posts(['limit' => 6]) : [];
             <p class="theme-v4-notice" role="status"><?php echo rundschau_e($searchNotice); ?></p>
         <?php elseif ($searchQuery !== '') : ?>
             <div class="rs-empty">
-                <p>Zu „<?php echo rundschau_e($searchQuery); ?>“ haben wir leider nichts gefunden. Prüfen Sie die Schreibweise oder versuchen Sie einen allgemeineren Begriff.</p>
+                <p><?php echo rundschau_e(str_replace('{query}', $searchQuery, theme_v4_copy('search_empty', 'Zu „{query}“ haben wir leider nichts gefunden. Prüfen Sie die Schreibweise oder versuchen Sie einen allgemeineren Begriff.', 'We found nothing for “{query}”. Check the spelling or try a more general term.'))); ?></p>
             </div>
         <?php endif; ?>
 
         <?php if ($latest !== []) : ?>
-            <h2 class="rs-section-title"><span>Neueste Meldungen</span></h2>
+            <h2 class="rs-section-title"><span><?php echo theme_v4_e(theme_v4_copy('latest_heading', 'Neueste Meldungen', 'Latest news')); ?></span></h2>
             <div class="rs-list">
                 <?php foreach ($latest as $item) : ?>
                     <?php rundschau_teaser($item, 'row', 'h3'); ?>

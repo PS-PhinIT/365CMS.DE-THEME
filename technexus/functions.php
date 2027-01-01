@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('TECHNEXUS_THEME_VERSION')) {
-    define('TECHNEXUS_THEME_VERSION', '2.4.1');
+    define('TECHNEXUS_THEME_VERSION', '2.5.0');
 }
 
 if (!defined('TECHNEXUS_THEME_SLUG')) {
@@ -29,6 +29,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 if (!function_exists('tn_css_color')) {
     /** Customizer-Farbe für CSS: nur #rgb/#rrggbb(aa), rgb(a)/hsl(a) – sonst Fallback. */
@@ -340,11 +350,7 @@ final class TechNexus_Theme
 
     private function customizerGet(string $group, string $key, mixed $default = null): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($group, $key, $default);
     }
 
     private function mapFontChoice(string $choice, string $slot): string
@@ -392,6 +398,10 @@ final class TechNexus_Theme
 }
 
 TechNexus_Theme::instance();
+
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.prose');
+}
 
 // ── Theme Helper Functions ──────────────────────────────────────────────────
 
@@ -535,11 +545,7 @@ if (!function_exists('get_footer')) {
 if (!function_exists('tn_get_setting')) {
     function tn_get_setting(string $section, string $key, mixed $default = ''): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($section, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($section, $key, $default);
     }
 }
 

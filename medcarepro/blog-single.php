@@ -34,6 +34,11 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
             $author   = $safe((string) ($post->author_name ?? ''));
             $category = $safe((string) ($post->category_name ?? ''));
             $imgUrl   = mc_media_url($post->thumbnail_url ?? $post->featured_image ?? '');
+            // Angaben nach „Beiträge“ im Theme-Editor
+            $date     = theme_v4_flag('posts', 'show_date', true) ? $date : '';
+            $author   = theme_v4_flag('posts', 'show_author', true) ? $author : '';
+            $category = theme_v4_flag('posts', 'show_terms', true) ? $category : '';
+            $imgUrl   = theme_v4_flag('posts', 'show_image', true) ? $imgUrl : '';
             $showPriv = filter_var(mc_get_setting('dsgvo_medical', 'show_privacy_on_forms', true), FILTER_VALIDATE_BOOLEAN);
             $privacyNote = $showPriv
                 ? (string) mc_get_setting('dsgvo_medical', 'privacy_form_text', '')
@@ -81,7 +86,7 @@ $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
             </div>
             <?php endif; ?>
 
-            <?php echo theme_v4_post_terms($post); // Kategorie und Schlagwörter, maskiert ?>
+            <?php echo theme_v4_flag('posts', 'show_terms', true) ? theme_v4_post_terms($post) : ''; // Kategorie und Schlagwörter, maskiert ?>
 
             <div class="mc-medical-disclaimer" role="note">
                 <strong class="mc-medical-disclaimer__tag">

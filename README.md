@@ -25,19 +25,19 @@ Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis 
 
 | Theme | Slug | Version | Für | Dunkelmodus |
 |---|---|---|---|---|
-| [Academy365](academy365/) | `academy365` | 4.4.1 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
-| [BuildBase](buildbase/) | `buildbase` | 4.4.1 | Bauunternehmen, Architekten, Handwerk | nein |
-| [Business Presentation](business/) | `business` | 4.4.2 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
-| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.4.1 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
-| [Feder](feder/) | `feder` | 2.4.1 | Autor:innen, Essays, persönliche Blogs | ja |
-| [Kompass](kompass/) | `kompass` | 2.4.1 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
-| [Kontor](kontor/) | `kontor` | 2.4.1 | Mittelstand, Kanzleien, Beratungen | nein |
-| [LogiLink](logilink/) | `logilink` | 2.5.1 | Speditionen, Kurierdienste, Logistik | nein |
-| [MedCare Pro](medcarepro/) | `medcarepro` | 2.5.1 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
-| [PersonalFlow](personalflow/) | `personalflow` | 2.5.1 | Personalagenturen, Recruiting, Karriereportale | nein |
-| [PTC](PTC/) | `PTC` | 4.4.2 | Personalvermittlung und berufliche Weiterbildung | nein |
-| [Rundschau](rundschau/) | `rundschau` | 2.4.1 | Lokal-, Fach- und Vereinsnachrichten | nein |
-| [TechNexus](technexus/) | `technexus` | 2.4.1 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
+| [Academy365](academy365/) | `academy365` | 4.5.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
+| [BuildBase](buildbase/) | `buildbase` | 4.5.0 | Bauunternehmen, Architekten, Handwerk | nein |
+| [Business Presentation](business/) | `business` | 4.5.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
+| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.5.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
+| [Feder](feder/) | `feder` | 2.5.0 | Autor:innen, Essays, persönliche Blogs | ja |
+| [Kompass](kompass/) | `kompass` | 2.5.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
+| [Kontor](kontor/) | `kontor` | 2.5.0 | Mittelstand, Kanzleien, Beratungen | nein |
+| [LogiLink](logilink/) | `logilink` | 2.6.0 | Speditionen, Kurierdienste, Logistik | nein |
+| [MedCare Pro](medcarepro/) | `medcarepro` | 2.6.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
+| [PersonalFlow](personalflow/) | `personalflow` | 2.6.0 | Personalagenturen, Recruiting, Karriereportale | nein |
+| [PTC](PTC/) | `PTC` | 4.5.0 | Personalvermittlung und berufliche Weiterbildung | nein |
+| [Rundschau](rundschau/) | `rundschau` | 2.5.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
+| [TechNexus](technexus/) | `technexus` | 2.5.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
 
 Der Ordner `newspaper/` installiert sich unter dem Slug `cms-newspaper`. Maßgeblich für Core, Katalog und Updater ist der Slug.
 
@@ -120,7 +120,7 @@ Nach dem Aktivieren lohnt ein Blick in den Customizer. Beispieltexte wie Kurzbio
 
 ## Anpassen
 
-- **Customizer** (`/admin/theme-editor`): Farben, Schriften, Logo, Startseitenbereiche und Texte. Welche Felder es gibt, steht in `theme.json` unter `customization`.
+- **Theme-Editor** (`/admin/theme-editor`): Farben, Schriften, Logo, Startseitenbereiche und Texte, getrennt für Deutsch und Englisch, mit Vorschau, Verlauf und Export. Welche Felder es gibt, steht in `theme.json` unter `customization`.
 - **Menüs** (`/admin/menu-editor`): Haupt- und Fußzeilenmenü. Ohne eigenes Menü zeigt das Theme ein Standardmenü mit Seiten, die es tatsächlich gibt.
 - **Eigenes CSS** über das Customizer-Feld. Eigene Regeln sollten die Präfixe des Themes nutzen (zum Beispiel `fdr-` bei Feder), damit sie Updates überstehen.
 - **Schriften** (`/admin/font-manager`): lokal eingebundene Schriften, die das Theme übernimmt.
@@ -143,7 +143,9 @@ Jedes Theme bringt eine `update.json` mit Version, Voraussetzungen und Änderung
 ├── home.php, page.php, blog.php, blog-single.php, search.php, contact.php, 404.php, error.php, index.php
 ├── category.php, tag.php, author.php       (nicht in jedem Theme)
 ├── knowledgebase/, newsletter/              Core-Ansichten im Rahmen des Themes
-├── admin/customizer.php  Oberfläche des Theme-Editors (ohne sie zeigt der Core keine Einstellungen)
+├── admin/customizer.php  Einstieg in den Theme-Editor (ohne ihn zeigt der Core keine Einstellungen)
+├── admin/customizer-schema.php              Anordnung der Felder, je Theme eigen
+├── admin/customizer-*.php, includes/customizer-*.php   gemeinsamer Theme-Editor (in allen Themes gleich)
 ├── css/cms-v4.css        gemeinsame Integrationsstile (in allen Themes gleich)
 ├── includes/cms-v4-compat.php               gemeinsame PHP-Hilfsfunktionen
 ├── includes/cms-v4-content.php              gemeinsame Helfer für Listen, Suche und Beiträge
@@ -156,12 +158,14 @@ Jedes Theme bringt eine `update.json` mit Version, Voraussetzungen und Änderung
 
 **Gemeinsame Schicht.** `css/cms-v4.css` (Version 1.5.0) ist in allen Themes byte-gleich. Die Datei setzt keine eigenen Farben, sondern liest die Token-Brücke `--tv4-*` aus der `style.css` des Themes und reicht sie an die Variablen der Core-Module weiter. Wer ein Theme umfärbt, ändert die `--tv4-*`-Werte im Abschnitt „365CMS 4.x Token-Brücke“ der `style.css`.
 
-`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen, Seitenübersicht, Kommentare (standardmäßig aus), Werbekennzeichnung und Kontaktangaben. Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.5.0).
+`includes/cms-v4-compat.php` bündelt die PHP-Hilfsfunktionen (`theme_v4_*`), etwa für Modulstatus, Linkprüfung, Slugs wie im Core, Fokuspunkt und Ausgabe von Core-Ansichten. `includes/cms-v4-content.php` enthält die Helfer für Listen, Suche und Beiträge: Permalinks, Sprachfassungen, Auszüge, Paginierung, Kategorien, Autor:innen, Seitenübersicht, Kommentare (standardmäßig aus), Werbekennzeichnung und Kontaktangaben. Beide Dateien sind auf 365CMS 4.0 bis 4.3 abgestimmt und in allen 13 Themes gleich (Version 1.6.0).
+
+**Theme-Editor.** Die Dateien des Editors sind in allen Themes byte-gleich, Vorlage ist `kontor/`. Eigen sind nur `theme.json` und `admin/customizer-schema.php`. `php DOC/tools/sync-theme-editor.php` überträgt die gemeinsamen Dateien samt `includes/cms-v4-*.php`, mit `--check` meldet es Abweichungen. Tests: `php DOC/tools/theme-editor-tests/customizer-editor.php` für alle Themes und `node DOC/tools/theme-editor-tests/customizer-admin.test.js`.
 
 **Regeln für Änderungen**
 
 - Version an allen Stellen erhöhen: `style.css`, `theme.json`, `update.json`, Versionskonstante in `functions.php`, README und CHANGELOG.
-- Änderungen an `css/cms-v4.css`, `includes/cms-v4-compat.php` und `includes/cms-v4-content.php` immer in alle 13 Themes übernehmen.
+- Änderungen an `css/cms-v4.css`, `includes/cms-v4-compat.php` und `includes/cms-v4-content.php` immer in alle 13 Themes übernehmen (die PHP-Dateien mit `DOC/tools/sync-theme-editor.php`).
 - Keine Inline-Skripte, keine `onclick`-Attribute, kein `innerHTML` mit fremdem HTML. Skripte tragen die Nonce des Cores.
 - Keine externen Ressourcen (Schriften, Skripte, Bilder von fremden Hosts).
 - Prepared Statements für alle eigenen Datenbankabfragen, Ausgaben escapen.

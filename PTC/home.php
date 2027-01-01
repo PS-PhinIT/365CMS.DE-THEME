@@ -213,47 +213,51 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
 
 <?php \CMS\Hooks::doAction('home_after_hero'); ?>
 
+<?php theme_v4_section('pipeline'); // Reihenfolge: Theme-Editor, Startseite ?>
 <!-- ██ VERMITTLUNGSPROZESS + DUAL CTA ████████████████████████████████████ -->
+<?php if (theme_v4_flag('homepage', 'show_pipeline', true)) : ?>
 <section class="ptc-pipeline" id="kandidaten" aria-labelledby="ptc-pipeline-title">
     <div class="ptc-container">
         <div class="ptc-section-head">
-            <span class="ptc-section-tag">Unser Prozess</span>
-            <h2 id="ptc-pipeline-title">Vom Erstkontakt bis zur Einstellung</h2>
-            <p>Transparente Schritte für Kandidaten und Arbeitgeber – nachvollziehbar in jeder Phase.</p>
+            <span class="ptc-section-tag"><?php echo htmlspecialchars(theme_v4_copy('pipeline_tag', 'Unser Prozess', 'Our process'), ENT_QUOTES, 'UTF-8'); ?></span>
+            <h2 id="ptc-pipeline-title"><?php echo htmlspecialchars(theme_v4_copy('pipeline_title', 'Vom Erstkontakt bis zur Einstellung', 'From first contact to hiring'), ENT_QUOTES, 'UTF-8'); ?></h2>
+            <p><?php echo htmlspecialchars(theme_v4_copy('pipeline_text', 'Transparente Schritte für Kandidaten und Arbeitgeber – nachvollziehbar in jeder Phase.', 'Transparent steps for candidates and employers, clear at every stage.'), ENT_QUOTES, 'UTF-8'); ?></p>
         </div>
         <ol class="ptc-pipeline-steps">
             <li class="ptc-pipeline-step">
-                <h3>Bewerbung</h3>
-                <p>Profil, Qualifikation und Zielposition erfassen.</p>
+                <h3><?php echo htmlspecialchars(theme_v4_copy('pipeline_step_1_title', 'Bewerbung', 'Application'), ENT_QUOTES, 'UTF-8'); ?></h3>
+                <p><?php echo htmlspecialchars(theme_v4_copy('pipeline_step_1_text', 'Profil, Qualifikation und Zielposition erfassen.', 'We record your profile, qualifications and target position.'), ENT_QUOTES, 'UTF-8'); ?></p>
             </li>
             <li class="ptc-pipeline-step">
-                <h3>Vorauswahl</h3>
-                <p>Abgleich mit offenen Stellen und Anforderungsprofilen.</p>
+                <h3><?php echo htmlspecialchars(theme_v4_copy('pipeline_step_2_title', 'Vorauswahl', 'Pre-selection'), ENT_QUOTES, 'UTF-8'); ?></h3>
+                <p><?php echo htmlspecialchars(theme_v4_copy('pipeline_step_2_text', 'Abgleich mit offenen Stellen und Anforderungsprofilen.', 'We match you with open positions and requirements.'), ENT_QUOTES, 'UTF-8'); ?></p>
             </li>
             <li class="ptc-pipeline-step">
-                <h3>Vermittlung</h3>
-                <p>Gespräche, Feedback und passende Unternehmen.</p>
+                <h3><?php echo htmlspecialchars(theme_v4_copy('pipeline_step_3_title', 'Vermittlung', 'Placement'), ENT_QUOTES, 'UTF-8'); ?></h3>
+                <p><?php echo htmlspecialchars(theme_v4_copy('pipeline_step_3_text', 'Gespräche, Feedback und passende Unternehmen.', 'Interviews, feedback and suitable companies.'), ENT_QUOTES, 'UTF-8'); ?></p>
             </li>
             <li class="ptc-pipeline-step">
-                <h3>Einstellung</h3>
-                <p>Vertrag, Onboarding und optional Weiterbildung.</p>
+                <h3><?php echo htmlspecialchars(theme_v4_copy('pipeline_step_4_title', 'Einstellung', 'Hiring'), ENT_QUOTES, 'UTF-8'); ?></h3>
+                <p><?php echo htmlspecialchars(theme_v4_copy('pipeline_step_4_text', 'Vertrag, Onboarding und optional Weiterbildung.', 'Contract, onboarding and optional training.'), ENT_QUOTES, 'UTF-8'); ?></p>
             </li>
         </ol>
         <div class="ptc-dual-cta" id="arbeitgeber">
             <article class="ptc-dual-cta-card ptc-dual-cta-card--candidates">
-                <h3>Für Kandidaten</h3>
-                <p class="ptc-text-muted">Jobsuche, Bewerbungscoaching und Qualifizierung auf dem Weg zu Ihrem nächsten Schritt.</p>
-                <a href="<?php echo htmlspecialchars($heroCta1Url, ENT_QUOTES, 'UTF-8'); ?>" class="btn-ptc btn-ptc-accent btn-ptc-sm">Stellen entdecken</a>
+                <h3><?php echo htmlspecialchars(theme_v4_copy('pipeline_candidates_title', 'Für Kandidaten', 'For candidates'), ENT_QUOTES, 'UTF-8'); ?></h3>
+                <p class="ptc-text-muted"><?php echo htmlspecialchars(theme_v4_copy('pipeline_candidates_text', 'Jobsuche, Bewerbungscoaching und Qualifizierung auf dem Weg zu Ihrem nächsten Schritt.', 'Job search, application coaching and training on the way to your next step.'), ENT_QUOTES, 'UTF-8'); ?></p>
+                <a href="<?php echo htmlspecialchars($heroCta1Url, ENT_QUOTES, 'UTF-8'); ?>" class="btn-ptc btn-ptc-accent btn-ptc-sm"><?php echo htmlspecialchars(theme_v4_copy('pipeline_candidates_button', 'Stellen entdecken', 'Discover jobs'), ENT_QUOTES, 'UTF-8'); ?></a>
             </article>
             <article class="ptc-dual-cta-card ptc-dual-cta-card--employers">
-                <h3>Für Arbeitgeber</h3>
-                <p class="ptc-text-muted">Fachkräfte, Zeitarbeit und Schulungen – wenn Kapazität und Qualifikation zählen.</p>
-                <a href="<?php echo htmlspecialchars($heroCta2Url, ENT_QUOTES, 'UTF-8'); ?>" class="btn-ptc btn-ptc-primary btn-ptc-sm">Personal anfragen</a>
+                <h3><?php echo htmlspecialchars(theme_v4_copy('pipeline_employers_title', 'Für Arbeitgeber', 'For employers'), ENT_QUOTES, 'UTF-8'); ?></h3>
+                <p class="ptc-text-muted"><?php echo htmlspecialchars(theme_v4_copy('pipeline_employers_text', 'Fachkräfte, Zeitarbeit und Schulungen – wenn Kapazität und Qualifikation zählen.', 'Skilled staff, temporary work and training when capacity and qualification count.'), ENT_QUOTES, 'UTF-8'); ?></p>
+                <a href="<?php echo htmlspecialchars($heroCta2Url, ENT_QUOTES, 'UTF-8'); ?>" class="btn-ptc btn-ptc-primary btn-ptc-sm"><?php echo htmlspecialchars(theme_v4_copy('pipeline_employers_button', 'Personal anfragen', 'Request staff'), ENT_QUOTES, 'UTF-8'); ?></a>
             </article>
         </div>
     </div>
 </section>
+<?php endif; ?>
 
+<?php theme_v4_section('services'); ?>
 <?php if ($showServices): ?>
 <!-- ██ DIENSTLEISTUNGEN ██████████████████████████████████████████████████ -->
 <section class="ptc-section<?php echo $servicesBgStyle === 'alt' ? ' ptc-section-alt' : ($servicesBgStyle === 'navy' ? ' ptc-section-navy' : ''); ?>" id="dienstleistungen" data-section="services">
@@ -313,6 +317,7 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
 
 <?php \CMS\Hooks::doAction('home_after_services'); ?>
 
+<?php theme_v4_section('events'); ?>
 <?php if ($showEvents): ?>
 <!-- ██ AKTUELLE TERMINE ██████████████████████████████████████████████████ -->
 <section class="ptc-section<?php echo $eventsBgStyle === 'alt' ? ' ptc-section-alt' : ($eventsBgStyle === 'navy' ? ' ptc-section-navy' : ''); ?>" id="termine" data-section="events">
@@ -479,6 +484,7 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
 
 <?php \CMS\Hooks::doAction('home_after_events'); ?>
 
+<?php theme_v4_section('faq'); ?>
 <?php if ($showFaq && !empty($faqItems)): ?>
 <!-- ██ HÄUFIG GESTELLTE FRAGEN ██████████████████████████████████████████ -->
 <section class="ptc-section<?php echo $faqBgStyle === 'alt' ? ' ptc-section-alt' : ''; ?>" id="faq" data-section="faq">
@@ -527,6 +533,7 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
 
 <?php \CMS\Hooks::doAction('home_after_faq'); ?>
 
+<?php theme_v4_section('cta'); ?>
 <?php if ($showCta): ?>
 <!-- ██ CTA ████████████████████████████████████████████████████████████████ -->
 <section class="ptc-cta-section" id="kontakt">
@@ -554,4 +561,5 @@ $footerPhone = ptc_customizer_get('footer', 'footer_phone', '');
 </section>
 <?php endif; ?>
 
+<?php theme_v4_section(null); ?>
 <?php \CMS\Hooks::doAction('home_content'); ?>

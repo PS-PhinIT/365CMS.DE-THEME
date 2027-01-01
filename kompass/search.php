@@ -30,14 +30,14 @@ $quickLinks = $count === 0 ? kompass_quick_links() : [];
         <nav class="kp-breadcrumb" aria-label="Brotkrumen">
             <ol>
                 <li><a href="<?php echo kompass_e(kompass_url('/')); ?>">Start</a></li>
-                <li><span aria-current="page">Suche</span></li>
+                <li><span aria-current="page"><?php echo theme_v4_e(theme_v4_t('Suche', 'Search')); ?></span></li>
             </ol>
         </nav>
-        <h1 class="kp-pagehead__title"><?php echo $searchQuery !== '' ? 'Suchergebnisse' : 'Suche'; ?></h1>
+        <h1 class="kp-pagehead__title"><?php echo theme_v4_e($searchQuery !== '' ? theme_v4_t('Suchergebnisse', 'Search results') : theme_v4_copy('search_title', 'Suche', 'Search')); ?></h1>
         <?php kompass_search_form('kp-search-page', $searchQuery, 'page'); ?>
         <?php if ($searchQuery !== '') : ?>
             <p class="kp-search__summary">
-                <strong><?php echo $count; ?> Treffer</strong> für „<?php echo kompass_e($searchQuery); ?>“
+                <strong><?php echo $count; ?> <?php echo theme_v4_e(theme_v4_t('Treffer', $count === 1 ? 'result' : 'results')); ?></strong> <?php echo theme_v4_t('für', 'for'); ?> „<?php echo kompass_e($searchQuery); ?>“
             </p>
         <?php endif; ?>
     </div>
@@ -74,22 +74,27 @@ $quickLinks = $count === 0 ? kompass_quick_links() : [];
             <p class="theme-v4-notice" role="status"><?php echo kompass_e($searchNotice); ?></p>
         <?php elseif ($searchQuery !== '') : ?>
             <div class="kp-empty kp-empty--box">
-                <h2 class="kp-empty__title"><?php echo kompass_icon('info'); ?>Zu „<?php echo kompass_e($searchQuery); ?>“ wurde nichts gefunden.</h2>
-                <p>So finden Sie trotzdem, was Sie suchen:</p>
+                <h2 class="kp-empty__title"><?php echo kompass_icon('info'); ?><?php echo kompass_e(str_replace('{query}', $searchQuery, theme_v4_copy('search_empty', 'Zu „{query}“ wurde nichts gefunden.', 'Nothing found for “{query}”.'))); ?></h2>
+                <p><?php echo theme_v4_e(theme_v4_copy('search_tips_title', 'So finden Sie trotzdem, was Sie suchen:', 'How to find what you are looking for:')); ?></p>
                 <ul>
-                    <li>Prüfen Sie die Schreibweise.</li>
-                    <li>Verwenden Sie allgemeinere oder weniger Suchbegriffe.</li>
-                    <li>Probieren Sie ein anderes Wort mit gleicher Bedeutung (z. B. „Formular“ statt „Vordruck“).</li>
-                    <li>Stöbern Sie in den Themenbereichen oder fragen Sie uns direkt.</li>
+                    <?php foreach (array_filter(array_map('trim', explode("\n", theme_v4_copy('search_tips', 'Prüfen Sie die Schreibweise.
+Verwenden Sie allgemeinere oder weniger Suchbegriffe.
+Probieren Sie ein anderes Wort mit gleicher Bedeutung (z. B. „Formular“ statt „Vordruck“).
+Stöbern Sie in den Themenbereichen oder fragen Sie uns direkt.', 'Check the spelling.
+Use fewer or more general search terms.
+Try another word with the same meaning.
+Browse the topics or ask us directly.')))) as $tip) : ?>
+                        <li><?php echo kompass_e($tip); ?></li>
+                    <?php endforeach; ?>
                 </ul>
             </div>
         <?php else : ?>
-            <p class="kp-search__hint">Geben Sie einen Suchbegriff ein – zum Beispiel ein Anliegen, ein Formular oder eine Frage.</p>
+            <p class="kp-search__hint"><?php echo theme_v4_e(theme_v4_copy('search_intro', 'Geben Sie einen Suchbegriff ein – zum Beispiel ein Anliegen, ein Formular oder eine Frage.', 'Enter a search term, for example a request, a form or a question.')); ?></p>
         <?php endif; ?>
 
         <?php if ($terms !== []) : ?>
             <section class="kp-subtopics" aria-labelledby="kp-search-terms">
-                <h2 class="kp-subtopics__title" id="kp-search-terms">Häufig gesucht</h2>
+                <h2 class="kp-subtopics__title" id="kp-search-terms"><?php echo theme_v4_e(theme_v4_t('Häufig gesucht', 'Popular searches')); ?></h2>
                 <ul class="kp-chips">
                     <?php foreach ($terms as $term) : ?>
                         <li><a class="kp-chip" href="<?php echo kompass_e(kompass_search_url($term)); ?>"><?php echo kompass_e($term); ?></a></li>
@@ -100,7 +105,7 @@ $quickLinks = $count === 0 ? kompass_quick_links() : [];
 
         <?php if ($quickLinks !== []) : ?>
             <section class="kp-subtopics" aria-labelledby="kp-search-quick">
-                <h2 class="kp-subtopics__title" id="kp-search-quick">Schnellzugriff</h2>
+                <h2 class="kp-subtopics__title" id="kp-search-quick"><?php echo theme_v4_e(theme_v4_t('Schnellzugriff', 'Quick access')); ?></h2>
                 <ul class="kp-quick kp-quick--compact">
                     <?php foreach ($quickLinks as $link) : ?>
                         <li>

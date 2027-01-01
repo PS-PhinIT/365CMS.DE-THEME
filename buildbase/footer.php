@@ -17,16 +17,9 @@ $isLoggedIn   = theme_is_logged_in();
 $siteUrl      = rtrim(buildbase_safe_url((string) SITE_URL, '/'), '/');
 $siteUrl      = $siteUrl !== '' ? $siteUrl : '/';
 
-try {
-    $c            = \CMS\Services\ThemeCustomizer::instance();
-    $footerText   = (string) $c->get('footer', 'footer_text', 'Qualität aus Handwerkerhand.');
-    $showLinks    = filter_var($c->get('footer', 'footer_show_crafts', true), FILTER_VALIDATE_BOOLEAN);
-    $copyrightTpl = (string) $c->get('footer', 'copyright_text', '&copy; {year} {site_title}. Alle Rechte vorbehalten.');
-} catch (\Throwable $e) {
-    $footerText   = '';
-    $showLinks    = true;
-    $copyrightTpl = '&copy; {year} {site_title}.';
-}
+$footerText   = (string) theme_v4_setting('footer', 'footer_text', 'Qualität aus Handwerkerhand.');
+$showLinks    = filter_var(theme_v4_setting('footer', 'footer_show_crafts', true), FILTER_VALIDATE_BOOLEAN);
+$copyrightTpl = (string) theme_v4_setting('footer', 'copyright_text', '&copy; {year} {site_title}. Alle Rechte vorbehalten.');
 
 $safe = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $bbLocale = theme_v4_locale($contentLocale ?? null);

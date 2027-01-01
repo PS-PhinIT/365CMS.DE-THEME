@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('RUNDSCHAU_THEME_VERSION')) {
-    define('RUNDSCHAU_THEME_VERSION', '2.4.1');
+    define('RUNDSCHAU_THEME_VERSION', '2.5.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Module und Fehlerseiten setzen kein zweites <main>.
@@ -26,6 +26,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main-content');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 final class Rundschau_Theme
 {
@@ -260,16 +270,16 @@ final class Rundschau_Theme
 
 Rundschau_Theme::instance();
 
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.rs-prose');
+}
+
 // ── Einstellungen & Ausgabe-Helfer ─────────────────────────────────────────────
 
 if (!function_exists('rundschau_setting')) {
     function rundschau_setting(string $group, string $key, mixed $default = null): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($group, $key, $default);
     }
 }
 
@@ -1081,9 +1091,9 @@ if (!function_exists('rundschau_search_form')) {
     {
         ?>
         <form role="search" method="get" action="<?php echo rundschau_e(rundschau_search_url()); ?>" class="rs-searchform<?php echo $class !== '' ? ' ' . rundschau_e($class) : ''; ?>">
-            <label for="<?php echo rundschau_e($id); ?>" class="rs-visually-hidden">Suchbegriff</label>
-            <input id="<?php echo rundschau_e($id); ?>" type="search" name="q" value="<?php echo rundschau_e($value); ?>" placeholder="Nachrichten durchsuchen …" maxlength="120" autocomplete="off">
-            <button type="submit" class="rs-button" aria-label="Suchen"><?php echo rundschau_icon('search'); ?><span>Suchen</span></button>
+            <label for="<?php echo rundschau_e($id); ?>" class="rs-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suchbegriff', 'Search term')); ?></label>
+            <input id="<?php echo rundschau_e($id); ?>" type="search" name="q" value="<?php echo rundschau_e($value); ?>" placeholder="<?php echo theme_v4_e(theme_v4_copy('search_placeholder', 'Nachrichten durchsuchen …', 'Search the news …')); ?>" maxlength="120" autocomplete="off">
+            <button type="submit" class="rs-button" aria-label="<?php echo theme_v4_e(theme_v4_copy('search_button', 'Suchen', 'Search')); ?>"><?php echo rundschau_icon('search'); ?><span><?php echo theme_v4_e(theme_v4_copy('search_button', 'Suchen', 'Search')); ?></span></button>
         </form>
         <?php
     }
@@ -1114,7 +1124,11 @@ if (!function_exists('rundschau_teaser')) {
         $url = rundschau_post_link($post);
         $image = in_array($variant, ['lead', 'feature', 'card', 'row'], true) ? rundschau_media_url($post->featured_image ?? '') : '';
         $date = (string) ($post->published_at ?? $post->created_at ?? '');
-        $excerpt = in_array($variant, ['lead', 'feature', 'row'], true) ? rundschau_excerpt($post, $variant === 'row' ? 170 : 240) : '';
+        $excerpt = match ($variant) {
+            'row' => theme_v4_list_excerpt($post, 170),
+            'lead', 'feature' => rundschau_excerpt($post, 240),
+            default => '',
+        };
         $headingTag = in_array($headingTag, ['h2', 'h3', 'h4'], true) ? $headingTag : 'h3';
         $size = $variant === 'lead' ? ['1200', '675'] : ['640', '360'];
         ?>

@@ -1,6 +1,6 @@
 <?php
 /**
- * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.5.0, Ergänzung zu cms-v4-compat.php).
+ * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.6.0, Ergänzung zu cms-v4-compat.php).
  *
  * Die Datei ist in allen Public Themes identisch und wird von cms-v4-compat.php geladen. Sie setzt den Datenvertrag des
  * Core-ThemeRouters für Listen, Suche und Beiträge einmal um, statt ihn in jedem Theme einzeln nachzubauen:
@@ -467,17 +467,84 @@ if (!function_exists('theme_v4_post_terms')) {
 
 // ── Einstellungen ────────────────────────────────────────────────────────────
 
-if (!function_exists('theme_v4_flag')) {
+if (!function_exists('theme_v4_setting')) {
     /**
-     * Liest einen Schalter aus dem Customizer des aktiven Themes.
+     * Wert aus dem Theme-Editor in der Sprache der Seite, mit dem Entwurf der Vorschau darüber. Ohne gespeicherten Wert gilt
+     * die Vorgabe aus theme.json.
      */
-    function theme_v4_flag(string $section, string $key, bool $default = false): bool
+    function theme_v4_setting(string $group, string $key, mixed $default = null): mixed
     {
         try {
-            return filter_var(\CMS\Services\ThemeCustomizer::instance()->get($section, $key, $default), FILTER_VALIDATE_BOOLEAN);
+            return function_exists('theme_editor_value')
+                ? theme_editor_value($group, $key, $default, theme_v4_locale())
+                : \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
         } catch (\Throwable) {
             return $default;
         }
+    }
+}
+
+if (!function_exists('theme_v4_flag')) {
+    /**
+     * Liest einen Schalter aus dem Theme-Editor.
+     */
+    function theme_v4_flag(string $section, string $key, bool $default = false): bool
+    {
+        return filter_var(theme_v4_setting($section, $key, $default), FILTER_VALIDATE_BOOLEAN);
+    }
+}
+
+if (!function_exists('theme_v4_copy')) {
+    /**
+     * Fester Text einer Seite (Fehlerseite, Suche, Übersicht) aus der Gruppe `texts` des Theme-Editors. Die Vorgaben stehen
+     * hier und gleichlautend in theme.json; tests/customizer-editor.php vergleicht beide.
+     */
+    function theme_v4_copy(string $key, string $de, string $en): string
+    {
+        return trim((string) theme_v4_setting('texts', $key, theme_v4_t($de, $en)));
+    }
+}
+
+if (!function_exists('theme_v4_list_excerpt')) {
+    /** Kurztext in Übersichten, Länge aus dem Theme-Editor (0 = ohne). */
+    function theme_v4_list_excerpt(object|array $item, int $default): string
+    {
+        $length = (int) theme_v4_setting('posts', 'excerpt_length', $default);
+
+        return $length < 1 ? '' : theme_v4_excerpt($item, min(600, $length));
+    }
+}
+
+if (!function_exists('theme_v4_section')) {
+    /**
+     * Abschnitte der Startseite in der Reihenfolge aus dem Theme-Editor: Vor jedem Abschnitt steht theme_v4_section('name'),
+     * nach dem letzten theme_v4_section(null). Abschnitte, die das Feld `home.section_order` nicht kennt, folgen am Ende.
+     */
+    function theme_v4_section(?string $id): void
+    {
+        static $parts = [];
+        static $current = null;
+
+        if ($current !== null) {
+            $parts[$current] = (string) ob_get_clean();
+        }
+        $current = $id;
+        if ($id !== null) {
+            ob_start();
+
+            return;
+        }
+
+        $known = [];
+        $order = array_keys($parts);
+        if (function_exists('theme_editor_order')) {
+            $known = array_map('strval', array_keys((array) (theme_editor_field('home', 'section_order')['options'] ?? [])));
+            $order = $known !== [] ? theme_editor_order('home', 'section_order') : $order;
+        }
+        foreach (array_merge($order, array_diff(array_keys($parts), $known, $order)) as $name) {
+            echo $parts[$name] ?? '';
+        }
+        $parts = [];
     }
 }
 

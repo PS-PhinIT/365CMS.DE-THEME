@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('FEDER_THEME_VERSION')) {
-    define('FEDER_THEME_VERSION', '2.4.1');
+    define('FEDER_THEME_VERSION', '2.5.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -26,6 +26,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main-content');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 final class Feder_Theme
 {
@@ -338,17 +348,17 @@ final class Feder_Theme
 
 Feder_Theme::instance();
 
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.fdr-prose');
+}
+
 // ── Einstellungen & Ausgabe-Helfer ─────────────────────────────────────────────
 
 if (!function_exists('feder_setting')) {
     /** Customizer-Wert mit Fallback auf theme.json-Default bzw. $default. */
     function feder_setting(string $group, string $key, mixed $default = null): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($group, $key, $default);
     }
 }
 
@@ -1077,8 +1087,8 @@ if (!function_exists('feder_search_form')) {
         ?>
         <form role="search" method="get" action="<?php echo feder_e(feder_search_url()); ?>" class="fdr-searchform<?php echo $class !== '' ? ' ' . feder_e($class) : ''; ?>">
             <label for="<?php echo feder_e($id); ?>" class="fdr-visually-hidden"><?php echo feder_e(feder_t('Suchbegriff', 'Search term')); ?></label>
-            <input id="<?php echo feder_e($id); ?>" type="search" name="q" value="<?php echo feder_e($value); ?>" placeholder="<?php echo feder_e(feder_t('Wonach suchen Sie?', 'What are you looking for?')); ?>" maxlength="120" autocomplete="off">
-            <?php $submitLabel = feder_t('Suchen', 'Search'); // aria-label: mobil blendet CSS den sichtbaren Text aus ?>
+            <input id="<?php echo feder_e($id); ?>" type="search" name="q" value="<?php echo feder_e($value); ?>" placeholder="<?php echo feder_e(theme_v4_copy('search_placeholder', 'Wonach suchen Sie?', 'What are you looking for?')); ?>" maxlength="120" autocomplete="off">
+            <?php $submitLabel = theme_v4_copy('search_button', 'Suchen', 'Search'); // aria-label: mobil blendet CSS den sichtbaren Text aus ?>
             <button type="submit" class="fdr-button" aria-label="<?php echo feder_e($submitLabel); ?>"><?php echo feder_icon('search'); ?><span><?php echo feder_e($submitLabel); ?></span></button>
         </form>
         <?php

@@ -36,14 +36,14 @@ $notice    = theme_v4_search_notice(get_defined_vars());
 <main id="main" class="pf-main pf-page-shell">
     <div class="pf-container">
         <?php if ($query !== '') : ?>
-            <h1>Suchergebnisse für „<?php echo $safe($query); ?>“<?php if ($results !== []) : ?> (<?php echo count($results); ?>)<?php endif; ?></h1>
+            <h1><?php echo theme_v4_e(theme_v4_t('Suchergebnisse für', 'Search results for')); ?> „<?php echo $safe($query); ?>“<?php if ($results !== []) : ?> (<?php echo count($results); ?>)<?php endif; ?></h1>
         <?php else : ?>
-            <h1>Suche</h1>
+            <h1><?php echo theme_v4_e(theme_v4_copy('search_title', 'Suche', 'Search')); ?></h1>
         <?php endif; ?>
         <form role="search" method="get" action="<?php echo $safe($searchUrl); ?>" class="pf-search-form">
-            <label for="cms-search-q" class="cms-visually-hidden">Suchbegriff</label>
-            <input id="cms-search-q" type="search" name="q" value="<?php echo $safe($query); ?>" placeholder="Suchbegriff eingeben …" class="pf-input" maxlength="120">
-            <button type="submit" class="pf-btn pf-btn-primary">Suchen</button>
+            <label for="cms-search-q" class="cms-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suchbegriff', 'Search term')); ?></label>
+            <input id="cms-search-q" type="search" name="q" value="<?php echo $safe($query); ?>" placeholder="<?php echo theme_v4_e(theme_v4_copy('search_placeholder', 'Suchbegriff eingeben …', 'Enter a search term …')); ?>" class="pf-input" maxlength="120">
+            <button type="submit" class="pf-btn pf-btn-primary"><?php echo theme_v4_e(theme_v4_copy('search_button', 'Suchen', 'Search')); ?></button>
         </form>
         <?php if ($notice !== '') : ?>
             <p class="theme-v4-notice" role="status"><?php echo $safe($notice); ?></p>
@@ -68,7 +68,7 @@ $notice    = theme_v4_search_notice(get_defined_vars());
             <?php endforeach; ?>
         </div>
         <?php elseif ($query !== '') : ?>
-            <p class="pf-card pf-prose-wrap">Keine Treffer. Bitte versuchen Sie einen anderen Suchbegriff.</p>
+            <p class="pf-card pf-prose-wrap"><?php echo theme_v4_e(theme_v4_copy('search_empty', 'Keine Treffer. Bitte versuchen Sie einen anderen Suchbegriff.', 'No results. Please try a different search term.')); ?></p>
         <?php endif; ?>
     </div>
 </main>

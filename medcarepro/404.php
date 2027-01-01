@@ -22,10 +22,10 @@ $doctorsUrl = theme_v4_link_available(theme_route_url('doctors')) ? $safe(theme_
     <div class="mc-container mc-status-page__container">
         <div class="mc-card mc-status-card">
             <p class="mc-status-code mc-status-code--info" aria-hidden="true">404</p>
-            <h1 class="mc-status-title">Seite nicht gefunden</h1>
-            <p class="mc-status-text">Die gesuchte Seite existiert nicht oder wurde verschoben.</p>
+            <h1 class="mc-status-title"><?php echo theme_v4_e(theme_v4_copy('notfound_title', 'Seite nicht gefunden', 'Page not found')); ?></h1>
+            <p class="mc-status-text"><?php echo theme_v4_e(theme_v4_copy('notfound_text', 'Die gesuchte Seite existiert nicht oder wurde verschoben.', 'The page you are looking for does not exist or has been moved.')); ?></p>
             <div class="mc-status-actions">
-                <a href="<?php echo $homeUrl; ?>" class="mc-btn mc-btn-primary">Zur Startseite</a>
+                <a href="<?php echo $homeUrl; ?>" class="mc-btn mc-btn-primary"><?php echo theme_v4_e(theme_v4_copy('notfound_button', 'Zur Startseite', 'Back to home')); ?></a>
                 <?php if ($doctorsUrl !== '') : ?>
                 <a href="<?php echo $doctorsUrl; ?>" class="mc-btn mc-btn-outline">Arzt suchen</a>
                 <?php else : ?>

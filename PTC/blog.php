@@ -104,7 +104,7 @@ $gridClass = $blogLayout === 'list'
                         <?php foreach ($posts as $post) :
                             $p         = (array) $post;
                             $pTitle    = htmlspecialchars((string) ($p['title'] ?? 'Beitrag'), ENT_QUOTES, 'UTF-8');
-                            $pExcerpt  = htmlspecialchars(theme_v4_excerpt($p, 160), ENT_QUOTES, 'UTF-8');
+                            $pExcerpt  = htmlspecialchars(theme_v4_list_excerpt($p, 160), ENT_QUOTES, 'UTF-8');
                             $pDate     = ptc_format_date($p['published_at'] ?? '');
                             $pCat      = htmlspecialchars((string) ($p['category_name'] ?? ''), ENT_QUOTES, 'UTF-8');
                             $pCatSlug  = (string) ($p['category_slug'] ?? '');
@@ -160,13 +160,13 @@ $gridClass = $blogLayout === 'list'
                     <!-- Empty State -->
                     <div class="ptc-blog-empty">
                         <p class="ptc-empty-icon" aria-hidden="true">📭</p>
-                        <p><strong>Keine Artikel gefunden</strong></p>
+                        <p><strong><?php echo theme_v4_e(theme_v4_copy('blog_empty', 'Keine Artikel gefunden', 'No articles found')); ?></strong></p>
                         <?php if ($isArchive) : ?>
-                            <p>Für diese Auswahl gibt es noch keine Beiträge.</p>
+                            <p><?php echo theme_v4_e(theme_v4_copy('blog_empty_archive', 'Für diese Auswahl gibt es noch keine Beiträge.', 'There are no posts for this selection yet.')); ?></p>
                             <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/blog"
                                class="btn-ptc btn-ptc-primary ptc-section-cta--spaced">Alle Artikel anzeigen</a>
                         <?php else : ?>
-                            <p>Die ersten Artikel erscheinen hier, sobald sie veröffentlicht werden.</p>
+                            <p><?php echo theme_v4_e(theme_v4_copy('blog_empty_text', 'Die ersten Artikel erscheinen hier, sobald sie veröffentlicht werden.', 'The first articles will appear here once they are published.')); ?></p>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>

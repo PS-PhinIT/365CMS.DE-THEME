@@ -27,12 +27,12 @@ $notice   = theme_v4_search_notice(get_defined_vars());
 <!-- Page Hero -->
 <section class="ptc-page-hero">
     <div class="ptc-container">
-        <p class="ptc-hero-overline">Suche</p>
+        <p class="ptc-hero-overline"><?php echo theme_v4_e(theme_v4_t('Suche', 'Search')); ?></p>
         <?php if ($query !== ''): ?>
-            <h1>Ergebnisse für „<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>"</h1>
-            <?php if ($notice === '') : ?><p><?php echo $count; ?> Ergebnis<?php echo $count !== 1 ? 'se' : ''; ?> gefunden</p><?php endif; ?>
+            <h1><?php echo theme_v4_e(theme_v4_t('Ergebnisse für', 'Results for')); ?> „<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>"</h1>
+            <?php if ($notice === '') : ?><p><?php echo theme_v4_e($count . ' ' . ($count === 1 ? theme_v4_t('Ergebnis gefunden', 'result found') : theme_v4_t('Ergebnisse gefunden', 'results found'))); ?></p><?php endif; ?>
         <?php else: ?>
-            <h1>Suche</h1>
+            <h1><?php echo theme_v4_e(theme_v4_copy('search_title', 'Suche', 'Search')); ?></h1>
         <?php endif; ?>
     </div>
 </section>
@@ -45,10 +45,10 @@ $notice   = theme_v4_search_notice(get_defined_vars());
             <input class="ptc-form-control ptc-search-input"
                    type="search"
                    name="q"
-                   placeholder="Suche nach Seiten, Themen…"
+                   placeholder="<?php echo theme_v4_e(theme_v4_copy('search_placeholder', 'Suche nach Seiten, Themen…', 'Search pages, topics…')); ?>"
                    value="<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>"
-                   aria-label="Suchbegriff">
-            <button type="submit" class="btn-ptc btn-ptc-primary">Suchen</button>
+                   aria-label="<?php echo theme_v4_e(theme_v4_t('Suchbegriff', 'Search term')); ?>">
+            <button type="submit" class="btn-ptc btn-ptc-primary"><?php echo theme_v4_e(theme_v4_copy('search_button', 'Suchen', 'Search')); ?></button>
         </form>
 
         <!-- Ergebnisse -->
@@ -88,14 +88,14 @@ $notice   = theme_v4_search_notice(get_defined_vars());
             <div class="ptc-empty-state">
                 <p class="ptc-empty-icon" aria-hidden="true">🔍</p>
                 <?php if ($query !== ''): ?>
-                    <p><strong>Keine Ergebnisse für „<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>" gefunden.</strong></p>
-                    <p class="ptc-text-muted">Versuche andere Suchbegriffe oder weniger Wörter.</p>
+                    <p><strong><?php echo theme_v4_e(theme_v4_t('Keine Ergebnisse für', 'No results for')); ?> „<?php echo htmlspecialchars($query, ENT_QUOTES, 'UTF-8'); ?>"<?php echo theme_v4_t(' gefunden.', '.'); ?></strong></p>
+                    <p class="ptc-text-muted"><?php echo theme_v4_e(theme_v4_copy('search_empty', 'Versuche andere Suchbegriffe oder weniger Wörter.', 'Try different or fewer search terms.')); ?></p>
                 <?php else: ?>
-                    <p><strong>Gib einen Suchbegriff ein, um loszulegen.</strong></p>
+                    <p><strong><?php echo theme_v4_e(theme_v4_copy('search_intro', 'Gib einen Suchbegriff ein, um loszulegen.', 'Enter a search term to get started.')); ?></strong></p>
                 <?php endif; ?>
                 <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/"
                    class="btn-ptc btn-ptc-ghost ptc-section-cta--spaced">
-                    ← Zur Startseite
+                    ← <?php echo theme_v4_e(theme_v4_t('Zur Startseite', 'Back to home')); ?>
                 </a>
             </div>
         <?php endif; ?>

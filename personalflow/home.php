@@ -208,6 +208,7 @@ $jobs = [
         </div>
     </section>
 
+    <?php theme_v4_section('kpis'); // Reihenfolge: Theme-Editor, Startseite ?>
     <?php if ($kpis !== []) : ?>
     <!-- ── KPI STRIP ────────────────────────────────────────────────────── -->
     <section class="pf-section" aria-label="<?php echo $safe($kpiTitle); ?>">
@@ -228,6 +229,7 @@ $jobs = [
     </section>
 
     <?php endif; ?>
+    <?php theme_v4_section('talents'); ?>
     <?php if ($showDemo) : // Beispielkandidaten und -stellen: Schalter „Beispielinhalte“ im Theme-Editor ?>
     <!-- ── TALENT POOL ─────────────────────────────────────────────────── -->
     <section class="pf-section pf-section--alt" data-demo-content="talents" aria-label="<?php echo $safe($talentTitle); ?>">
@@ -253,6 +255,7 @@ $jobs = [
             <?php endif; ?>
         </div>
     </section>
+<?php theme_v4_section('jobs'); ?>
 
     <!-- ── JOB BOARD ───────────────────────────────────────────────────── -->
     <section class="pf-section pf-section--surface" data-demo-content="jobs" aria-label="<?php echo $safe($jobsTitle); ?>">
@@ -311,6 +314,7 @@ $jobs = [
     </section>
 
     <?php endif; ?>
+    <?php theme_v4_section('cta'); ?>
     <!-- ── CTA ─────────────────────────────────────────────────────────── -->
     <?php if (!$isLoggedIn && theme_v4_registration_enabled()) : ?>
         <section class="pf-cta-section" aria-label="Call to Action">
@@ -326,4 +330,5 @@ $jobs = [
         </section>
     <?php endif; ?>
 
+    <?php theme_v4_section(null); ?>
 </main>

@@ -30,11 +30,8 @@ $acIsPreview = theme_v4_is_preview(get_defined_vars());
 <p class="theme-v4-preview-banner" role="status"><?php echo theme_v4_e(theme_v4_t('Vorschau – dieser Inhalt ist nicht veröffentlicht.', 'Preview – this content is not published.', $acLocale)); ?></p>
 <?php endif; ?>
 <?php
-try {
-    $c = \CMS\Services\ThemeCustomizer::instance();
-    $logoUrl    = $c->get('header', 'logo_url', '');
-    $showSearch = filter_var($c->get('header', 'show_search_btn', true), FILTER_VALIDATE_BOOLEAN);
-} catch (\Throwable $e) { $logoUrl = ''; $showSearch = true; }
+$logoUrl    = theme_v4_setting('header', 'logo_url', '');
+$showSearch = filter_var(theme_v4_setting('header', 'show_search_btn', true), FILTER_VALIDATE_BOOLEAN);
 $themeManager = \CMS\ThemeManager::instance();
 $siteTitle    = $themeManager->getSiteTitle();
 $isLoggedIn   = theme_is_logged_in();

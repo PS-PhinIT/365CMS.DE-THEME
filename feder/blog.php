@@ -24,8 +24,8 @@ $isOverview = !empty($isOverview);
 $overviewItems = isset($overviewItems) && is_array($overviewItems) ? $overviewItems : [];
 $showReadingTime = feder_flag('feder_article', 'show_reading_time', true);
 
-$kicker = feder_t('Archiv', 'Archive');
-$title = feder_t('Alle Texte', 'All posts');
+$kicker = theme_v4_copy('blog_eyebrow', 'Archiv', 'Archive');
+$title = theme_v4_copy('blog_title', 'Alle Texte', 'All posts');
 $description = '';
 $searchable = false;
 
@@ -104,7 +104,7 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
     <section class="fdr-archive fdr-measure" aria-label="<?php echo feder_e(feder_t('Beiträge', 'Posts')); ?>">
         <?php if ($posts === []) : ?>
             <div class="fdr-empty">
-                <p><?php echo $archiveQuery !== '' ? feder_e(sprintf(feder_t('Keine Beiträge passen zu „%s“.', 'No posts match “%s”.'), $archiveQuery)) : feder_e(feder_t('Hier ist noch nichts erschienen.', 'Nothing has been published here yet.')); ?></p>
+                <p><?php echo $archiveQuery !== '' ? feder_e(sprintf(feder_t('Keine Beiträge passen zu „%s“.', 'No posts match “%s”.'), $archiveQuery)) : feder_e(theme_v4_copy('blog_empty', 'Hier ist noch nichts erschienen.', 'Nothing has been published here yet.')); ?></p>
                 <p><a class="fdr-link-arrow" href="<?php echo feder_e(theme_v4_localized_url('/blog')); ?>"><?php echo feder_e(feder_t('Zu allen Texten', 'Go to all posts')); ?><?php echo feder_icon('arrow'); ?></a></p>
             </div>
         <?php else : ?>
@@ -117,7 +117,7 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
                     $itemUrl = feder_post_link($item);
                     $itemImage = feder_media_url($item->featured_image ?? '');
                     $itemCategory = trim((string) ($item->category_name ?? ''));
-                    $itemExcerpt = feder_excerpt($item, 200);
+                    $itemExcerpt = theme_v4_list_excerpt($item, 200);
                     $itemDate = $item->published_at ?? $item->created_at ?? '';
                     ?>
                     <li class="fdr-card<?php echo $itemImage !== '' ? ' fdr-card--media' : ''; ?>">

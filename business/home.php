@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 $siteUrl = biz_site_url();
 
 try {
-    $aboutImg = (string) \CMS\Services\ThemeCustomizer::instance()->get('biz_content', 'about_image', '');
+    $aboutImg = (string) theme_v4_setting('biz_content', 'about_image', '');
 } catch (\Throwable) {
     $aboutImg = '';
 }
@@ -26,14 +26,8 @@ $aboutImg = str_starts_with($aboutImg, '#') ? '' : $aboutImg;
 
 // Kontakt-CTA: Kontaktdaten aus dem Customizer-Bereich „contact“ statt fest verdrahteter Platzhalter
 // (bisher mailto:info@example.com / tel:+491234567890); Formular über die Core-Route /contact.
-try {
-    $bizCustomizer = \CMS\Services\ThemeCustomizer::instance();
-    $ctaEmail = (string) (filter_var(trim((string) $bizCustomizer->get('contact', 'contact_email', '')), FILTER_VALIDATE_EMAIL) ?: '');
-    $ctaPhone = trim((string) $bizCustomizer->get('contact', 'contact_phone', ''));
-} catch (\Throwable) {
-    $ctaEmail = '';
-    $ctaPhone = '';
-}
+$ctaEmail = (string) (filter_var(trim((string) theme_v4_setting('contact', 'contact_email', '')), FILTER_VALIDATE_EMAIL) ?: '');
+$ctaPhone = trim((string) theme_v4_setting('contact', 'contact_phone', ''));
 $ctaPhoneHref = preg_replace('/[^0-9+]/', '', $ctaPhone) ?? '';
 $ctaContactUrl = biz_href('/contact');
 
@@ -102,6 +96,7 @@ $bizShowHeroPrimary = !($bizServices === [] && $bizHeroPrimaryUrl === '#leistung
 </section>
 
 
+<?php theme_v4_section('leistungen'); // Reihenfolge: Theme-Editor, Startseite ?>
 <!-- ██ LEISTUNGEN ████████████████████████████████████████████████████████ -->
 <?php if ($bizServices !== []) : ?>
 <section class="biz-section" id="leistungen">
@@ -129,6 +124,7 @@ $bizShowHeroPrimary = !($bizServices === [] && $bizHeroPrimaryUrl === '#leistung
 <?php endif; ?>
 
 
+<?php theme_v4_section('about'); ?>
 <!-- ██ ÜBER UNS ██████████████████████████████████████████████████████████ -->
 <section class="biz-section biz-section-alt" id="ueber-uns">
     <div class="biz-container">
@@ -170,6 +166,7 @@ $bizShowHeroPrimary = !($bizServices === [] && $bizHeroPrimaryUrl === '#leistung
 </section>
 
 
+<?php theme_v4_section('facts'); ?>
 <!-- ██ ZAHLEN & FAKTEN ████████████████████████████████████████████████████ -->
 <?php if ($bizFacts !== []) : ?>
 <section class="biz-section biz-section-dark" id="zahlen">
@@ -194,6 +191,7 @@ $bizShowHeroPrimary = !($bizServices === [] && $bizHeroPrimaryUrl === '#leistung
 <?php endif; ?>
 
 
+<?php theme_v4_section('cta'); ?>
 <!-- ██ CTA ████████████████████████████████████████████████████████████████ -->
 <section class="biz-cta-section" id="kontakt">
     <div class="biz-container">
@@ -220,3 +218,4 @@ $bizShowHeroPrimary = !($bizServices === [] && $bizHeroPrimaryUrl === '#leistung
 
     </div>
 </section>
+<?php theme_v4_section(null); ?>

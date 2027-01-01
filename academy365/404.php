@@ -11,15 +11,9 @@ $siteUrl = $siteUrl !== '' ? $siteUrl : '/';
 $safe = fn(string $v) => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 $acLocale = theme_v4_locale($contentLocale ?? null);
 $t = static fn(string $de, string $en): string => theme_v4_t($de, $en, $acLocale);
-try {
-    $c = \CMS\Services\ThemeCustomizer::instance();
-    // Die Gruppe `error_pages` hat keine Customizer-Felder: Die Texte kommen aus den (zweisprachigen) Standardwerten.
-    $notFoundTitle    = $c->get('error_pages', 'not_found_title',   $t('Seite nicht gefunden', 'Page not found'));
-    $notFoundMessage  = $c->get('error_pages', 'not_found_message', $t('Diese Seite existiert leider nicht. Entdecke stattdessen unsere Kurse!', 'This page does not exist. Explore our courses instead!'));
-    $notFoundCta      = $c->get('error_pages', 'not_found_cta',     $t('Kurse entdecken', 'Explore courses'));
-} catch (\Throwable $e) {
-    $notFoundTitle = $t('Seite nicht gefunden', 'Page not found'); $notFoundMessage = $t('Diese Seite existiert leider nicht.', 'This page does not exist.'); $notFoundCta = $t('Kurse entdecken', 'Explore courses');
-}
+$notFoundTitle   = theme_v4_copy('notfound_title', 'Seite nicht gefunden', 'Page not found');
+$notFoundMessage = theme_v4_copy('notfound_text', 'Diese Seite existiert leider nicht. Entdecke stattdessen unsere Kurse!', 'This page does not exist. Explore our courses instead!');
+$notFoundCta     = theme_v4_copy('notfound_courses', 'Kurse entdecken', 'Explore courses');
 ?>
 <main id="main" class="ac-main-content" role="main">
     <div class="ac-container ac-error-page">
@@ -32,7 +26,7 @@ try {
             <a href="<?php echo $safe(academy365_safe_url($siteUrl . '/courses', $siteUrl)); ?>" class="ac-btn ac-btn-primary"><?php echo $safe($notFoundCta); ?></a>
             <?php endif; ?>
             <a href="<?php echo $safe(academy365_safe_url(theme_route_url('search'), $siteUrl)); ?>" class="ac-btn ac-btn-ghost"><?php echo $safe($t('Suche öffnen', 'Open search')); ?></a>
-            <a href="<?php echo $safe($siteUrl); ?>" class="ac-btn ac-btn-ghost"><?php echo $safe($t('Zur Startseite', 'Back to home')); ?></a>
+            <a href="<?php echo $safe($siteUrl); ?>" class="ac-btn ac-btn-ghost"><?php echo $safe(theme_v4_copy('notfound_button', 'Zur Startseite', 'Back to home')); ?></a>
         </div>
     </div>
 </main>

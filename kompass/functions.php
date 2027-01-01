@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KOMPASS_THEME_VERSION')) {
-    define('KOMPASS_THEME_VERSION', '2.4.1');
+    define('KOMPASS_THEME_VERSION', '2.5.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -27,6 +27,16 @@ if (!defined('THEME_V4_MAIN_ID')) {
     define('THEME_V4_MAIN_ID', 'main-content');
 }
 require_once __DIR__ . '/includes/cms-v4-compat.php';
+
+// Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
+if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+    if (!headers_sent()) {
+        http_response_code(503);
+        header('Retry-After: 60');
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
 
 final class Kompass_Theme
 {
@@ -286,16 +296,16 @@ final class Kompass_Theme
 
 Kompass_Theme::instance();
 
+if (function_exists('theme_editor_boot')) {
+    theme_editor_boot('.kp-prose');
+}
+
 // ── Einstellungen & Ausgabe-Helfer ─────────────────────────────────────────────
 
 if (!function_exists('kompass_setting')) {
     function kompass_setting(string $group, string $key, mixed $default = null): mixed
     {
-        try {
-            return \CMS\Services\ThemeCustomizer::instance()->get($group, $key, $default);
-        } catch (\Throwable) {
-            return $default;
-        }
+        return theme_v4_setting($group, $key, $default);
     }
 }
 
@@ -1150,7 +1160,7 @@ if (!function_exists('kompass_news_item')) {
         $date = (string) ($item->published_at ?? $item->created_at ?? '');
         $category = trim((string) ($item->category_name ?? ''));
         $categorySlug = trim((string) ($item->category_slug ?? ''));
-        $excerpt = $withExcerpt ? kompass_excerpt($item, 190) : '';
+        $excerpt = $withExcerpt ? theme_v4_list_excerpt($item, 190) : '';
         $image = $withImage ? kompass_media_url($item->featured_image ?? '') : '';
         ?>
         <li class="kp-newsitem<?php echo $image !== '' ? ' kp-newsitem--media' : ''; ?>">
@@ -1305,10 +1315,10 @@ if (!function_exists('kompass_search_form')) {
     {
         ?>
         <form role="search" method="get" action="<?php echo kompass_e(kompass_search_url()); ?>" class="kp-searchform<?php echo $variant !== '' ? ' kp-searchform--' . kompass_e($variant) : ''; ?>">
-            <label for="<?php echo kompass_e($id); ?>" class="<?php echo $variant === 'hero' ? 'kp-searchform__label' : 'kp-visually-hidden'; ?>">Suchbegriff eingeben</label>
+            <label for="<?php echo kompass_e($id); ?>" class="<?php echo $variant === 'hero' ? 'kp-searchform__label' : 'kp-visually-hidden'; ?>"><?php echo theme_v4_e(theme_v4_copy('search_label', 'Suchbegriff eingeben', 'Enter a search term')); ?></label>
             <div class="kp-searchform__row">
-                <input id="<?php echo kompass_e($id); ?>" type="search" name="q" value="<?php echo kompass_e($value); ?>" placeholder="z. B. Antrag, Öffnungszeiten, Formular" maxlength="120" autocomplete="off">
-                <button type="submit" class="kp-button kp-button--primary"><?php echo kompass_icon('search'); ?><span>Suchen</span></button>
+                <input id="<?php echo kompass_e($id); ?>" type="search" name="q" value="<?php echo kompass_e($value); ?>" placeholder="<?php echo theme_v4_e(theme_v4_copy('search_placeholder', 'z. B. Antrag, Öffnungszeiten, Formular', 'e.g. application, opening hours, form')); ?>" maxlength="120" autocomplete="off">
+                <button type="submit" class="kp-button kp-button--primary"><?php echo kompass_icon('search'); ?><span><?php echo theme_v4_e(theme_v4_copy('search_button', 'Suchen', 'Search')); ?></span></button>
             </div>
         </form>
         <?php

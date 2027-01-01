@@ -94,6 +94,7 @@ try {
         </div>
     </section>
 
+    <?php theme_v4_section('features'); // Reihenfolge: Theme-Editor, Startseite ?>
     <?php if (!empty($lpFeatures)) : ?>
         <section class="home-features tn-section tn-section--muted" aria-label="Funktionen">
             <div class="container">
@@ -135,6 +136,7 @@ try {
         </section>
     <?php endif; ?>
 
+    <?php theme_v4_section('experts'); ?>
     <?php // Ohne Experten-Verzeichnis (Plugin-Route /it-experts) bliebe der Abschnitt leer. ?>
     <?php if ($expertsUrl !== '') : ?>
     <section class="home-experts tn-section" aria-label="Experten">
@@ -158,6 +160,7 @@ try {
     </section>
     <?php endif; ?>
 
+    <?php theme_v4_section('cta'); ?>
     <?php if (!$isLoggedIn && theme_v4_registration_enabled()) : ?>
         <section class="cta-section tn-section" aria-label="Registrierung">
             <div class="container cta-section__inner">
@@ -172,4 +175,5 @@ try {
         </section>
     <?php endif; ?>
 
+    <?php theme_v4_section(null); ?>
 </main>

@@ -32,15 +32,11 @@ $acIntro = $isContactPage
 
 // Kontaktdaten aus den Theme-Einstellungen (Customizer-Bereich „contact“). Fehlende Angaben kommen aus den allgemeinen Einstellungen des Cores.
 $acContact = [];
-try {
-    $acCustomizer = \CMS\Services\ThemeCustomizer::instance();
-    foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $acKey) {
-        $acValue = trim((string) $acCustomizer->get('contact', $acKey, ''));
-        if ($acValue !== '') {
-            $acContact[$acKey] = $acValue;
-        }
+foreach (['contact_email', 'contact_phone', 'contact_address', 'contact_hours'] as $acKey) {
+    $acValue = trim((string) theme_v4_setting('contact', $acKey, ''));
+    if ($acValue !== '') {
+        $acContact[$acKey] = $acValue;
     }
-} catch (\Throwable) {
 }
 $acContact = array_filter(theme_v4_contact_details($acContact), static fn (string $value): bool => $value !== '');
 $acEmail = $acContact['contact_email'] ?? '';

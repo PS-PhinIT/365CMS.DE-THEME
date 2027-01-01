@@ -17,6 +17,7 @@
  *  - 4.2.0:          theme_v4_module_enabled(), theme_v4_community_available()/_url()/_link() (Modul `community`,
  *                    fail-closed), theme_v4_user_can() (Capabilities, Rolle `moderator`), theme_v4_slug()
  *                    (CMS\Slug::fromText() mit Rückfall); `community` in theme_v4_render_module_view()
+ *  - Theme-Editor:   theme_v4_setting(), theme_v4_copy(), theme_v4_section() lesen customizer-runtime.php
  *  - 4.3.x:          Inhaltshelfer für Listen, Suche und Beiträge in cms-v4-content.php (am Dateiende geladen)
  *
  * Kein Datenbankzugriff in den Fehlerseiten-Helfern: eigenständige Fehlerseiten (Wartungsmodus,
@@ -30,7 +31,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('THEME_V4_COMPAT_VERSION')) {
-    define('THEME_V4_COMPAT_VERSION', '1.5.0');
+    define('THEME_V4_COMPAT_VERSION', '1.6.0');
 }
 
 // ── Basis ────────────────────────────────────────────────────────────────────
@@ -1283,6 +1284,14 @@ if (!function_exists('theme_v4_member_tokens_style')) {
 }
 
 // ── 365CMS 4.3.x: Inhaltshelfer (Listen, Suche, Beiträge) ────────────────────
+
+// Theme-Editor: Werte je Sprache, Vorschau und Inhaltsstile. Ohne diese Dateien gelten die Werte des Cores unverändert.
+foreach (['customizer-runtime.php', 'customizer-styles.php'] as $themeEditorFile) {
+    if (is_file(__DIR__ . '/' . $themeEditorFile)) {
+        require_once __DIR__ . '/' . $themeEditorFile;
+    }
+}
+unset($themeEditorFile);
 
 require_once __DIR__ . '/cms-v4-content.php';
 theme_v4_register_main_landmark();

@@ -28,7 +28,7 @@ $isCategory = !$isAuthor && isset($category) && is_array($category);
 $isTag = !$isAuthor && !$isCategory && isset($tag) && is_array($tag);
 
 $title = kompass_text('kp_home', 'latest_heading', 'Aktuelle Informationen');
-$description = 'Neuigkeiten, Hinweise und Änderungen im Überblick.';
+$description = theme_v4_copy('blog_text', 'Neuigkeiten, Hinweise und Änderungen im Überblick.', 'News, notices and changes at a glance.');
 $eyebrow = '';
 $icon = 'calendar';
 $activeSlug = '';
@@ -42,8 +42,8 @@ if ($isAuthor) {
     $icon = 'people';
     $crumbs[] = ['label' => 'Aktuelles', 'url' => theme_v4_localized_url('/blog')];
 } elseif ($isCategory && $isOverview) {
-    $title = 'Themenbereiche';
-    $description = trim((string) ($category['description'] ?? '')) ?: 'Alle Themen im Überblick.';
+    $title = theme_v4_copy('topics_title', 'Themenbereiche', 'Topics');
+    $description = trim((string) ($category['description'] ?? '')) ?: theme_v4_copy('topics_text', 'Alle Themen im Überblick.', 'All topics at a glance.');
     $icon = 'compass';
 } elseif ($isCategory) {
     $eyebrow = 'Thema';
@@ -57,8 +57,8 @@ if ($isAuthor) {
         $crumbs[] = ['label' => $topicContext['parent']['name'], 'url' => $topicContext['parent']['url']];
     }
 } elseif ($isTag && $isOverview) {
-    $title = 'Themen A–Z';
-    $description = 'Alle Stichwörter alphabetisch geordnet – vom Antrag bis zur Zuständigkeit.';
+    $title = theme_v4_copy('tags_title', 'Themen A–Z', 'Topics A–Z');
+    $description = theme_v4_copy('tags_text', 'Alle Stichwörter alphabetisch geordnet – vom Antrag bis zur Zuständigkeit.', 'All keywords in alphabetical order.');
     $icon = 'document';
 } elseif ($isTag) {
     $eyebrow = 'Stichwort';
@@ -188,7 +188,7 @@ if ($isOverview && ($isTag || ($isCategory && $topics === []))) {
             <?php endif; ?>
         <?php elseif ($posts === []) : ?>
             <div class="kp-empty">
-                <p><?php echo $archiveQuery !== '' ? 'Zu „' . kompass_e($archiveQuery) . '“ gibt es hier keine Einträge.' : 'Hier sind noch keine Informationen veröffentlicht.'; ?></p>
+                <p><?php echo $archiveQuery !== '' ? 'Zu „' . kompass_e($archiveQuery) . '“ gibt es hier keine Einträge.' : theme_v4_e(theme_v4_copy('blog_empty', 'Hier sind noch keine Informationen veröffentlicht.', 'No information has been published here yet.')); ?></p>
                 <a class="kp-more" href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><span>Alle aktuellen Informationen</span><?php echo kompass_icon('arrow'); ?></a>
             </div>
         <?php else : ?>

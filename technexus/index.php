@@ -18,7 +18,7 @@ $listing     = theme_v4_listing(get_defined_vars());
 $listingHtml = theme_v4_listing_index(get_defined_vars());
 $pagination  = theme_v4_pagination(get_defined_vars(), 'btn btn-outline');
 $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
-$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_t('Beiträge', 'Posts');
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_copy('blog_title', 'Beiträge', 'Posts');
 ?>
 
 <main id="main" class="site-main tn-section">
@@ -35,7 +35,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
             <div class="tech-grid">
                 <?php foreach ($posts as $post) :
                     $pTitle   = htmlspecialchars((string) ($post->title   ?? ''), ENT_QUOTES, 'UTF-8');
-                    $pExcerpt = htmlspecialchars(theme_v4_excerpt($post), ENT_QUOTES, 'UTF-8');
+                    $pExcerpt = htmlspecialchars(theme_v4_list_excerpt($post, 220), ENT_QUOTES, 'UTF-8');
                     $pUrl     = htmlspecialchars(theme_post_url($post), ENT_QUOTES, 'UTF-8');
                     $pTs      = !empty($post->published_at ?? $post->created_at ?? '')
                         ? strtotime((string) ($post->published_at ?? $post->created_at))
@@ -58,14 +58,14 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                         <?php if ($pExcerpt !== '') : ?>
                             <p class="tech-card__meta"><?php echo $pExcerpt; ?></p>
                         <?php endif; ?>
-                        <a href="<?php echo $pUrl; ?>" class="tech-badge tn-read-more"><?php echo theme_v4_e(theme_v4_t('Weiterlesen', 'Read more')); ?><span class="tn-visually-hidden">: <?php echo $pTitle; ?></span></a>
+                        <a href="<?php echo $pUrl; ?>" class="tech-badge tn-read-more"><?php echo theme_v4_e(theme_v4_copy('blog_more', 'Weiterlesen', 'Read more')); ?><span class="tn-visually-hidden">: <?php echo $pTitle; ?></span></a>
                     </article>
                 <?php endforeach; ?>
             </div>
             <?php echo $pagination; // maskiert ?>
         <?php else : ?>
             <div class="tech-card tech-card--placeholder">
-                <p><?php echo theme_v4_e(theme_v4_t('Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
+                <p><?php echo theme_v4_e(theme_v4_copy('blog_empty', 'Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
             </div>
         <?php endif; ?>
     </div>

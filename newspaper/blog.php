@@ -36,11 +36,11 @@ $listing     = theme_v4_listing(get_defined_vars());
 $listingHtml = theme_v4_listing_index(get_defined_vars());
 $pagination  = theme_v4_pagination(get_defined_vars(), 'news-btn news-btn-ghost');
 $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $posts : [], $contentLocale ?? null);
-$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_t('Beiträge', 'Posts');
+$archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '') . $listing['title'] : theme_v4_copy('blog_title', 'Beiträge', 'Posts');
 ?>
 <section class="news-page-hero">
     <div class="news-container">
-        <span class="news-kicker"><?php echo $safe(theme_v4_t('Übersicht', 'Overview')); ?></span>
+        <span class="news-kicker"><?php echo $safe(theme_v4_copy('blog_eyebrow', 'Übersicht', 'Overview')); ?></span>
         <h1><?php echo $safe($archiveTitle); ?></h1>
         <?php if ($listing['description'] !== '') : ?><p><?php echo $safe($listing['description']); ?></p><?php endif; ?>
     </div>
@@ -57,7 +57,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                 $item    = is_array($item) ? (object) $item : $item;
                 $itemUrl = $safeUrl(theme_post_url($item), $siteUrl . '/blog');
                 $itemTitle = (string) ($item->title ?? '');
-                $itemText  = theme_v4_excerpt($item);
+                $itemText  = theme_v4_list_excerpt($item, 220);
                 $itemMeta  = $formatDate($item->published_at ?? $item->created_at ?? '');
             ?>
                 <article class="news-card">
@@ -74,7 +74,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
         </div>
         <?php echo $pagination; // maskiert ?>
         <?php else : ?>
-            <p class="news-prose-empty"><?php echo $safe(theme_v4_t('Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
+            <p class="news-prose-empty"><?php echo $safe(theme_v4_copy('blog_empty', 'Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>
         <?php endif; ?>
     </div>
 </div>

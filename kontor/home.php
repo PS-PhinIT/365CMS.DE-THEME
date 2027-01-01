@@ -96,6 +96,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     </div>
 </section>
 
+<?php theme_v4_section('trust'); // Reihenfolge: Theme-Editor, Startseite ?>
 <?php if (kontor_flag('kt_trust', 'show_trust', true) && $clients !== []) : ?>
     <section class="kt-trust" aria-labelledby="kt-trust-title">
         <div class="kt-container">
@@ -109,6 +110,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('services'); ?>
 <?php if ($services !== []) : ?>
     <section class="kt-section" id="leistungen" aria-labelledby="kt-services-title">
         <div class="kt-container">
@@ -143,6 +145,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('about'); ?>
 <?php if (kontor_flag('kt_about', 'show_about', true)) : ?>
     <section class="kt-section kt-section--sand" id="ueber-uns" aria-labelledby="kt-about-title">
         <div class="kt-container kt-about">
@@ -175,6 +178,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('stats'); ?>
 <?php if (kontor_flag('kt_stats', 'show_stats', true) && $stats !== []) : ?>
     <section class="kt-stats" aria-label="Kennzahlen">
         <div class="kt-container">
@@ -190,6 +194,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('process'); ?>
 <?php if (kontor_flag('kt_process', 'show_process', true) && $steps !== []) : ?>
     <section class="kt-section" aria-labelledby="kt-process-title">
         <div class="kt-container">
@@ -212,6 +217,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('testimonial'); ?>
 <?php if (kontor_flag('kt_testimonial', 'show_testimonial', true) && kontor_text('kt_testimonial', 'quote') !== '') :
     $person = kontor_text('kt_testimonial', 'person');
     ?>
@@ -231,6 +237,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('faq'); ?>
 <?php if (kontor_flag('kt_faq', 'show_faq', true) && $faqs !== []) : ?>
     <section class="kt-section kt-section--sand" aria-labelledby="kt-faq-title">
         <div class="kt-container kt-faq">
@@ -256,6 +263,7 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
     </section>
 <?php endif; ?>
 
+<?php theme_v4_section('news'); ?>
 <?php if ($news !== []) : ?>
     <section class="kt-section" aria-labelledby="kt-news-title">
         <div class="kt-container">
@@ -274,3 +282,4 @@ $aboutPoints = kontor_lines(kontor_text('kt_about', 'about_points'));
         </div>
     </section>
 <?php endif; ?>
+<?php theme_v4_section(null); ?>

@@ -22,9 +22,8 @@ $acFooterEn = [
     'Barrierefreiheit' => 'Accessibility',
 ];
 $acFooterT = static fn(string $de): string => $acLocale === 'en' ? ($acFooterEn[$de] ?? $de) : $de;
-try { $c = \CMS\Services\ThemeCustomizer::instance(); } catch (\Throwable $e) { $c = null; }
-$copyrightText = $c ? $c->get('footer', 'copyright_text', '') : '';
-$footerText = $c ? $c->get('footer', 'footer_text', 'Lernen ohne Grenzen. Starte noch heute.') : 'Lernen ohne Grenzen. Starte noch heute.';
+$copyrightText = theme_v4_setting('footer', 'copyright_text', '');
+$footerText = theme_v4_setting('footer', 'footer_text', 'Lernen ohne Grenzen. Starte noch heute.');
 $siteTitle     = \CMS\ThemeManager::instance()->getSiteTitle();
 $siteUrl       = rtrim(academy365_safe_url((string) SITE_URL, '/'), '/');
 $siteUrl       = $siteUrl !== '' ? $siteUrl : '/';
