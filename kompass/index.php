@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (isset($posts) && is_array($posts)) {
     require __DIR__ . '/blog.php';
     return;
@@ -37,14 +42,14 @@ if (in_array($listing['kind'], ['authors', 'sitemap'], true)) {
 $topics = kompass_categories();
 $quickLinks = kompass_quick_links();
 $recent = kompass_get_posts(['limit' => 8]);
-$title = 'Übersicht';
+$title = theme_v4_t('Übersicht', 'Overview');
 ?>
 
 <header class="kp-pagehead">
     <div class="kp-container">
-        <nav class="kp-breadcrumb" aria-label="Brotkrumen">
+        <nav class="kp-breadcrumb" aria-label="<?php echo theme_v4_e(theme_v4_t('Brotkrumen', 'Breadcrumb')); ?>">
             <ol>
-                <li><a href="<?php echo kompass_e(kompass_url('/')); ?>">Start</a></li>
+                <li><a href="<?php echo kompass_e(kompass_url('/')); ?>"><?php echo theme_v4_e(theme_v4_t('Start', 'Home')); ?></a></li>
                 <li><span aria-current="page"><?php echo kompass_e($title); ?></span></li>
             </ol>
         </nav>
@@ -58,7 +63,7 @@ $title = 'Übersicht';
 <div class="kp-container kp-sitemap">
     <?php if ($topics !== []) : ?>
         <section aria-labelledby="kp-sitemap-topics">
-            <h2 class="kp-section__title" id="kp-sitemap-topics">Themenbereiche</h2>
+            <h2 class="kp-section__title" id="kp-sitemap-topics"><?php echo theme_v4_e(theme_v4_t('Themenbereiche', 'Topics')); ?></h2>
             <ul class="kp-sitemap__list">
                 <?php foreach ($topics as $topic) : ?>
                     <li>
@@ -72,14 +77,14 @@ $title = 'Übersicht';
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>
-                <li><a href="<?php echo kompass_e(kompass_archive_url('tag')); ?>">Themen A–Z</a></li>
+                <li><a href="<?php echo kompass_e(kompass_archive_url('tag')); ?>"><?php echo theme_v4_e(theme_v4_t('Themen A–Z', 'Topics A–Z')); ?></a></li>
             </ul>
         </section>
     <?php endif; ?>
 
     <?php if ($quickLinks !== []) : ?>
         <section aria-labelledby="kp-sitemap-quick">
-            <h2 class="kp-section__title" id="kp-sitemap-quick">Schnellzugriff</h2>
+            <h2 class="kp-section__title" id="kp-sitemap-quick"><?php echo theme_v4_e(theme_v4_t('Schnellzugriff', 'Quick access')); ?></h2>
             <ul class="kp-sitemap__list">
                 <?php foreach ($quickLinks as $link) : ?>
                     <li><a href="<?php echo kompass_e($link['url']); ?>"><?php echo kompass_e($link['label']); ?></a></li>
@@ -90,12 +95,12 @@ $title = 'Übersicht';
 
     <?php if ($recent !== []) : ?>
         <section aria-labelledby="kp-sitemap-recent">
-            <h2 class="kp-section__title" id="kp-sitemap-recent">Aktuelle Informationen</h2>
+            <h2 class="kp-section__title" id="kp-sitemap-recent"><?php echo theme_v4_e(theme_v4_t('Aktuelle Informationen', 'Current information')); ?></h2>
             <ul class="kp-sitemap__list">
                 <?php foreach ($recent as $item) : ?>
                     <li><?php echo theme_v4_sponsored($item); ?><a href="<?php echo kompass_e(kompass_post_link($item)); ?>"><?php echo kompass_e((string) ($item->title ?? '')); ?></a></li>
                 <?php endforeach; ?>
-                <li><a href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>">Alle Meldungen</a></li>
+                <li><a href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><?php echo theme_v4_e(theme_v4_t('Alle Meldungen', 'All news')); ?></a></li>
             </ul>
         </section>
     <?php endif; ?>

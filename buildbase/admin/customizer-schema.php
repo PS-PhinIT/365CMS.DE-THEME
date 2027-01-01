@@ -42,9 +42,9 @@ return [
             'contact' => ['title' => 'Kontakt', 'sections' => ['contact' => 'Kontakt']],
         ],
         'Inhalte' => [
-            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge']],
-            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'search' => 'Suche']],
-            'pages' => ['title' => 'Seiten', 'sections' => ['notfound' => 'Fehlerseite']],
+            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'boxes' => 'Unter dem Beitrag']],
+            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'cards' => 'Karten', 'search' => 'Suche']],
+            'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite']],
         ],
         'Technik' => [
             'code' => ['title' => 'Eigener Code', 'sections' => ['code' => 'Eigener Code', 'services_ext' => 'Externe Dienste']],
@@ -119,6 +119,12 @@ return [
                     'fields' => ['footer.footer_text', 'footer.copyright_text', 'footer.footer_show_crafts'],
                 ],
                 [
+                    'title' => 'Überschriften der Spalten',
+                    'strip' => ['Spalte ', ': Überschrift'],
+                    'description' => 'Spalten ohne Links erscheinen nicht.',
+                    'fields' => ['texts.footer_menu_heading', 'texts.footer_business_heading', 'texts.footer_trades_heading', 'texts.footer_service_heading'],
+                ],
+                [
                     'title' => 'Farben',
                     'strip' => ['Footer-'],
                     'fields' => ['footer.footer_bg_color', 'footer.footer_text_color', 'footer.footer_link_color'],
@@ -185,8 +191,26 @@ return [
             'preview' => 'post',
             'description' => 'Aufbau einzelner Beiträge.',
             'groups' => [
-                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_*']],
-                ['title' => 'Unter dem Beitrag', 'fields' => ['article.*']],
+                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_image', 'posts.show_date', 'posts.show_author', 'posts.show_terms']],
+            ],
+        ],
+        'boxes' => [
+            'title' => 'Unter dem Beitrag',
+            'preview' => 'post',
+            'description' => 'Boxen unter dem Text, Teilen und ähnliche Beiträge.',
+            'groups' => [
+                [
+                    'title' => 'Boxen',
+                    'description' => 'Alles, was unter dem Text eines Beitrags steht.',
+                    'fields' => ['posts.box_order', 'posts.show_back', 'article.show_comments'],
+                ],
+                ['title' => 'Teilen', 'toggle' => 'posts.show_share', 'fields' => ['posts.share_targets']],
+                [
+                    'title' => 'Ähnliche Beiträge',
+                    'toggle' => 'posts.show_related',
+                    'strip' => ['Ähnliche Beiträge: '],
+                    'fields' => ['texts.related_heading'],
+                ],
             ],
         ],
         'archive' => [
@@ -259,8 +283,25 @@ return [
                 ['title' => 'Freigaben', 'fields' => ['advanced.tracking_csp_hosts']],
             ],
         ],
+        'cards' => [
+            'title' => 'Beitragskarten',
+            'preview' => 'blog',
+            'description' => 'Bildformat und Angaben der Beiträge in Übersichten.',
+            'groups' => [
+                ['title' => 'Bild', 'fields' => ['posts.card_ratio']],
+                ['title' => 'Angaben', 'fields' => ['posts.card_order']],
+            ],
+        ],
+        'pages' => [
+            'title' => 'Seiten',
+            'preview' => 'page',
+            'description' => 'Angaben auf einzelnen Seiten wie „Über uns“.',
+            'groups' => [
+                ['title' => 'Anzeige', 'fields' => ['pages.show_description', 'pages.show_image', 'pages.show_updated']],
+            ],
+        ],
     ],
-    'aliases' => ['build_hero' => 'hero', 'build_content' => 'portfolio', 'article' => 'posts', 'advanced' => 'code', 'texts' => 'archive'],
+    'aliases' => ['build_hero' => 'hero', 'build_content' => 'portfolio', 'article' => 'boxes', 'advanced' => 'code', 'texts' => 'footer'],
     'contrast' => [
         'colors.text_color' => 'colors.bg_color',
         'colors.muted_color' => 'colors.bg_color',

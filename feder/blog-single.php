@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
 if (!is_object($post)) {
     require __DIR__ . '/404.php';
@@ -58,11 +63,7 @@ if ($authorName !== '' && strcasecmp($boxName, $authorName) !== 0) {
     [$boxName, $boxBio, $boxImage, $boxUrl] = [$authorName, '', '', $authorUrl];
 }
 
-$shareLinks = [
-    ['label' => feder_t('Per E-Mail teilen', 'Share by email'), 'icon' => 'mail', 'url' => 'mailto:?subject=' . rawurlencode($title) . '&body=' . rawurlencode($permalink)],
-    ['label' => feder_t('Auf LinkedIn teilen', 'Share on LinkedIn'), 'icon' => 'linkedin', 'url' => 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($permalink)],
-    ['label' => feder_t('Auf Bluesky teilen', 'Share on Bluesky'), 'icon' => 'bluesky', 'url' => 'https://bsky.app/intent/compose?text=' . rawurlencode($title . ' ' . $permalink)],
-];
+$shareLinks = theme_v4_share_links($title, $permalink);
 ?>
 
 <article class="fdr-article" aria-labelledby="fdr-article-title">
@@ -110,6 +111,7 @@ $shareLinks = [
     </div>
 
     <footer class="fdr-article__footer fdr-measure">
+        <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>
         <?php if ($tags !== []) : ?>
             <ul class="fdr-tags" aria-label="<?php echo feder_e(feder_t('Schlagwörter', 'Tags')); ?>">
                 <?php foreach ($tags as $tagItem) : ?>
@@ -118,18 +120,23 @@ $shareLinks = [
             </ul>
         <?php endif; ?>
 
-        <?php if ($showShare) : ?>
+        <?php theme_v4_box('share'); ?>
+        <?php if ($showShare && $shareLinks !== []) : ?>
             <div class="fdr-share">
                 <p class="fdr-share__label"><?php echo feder_icon('share'); ?><span><?php echo feder_e(feder_t('Teilen', 'Share')); ?></span></p>
                 <ul class="fdr-share__list">
-                    <li><button type="button" class="fdr-share__button" data-fdr-copy="<?php echo feder_e($permalink); ?>" data-fdr-copy-done="<?php echo feder_e(feder_t('Link kopiert', 'Link copied')); ?>" data-fdr-copy-failed="<?php echo feder_e(feder_t('Kopieren nicht möglich', 'Copying not possible')); ?>"><?php echo feder_icon('link'); ?><span data-fdr-copy-label><?php echo feder_e(feder_t('Link kopieren', 'Copy link')); ?></span></button></li>
                     <?php foreach ($shareLinks as $share) : ?>
-                        <li><a class="fdr-share__button" href="<?php echo feder_e($share['url']); ?>"<?php echo str_starts_with($share['url'], 'http') ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo feder_icon($share['icon']); ?><span class="fdr-visually-hidden"><?php echo feder_e($share['label']); ?></span></a></li>
+                        <?php if ($share['id'] === 'link') : ?>
+                            <li><button type="button" class="fdr-share__button" data-fdr-copy="<?php echo feder_e($permalink); ?>" data-fdr-copy-done="<?php echo feder_e(feder_t('Link kopiert', 'Link copied')); ?>" data-fdr-copy-failed="<?php echo feder_e(feder_t('Kopieren nicht möglich', 'Copying not possible')); ?>"><?php echo feder_icon('link'); ?><span data-fdr-copy-label><?php echo feder_e(feder_t('Link kopieren', 'Copy link')); ?></span></button></li>
+                        <?php elseif ($share['url'] !== '') : ?>
+                            <li><a class="fdr-share__button" href="<?php echo feder_e($share['url']); ?>"<?php echo str_starts_with($share['url'], 'http') ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo feder_icon($share['id']) ?: theme_v4_share_icon($share['id']); ?><span class="fdr-visually-hidden"><?php echo feder_e($share['label']); ?></span></a></li>
+                        <?php endif; ?>
                     <?php endforeach; ?>
                 </ul>
             </div>
         <?php endif; ?>
 
+        <?php theme_v4_box('author'); ?>
         <?php if ($showAuthorBox) : ?>
             <aside class="fdr-authorbox" aria-label="<?php echo feder_e(feder_t('Über die Autorin / den Autor', 'About the author')); ?>">
                 <div class="fdr-authorbox__portrait" aria-hidden="true">
@@ -151,6 +158,7 @@ $shareLinks = [
             </aside>
         <?php endif; ?>
 
+        <?php theme_v4_box('nav'); ?>
         <?php if ($adjacent['prev'] !== null || $adjacent['next'] !== null) : ?>
             <nav class="fdr-postnav" aria-label="<?php echo feder_e(feder_t('Weitere Beiträge', 'More posts')); ?>">
                 <?php if ($adjacent['prev'] !== null) : ?>
@@ -167,7 +175,9 @@ $shareLinks = [
                 <?php endif; ?>
             </nav>
         <?php endif; ?>
+        <?php theme_v4_box('comments'); ?>
         <?php echo theme_v4_comments($post, theme_v4_flag('feder_article', 'show_comments')); // Kommentare, maskiert ?>
+        <?php theme_v4_box(null); ?>
     </footer>
 </article>
 

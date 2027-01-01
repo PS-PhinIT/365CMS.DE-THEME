@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('PTC_THEME_VERSION')) {
-    define('PTC_THEME_VERSION', '4.5.0');
+    define('PTC_THEME_VERSION', '4.6.0');
 }
 
 if (!defined('PTC_THEME_SLUG')) {
@@ -29,7 +29,7 @@ if (!defined('THEME_V4_MAIN_ID')) {
 require_once __DIR__ . '/includes/cms-v4-compat.php';
 
 // Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
-if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+if (!function_exists('theme_v4_page_intro') && PHP_SAPI !== 'cli') {
     if (!headers_sent()) {
         http_response_code(503);
         header('Retry-After: 60');
@@ -305,31 +305,31 @@ final class PTC_Theme
     {
         $defaults = [
             'primary' => [
-                ['label' => 'Start',           'url' => '/'],
-                ['label' => 'Für Kandidaten',  'url' => '/#kandidaten'],
-                ['label' => 'Für Arbeitgeber', 'url' => '/#arbeitgeber'],
-                ['label' => 'Weiterbildung',   'url' => '/#dienstleistungen'],
-                ['label' => 'Termine',         'url' => '/#termine'],
-                ['label' => 'Kontakt',         'url' => '/contact'],
+                ['label' => theme_v4_t('Start', 'Home'),           'url' => '/'],
+                ['label' => theme_v4_t('Für Kandidaten', 'For candidates'),  'url' => '/#kandidaten'],
+                ['label' => theme_v4_t('Für Arbeitgeber', 'For employers'), 'url' => '/#arbeitgeber'],
+                ['label' => theme_v4_t('Weiterbildung', 'Training'),   'url' => '/#dienstleistungen'],
+                ['label' => theme_v4_t('Termine', 'Dates'),         'url' => '/#termine'],
+                ['label' => theme_v4_t('Kontakt', 'Contact'),         'url' => '/contact'],
             ],
             'footer-nav' => [
-                ['label' => 'Startseite', 'url' => '/'],
-                ['label' => 'Leistungen', 'url' => '/#dienstleistungen'],
+                ['label' => theme_v4_t('Startseite', 'Home'), 'url' => '/'],
+                ['label' => theme_v4_t('Leistungen', 'Services'), 'url' => '/#dienstleistungen'],
                 ['label' => 'FAQ',        'url' => '/#faq'],
                 ['label' => 'Newsletter', 'url' => '/newsletter'],
                 // 365CMS 4.2.0: nur bei aktivem Community-Modul (sonst herausgefiltert).
                 ['label' => 'Community',  'url' => '/' . theme_v4_community_base_path()],
-                ['label' => 'Kontakt',    'url' => '/contact'],
+                ['label' => theme_v4_t('Kontakt', 'Contact'),    'url' => '/contact'],
             ],
             'footer-services' => [
-                ['label' => 'Personalvermittlung',     'url' => '/#dienstleistungen'],
-                ['label' => 'Arbeitnehmerüberlassung', 'url' => '/#dienstleistungen'],
-                ['label' => 'Weiterbildung',           'url' => '/#dienstleistungen'],
-                ['label' => 'Qualifizierung',          'url' => '/#dienstleistungen'],
+                ['label' => theme_v4_t('Personalvermittlung', 'Recruitment'),     'url' => '/#dienstleistungen'],
+                ['label' => theme_v4_t('Arbeitnehmerüberlassung', 'Temporary staffing'), 'url' => '/#dienstleistungen'],
+                ['label' => theme_v4_t('Weiterbildung', 'Training'),           'url' => '/#dienstleistungen'],
+                ['label' => theme_v4_t('Qualifizierung', 'Qualification'),          'url' => '/#dienstleistungen'],
             ],
             'footer-legal' => [
-                ['label' => 'Impressum',   'url' => '/impressum'],
-                ['label' => 'Datenschutz', 'url' => '/datenschutz'],
+                ['label' => theme_v4_t('Impressum', 'Legal notice'),   'url' => '/impressum'],
+                ['label' => theme_v4_t('Datenschutz', 'Privacy'), 'url' => '/datenschutz'],
             ],
         ];
 
@@ -408,7 +408,7 @@ final class PTC_Theme
 PTC_Theme::instance();
 
 if (function_exists('theme_editor_boot')) {
-    theme_editor_boot('.ptc-prose');
+    theme_editor_boot('.ptc-prose', '.ptc-blog-grid:not(.ptc-blog-grid--list) .ptc-blog-card__image,.ptc-related__image');
 }
 
 // ── Theme helpers ─────────────────────────────────────────────────────────────

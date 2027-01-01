@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KOMPASS_THEME_VERSION')) {
-    define('KOMPASS_THEME_VERSION', '2.5.0');
+    define('KOMPASS_THEME_VERSION', '2.6.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -29,7 +29,7 @@ if (!defined('THEME_V4_MAIN_ID')) {
 require_once __DIR__ . '/includes/cms-v4-compat.php';
 
 // Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
-if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+if (!function_exists('theme_v4_page_intro') && PHP_SAPI !== 'cli') {
     if (!headers_sent()) {
         http_response_code(503);
         header('Retry-After: 60');
@@ -297,7 +297,7 @@ final class Kompass_Theme
 Kompass_Theme::instance();
 
 if (function_exists('theme_editor_boot')) {
-    theme_editor_boot('.kp-prose');
+    theme_editor_boot('.kp-prose', '.kp-newsitem__image');
 }
 
 // ── Einstellungen & Ausgabe-Helfer ─────────────────────────────────────────────
@@ -573,6 +573,16 @@ if (!function_exists('kompass_format_date')) {
         $ts = is_string($value) && trim($value) !== '' ? strtotime($value) : false;
         if ($ts === false) {
             return '';
+        }
+
+        if (theme_v4_locale() === 'en') {
+            return match ($format) {
+                'short' => date('Y-m-d', $ts),
+                'iso'   => date('c', $ts),
+                'day'   => date('d', $ts),
+                'month' => date('M', $ts),
+                default => date('F j, Y', $ts),
+            };
         }
 
         $months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -1058,25 +1068,25 @@ if (!function_exists('kompass_default_menu')) {
     {
         return match ($location) {
             'primary' => [
-                ['label' => 'Start', 'url' => '/'],
-                ['label' => 'Themen', 'url' => kompass_archive_url('category')],
-                ['label' => 'Aktuelles', 'url' => '/blog'],
-                ['label' => 'Themen A–Z', 'url' => kompass_archive_url('tag')],
-                ['label' => 'Kontakt', 'url' => '/kontakt'],
+                ['label' => theme_v4_t('Start', 'Home'), 'url' => '/'],
+                ['label' => theme_v4_t('Themen', 'Topics'), 'url' => kompass_archive_url('category')],
+                ['label' => theme_v4_t('Aktuelles', 'News'), 'url' => '/blog'],
+                ['label' => theme_v4_t('Themen A–Z', 'Topics A–Z'), 'url' => kompass_archive_url('tag')],
+                ['label' => theme_v4_t('Kontakt', 'Contact'), 'url' => '/kontakt'],
             ],
             'footer-nav' => [
-                ['label' => 'Alle Themen', 'url' => kompass_archive_url('category')],
-                ['label' => 'Themen A–Z', 'url' => kompass_archive_url('tag')],
-                ['label' => 'Aktuelles', 'url' => '/blog'],
-                ['label' => 'Suche', 'url' => theme_v4_localized_url('/search')],
+                ['label' => theme_v4_t('Alle Themen', 'All topics'), 'url' => kompass_archive_url('category')],
+                ['label' => theme_v4_t('Themen A–Z', 'Topics A–Z'), 'url' => kompass_archive_url('tag')],
+                ['label' => theme_v4_t('Aktuelles', 'News'), 'url' => '/blog'],
+                ['label' => theme_v4_t('Suche', 'Search'), 'url' => theme_v4_localized_url('/search')],
                 ['label' => 'Newsletter', 'url' => '/newsletter'],
                 // 365CMS 4.2.0: Fragen der Bürger:innen im Forum – nur bei aktivem Community-Modul.
                 ['label' => 'Community', 'url' => '/' . theme_v4_community_base_path()],
                 ['label' => 'Sitemap', 'url' => '/sitemap'],
             ],
             'footer-legal' => [
-                ['label' => 'Impressum', 'url' => '/impressum'],
-                ['label' => 'Datenschutz', 'url' => '/datenschutz'],
+                ['label' => theme_v4_t('Impressum', 'Legal notice'), 'url' => '/impressum'],
+                ['label' => theme_v4_t('Datenschutz', 'Privacy'), 'url' => '/datenschutz'],
             ],
             default => [],
         };
@@ -1172,14 +1182,18 @@ if (!function_exists('kompass_news_item')) {
                 </time>
             <?php endif; ?>
             <div class="kp-newsitem__body">
+                <?php theme_v4_card('terms'); // Reihenfolge: Theme-Editor, Übersichten ?>
                 <?php if ($category !== '' && $categorySlug !== '') : ?>
                     <p class="kp-newsitem__topic"><a href="<?php echo kompass_e(kompass_archive_url('category', $categorySlug)); ?>"><?php echo kompass_e($category); ?></a></p>
                 <?php endif; ?>
+                <?php theme_v4_card('title'); ?>
                 <?php echo theme_v4_sponsored($item); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                 <<?php echo $headingTag; ?> class="kp-newsitem__title"><a href="<?php echo kompass_e(kompass_post_link($item)); ?>"><?php echo kompass_e($title); ?></a></<?php echo $headingTag; ?>>
+                <?php theme_v4_card('excerpt'); ?>
                 <?php if ($excerpt !== '') : ?>
                     <p class="kp-newsitem__excerpt"><?php echo kompass_e($excerpt); ?></p>
                 <?php endif; ?>
+                <?php theme_v4_card(null); ?>
             </div>
             <?php if ($image !== '') : ?>
                 <?php echo kompass_img($image, '', ['class' => 'kp-newsitem__image', 'item' => $item], 240, 160); ?>
@@ -1202,7 +1216,7 @@ if (!function_exists('kompass_render_toc')) {
         }
 
         echo '<nav class="kp-toc" aria-labelledby="kp-toc-title" data-kp-toc>';
-        echo '<p class="kp-toc__title" id="kp-toc-title">Auf dieser Seite</p>';
+        echo '<p class="kp-toc__title" id="kp-toc-title">' . theme_v4_e(theme_v4_t('Auf dieser Seite', 'On this page')) . '</p>';
         echo '<ol class="kp-toc__list">';
         $open = false;
         $subOpen = false;
@@ -1256,13 +1270,13 @@ if (!function_exists('kompass_page_tools')) {
         ?>
         <div class="kp-pagetools">
             <?php if ($date !== '') : ?>
-                <p class="kp-pagetools__stand">Stand: <time datetime="<?php echo kompass_e(kompass_format_date($updated, 'iso')); ?>"><?php echo kompass_e($date); ?></time></p>
+                <p class="kp-pagetools__stand"><?php echo theme_v4_e(theme_v4_t('Stand:', 'As of:')); ?> <time datetime="<?php echo kompass_e(kompass_format_date($updated, 'iso')); ?>"><?php echo kompass_e($date); ?></time></p>
             <?php endif; ?>
             <ul class="kp-pagetools__list">
-                <li class="kp-js-only"><button type="button" class="kp-textbutton" data-kp-print><?php echo kompass_icon('print'); ?><span>Drucken</span></button></li>
-                <li class="kp-js-only"><button type="button" class="kp-textbutton" data-kp-copy><?php echo kompass_icon('link'); ?><span>Link kopieren</span></button></li>
+                <li class="kp-js-only"><button type="button" class="kp-textbutton" data-kp-print><?php echo kompass_icon('print'); ?><span><?php echo theme_v4_e(theme_v4_t('Drucken', 'Print')); ?></span></button></li>
+                <li class="kp-js-only"><button type="button" class="kp-textbutton" data-kp-copy><?php echo kompass_icon('link'); ?><span><?php echo theme_v4_e(theme_v4_t('Link kopieren', 'Copy link')); ?></span></button></li>
                 <?php if ($pdf && kompass_pdf_available()) : ?>
-                    <li><a class="kp-textbutton" href="?pdf=1" rel="nofollow"><?php echo kompass_icon('download'); ?><span>Als PDF herunterladen</span></a></li>
+                    <li><a class="kp-textbutton" href="?pdf=1" rel="nofollow"><?php echo kompass_icon('download'); ?><span><?php echo theme_v4_e(theme_v4_t('Als PDF herunterladen', 'Download as PDF')); ?></span></a></li>
                 <?php endif; ?>
             </ul>
             <p class="kp-pagetools__status" data-kp-copy-status role="status"></p>
@@ -1287,9 +1301,9 @@ if (!function_exists('kompass_pagination')) {
         $pages = array_values(array_unique($pages));
         sort($pages);
 
-        echo '<nav class="kp-pagination" aria-label="Seitennavigation">';
+        echo '<nav class="kp-pagination" aria-label="' . theme_v4_e(theme_v4_t('Seitennavigation', 'Pagination')) . '">';
         if ($current > 1) {
-            echo '<a class="kp-pagination__step" href="' . kompass_e($build($current - 1)) . '" rel="prev">' . kompass_icon('arrow-left') . '<span>Vorherige Seite</span></a>';
+            echo '<a class="kp-pagination__step" href="' . kompass_e($build($current - 1)) . '" rel="prev">' . kompass_icon('arrow-left') . '<span>' . theme_v4_e(theme_v4_t('Vorherige Seite', 'Previous page')) . '</span></a>';
         }
         echo '<ol class="kp-pagination__pages">';
         $last = 0;
@@ -1298,13 +1312,13 @@ if (!function_exists('kompass_pagination')) {
                 echo '<li class="kp-pagination__gap" aria-hidden="true">…</li>';
             }
             echo $number === $current
-                ? '<li><span aria-current="page"><span class="kp-visually-hidden">Seite </span>' . $number . '</span></li>'
-                : '<li><a href="' . kompass_e($build($number)) . '"><span class="kp-visually-hidden">Seite </span>' . $number . '</a></li>';
+                ? '<li><span aria-current="page"><span class="kp-visually-hidden">' . theme_v4_e(theme_v4_t('Seite', 'Page')) . ' </span>' . $number . '</span></li>'
+                : '<li><a href="' . kompass_e($build($number)) . '"><span class="kp-visually-hidden">' . theme_v4_e(theme_v4_t('Seite', 'Page')) . ' </span>' . $number . '</a></li>';
             $last = $number;
         }
         echo '</ol>';
         if ($current < $total) {
-            echo '<a class="kp-pagination__step" href="' . kompass_e($build($current + 1)) . '" rel="next"><span>Nächste Seite</span>' . kompass_icon('arrow') . '</a>';
+            echo '<a class="kp-pagination__step" href="' . kompass_e($build($current + 1)) . '" rel="next"><span>' . theme_v4_e(theme_v4_t('Nächste Seite', 'Next page')) . '</span>' . kompass_icon('arrow') . '</a>';
         }
         echo '</nav>';
     }
@@ -1346,7 +1360,7 @@ if (!function_exists('kompass_notice')) {
         $linkLabel = kompass_text('kp_notice', 'notice_link_label');
         $linkUrl = kompass_safe_url(kompass_text('kp_notice', 'notice_link_url'), '');
         ?>
-        <aside class="kp-notice kp-notice--<?php echo kompass_e($type); ?>" aria-label="Hinweis">
+        <aside class="kp-notice kp-notice--<?php echo kompass_e($type); ?>" aria-label="<?php echo theme_v4_e(theme_v4_t('Hinweis', 'Note')); ?>">
             <div class="kp-container kp-notice__inner">
                 <?php echo kompass_icon($type, 'kp-notice__icon'); ?>
                 <p class="kp-notice__text">
@@ -1384,16 +1398,16 @@ if (!function_exists('kompass_service_box')) {
             <?php if ($service['phone_href'] !== '' || $service['email_href'] !== '' || $service['hours'] !== [] || $service['address'] !== []) : ?>
             <dl class="kp-service__facts">
                 <?php if ($service['phone_href'] !== '') : ?>
-                    <div><dt><?php echo kompass_icon('phone'); ?>Telefon</dt><dd><a href="<?php echo kompass_e($service['phone_href']); ?>"><?php echo kompass_e($service['phone']); ?></a></dd></div>
+                    <div><dt><?php echo kompass_icon('phone'); ?><?php echo theme_v4_e(theme_v4_t('Telefon', 'Phone')); ?></dt><dd><a href="<?php echo kompass_e($service['phone_href']); ?>"><?php echo kompass_e($service['phone']); ?></a></dd></div>
                 <?php endif; ?>
                 <?php if ($service['email_href'] !== '') : ?>
-                    <div><dt><?php echo kompass_icon('mail'); ?>E-Mail</dt><dd><a href="<?php echo kompass_e($service['email_href']); ?>"><?php echo kompass_e($service['email']); ?></a></dd></div>
+                    <div><dt><?php echo kompass_icon('mail'); ?><?php echo theme_v4_e(theme_v4_t('E-Mail', 'Email')); ?></dt><dd><a href="<?php echo kompass_e($service['email_href']); ?>"><?php echo kompass_e($service['email']); ?></a></dd></div>
                 <?php endif; ?>
                 <?php if ($service['hours'] !== []) : ?>
-                    <div><dt><?php echo kompass_icon('clock'); ?>Sprechzeiten</dt><dd><?php echo implode('<br>', array_map('kompass_e', $service['hours'])); ?></dd></div>
+                    <div><dt><?php echo kompass_icon('clock'); ?><?php echo theme_v4_e(theme_v4_t('Sprechzeiten', 'Opening hours')); ?></dt><dd><?php echo implode('<br>', array_map('kompass_e', $service['hours'])); ?></dd></div>
                 <?php endif; ?>
                 <?php if ($service['address'] !== []) : ?>
-                    <div><dt><?php echo kompass_icon('pin'); ?>Anschrift</dt><dd><?php echo kompass_e(kompass_organisation()); ?><br><?php echo implode('<br>', array_map('kompass_e', $service['address'])); ?></dd></div>
+                    <div><dt><?php echo kompass_icon('pin'); ?><?php echo theme_v4_e(theme_v4_t('Anschrift', 'Address')); ?></dt><dd><?php echo kompass_e(kompass_organisation()); ?><br><?php echo implode('<br>', array_map('kompass_e', $service['address'])); ?></dd></div>
                 <?php endif; ?>
             </dl>
             <?php endif; ?>
@@ -1415,7 +1429,7 @@ if (!function_exists('kompass_help_card')) {
         $ctaUrl = $ctaUrl !== '' && theme_v4_link_available(kompass_url($ctaUrl)) ? $ctaUrl : ''; // Standard /kontakt (Core-Route)
         ?>
         <section class="kp-helpcard" aria-labelledby="kp-helpcard-title">
-            <h2 class="kp-helpcard__title" id="kp-helpcard-title"><?php echo kompass_icon('help'); ?>Fragen? Wir helfen weiter.</h2>
+            <h2 class="kp-helpcard__title" id="kp-helpcard-title"><?php echo kompass_icon('help'); ?><?php echo theme_v4_e(theme_v4_t('Fragen? Wir helfen weiter.', 'Questions? We are here to help.')); ?></h2>
             <ul class="kp-helpcard__list">
                 <?php if ($service['phone_href'] !== '') : ?>
                     <li><?php echo kompass_icon('phone'); ?><a href="<?php echo kompass_e($service['phone_href']); ?>"><?php echo kompass_e($service['phone']); ?></a></li>
@@ -1424,7 +1438,7 @@ if (!function_exists('kompass_help_card')) {
                     <li><?php echo kompass_icon('mail'); ?><a href="<?php echo kompass_e($service['email_href']); ?>"><?php echo kompass_e($service['email']); ?></a></li>
                 <?php endif; ?>
                 <?php if ($service['hours'] !== []) : ?>
-                    <li><?php echo kompass_icon('clock'); ?><span><span class="kp-visually-hidden">Sprechzeiten: </span><?php echo implode('<br>', array_map('kompass_e', $service['hours'])); ?></span></li>
+                    <li><?php echo kompass_icon('clock'); ?><span><span class="kp-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Sprechzeiten:', 'Opening hours:')); ?> </span><?php echo implode('<br>', array_map('kompass_e', $service['hours'])); ?></span></li>
                 <?php endif; ?>
             </ul>
             <?php if ($ctaLabel !== '' && $ctaUrl !== '') : ?>
@@ -1445,17 +1459,17 @@ if (!function_exists('kompass_topic_nav')) {
         }
         ?>
         <nav class="kp-sidenav" aria-labelledby="kp-sidenav-title">
-            <h2 class="kp-sidenav__title" id="kp-sidenav-title">Themenbereiche</h2>
+            <h2 class="kp-sidenav__title" id="kp-sidenav-title"><?php echo theme_v4_e(theme_v4_t('Themenbereiche', 'Topics')); ?></h2>
             <ul class="kp-sidenav__list">
                 <?php foreach ($topics as $topic) :
                     $active = $topic['slug'] === $activeSlug;
                     ?>
                     <li>
-                        <a href="<?php echo kompass_e($topic['url']); ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><span><?php echo kompass_e($topic['name']); ?></span><span class="kp-sidenav__count"><?php echo (int) $topic['count']; ?><span class="kp-visually-hidden"> Beiträge</span></span></a>
+                        <a href="<?php echo kompass_e($topic['url']); ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><span><?php echo kompass_e($topic['name']); ?></span><span class="kp-sidenav__count"><?php echo (int) $topic['count']; ?><span class="kp-visually-hidden"> <?php echo theme_v4_e(theme_v4_t('Beiträge', 'Posts')); ?></span></span></a>
                         <?php if ($topic['children'] !== []) : ?>
                             <ul>
                                 <?php foreach ($topic['children'] as $child) : ?>
-                                    <li><a href="<?php echo kompass_e($child['url']); ?>"<?php echo $child['slug'] === $activeSlug ? ' aria-current="page"' : ''; ?>><span><?php echo kompass_e($child['name']); ?></span><span class="kp-sidenav__count"><?php echo (int) $child['count']; ?><span class="kp-visually-hidden"> Beiträge</span></span></a></li>
+                                    <li><a href="<?php echo kompass_e($child['url']); ?>"<?php echo $child['slug'] === $activeSlug ? ' aria-current="page"' : ''; ?>><span><?php echo kompass_e($child['name']); ?></span><span class="kp-sidenav__count"><?php echo (int) $child['count']; ?><span class="kp-visually-hidden"> <?php echo theme_v4_e(theme_v4_t('Beiträge', 'Posts')); ?></span></span></a></li>
                                 <?php endforeach; ?>
                             </ul>
                         <?php endif; ?>
@@ -1476,14 +1490,14 @@ if (!function_exists('kompass_feedback')) {
             return;
         }
         $page = theme_v4_site_url(theme_v4_request_path()); // ohne Query: fremde Parameter gehören nicht in die Mail
-        $yes = 'mailto:' . $service['email'] . '?subject=' . rawurlencode('Rückmeldung: hilfreich – ' . $title) . '&body=' . rawurlencode("Seite: {$page}\n\nDiese Seite war hilfreich.\n");
-        $no = 'mailto:' . $service['email'] . '?subject=' . rawurlencode('Rückmeldung: nicht hilfreich – ' . $title) . '&body=' . rawurlencode("Seite: {$page}\n\nWas hat gefehlt oder war unklar?\n");
+        $yes = 'mailto:' . $service['email'] . '?subject=' . rawurlencode(theme_v4_t('Rückmeldung: hilfreich – ', 'Feedback: helpful – ') . $title) . '&body=' . rawurlencode(theme_v4_t("Seite: {$page}\n\nDiese Seite war hilfreich.\n", "Page: {$page}\n\nThis page was helpful.\n"));
+        $no = 'mailto:' . $service['email'] . '?subject=' . rawurlencode(theme_v4_t('Rückmeldung: nicht hilfreich – ', 'Feedback: not helpful – ') . $title) . '&body=' . rawurlencode(theme_v4_t("Seite: {$page}\n\nWas hat gefehlt oder war unklar?\n", "Page: {$page}\n\nWhat was missing or unclear?\n"));
         ?>
         <aside class="kp-feedback" aria-labelledby="kp-feedback-title">
-            <p class="kp-feedback__title" id="kp-feedback-title"><?php echo kompass_icon('thumbs'); ?>War diese Seite hilfreich?</p>
+            <p class="kp-feedback__title" id="kp-feedback-title"><?php echo kompass_icon('thumbs'); ?><?php echo theme_v4_e(theme_v4_t('War diese Seite hilfreich?', 'Was this page helpful?')); ?></p>
             <div class="kp-feedback__actions">
-                <a class="kp-button kp-button--ghost" href="<?php echo kompass_e($yes); ?>">Ja</a>
-                <a class="kp-button kp-button--ghost" href="<?php echo kompass_e($no); ?>">Nein, etwas fehlt</a>
+                <a class="kp-button kp-button--ghost" href="<?php echo kompass_e($yes); ?>"><?php echo theme_v4_e(theme_v4_t('Ja', 'Yes')); ?></a>
+                <a class="kp-button kp-button--ghost" href="<?php echo kompass_e($no); ?>"><?php echo theme_v4_e(theme_v4_t('Nein, etwas fehlt', 'No, something is missing')); ?></a>
             </div>
         </aside>
         <?php
@@ -1518,18 +1532,18 @@ if (!function_exists('kompass_page_title')) {
         } elseif (in_array(($listing = theme_v4_listing($context))['kind'], ['authors', 'sitemap', 'categories', 'tags'], true)) {
             $label = $listing['title'];
         } elseif (isset($context['author']) && is_array($context['author'])) {
-            $label = 'Beiträge von ' . trim((string) ($context['author']['display_name'] ?? ''));
+            $label = theme_v4_t('Beiträge von ', 'Posts by ') . trim((string) ($context['author']['display_name'] ?? ''));
         } elseif (isset($context['category']) && is_array($context['category'])) {
-            $label = !empty($context['isOverview']) ? 'Themenbereiche' : trim((string) ($context['category']['name'] ?? ''));
+            $label = !empty($context['isOverview']) ? theme_v4_t('Themenbereiche', 'Topics') : trim((string) ($context['category']['name'] ?? ''));
         } elseif (isset($context['tag']) && is_array($context['tag'])) {
-            $label = !empty($context['isOverview']) ? 'Themen A–Z' : 'Schlagwort: ' . trim((string) ($context['tag']['name'] ?? ''));
+            $label = !empty($context['isOverview']) ? theme_v4_t('Themen A–Z', 'Topics A–Z') : theme_v4_t('Schlagwort: ', 'Tag: ') . trim((string) ($context['tag']['name'] ?? ''));
         } elseif (array_key_exists('results', $context)) {
             $query = trim((string) ($context['query'] ?? ''));
-            $label = $query !== '' ? 'Suche: ' . $query : 'Suche';
+            $label = $query !== '' ? theme_v4_t('Suche: ', 'Search: ') . $query : theme_v4_t('Suche', 'Search');
         } elseif (isset($context['posts'])) {
-            $label = 'Aktuelle Informationen';
+            $label = theme_v4_t('Aktuelle Informationen', 'Current information');
         } elseif (http_response_code() === 404) {
-            $label = 'Seite nicht gefunden';
+            $label = theme_v4_t('Seite nicht gefunden', 'Page not found');
         }
 
         $pageNumber = is_scalar($context['currentPage'] ?? null) ? (int) $context['currentPage'] : 1;

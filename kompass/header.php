@@ -14,6 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Header in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_HEADER_RENDERED')) {
     return;
@@ -83,10 +88,10 @@ $bodyClasses = 'kompass'
                 <?php if ($easyUrl !== '' || $signUrl !== '') : ?>
                     <ul class="kp-a11ybar__list">
                         <?php if ($easyUrl !== '') : ?>
-                            <li><a href="<?php echo kompass_e(kompass_url($easyUrl)); ?>"><?php echo kompass_icon('easy'); ?><span>Leichte Sprache</span></a></li>
+                            <li><a href="<?php echo kompass_e(kompass_url($easyUrl)); ?>"><?php echo kompass_icon('easy'); ?><span><?php echo theme_v4_e(theme_v4_t('Leichte Sprache', 'Easy language')); ?></span></a></li>
                         <?php endif; ?>
                         <?php if ($signUrl !== '') : ?>
-                            <li><a href="<?php echo kompass_e(kompass_url($signUrl)); ?>"><?php echo kompass_icon('sign'); ?><span>Gebärdensprache</span></a></li>
+                            <li><a href="<?php echo kompass_e(kompass_url($signUrl)); ?>"><?php echo kompass_icon('sign'); ?><span><?php echo theme_v4_e(theme_v4_t('Gebärdensprache', 'Sign language')); ?></span></a></li>
                         <?php endif; ?>
                     </ul>
                 <?php endif; ?>
@@ -98,14 +103,14 @@ $bodyClasses = 'kompass'
                 <div class="kp-a11ybar__tools">
                     <?php if ($showTextsize) : ?>
                         <div class="kp-textsize" role="group" aria-labelledby="kp-textsize-label">
-                            <span class="kp-a11ybar__label" id="kp-textsize-label"><?php echo kompass_icon('textsize'); ?>Schriftgröße</span>
+                            <span class="kp-a11ybar__label" id="kp-textsize-label"><?php echo kompass_icon('textsize'); ?><?php echo theme_v4_e(theme_v4_t('Schriftgröße', 'Font size')); ?></span>
                             <button type="button" class="kp-textsize__button" data-kp-fontsize="normal" aria-pressed="true">A<span class="kp-visually-hidden"> (normal)</span></button>
-                            <button type="button" class="kp-textsize__button" data-kp-fontsize="large" aria-pressed="false">A+<span class="kp-visually-hidden"> (groß)</span></button>
-                            <button type="button" class="kp-textsize__button" data-kp-fontsize="xlarge" aria-pressed="false">A++<span class="kp-visually-hidden"> (sehr groß)</span></button>
+                            <button type="button" class="kp-textsize__button" data-kp-fontsize="large" aria-pressed="false">A+<span class="kp-visually-hidden"> <?php echo theme_v4_e(theme_v4_t('(groß)', '(large)')); ?></span></button>
+                            <button type="button" class="kp-textsize__button" data-kp-fontsize="xlarge" aria-pressed="false">A++<span class="kp-visually-hidden"> <?php echo theme_v4_e(theme_v4_t('(sehr groß)', '(very large)')); ?></span></button>
                         </div>
                     <?php endif; ?>
                     <?php if ($showContrast) : ?>
-                        <button type="button" class="kp-contrast-toggle" data-kp-contrast aria-pressed="false"><?php echo kompass_icon('contrast'); ?><span>Kontrast</span></button>
+                        <button type="button" class="kp-contrast-toggle" data-kp-contrast aria-pressed="false"><?php echo kompass_icon('contrast'); ?><span><?php echo theme_v4_e(theme_v4_t('Kontrast', 'Contrast')); ?></span></button>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
@@ -138,12 +143,12 @@ $bodyClasses = 'kompass'
         <button type="button" class="kp-menu-toggle" data-kp-menu-toggle aria-controls="kp-nav" aria-expanded="false">
             <span class="kp-menu-toggle__open"><?php echo kompass_icon('menu'); ?></span>
             <span class="kp-menu-toggle__close"><?php echo kompass_icon('close'); ?></span>
-            <span>Menü</span>
+            <span><?php echo theme_v4_e(theme_v4_t('Menü', 'Menu')); ?></span>
         </button>
     </div>
 </header>
 
-<nav class="kp-nav" id="kp-nav" aria-label="Hauptnavigation">
+<nav class="kp-nav" id="kp-nav" aria-label="<?php echo theme_v4_e(theme_v4_t('Hauptnavigation', 'Main navigation')); ?>">
     <div class="kp-container">
         <?php
         // Eine responsive Navigation für Desktop und Mobil (der Menü-Schalter blendet dieselbe Liste ein):

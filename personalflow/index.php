@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 // Der Core übergibt die Beiträge ($posts, Objekte) samt Pagination-Daten an das Template.
 // Kit 1.3.0: Überschrift, Beschreibung und Übersichten (/kategorie, /tag, /autoren, /sitemap) aus dem Datenvertrag des Cores.
@@ -49,16 +54,22 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
                     }
                     ?>
                     <article class="pf-card pf-reveal">
+                        <?php theme_v4_card('meta'); // Reihenfolge: Theme-Editor, Übersichten ?>
                         <?php if ($dateStr !== '') : ?>
                             <div class="pf-meta-line"><?php echo $safe($dateStr); ?></div>
                         <?php endif; ?>
+                        <?php theme_v4_card('title'); ?>
                         <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                         <h2 class="pf-job-title">
                             <a href="<?php echo $safe(pf_href($url)); ?>" class="pf-focus-shadow"><?php echo $safe($title); ?></a>
                         </h2>
+                        <?php theme_v4_card('excerpt'); ?>
                         <?php if ($excerpt !== '') : ?>
                             <p><?php echo $safe($excerpt); ?></p>
                         <?php endif; ?>
+                        <?php theme_v4_card('image'); ?>
+                        <?php echo theme_v4_card_image($post); // maskiert ?>
+                        <?php theme_v4_card(null); ?>
                     </article>
                 <?php endforeach; ?>
             </div>

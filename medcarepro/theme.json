@@ -1,10 +1,10 @@
 {
   "name": "MedCare Pro",
   "slug": "medcarepro",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.3.8",
+  "tested_up_to": "4.5.1",
 
   "templates": {
     "home":         "home.php",
@@ -789,6 +789,98 @@
           "max": 600,
           "step": 10,
           "description": "0 blendet den Auszug aus."
+        },
+        "card_ratio": {
+          "label": "Bildformat der Karten",
+          "type": "select",
+          "options": {
+            "theme": "Wie im Theme",
+            "16-9": "Breit (16:9)",
+            "3-2": "Foto (3:2)",
+            "4-3": "Klassisch (4:3)",
+            "1-1": "Quadrat (1:1)"
+          },
+          "default": "theme",
+          "description": "Gilt für die Beitragsbilder in Übersichten und auf der Startseite."
+        },
+        "card_order": {
+          "label": "Reihenfolge in den Karten",
+          "type": "widget_order",
+          "options": {
+            "terms": "Kategorie",
+            "title": "Titel",
+            "excerpt": "Textauszug",
+            "meta": "Datum und Autor",
+            "hidden": "Ausgeblendet"
+          },
+          "default": "terms title excerpt meta hidden",
+          "zones": {
+            "dividers": [
+              "hidden"
+            ],
+            "labels": [
+              "Sichtbar",
+              "Ausgeblendet"
+            ],
+            "fixed": {
+              "title": [
+                0
+              ]
+            }
+          },
+          "description": "Ziehen Sie eine Angabe unter „Ausgeblendet“, wenn sie nicht erscheinen soll."
+        },
+        "box_order": {
+          "label": "Reihenfolge der Boxen",
+          "type": "widget_order",
+          "options": {
+            "terms": "Kategorie und Schlagwörter",
+            "disclaimer": "Medizinischer Hinweis mit Links",
+            "share": "Teilen",
+            "related": "Ähnliche Beiträge",
+            "comments": "Kommentare"
+          },
+          "default": "terms disclaimer share related comments",
+          "zones": {
+            "dividers": []
+          },
+          "description": "Ausgeschaltete Boxen behalten ihren Platz."
+        },
+        "show_share": {
+          "label": "Teilen anzeigen",
+          "type": "checkbox",
+          "default": false
+        },
+        "share_targets": {
+          "label": "Ziele zum Teilen",
+          "type": "widget_order",
+          "options": {
+            "mail": "E-Mail",
+            "linkedin": "LinkedIn",
+            "xing": "XING",
+            "whatsapp": "WhatsApp",
+            "facebook": "Facebook",
+            "x": "X",
+            "bluesky": "Bluesky",
+            "hidden": "Ausgeblendet"
+          },
+          "default": "mail linkedin xing whatsapp hidden facebook x bluesky",
+          "zones": {
+            "dividers": [
+              "hidden"
+            ],
+            "labels": [
+              "Sichtbar",
+              "Ausgeblendet"
+            ]
+          },
+          "description": "Einfache Links ohne fremde Skripte. Daten fließen erst beim Anklicken."
+        },
+        "show_related": {
+          "label": "Ähnliche Beiträge anzeigen",
+          "type": "checkbox",
+          "default": false,
+          "description": "Bis zu drei weitere Beiträge derselben Kategorie."
         }
       }
     },
@@ -817,6 +909,27 @@
             ]
           },
           "description": "Der Kopfbereich steht immer oben."
+        }
+      }
+    },
+    "pages": {
+      "label": "Seiten",
+      "settings": {
+        "show_description": {
+          "label": "Beschreibung unter dem Titel",
+          "type": "checkbox",
+          "default": false,
+          "description": "Die Kurzbeschreibung aus den SEO-Angaben der Seite."
+        },
+        "show_image": {
+          "label": "Seitenbild anzeigen",
+          "type": "checkbox",
+          "default": false
+        },
+        "show_updated": {
+          "label": "Datum der letzten Änderung anzeigen",
+          "type": "checkbox",
+          "default": false
         }
       }
     },
@@ -896,6 +1009,168 @@
           "type": "text",
           "default": "Zur Startseite",
           "default_en": "Back to home"
+        },
+        "home_specialties_text": {
+          "label": "Fachgebiete: Text",
+          "type": "text",
+          "default": "Kompetente Versorgung in allen medizinischen Fachbereichen",
+          "default_en": "Competent care in all medical specialities"
+        },
+        "home_doctors_text": {
+          "label": "Ärzte: Text",
+          "type": "text",
+          "default": "Qualifizierte Experten für Ihre Gesundheit – geprüft und zertifiziert",
+          "default_en": "Qualified experts for your health, verified and certified"
+        },
+        "home_doctors_heading": {
+          "label": "Ärzte: Überschrift der Karte",
+          "type": "text",
+          "default": "Alle Ärzte & Therapeuten entdecken",
+          "default_en": "Discover all doctors and therapists"
+        },
+        "home_doctors_lead": {
+          "label": "Ärzte: Text der Karte",
+          "type": "textarea",
+          "default": "Finden Sie den passenden Spezialisten in Ihrer Nähe – mit Bewertungen, Öffnungszeiten und Online-Terminbuchung.",
+          "default_en": "Find the right specialist near you, with reviews, opening hours and online booking."
+        },
+        "home_booking_point_1": {
+          "label": "Termin: Punkt 1",
+          "type": "text",
+          "default": "Sofortige Online-Buchung – 24 Stunden, 7 Tage die Woche",
+          "default_en": "Instant online booking, 24 hours a day, 7 days a week"
+        },
+        "home_booking_point_2": {
+          "label": "Termin: Punkt 2",
+          "type": "text",
+          "default": "Automatische Erinnerungen per E-Mail",
+          "default_en": "Automatic reminders by email"
+        },
+        "home_booking_point_3": {
+          "label": "Termin: Punkt 3",
+          "type": "text",
+          "default": "DSGVO-konforme Datenhaltung nach § 203 StGB",
+          "default_en": "GDPR-compliant data storage under section 203 of the German Criminal Code"
+        },
+        "home_booking_point_4": {
+          "label": "Termin: Punkt 4",
+          "type": "text",
+          "default": "Für GKV- und PKV-Patienten verfügbar",
+          "default_en": "Available to patients with statutory and private insurance"
+        },
+        "home_booking_note": {
+          "label": "Termin: Hinweis unter den Schaltflächen",
+          "type": "text",
+          "default": "Ihre Daten werden gemäß DSGVO & § 203 StGB geschützt.",
+          "default_en": "Your data is protected under the GDPR and section 203 of the German Criminal Code."
+        },
+        "home_trust_heading": {
+          "label": "Vertrauen: Überschrift",
+          "type": "text",
+          "default": "Warum MedCare Pro?",
+          "default_en": "Why MedCare Pro?"
+        },
+        "home_trust_text": {
+          "label": "Vertrauen: Text",
+          "type": "text",
+          "default": "Qualität, Datenschutz und Verlässlichkeit – für Patienten und Ärzte",
+          "default_en": "Quality, data protection and reliability for patients and doctors"
+        },
+        "home_trust_1_title": {
+          "label": "Vertrauen 1: Überschrift",
+          "type": "text",
+          "default": "DSGVO & § 203 StGB",
+          "default_en": "GDPR & medical confidentiality"
+        },
+        "home_trust_1_text": {
+          "label": "Vertrauen 1: Text",
+          "type": "textarea",
+          "default": "Patientendaten werden nach höchsten Datenschutzstandards verarbeitet. Keine Datenweitergabe an Dritte.",
+          "default_en": "Patient data is processed to the highest data protection standards. No data is passed on to third parties."
+        },
+        "home_trust_2_title": {
+          "label": "Vertrauen 2: Überschrift",
+          "type": "text",
+          "default": "Geprüfte Ärzte",
+          "default_en": "Verified doctors"
+        },
+        "home_trust_2_text": {
+          "label": "Vertrauen 2: Text",
+          "type": "textarea",
+          "default": "Jedes Arztprofil wird vor der Freischaltung auf Approbation und Qualifikation verifiziert.",
+          "default_en": "Every doctor profile is checked for licence and qualification before it goes live."
+        },
+        "home_trust_3_title": {
+          "label": "Vertrauen 3: Überschrift",
+          "type": "text",
+          "default": "Online-Buchung 24/7",
+          "default_en": "Online booking 24/7"
+        },
+        "home_trust_3_text": {
+          "label": "Vertrauen 3: Text",
+          "type": "textarea",
+          "default": "Termin online vereinbaren – ohne Warteschleife, rund um die Uhr verfügbar.",
+          "default_en": "Book appointments online, without waiting on hold, around the clock."
+        },
+        "home_trust_4_title": {
+          "label": "Vertrauen 4: Überschrift",
+          "type": "text",
+          "default": "Echte Bewertungen",
+          "default_en": "Genuine reviews"
+        },
+        "home_trust_4_text": {
+          "label": "Vertrauen 4: Text",
+          "type": "textarea",
+          "default": "Verifizierte Patientenbewertungen helfen, den richtigen Arzt für Ihre Bedürfnisse zu finden.",
+          "default_en": "Verified patient reviews help you find the right doctor for your needs."
+        },
+        "home_cta_fallback": {
+          "label": "Registrierung: Text, wenn dort keiner eingetragen ist",
+          "type": "textarea",
+          "default": "Registrieren Sie sich und verwalten Sie Termine, Befunde und Nachrichten sicher und papierlos.",
+          "default_en": "Sign up and manage appointments, findings and messages securely and without paper."
+        },
+        "related_heading": {
+          "label": "Ähnliche Beiträge: Überschrift",
+          "type": "text",
+          "default": "Ähnliche Beiträge",
+          "default_en": "Related posts"
+        },
+        "post_disclaimer_heading": {
+          "label": "Medizinischer Hinweis: Überschrift",
+          "type": "text",
+          "default": "Medizinischer Hinweis",
+          "default_en": "Medical note"
+        },
+        "post_disclaimer_text": {
+          "label": "Medizinischer Hinweis: Text",
+          "type": "textarea",
+          "default": "Dieser Artikel dient ausschließlich der allgemeinen Information. Er ersetzt keine professionelle ärztliche Beratung. Bei gesundheitlichen Beschwerden wenden Sie sich bitte an einen Arzt.",
+          "default_en": "This article is for general information only. It does not replace professional medical advice. If you have health problems, please consult a doctor."
+        },
+        "footer_menu_heading": {
+          "label": "Menüspalte: Überschrift",
+          "type": "text",
+          "default": "Navigation",
+          "default_en": "Navigation"
+        },
+        "footer_patients_heading": {
+          "label": "Spalte „Für Patienten“: Überschrift",
+          "type": "text",
+          "default": "Für Patienten",
+          "default_en": "For patients"
+        },
+        "footer_doctors_heading": {
+          "label": "Spalte „Für Ärzte“: Überschrift",
+          "type": "text",
+          "default": "Für Ärzte",
+          "default_en": "For doctors"
+        },
+        "footer_legal_heading": {
+          "label": "Spalte „Rechtliches“: Überschrift",
+          "type": "text",
+          "default": "Rechtliches",
+          "default_en": "Legal"
         }
       }
     }

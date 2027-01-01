@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('FEDER_THEME_VERSION')) {
-    define('FEDER_THEME_VERSION', '2.5.0');
+    define('FEDER_THEME_VERSION', '2.6.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Templates und Core-Module geben kein eigenes <main> aus.
@@ -28,7 +28,7 @@ if (!defined('THEME_V4_MAIN_ID')) {
 require_once __DIR__ . '/includes/cms-v4-compat.php';
 
 // Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
-if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+if (!function_exists('theme_v4_page_intro') && PHP_SAPI !== 'cli') {
     if (!headers_sent()) {
         http_response_code(503);
         header('Retry-After: 60');
@@ -349,7 +349,7 @@ final class Feder_Theme
 Feder_Theme::instance();
 
 if (function_exists('theme_editor_boot')) {
-    theme_editor_boot('.fdr-prose');
+    theme_editor_boot('.fdr-prose', '.fdr-card__media,.fdr-teaser__media');
 }
 
 // ── Einstellungen & Ausgabe-Helfer ─────────────────────────────────────────────
@@ -787,7 +787,7 @@ if (!function_exists('feder_get_posts')) {
                 "SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.excerpt, p.excerpt_en, p.meta_description, p.featured_image, p.published_at,
                         p.created_at, p.updated_at, p.category_id, p.author_id, p.views, {$contentColumn},
                         {$sponsored}, c.name AS category_name, c.slug AS category_slug,
-                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), 'Redaktion') AS author_name
+                        COALESCE(NULLIF(p.author_display_name, ''), NULLIF(u.display_name, ''), '" . theme_v4_t('Redaktion', 'Editorial team') . "') AS author_name
                  FROM {$prefix}posts p
                  LEFT JOIN {$prefix}post_categories c ON c.id = p.category_id
                  LEFT JOIN {$prefix}users u ON u.id = p.author_id
@@ -997,7 +997,7 @@ if (!function_exists('feder_social_links')) {
 
         $email = feder_text('feder_author', 'social_email');
         if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) !== false) {
-            $links[] = ['label' => 'E-Mail', 'url' => 'mailto:' . $email, 'icon' => 'mail'];
+            $links[] = ['label' => theme_v4_t('E-Mail', 'Email'), 'url' => 'mailto:' . $email, 'icon' => 'mail'];
         }
         if (feder_flag('feder_author', 'show_rss', true)) {
             $links[] = ['label' => 'RSS-Feed', 'url' => feder_feed_url(), 'icon' => 'rss'];

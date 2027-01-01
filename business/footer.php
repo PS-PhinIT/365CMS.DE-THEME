@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -94,7 +99,7 @@ $bizContactLinks = theme_v4_filter_links([
                 <!-- Navigation -->
                 <?php if ($bizFooterNavHtml !== '') : ?>
                 <nav class="biz-footer-col" aria-labelledby="biz-footer-nav-title">
-                    <h2 class="biz-footer-heading" id="biz-footer-nav-title"><?php echo theme_v4_e($bizT('Navigation', 'Navigation')); ?></h2>
+                    <h2 class="biz-footer-heading" id="biz-footer-nav-title"><?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Navigation', 'Navigation')); ?></h2>
                     <?php echo $bizFooterNavHtml; // biz_nav_menu(): alle Werte escaped ?>
                 </nav>
                 <?php endif; ?>
@@ -102,7 +107,7 @@ $bizContactLinks = theme_v4_filter_links([
                 <!-- Services -->
                 <?php if ($bizServiceLinks !== []) : ?>
                 <div class="biz-footer-col">
-                    <h2 class="biz-footer-heading"><?php echo theme_v4_e($bizT('Leistungen', 'Services')); ?></h2>
+                    <h2 class="biz-footer-heading"><?php echo theme_v4_e(theme_v4_copy('footer_services_heading', 'Leistungen', 'Services')); ?></h2>
                     <ul>
                         <?php foreach ($bizServiceLinks as $bizLink) : ?>
                         <li><a href="<?php echo htmlspecialchars($bizLink['url'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($bizLink['label'], ENT_QUOTES, 'UTF-8'); ?></a></li>
@@ -114,7 +119,7 @@ $bizContactLinks = theme_v4_filter_links([
                 <!-- Kontakt -->
                 <?php if ($bizContactLinks !== []) : ?>
                 <div class="biz-footer-col">
-                    <h2 class="biz-footer-heading"><?php echo theme_v4_e($bizT('Kontakt', 'Contact')); ?></h2>
+                    <h2 class="biz-footer-heading"><?php echo theme_v4_e(theme_v4_copy('footer_contact_heading', 'Kontakt', 'Contact')); ?></h2>
                     <ul>
                         <?php foreach ($bizContactLinks as $bizLink) : ?>
                         <li><a href="<?php echo htmlspecialchars($bizLink['url'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($bizLink['label'], ENT_QUOTES, 'UTF-8'); ?></a></li>

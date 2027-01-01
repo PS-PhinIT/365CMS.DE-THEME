@@ -42,9 +42,9 @@ return [
             'contact' => ['title' => 'Kontakt', 'sections' => ['contact' => 'Kontakt']],
         ],
         'Inhalte' => [
-            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge']],
-            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'search' => 'Suche']],
-            'pages' => ['title' => 'Seiten', 'sections' => ['notfound' => 'Fehlerseite']],
+            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'boxes' => 'Unter dem Beitrag']],
+            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'cards' => 'Karten', 'search' => 'Suche']],
+            'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite']],
         ],
         'Technik' => [
             'code' => ['title' => 'Eigener Code', 'sections' => ['code' => 'Eigener Code', 'services_ext' => 'Externe Dienste']],
@@ -98,6 +98,12 @@ return [
             'description' => 'Texte, Links und Farben im Fuß der Seite.',
             'groups' => [
                 ['title' => 'Texte', 'fields' => ['footer.*']],
+                [
+                    'title' => 'Überschriften der Spalten',
+                    'strip' => ['Spalte ', ': Überschrift'],
+                    'description' => 'Spalten ohne Links erscheinen nicht.',
+                    'fields' => ['texts.footer_menu_heading', 'texts.footer_sections_heading'],
+                ],
             ],
         ],
         'home' => [
@@ -116,6 +122,7 @@ return [
                 ['title' => 'Aufmacher', 'fields' => ['rs_home.top_heading']],
                 ['title' => 'Neueste Meldungen', 'fields' => ['rs_home.latest_*']],
                 ['title' => 'Meistgelesen', 'fields' => ['rs_home.popular_*']],
+                ['title' => 'Weitere Texte', 'fields' => ['texts.home_latest_link']],
             ],
         ],
         'ressorts' => [
@@ -125,6 +132,7 @@ return [
             'groups' => [
                 ['title' => 'Ressorts', 'fields' => ['rs_home.ressort_*']],
                 ['title' => 'Im Fokus', 'strip' => ['Im Fokus: '], 'fields' => ['rs_home.focus_*']],
+                ['title' => 'Weitere Texte', 'fields' => ['texts.home_section_prefix', 'texts.home_focus_link']],
             ],
         ],
         'newsletter' => [
@@ -156,9 +164,25 @@ return [
             'preview' => 'post',
             'description' => 'Aufbau einzelner Beiträge.',
             'groups' => [
-                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_*', 'rs_article.show_reading_time', 'rs_article.show_updated']],
-                ['title' => 'Unter dem Beitrag', 'fields' => ['rs_article.show_share', 'rs_article.show_comments']],
+                [
+                    'title' => 'Angaben zum Beitrag',
+                    'fields' => ['posts.show_image', 'posts.show_date', 'posts.show_author', 'posts.show_terms', 'rs_article.show_reading_time', 'rs_article.show_updated'],
+                ],
+            ],
+        ],
+        'boxes' => [
+            'title' => 'Unter dem Beitrag',
+            'preview' => 'post',
+            'description' => 'Boxen unter dem Text, Teilen und ähnliche Beiträge.',
+            'groups' => [
+                [
+                    'title' => 'Boxen',
+                    'description' => 'Alles, was unter dem Text eines Beitrags steht.',
+                    'fields' => ['posts.box_order', 'rs_article.show_comments'],
+                ],
+                ['title' => 'Teilen', 'toggle' => 'rs_article.show_share', 'fields' => ['posts.share_targets']],
                 ['title' => 'Mehr zum Thema', 'toggle' => 'rs_article.show_related', 'fields' => ['rs_article.related_heading']],
+                ['title' => 'Texte', 'fields' => ['texts.post_tags_heading']],
             ],
         ],
         'archive' => [
@@ -235,8 +259,25 @@ return [
                 ['title' => 'Freigaben', 'fields' => ['advanced.tracking_csp_hosts']],
             ],
         ],
+        'cards' => [
+            'title' => 'Beitragskarten',
+            'preview' => 'blog',
+            'description' => 'Bildformat und Angaben der Beiträge in Übersichten.',
+            'groups' => [
+                ['title' => 'Bild', 'fields' => ['posts.card_ratio']],
+                ['title' => 'Angaben', 'fields' => ['posts.card_order']],
+            ],
+        ],
+        'pages' => [
+            'title' => 'Seiten',
+            'preview' => 'page',
+            'description' => 'Angaben auf einzelnen Seiten wie „Über uns“.',
+            'groups' => [
+                ['title' => 'Anzeige', 'fields' => ['pages.show_description', 'pages.show_image', 'pages.show_updated']],
+            ],
+        ],
     ],
-    'aliases' => ['rs_ticker' => 'ticker', 'rs_home' => 'hero', 'rs_article' => 'posts', 'advanced' => 'code', 'texts' => 'archive'],
+    'aliases' => ['rs_ticker' => 'ticker', 'rs_home' => 'hero', 'rs_article' => 'posts', 'advanced' => 'code', 'texts' => 'footer'],
     'contrast' => [
         'colors.text_color' => 'colors.paper_color',
         'colors.muted_color' => 'colors.paper_color',

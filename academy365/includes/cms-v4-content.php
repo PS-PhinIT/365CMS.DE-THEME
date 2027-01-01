@@ -1,6 +1,6 @@
 <?php
 /**
- * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.6.0, Ergänzung zu cms-v4-compat.php).
+ * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.7.0, Ergänzung zu cms-v4-compat.php).
  *
  * Die Datei ist in allen Public Themes identisch und wird von cms-v4-compat.php geladen. Sie setzt den Datenvertrag des
  * Core-ThemeRouters für Listen, Suche und Beiträge einmal um, statt ihn in jedem Theme einzeln nachzubauen:
@@ -517,34 +517,238 @@ if (!function_exists('theme_v4_list_excerpt')) {
 
 if (!function_exists('theme_v4_section')) {
     /**
-     * Abschnitte der Startseite in der Reihenfolge aus dem Theme-Editor: Vor jedem Abschnitt steht theme_v4_section('name'),
-     * nach dem letzten theme_v4_section(null). Abschnitte, die das Feld `home.section_order` nicht kennt, folgen am Ende.
+     * Gibt Abschnitte in der Reihenfolge aus dem Theme-Editor aus: Vor jedem Abschnitt steht theme_v4_section('name'), nach dem
+     * letzten theme_v4_section(null). Abschnitte, die das Reihenfolge-Feld nicht kennt, folgen am Ende.
+     *
+     * Vorgabe ist die Startseite (`home.section_order`). Karten und Beiträge haben eigene Felder, siehe theme_v4_card() und
+     * theme_v4_box(); sie dürfen innerhalb eines Abschnitts der Startseite stehen.
      */
-    function theme_v4_section(?string $id): void
+    function theme_v4_section(?string $id, string $group = 'home', string $key = 'section_order'): void
     {
         static $parts = [];
-        static $current = null;
+        static $current = [];
 
-        if ($current !== null) {
-            $parts[$current] = (string) ob_get_clean();
+        $list = $group . '.' . $key;
+        if (isset($current[$list])) {
+            $parts[$list][$current[$list]] = (string) ob_get_clean();
         }
-        $current = $id;
+        $current[$list] = $id;
         if ($id !== null) {
             ob_start();
 
             return;
         }
 
+        $found = $parts[$list] ?? [];
         $known = [];
-        $order = array_keys($parts);
+        $order = array_keys($found);
         if (function_exists('theme_editor_order')) {
-            $known = array_map('strval', array_keys((array) (theme_editor_field('home', 'section_order')['options'] ?? [])));
-            $order = $known !== [] ? theme_editor_order('home', 'section_order') : $order;
+            $known = array_map('strval', array_keys((array) (theme_editor_field($group, $key)['options'] ?? [])));
+            $order = $known !== [] ? theme_editor_order($group, $key) : $order;
         }
-        foreach (array_merge($order, array_diff(array_keys($parts), $known, $order)) as $name) {
-            echo $parts[$name] ?? '';
+        foreach (array_merge($order, array_diff(array_keys($found), $known, $order)) as $name) {
+            echo $found[$name] ?? '';
         }
-        $parts = [];
+        unset($parts[$list], $current[$list]);
+    }
+}
+
+// ── Beitragskarten, Boxen, Teilen, Seiten ────────────────────────────────────
+
+if (!function_exists('theme_v4_card')) {
+    /** Teil einer Beitragskarte; Reihenfolge und Auswahl aus `posts.card_order`. */
+    function theme_v4_card(?string $id = null): void
+    {
+        theme_v4_section($id, 'posts', 'card_order');
+    }
+}
+
+if (!function_exists('theme_v4_box')) {
+    /** Box unter dem Text eines Beitrags; Reihenfolge aus `posts.box_order`. */
+    function theme_v4_box(?string $id = null): void
+    {
+        theme_v4_section($id, 'posts', 'box_order');
+    }
+}
+
+if (!function_exists('theme_v4_date')) {
+    /** Datum in der Schreibweise der Seitensprache, leer bei ungültigem Wert. */
+    function theme_v4_date(mixed $value, mixed $contentLocale = null): string
+    {
+        $time = is_string($value) && trim($value) !== '' ? strtotime($value) : false;
+
+        return $time === false ? '' : date(theme_v4_t('d.m.Y', 'M j, Y', $contentLocale), $time);
+    }
+}
+
+if (!function_exists('theme_v4_card_meta')) {
+    /** Datum, Autor und Kategorie eines Beitrags für Karten (fertiges HTML). Die Auswahl folgt den Angaben zum Beitrag. */
+    function theme_v4_card_meta(object|array $post): string
+    {
+        $data = is_array($post) ? $post : get_object_vars($post);
+        $parts = array_filter([
+            theme_v4_flag('posts', 'show_date', true) ? theme_v4_date($data['published_at'] ?? $data['created_at'] ?? '') : '',
+            theme_v4_flag('posts', 'show_author', true) ? trim((string) ($data['author_name'] ?? '')) : '',
+            theme_v4_flag('posts', 'show_terms', true) ? trim((string) ($data['category_name'] ?? '')) : '',
+        ], static fn(string $part): bool => $part !== '');
+
+        return $parts === [] ? '' : '<p class="theme-v4-card-meta">' . theme_v4_e(implode(' · ', $parts)) . '</p>';
+    }
+}
+
+if (!function_exists('theme_v4_card_image')) {
+    /** Beitragsbild einer Karte mit Link (fertiges HTML, leer ohne Bild). */
+    function theme_v4_card_image(object|array $post): string
+    {
+        $data = is_array($post) ? $post : get_object_vars($post);
+        $image = theme_v4_image_url($data['featured_image'] ?? '');
+
+        return $image === '' ? '' : '<a class="theme-v4-card-image" href="' . theme_v4_e(theme_v4_post_url($post)) . '" tabindex="-1" aria-hidden="true">'
+            . theme_v4_img($image, '', ['item' => $post, 'sizes' => '(max-width: 768px) 100vw, 420px']) . '</a>';
+    }
+}
+
+if (!function_exists('theme_v4_image_url')) {
+    /** Bildadresse aus dem Core: absolute Adresse oder Pfad der eigenen Website, sonst leer. */
+    function theme_v4_image_url(mixed $value): string
+    {
+        $url = trim(is_scalar($value) ? (string) $value : '');
+        if ($url === '' || preg_match('/[\x00-\x1F\x7F]/', $url) === 1 || str_starts_with($url, '//')) {
+            return '';
+        }
+        if (preg_match('#^https?://#i', $url) === 1) {
+            return filter_var($url, FILTER_VALIDATE_URL) !== false ? $url : '';
+        }
+
+        return preg_match('#^[a-z][a-z0-9+.-]*:#i', $url) === 1 ? '' : theme_v4_site_url('/' . ltrim($url, '/'));
+    }
+}
+
+if (!function_exists('theme_v4_share_links')) {
+    /**
+     * Ziele zum Teilen in der Reihenfolge aus `posts.share_targets`. `link` und `print` haben keine Adresse; das Theme zeigt
+     * sie nur, wenn es die Schaltflächen dafür mitbringt.
+     *
+     * @return list<array{id: string, label: string, url: string}>
+     */
+    function theme_v4_share_links(string $title, string $url): array
+    {
+        $link = rawurlencode($url);
+        $text = rawurlencode($title);
+        $both = rawurlencode($title . ' ' . $url);
+        $targets = [
+            'link' => [theme_v4_t('Link kopieren', 'Copy link'), ''],
+            'print' => [theme_v4_t('Artikel drucken', 'Print article'), ''],
+            'mail' => [theme_v4_t('Per E-Mail teilen', 'Share by email'), 'mailto:?subject=' . $text . '&body=' . $link],
+            'linkedin' => [theme_v4_t('Auf LinkedIn teilen', 'Share on LinkedIn'), 'https://www.linkedin.com/sharing/share-offsite/?url=' . $link],
+            'xing' => [theme_v4_t('Auf XING teilen', 'Share on XING'), 'https://www.xing.com/spi/shares/new?url=' . $link],
+            'facebook' => [theme_v4_t('Auf Facebook teilen', 'Share on Facebook'), 'https://www.facebook.com/sharer/sharer.php?u=' . $link],
+            'x' => [theme_v4_t('Auf X teilen', 'Share on X'), 'https://x.com/intent/post?text=' . $text . '&url=' . $link],
+            'bluesky' => [theme_v4_t('Auf Bluesky teilen', 'Share on Bluesky'), 'https://bsky.app/intent/compose?text=' . $both],
+            'whatsapp' => [theme_v4_t('Per WhatsApp teilen', 'Share via WhatsApp'), 'https://wa.me/?text=' . $both],
+        ];
+        $links = [];
+        foreach (function_exists('theme_editor_order') ? theme_editor_order('posts', 'share_targets') : [] as $id) {
+            if (isset($targets[$id])) {
+                $links[] = ['id' => $id, 'label' => $targets[$id][0], 'url' => $targets[$id][1]];
+            }
+        }
+
+        return $links;
+    }
+}
+
+if (!function_exists('theme_v4_share_icon')) {
+    /** Symbol eines Ziels zum Teilen als Inline-SVG, für Ziele ohne eigenes Symbol im Theme. */
+    function theme_v4_share_icon(string $id, string $class = ''): string
+    {
+        $paths = [
+            'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+            'linkedin' => '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-7m0 3.5a2.5 2.5 0 0 1 5 0V17"/>',
+            'xing' => '<path d="M5 7h3l2.5 4L7 17H4l3.5-6zM17 3h3l-6 10 4 8h-3l-4-8z"/>',
+            'facebook' => '<path d="M14 21v-8h3l.5-3.5H14V7.5C14 6.5 14.5 6 15.5 6h2V3h-3A4 4 0 0 0 10.5 7v2.5H8V13h2.5v8"/>',
+            'x' => '<path d="M4 4l16 16M20 4 4 20"/>',
+            'bluesky' => '<path d="M6.3 4.5C8.6 6.2 11 9.8 12 11.8c1-2 3.4-5.6 5.7-7.3 1.7-1.2 4.3-2.1 4.3.9 0 .6-.3 5-.5 5.7-.7 2.4-3 3-5 2.7 3.6.6 4.5 2.7 2.5 4.7-3.8 3.9-5.4-1-5.8-2.2-.1-.3-.2-.3-.3 0-.4 1.2-2 6.1-5.8 2.2-2-2-1.1-4.1 2.5-4.7-2 .3-4.3-.3-5-2.7C2.3 10.4 2 6 2 5.4c0-3 2.6-2.1 4.3-.9z"/>',
+            'whatsapp' => '<path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.3 2 2 3.7 4 4l1-1.2"/>',
+        ];
+
+        return isset($paths[$id]) ? '<svg' . ($class !== '' ? ' class="' . theme_v4_e($class) . '"' : '') . ' viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[$id] . '</svg>' : '';
+    }
+}
+
+if (!function_exists('theme_v4_share')) {
+    /** Leiste zum Teilen eines Beitrags (fertiges HTML, leer wenn im Theme-Editor ausgeschaltet). Nur Links, keine fremden Skripte. */
+    function theme_v4_share(object|array $post): string
+    {
+        if (!theme_v4_flag('posts', 'show_share')) {
+            return '';
+        }
+        $data = is_array($post) ? $post : get_object_vars($post);
+        $url = theme_v4_post_url($post);
+        $html = '';
+        foreach (theme_v4_share_links(trim((string) ($data['title'] ?? '')), preg_match('#^https?://#i', $url) === 1 ? $url : theme_v4_site_url($url)) as $link) {
+            $html .= $link['url'] === '' ? '' : '<li><a href="' . theme_v4_e($link['url']) . '"' . (str_starts_with($link['url'], 'http') ? ' target="_blank" rel="noopener noreferrer"' : '') . ' aria-label="' . theme_v4_e($link['label']) . '" title="' . theme_v4_e($link['label']) . '">'
+                . theme_v4_share_icon($link['id']) . '</a></li>';
+        }
+
+        return $html === '' ? '' : '<div class="theme-v4-share"><span>' . theme_v4_e(theme_v4_t('Teilen', 'Share')) . '</span><ul>' . $html . '</ul></div>';
+    }
+}
+
+if (!function_exists('theme_v4_related')) {
+    /** Weitere Beiträge derselben Kategorie (fertiges HTML, leer wenn im Theme-Editor ausgeschaltet oder ohne Treffer). */
+    function theme_v4_related(object|array $post, int $limit = 3): string
+    {
+        $data = is_array($post) ? $post : get_object_vars($post);
+        if (!theme_v4_flag('posts', 'show_related') || (int) ($data['category_id'] ?? 0) < 1) {
+            return '';
+        }
+
+        try {
+            $db = \CMS\Database::instance();
+            $posts = theme_v4_localize_posts($db->get_results(
+                'SELECT p.id, p.title, p.title_en, p.slug, p.slug_en, p.published_at, p.created_at FROM ' . $db->getPrefix() . 'posts p
+                 WHERE p.category_id = ? AND p.id <> ? AND ' . theme_v4_posts_where_sql('p') . ' ORDER BY p.published_at DESC, p.id DESC LIMIT ' . max(1, min(12, $limit)),
+                [(int) $data['category_id'], (int) ($data['id'] ?? 0)]
+            ) ?: []);
+        } catch (\Throwable) {
+            return '';
+        }
+        $html = '';
+        foreach ($posts as $item) {
+            $html .= '<li><a href="' . theme_v4_e(theme_v4_post_url($item)) . '">' . theme_v4_e((string) ($item->title ?? '')) . '</a> <span>' . theme_v4_e(theme_v4_date($item->published_at ?? $item->created_at ?? '')) . '</span></li>';
+        }
+
+        return $html === '' ? '' : '<section class="theme-v4-related" aria-labelledby="theme-v4-related-title"><h2 id="theme-v4-related-title">' . theme_v4_e(theme_v4_copy('related_heading', 'Ähnliche Beiträge', 'Related posts')) . '</h2><ul>' . $html . '</ul></section>';
+    }
+}
+
+if (!function_exists('theme_v4_page_intro')) {
+    /**
+     * Beschreibung, Datum der letzten Änderung und Bild unter dem Titel einer Seite (fertiges HTML). Was erscheint, steht in der
+     * Gruppe `pages` des Theme-Editors. `$parts` begrenzt die Angaben, wenn das Theme eine davon selbst zeigt. Ansichten der Core-Module haben keine Nummer und bleiben ohne diese Angaben.
+     */
+    function theme_v4_page_intro(object|array $page, array $parts = ['description', 'updated', 'image']): string
+    {
+        $data = is_array($page) ? $page : get_object_vars($page);
+        if ((int) ($data['id'] ?? 0) < 1) {
+            return '';
+        }
+        $html = '';
+        $description = trim((string) ($data['meta_description'] ?? $data['excerpt'] ?? ''));
+        if (in_array('description', $parts, true) && $description !== '' && theme_v4_flag('pages', 'show_description')) {
+            $html .= '<p class="theme-v4-lead">' . theme_v4_e($description) . '</p>';
+        }
+        $updated = in_array('updated', $parts, true) && theme_v4_flag('pages', 'show_updated') ? theme_v4_date(theme_v4_updated_at($page)) : '';
+        if ($updated !== '') {
+            $html .= '<p class="theme-v4-card-meta">' . theme_v4_e(theme_v4_t('Zuletzt aktualisiert:', 'Last updated:') . ' ' . $updated) . '</p>';
+        }
+        $image = in_array('image', $parts, true) && theme_v4_flag('pages', 'show_image') ? theme_v4_image_url($data['featured_image'] ?? '') : '';
+        if ($image !== '') {
+            $html .= '<figure class="theme-v4-page-image">' . theme_v4_img($image, trim((string) ($data['title'] ?? '')), ['lcp' => true, 'item' => $page, 'sizes' => '(max-width: 900px) 100vw, 900px']) . '</figure>';
+        }
+
+        return $html;
     }
 }
 

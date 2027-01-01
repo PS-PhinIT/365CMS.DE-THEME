@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 
 // ── Hero ────────────────────────────────────────────────────────────────────
@@ -102,7 +107,7 @@ $talents = [
     ],
     [
         'name'        => 'Tarek Aksoy',
-        'role'        => 'DevOps Engineer · 6 J. Erfahrung',
+        'role'        => theme_v4_t('DevOps Engineer · 6 J. Erfahrung', 'DevOps engineer · 6 years of experience'),
         'location'    => 'Remote (DE)',
         'stage'       => 'screened',
         'skills'      => ['Kubernetes', 'Terraform', 'Azure'],
@@ -111,8 +116,8 @@ $talents = [
     ],
     [
         'name'        => 'Marie Schäfer',
-        'role'        => 'Marketing-Manager B2B SaaS',
-        'location'    => 'München',
+        'role'        => theme_v4_t('Marketing-Manager B2B SaaS', 'Marketing manager B2B SaaS'),
+        'location'    => theme_v4_t('München', 'Munich'),
         'stage'       => 'offer',
         'skills'      => ['Content', 'Analytics', 'HubSpot'],
         'available'   => true,
@@ -122,30 +127,30 @@ $talents = [
 
 $jobs = [
     [
-        'title'    => 'Lead Backend Engineer (m/w/d)',
+        'title'    => theme_v4_t('Lead Backend Engineer (m/w/d)', 'Lead backend engineer (m/f/d)'),
         'company'  => 'Helio Health GmbH',
         'location' => 'Hamburg · Hybrid',
         'salary'   => '75.000 – 95.000 €',
         'remote'   => true,
-        'tags'     => ['Vollzeit', 'PHP 8.4', 'Senior'],
+        'tags'     => [theme_v4_t('Vollzeit', 'Full-time'), 'PHP 8.4', 'Senior'],
         'href'     => '/jobs/lead-backend-helio',
     ],
     [
         'title'    => 'People & Culture Specialist',
         'company'  => 'Atlas Manufacturing AG',
-        'location' => 'Stuttgart · vor Ort',
+        'location' => theme_v4_t('Stuttgart · vor Ort', 'Stuttgart · on site'),
         'salary'   => '52.000 – 62.000 €',
         'remote'   => false,
-        'tags'     => ['Vollzeit', 'HR Generalist', '3+ J. Erfahrung'],
+        'tags'     => [theme_v4_t('Vollzeit', 'Full-time'), 'HR Generalist', theme_v4_t('3+ J. Erfahrung', '3+ years of experience')],
         'href'     => '/jobs/people-atlas',
     ],
     [
-        'title'    => 'Werkstudent:in Recruiting',
+        'title'    => theme_v4_t('Werkstudent:in Recruiting', 'Working student, recruiting'),
         'company'  => 'NorthCode IT',
         'location' => 'Remote (EU)',
         'salary'   => '18 € / h',
         'remote'   => true,
-        'tags'     => ['Werkstudium', '20 h / Woche', 'Remote'],
+        'tags'     => [theme_v4_t('Werkstudium', 'Student job'), theme_v4_t('20 h / Woche', '20 h / week'), 'Remote'],
         'href'     => '/jobs/werkstudent-northcode',
     ],
 ];
@@ -154,7 +159,7 @@ $jobs = [
 <main id="main" class="pf-main">
 
     <!-- ── HERO ─────────────────────────────────────────────────────────── -->
-    <section class="pf-hero" aria-label="Einleitung">
+    <section class="pf-hero" aria-label="<?php echo theme_v4_e(theme_v4_t('Einleitung', 'Introduction')); ?>">
         <div class="pf-container">
             <div class="pf-hero-inner<?php echo $showDemo ? '' : ' pf-hero-inner--single'; ?>">
                 <div class="pf-hero-copy">
@@ -193,7 +198,7 @@ $jobs = [
             </div>
 
             <?php if ($showRibbon) : ?>
-                <div class="pf-pipeline-ribbon" role="group" aria-label="Pipeline-Übersicht">
+                <div class="pf-pipeline-ribbon" role="group" aria-label="<?php echo theme_v4_e(theme_v4_t('Pipeline-Übersicht', 'Pipeline overview')); ?>">
                     <?php $stepNum = 1; foreach ($stageCounts as $key => $count) : ?>
                         <div class="pf-pipeline-step pf-pipeline-step--<?php echo $safe($key); ?>">
                             <span class="pf-pipeline-step-num">STAGE 0<?php echo $stepNum++; ?></span>
@@ -214,7 +219,7 @@ $jobs = [
     <section class="pf-section" aria-label="<?php echo $safe($kpiTitle); ?>">
         <div class="pf-container">
             <div class="pf-section-header">
-                <span class="pf-section-eyebrow">Live-Metriken</span>
+                <span class="pf-section-eyebrow"><?php echo theme_v4_e(theme_v4_t('Live-Metriken', 'Live metrics')); ?></span>
                 <h2><?php echo $safe($kpiTitle), $kpisAreDemo ? $demoChip : ''; ?></h2>
             </div>
             <div class="pf-kpi-strip pf-kpi-strip--<?php echo count($kpis); ?>">
@@ -235,7 +240,7 @@ $jobs = [
     <section class="pf-section pf-section--alt" data-demo-content="talents" aria-label="<?php echo $safe($talentTitle); ?>">
         <div class="pf-container">
             <div class="pf-section-header">
-                <span class="pf-section-eyebrow">Talent-Pool</span>
+                <span class="pf-section-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_talent_eyebrow', 'Talent-Pool', 'Talent pool')); ?></span>
                 <h2><?php echo $safe($talentTitle), $demoChip; ?></h2>
                 <?php if ($talentSubtitle !== '') : ?>
                     <p><?php echo $safe($talentSubtitle); ?></p>
@@ -249,7 +254,7 @@ $jobs = [
             <?php if ($candidatesHref !== '') : ?>
             <div class="pf-section-cta">
                 <a href="<?php echo $safe($candidatesHref); ?>" class="pf-btn pf-btn-ghost pf-focus-shadow">
-                    Alle Kandidaten anzeigen <span aria-hidden="true">→</span>
+                    <?php echo theme_v4_e(theme_v4_t('Alle Kandidaten anzeigen', 'Show all candidates')); ?> <span aria-hidden="true">→</span>
                 </a>
             </div>
             <?php endif; ?>
@@ -261,7 +266,7 @@ $jobs = [
     <section class="pf-section pf-section--surface" data-demo-content="jobs" aria-label="<?php echo $safe($jobsTitle); ?>">
         <div class="pf-container">
             <div class="pf-section-header">
-                <span class="pf-section-eyebrow">Stellenmarkt</span>
+                <span class="pf-section-eyebrow"><?php echo theme_v4_e(theme_v4_copy('home_jobs_eyebrow', 'Stellenmarkt', 'Job market')); ?></span>
                 <h2><?php echo $safe($jobsTitle), $demoChip; ?></h2>
                 <?php if ($jobsSubtitle !== '') : ?>
                     <p><?php echo $safe($jobsSubtitle); ?></p>
@@ -303,7 +308,7 @@ $jobs = [
                         </div>
                         <?php if ($jHref !== '') : ?>
                         <div class="pf-job-cta-row">
-                            <a href="<?php echo $jHref; ?>" class="pf-btn pf-btn-primary pf-btn-sm pf-focus-shadow">Details &amp; Bewerben</a>
+                            <a href="<?php echo $jHref; ?>" class="pf-btn pf-btn-primary pf-btn-sm pf-focus-shadow"><?php echo theme_v4_e(theme_v4_t('Details & Bewerben', 'Details & apply')); ?></a>
                             <?php // „Merken“ (GET `?action=save`) entfernt: kein Handler im Theme/Core, eine Merkfunktion per GET wäre zudem CSRF-anfällig. ?>
                         </div>
                         <?php endif; ?>

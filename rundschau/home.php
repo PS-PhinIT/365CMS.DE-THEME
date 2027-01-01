@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $top = rundschau_get_posts(['limit' => 5, 'with_content' => true]);
 $lead = $top[0] ?? null;
 $secondary = array_slice($top, 1, 4);
@@ -40,12 +45,12 @@ $focusTag = rundschau_text('rs_home', 'focus_tag');
 $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $focusTag]) : [];
 ?>
 <div class="rs-container rs-home">
-    <h1 class="rs-visually-hidden"><?php echo rundschau_e(rundschau_site_title()); ?> – Nachrichten</h1>
+    <h1 class="rs-visually-hidden"><?php echo rundschau_e(rundschau_site_title()); ?> <?php echo theme_v4_e(theme_v4_t('– Nachrichten', '– News')); ?></h1>
 
     <?php if ($lead === null) : ?>
         <div class="rs-empty">
-            <h2>Noch keine Meldungen</h2>
-            <p>Sobald Beiträge veröffentlicht sind, erscheinen hier Top-Themen, Ressorts und die meistgelesenen Meldungen.</p>
+            <h2><?php echo theme_v4_e(theme_v4_t('Noch keine Meldungen', 'No news yet')); ?></h2>
+            <p><?php echo theme_v4_e(theme_v4_t('Sobald Beiträge veröffentlicht sind, erscheinen hier Top-Themen, Ressorts und die meistgelesenen Meldungen.', 'As soon as posts are published, top stories, sections and the most-read news appear here.')); ?></p>
         </div>
     <?php else : ?>
         <section class="rs-top" aria-labelledby="rs-top-title">
@@ -80,7 +85,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
                                     </li>
                                 <?php endforeach; ?>
                             </ol>
-                            <a class="rs-more" href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>">Alle Meldungen<?php echo rundschau_icon('arrow'); ?></a>
+                            <a class="rs-more" href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>"><?php echo theme_v4_e(theme_v4_copy('home_latest_link', 'Alle Meldungen', 'All news')); ?><?php echo rundschau_icon('arrow'); ?></a>
                         </section>
                     <?php endif; ?>
 
@@ -114,7 +119,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
         <section class="rs-ressort <?php echo rundschau_e(rundschau_ressort_class((string) $ressort['slug'])); ?>" aria-labelledby="<?php echo rundschau_e($headingId); ?>">
             <header class="rs-ressort__head">
                 <h2 class="rs-ressort__title" id="<?php echo rundschau_e($headingId); ?>"><a href="<?php echo rundschau_e($ressort['url']); ?>"><?php echo rundschau_e($ressort['name']); ?></a></h2>
-                <a class="rs-more" href="<?php echo rundschau_e($ressort['url']); ?>">Mehr aus <?php echo rundschau_e($ressort['name']); ?><?php echo rundschau_icon('arrow'); ?></a>
+                <a class="rs-more" href="<?php echo rundschau_e($ressort['url']); ?>"><?php echo theme_v4_e(theme_v4_copy('home_section_prefix', 'Mehr aus', 'More from')); ?> <?php echo rundschau_e($ressort['name']); ?><?php echo rundschau_icon('arrow'); ?></a>
             </header>
             <div class="rs-ressort__grid<?php echo $index % 2 === 1 ? ' rs-ressort__grid--flip' : ''; ?>">
                 <div class="rs-ressort__lead">
@@ -139,7 +144,7 @@ $focusItems = $focusTag !== '' ? rundschau_get_posts(['limit' => 4, 'tag' => $fo
         <div class="rs-container">
             <header class="rs-focus__head">
                 <h2 class="rs-focus__title" id="rs-focus-title"><?php echo rundschau_e(rundschau_text('rs_home', 'focus_heading', 'Im Fokus')); ?></h2>
-                <a class="rs-more rs-more--light" href="<?php echo rundschau_e(rundschau_archive_url('tag', $focusTag)); ?>">Alle Beiträge zum Thema<?php echo rundschau_icon('arrow'); ?></a>
+                <a class="rs-more rs-more--light" href="<?php echo rundschau_e(rundschau_archive_url('tag', $focusTag)); ?>"><?php echo theme_v4_e(theme_v4_copy('home_focus_link', 'Alle Beiträge zum Thema', 'All posts on this topic')); ?><?php echo rundschau_icon('arrow'); ?></a>
             </header>
             <div class="rs-grid rs-grid--4">
                 <?php foreach ($focusItems as $item) : ?>

@@ -1,10 +1,10 @@
 {
     "name": "Feder",
     "slug": "feder",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
-    "tested_up_to": "4.3.8",
+    "tested_up_to": "4.5.1",
     "author": "PHINIT.DE",
     "description": "Lesefokussiertes Blog-Theme für Autor:innen, Essays und persönliche Blogs – Serifen-Typografie (Fraunces + Literata), Papier-Palette mit Bordeaux-Akzent, Hell-/Dunkelmodus, Lesefortschritt, Autorenbox und verwandte Beiträge.",
     "textdomain": "feder",
@@ -198,13 +198,25 @@
                 "show_date": {"label": "Datum anzeigen", "type": "checkbox", "default": true},
                 "show_author": {"label": "Autor anzeigen", "type": "checkbox", "default": true},
                 "show_terms": {"label": "Kategorie und Schlagwörter anzeigen", "type": "checkbox", "default": true},
-                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 200, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."}
+                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 200, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."},
+                "card_ratio": {"label": "Bildformat der Karten", "type": "select", "options": {"theme": "Wie im Theme", "16-9": "Breit (16:9)", "3-2": "Foto (3:2)", "4-3": "Klassisch (4:3)", "1-1": "Quadrat (1:1)"}, "default": "theme", "description": "Gilt für die Beitragsbilder in Übersichten und auf der Startseite."},
+                "card_order": {"label": "Reihenfolge in den Karten", "type": "widget_order", "options": {"meta": "Datum und Kategorie", "title": "Titel", "excerpt": "Textauszug", "reading": "Lesezeit", "hidden": "Ausgeblendet"}, "default": "meta title excerpt reading hidden", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"], "fixed": {"title": [0]}}, "description": "Ziehen Sie eine Angabe unter „Ausgeblendet“, wenn sie nicht erscheinen soll."},
+                "box_order": {"label": "Reihenfolge der Boxen", "type": "widget_order", "options": {"terms": "Kategorie und Schlagwörter", "share": "Teilen", "author": "Autorenbox", "nav": "Vorheriger und nächster Beitrag", "comments": "Kommentare"}, "default": "terms share author nav comments", "zones": {"dividers": []}, "description": "Ausgeschaltete Boxen behalten ihren Platz."},
+                "share_targets": {"label": "Ziele zum Teilen", "type": "widget_order", "options": {"link": "Link kopieren", "mail": "E-Mail", "linkedin": "LinkedIn", "bluesky": "Bluesky", "xing": "XING", "facebook": "Facebook", "x": "X", "whatsapp": "WhatsApp", "hidden": "Ausgeblendet"}, "default": "link mail linkedin bluesky hidden xing facebook x whatsapp", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"]}, "description": "Einfache Links ohne fremde Skripte. Daten fließen erst beim Anklicken."}
             }
         },
         "home": {
             "label": "Startseite",
             "settings": {
                 "section_order": {"label": "Reihenfolge der Abschnitte", "type": "widget_order", "options": {"featured": "Hervorgehobener Beitrag", "stream": "Beitragsliste", "topics": "Themen", "newsletter": "Newsletter-Box"}, "default": "featured stream topics newsletter", "zones": {"dividers": [], "switches": {"featured": "feder_home.show_featured", "topics": "feder_home.show_topics", "newsletter": "feder_home.show_newsletter"}}, "description": "Die Vorstellung steht immer oben."}
+            }
+        },
+        "pages": {
+            "label": "Seiten",
+            "settings": {
+                "show_description": {"label": "Beschreibung unter dem Titel", "type": "checkbox", "default": true, "description": "Die Kurzbeschreibung aus den SEO-Angaben der Seite."},
+                "show_image": {"label": "Seitenbild anzeigen", "type": "checkbox", "default": true},
+                "show_updated": {"label": "Datum der letzten Änderung anzeigen", "type": "checkbox", "default": true}
             }
         },
         "texts": {

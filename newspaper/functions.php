@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('CMSNEWSPAPER_THEME_VERSION')) {
-    define('CMSNEWSPAPER_THEME_VERSION', '2.5.0');
+    define('CMSNEWSPAPER_THEME_VERSION', '2.6.0');
 }
 
 // Marketplace-Slug (index.json); der Theme-Ordner heißt `newspaper`. URLs/Pfade daher immer über das aktive Theme.
@@ -32,7 +32,7 @@ if (!defined('THEME_V4_MAIN_ID')) {
 require_once __DIR__ . '/includes/cms-v4-compat.php';
 
 // Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
-if (!function_exists('theme_v4_section') && PHP_SAPI !== 'cli') {
+if (!function_exists('theme_v4_page_intro') && PHP_SAPI !== 'cli') {
     if (!headers_sent()) {
         http_response_code(503);
         header('Retry-After: 60');

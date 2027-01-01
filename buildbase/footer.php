@@ -5,6 +5,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -39,15 +44,20 @@ $baseUrl = rtrim($siteUrl, '/');
 
 // Standardspalten: nur Ziele verlinken, die als Route oder veröffentlichte Seite existieren (365CMS 4.0.0);
 // leere Spalten entfallen.
+$bbFooterHeadings = [ // Überschriften: Theme-Editor, Footer
+    'Handwerk' => theme_v4_copy('footer_trades_heading', 'Handwerk', 'Trades'),
+    'Für Fachbetriebe' => theme_v4_copy('footer_business_heading', 'Für Fachbetriebe', 'For businesses'),
+    'Service' => theme_v4_copy('footer_service_heading', 'Service', 'Service'),
+];
 $bbFooterColumns = [];
 if ($showLinks) {
-    $bbFooterColumns[theme_v4_t('Handwerk', 'Trades', $bbLocale)] = [
+    $bbFooterColumns['Handwerk'] = [
         ['label' => theme_v4_t('Handwerker finden', 'Find craftspeople', $bbLocale), 'url' => $baseUrl . '/handwerker'],
         ['label' => theme_v4_t('Baufirmen', 'Construction companies', $bbLocale), 'url' => $baseUrl . '/baufirmen'],
         ['label' => theme_v4_t('Angebot anfragen', 'Request a quote', $bbLocale), 'url' => $baseUrl . '/angebot'],
         ['label' => theme_v4_t('Referenzprojekte', 'Reference projects', $bbLocale), 'url' => $baseUrl . '/projekte'],
     ];
-    $bbFooterColumns[theme_v4_t('Für Fachbetriebe', 'For businesses', $bbLocale)] = [
+    $bbFooterColumns['Für Fachbetriebe'] = [
         ['label' => theme_v4_t('Profil anlegen', 'Create a profile', $bbLocale), 'url' => theme_v4_auth_url('register', $bbLocale)],
         ['label' => theme_v4_t('Pakete & Preise', 'Plans & pricing', $bbLocale), 'url' => $baseUrl . '/pricing'],
         ['label' => 'Downloads', 'url' => $baseUrl . '/downloads'],
@@ -82,6 +92,7 @@ $bbFooterLegalHtml = $bbFooterMenu('footer-legal');
                     <?php endif; ?>
                 </div>
                 <?php foreach ($bbFooterColumns as $bbColumnTitle => $bbColumnLinks) :
+                    $bbColumnTitle = $bbFooterHeadings[$bbColumnTitle] ?? $bbColumnTitle;
                     $bbColumnLinks = theme_v4_filter_links($bbColumnLinks);
                     if ($bbColumnLinks === []) {
                         continue;
@@ -97,7 +108,7 @@ $bbFooterLegalHtml = $bbFooterMenu('footer-legal');
                 <?php endforeach; ?>
                 <?php if ($bbFooterNavHtml !== '') : ?>
                     <nav aria-labelledby="bb-footer-nav-title">
-                        <h2 class="bb-footer-heading" id="bb-footer-nav-title">Navigation</h2>
+                        <h2 class="bb-footer-heading" id="bb-footer-nav-title"><?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Navigation', 'Navigation')); ?></h2>
                         <?php echo $bbFooterNavHtml; // theme_nav_menu(): alle Werte escaped ?>
                     </nav>
                 <?php endif; ?>

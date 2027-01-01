@@ -18,6 +18,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (theme_is_logged_in()) {
     header('Location: ' . theme_route_url('member'));
     exit;
@@ -26,7 +31,7 @@ if (theme_is_logged_in()) {
 $isDoctor       = ($_GET['type'] ?? '') === 'doctor'; // nur Darstellung; die Rolle vergibt der Core
 $safe           = static fn(mixed $v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $registrationOn = mc_registration_enabled();
-$disabledMessage = 'Die Registrierung ist derzeit deaktiviert.';
+$disabledMessage = theme_v4_t('Die Registrierung ist derzeit deaktiviert.', 'Registration is currently disabled.');
 $registerCaptcha     = false;
 try {
     // Eigener Hinweistext aus „Benutzer → Einstellungen“, wie auf der Core-Seite.
@@ -57,7 +62,7 @@ try {
     if (class_exists('\\CMS\\Services\\Security\\PasswordPolicyService')) {
         $mcPolicy    = \CMS\Services\Security\PasswordPolicyService::getInstance()->definition();
         $mcMinLength = max(1, (int) ($mcPolicy['min_length'] ?? 12));
-        foreach (['require_uppercase' => 'Großbuchstabe', 'require_lowercase' => 'Kleinbuchstabe', 'require_digit' => 'Ziffer', 'require_special' => 'Sonderzeichen'] as $mcFlag => $mcLabel) {
+        foreach (['require_uppercase' => theme_v4_t('Großbuchstabe', 'uppercase letter'), 'require_lowercase' => theme_v4_t('Kleinbuchstabe', 'lowercase letter'), 'require_digit' => theme_v4_t('Ziffer', 'digit'), 'require_special' => theme_v4_t('Sonderzeichen', 'special character')] as $mcFlag => $mcLabel) {
             if (!empty($mcPolicy[$mcFlag])) {
                 $mcPolicyParts[] = $mcLabel;
             }
@@ -65,7 +70,7 @@ try {
     }
 } catch (\Throwable) {
 }
-$mcPasswordHint = 'Mindestens ' . $mcMinLength . ' Zeichen' . ($mcPolicyParts !== [] ? ', mit ' . implode(', ', $mcPolicyParts) : '') . '.';
+$mcPasswordHint = theme_v4_t('Mindestens', 'At least') . ' ' . $mcMinLength . ' ' . theme_v4_t('Zeichen', 'characters') . ($mcPolicyParts !== [] ? ', ' . theme_v4_t('mit', 'with') . ' ' . implode(', ', $mcPolicyParts) : '') . '.';
 
 try {
     $csrfToken = \CMS\Security::instance()->generateToken('register');
@@ -73,7 +78,7 @@ try {
     $csrfToken = '';
 }
 
-$privText   = (string) mc_get_setting('dsgvo_medical', 'privacy_form_text', 'Ihre Daten werden gemäß DSGVO und § 203 StGB vertraulich behandelt.');
+$privText   = (string) mc_get_setting('dsgvo_medical', 'privacy_form_text', theme_v4_t('Ihre Daten werden gemäß DSGVO und § 203 StGB vertraulich behandelt.', 'Your data is treated confidentially under the GDPR and section 203 of the German Criminal Code.'));
 $loginUrl   = $safe(theme_route_url('login'));
 $registerAction = $safe(mc_href('/register'));
 $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_route_url('privacy')) : ''; // nur veröffentlichte Seite
@@ -101,17 +106,17 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                     <?php endif; ?>
                 </span>
                 <h1 class="mc-auth-card__title">
-                    <?php echo $isDoctor ? 'Als Arzt registrieren' : 'Konto erstellen'; ?>
+                    <?php echo $isDoctor ? 'Als Arzt registrieren' : theme_v4_t('Konto erstellen', 'Create account'); ?>
                 </h1>
                 <p class="mc-auth-card__lead">
                     <?php echo $isDoctor
-                        ? 'Erstellen Sie Ihr Arztprofil und erreichen Sie neue Patienten.'
-                        : 'Kostenlos anmelden und Ärzte finden.'; ?>
+                        ? theme_v4_t('Erstellen Sie Ihr Arztprofil und erreichen Sie neue Patienten.', 'Create your doctor profile and reach new patients.')
+                        : theme_v4_t('Kostenlos anmelden und Ärzte finden.', 'Sign up for free and find doctors.'); ?>
                 </p>
             </div>
 
             <?php // Umschalter sind Links (Seitenwechsel), daher aria-current statt Tab-Rollen. ?>
-            <nav class="mc-auth-toggle" aria-label="Registrierungs-Typ">
+            <nav class="mc-auth-toggle" aria-label="<?php echo theme_v4_e(theme_v4_t('Registrierungs-Typ', 'Type of account')); ?>">
                 <a href="?type=patient"
                    class="mc-auth-toggle__btn<?php echo !$isDoctor ? ' is-active' : ''; ?>"
                    <?php echo !$isDoctor ? 'aria-current="page"' : ''; ?>>
@@ -120,7 +125,7 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                 <a href="?type=doctor"
                    class="mc-auth-toggle__btn<?php echo $isDoctor ? ' is-active' : ''; ?>"
                    <?php echo $isDoctor ? 'aria-current="page"' : ''; ?>>
-                    Arzt / Therapeut
+                    <?php echo theme_v4_e(theme_v4_t('Arzt / Therapeut', 'Doctor / therapist')); ?>
                 </a>
             </nav>
 
@@ -130,7 +135,7 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
             <?php if (!empty($success)) : ?>
             <div class="mc-alert mc-alert-success" role="status">
                 <?php echo $safe($success); ?><br>
-                <a href="<?php echo $loginUrl; ?>" class="mc-alert-link">Jetzt anmelden →</a>
+                <a href="<?php echo $loginUrl; ?>" class="mc-alert-link"><?php echo theme_v4_e(theme_v4_t('Jetzt anmelden →', 'Sign in now →')); ?></a>
             </div>
             <?php endif; ?>
 
@@ -143,13 +148,13 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                 <input type="hidden" name="csrf_token" value="<?php echo $safe($csrfToken); ?>">
 
                 <div class="mc-honeypot" aria-hidden="true">
-                    <label for="honeypot_field">Dieses Feld leer lassen</label>
+                    <label for="honeypot_field"><?php echo theme_v4_e(theme_v4_t('Dieses Feld leer lassen', 'Leave this field empty')); ?></label>
                     <input id="honeypot_field" type="text" name="honeypot_field" tabindex="-1" autocomplete="off">
                 </div>
 
                 <div class="mc-form-group">
                     <label for="reg-email" class="mc-label">
-                        E-Mail-Adresse <span class="mc-required" aria-hidden="true">*</span>
+                        <?php echo theme_v4_e(theme_v4_t('E-Mail-Adresse', 'Email address')); ?> <span class="mc-required" aria-hidden="true">*</span>
                     </label>
                     <input id="reg-email"
                            type="email"
@@ -159,7 +164,7 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                            autocomplete="email"
                            required
                            aria-required="true"
-                           placeholder="ihre@email.de">
+                           placeholder="<?php echo theme_v4_e(theme_v4_t('ihre@email.de', 'you@example.com')); ?>">
                 </div>
 
                 <div class="mc-form-group">
@@ -181,12 +186,12 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                            placeholder="<?php echo $isDoctor ? 'praxis_mustermann' : 'max_mustermann'; ?>"
                            minlength="3"
                            maxlength="50">
-                    <p class="mc-form-hint" id="reg-username-hint">3–50 Zeichen: Buchstaben, Zahlen und Unterstrich. Den Praxisnamen ergänzen Sie später im Profil.</p>
+                    <p class="mc-form-hint" id="reg-username-hint"><?php echo theme_v4_e(theme_v4_t('3–50 Zeichen: Buchstaben, Zahlen und Unterstrich. Den Praxisnamen ergänzen Sie später im Profil.', '3–50 characters: letters, numbers and underscore. You can add the practice name to your profile later.')); ?></p>
                 </div>
 
                 <div class="mc-form-group">
                     <label for="reg-password" class="mc-label">
-                        Passwort <span class="mc-required" aria-hidden="true">*</span>
+                        <?php echo theme_v4_e(theme_v4_t('Passwort', 'Password')); ?> <span class="mc-required" aria-hidden="true">*</span>
                     </label>
                     <input id="reg-password"
                            type="password"
@@ -202,7 +207,7 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
 
                 <div class="mc-form-group">
                     <label for="reg-password-confirm" class="mc-label">
-                        Passwort bestätigen <span class="mc-required" aria-hidden="true">*</span>
+                        <?php echo theme_v4_e(theme_v4_t('Passwort bestätigen', 'Confirm password')); ?> <span class="mc-required" aria-hidden="true">*</span>
                     </label>
                     <input id="reg-password-confirm"
                            type="password"
@@ -211,7 +216,7 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                            autocomplete="new-password"
                            required
                            aria-required="true"
-                           placeholder="Passwort wiederholen">
+                           placeholder="<?php echo theme_v4_e(theme_v4_t('Passwort wiederholen', 'Repeat password')); ?>">
                 </div>
 
                 <div class="mc-form-group mc-form-check">
@@ -223,13 +228,13 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                            aria-required="true"
                            class="mc-checkbox"<?php echo $postedTerms ? ' checked' : ''; ?>>
                     <label for="reg-privacy" class="mc-checkbox-label">
-                        Ich habe die
+                        <?php echo theme_v4_e(theme_v4_t('Ich habe die', 'I have read the')); ?>
                         <?php if ($privacyUrl !== '') : ?>
-                        <a href="<?php echo $privacyUrl; ?>" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>
+                        <a href="<?php echo $privacyUrl; ?>" target="_blank" rel="noopener noreferrer"><?php echo theme_v4_e(theme_v4_t('Datenschutzerklärung', 'privacy policy')); ?></a>
                         <?php else : ?>
-                        Datenschutzerklärung
+                        <?php echo theme_v4_e(theme_v4_t('Datenschutzerklärung', 'privacy policy')); ?>
                         <?php endif; ?>
-                        gelesen und stimme der Verarbeitung meiner Daten zu.
+                        <?php echo theme_v4_e(theme_v4_t('gelesen und stimme der Verarbeitung meiner Daten zu.', 'and agree to the processing of my data.')); ?>
                         <span class="mc-required" aria-hidden="true">*</span>
                     </label>
                 </div>
@@ -240,14 +245,14 @@ $privacyUrl = theme_v4_link_available(theme_route_url('privacy')) ? $safe(theme_
                 <?php endif; ?>
 
                 <button type="submit" class="mc-btn mc-btn-primary mc-btn-block">
-                    <?php echo $isDoctor ? 'Arztprofil erstellen' : 'Konto erstellen'; ?>
+                    <?php echo $isDoctor ? 'Arztprofil erstellen' : theme_v4_t('Konto erstellen', 'Create account'); ?>
                 </button>
             </form>
             <?php endif; ?>
 
             <hr class="mc-form-divider">
             <div class="mc-form-links mc-form-links--single">
-                <a href="<?php echo $loginUrl; ?>">Bereits registriert? Anmelden</a>
+                <a href="<?php echo $loginUrl; ?>"><?php echo theme_v4_e(theme_v4_t('Bereits registriert? Anmelden', 'Already registered? Sign in')); ?></a>
             </div>
             <p class="mc-dsgvo-note">
                 <span aria-hidden="true">🔒</span> <?php echo $safe($privText); ?>

@@ -17,6 +17,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 /* ─── Standardwerte ─── */
 // Kit 1.3.0: Überschrift, Beschreibung und Übersichten (/kategorie, /tag, /autoren, /sitemap) aus dem Datenvertrag des Cores.
 $listing     = theme_v4_listing(get_defined_vars());
@@ -110,7 +115,7 @@ $gridClass = $blogLayout === 'list'
                             $pCatSlug  = (string) ($p['category_slug'] ?? '');
                             $pImage    = ptc_safe_url((string) ($p['featured_image'] ?? ''));
                             $pUrl      = htmlspecialchars(theme_post_url($post), ENT_QUOTES, 'UTF-8');
-                            $pAuthor   = htmlspecialchars((string) ($p['author_name'] ?? 'Redaktion'), ENT_QUOTES, 'UTF-8');
+                            $pAuthor   = htmlspecialchars((string) ($p['author_name'] ?? theme_v4_t('Redaktion', 'Editorial team')), ENT_QUOTES, 'UTF-8');
                             $pTags     = theme_v4_post_tags($p) /* Slugs des Cores statt Namen */;
                             $hasImage  = $showFeatured && $pImage !== '' && !str_starts_with($pImage, '#');
                         ?>
@@ -121,10 +126,12 @@ $gridClass = $blogLayout === 'list'
                             </a>
                             <?php endif; ?>
                             <div class="ptc-blog-card__body">
+                                <?php theme_v4_card('title'); // Reihenfolge: Theme-Editor, Übersichten ?>
                                 <?php echo theme_v4_sponsored($post); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                                 <h2 class="ptc-blog-card__title">
                                     <a href="<?php echo $pUrl; ?>"><?php echo $pTitle; ?></a>
                                 </h2>
+                                <?php theme_v4_card('terms'); ?>
                                 <div class="ptc-blog-card__tags-row">
                                     <?php if ($showCategory && $pCat !== '' && $pCatSlug !== '') : ?>
                                         <a href="<?php echo htmlspecialchars(ptc_archive_url('category', $pCatSlug), ENT_QUOTES, 'UTF-8'); ?>"
@@ -137,9 +144,11 @@ $gridClass = $blogLayout === 'list'
                                            class="ptc-blog-card__tag"><?php echo $tEsc; ?></a>
                                     <?php endforeach; ?>
                                 </div>
+                                <?php theme_v4_card('excerpt'); ?>
                                 <?php if ($showExcerpt && $pExcerpt) : ?>
                                     <p class="ptc-blog-card__excerpt"><?php echo $pExcerpt; ?></p>
                                 <?php endif; ?>
+                                <?php theme_v4_card('meta'); ?>
                                 <div class="ptc-blog-card__footer">
                                     <?php if ($showAuthor) : ?>
                                         <span class="ptc-blog-card__author"><span aria-hidden="true">👤</span> <?php echo $pAuthor; ?></span>
@@ -148,6 +157,7 @@ $gridClass = $blogLayout === 'list'
                                         <span class="ptc-blog-card__date"><span aria-hidden="true">📅</span> <?php echo htmlspecialchars($pDate, ENT_QUOTES, 'UTF-8'); ?></span>
                                     <?php endif; ?>
                                 </div>
+                                <?php theme_v4_card(null); ?>
                             </div>
                         </article>
                         <?php endforeach; ?>
@@ -164,7 +174,7 @@ $gridClass = $blogLayout === 'list'
                         <?php if ($isArchive) : ?>
                             <p><?php echo theme_v4_e(theme_v4_copy('blog_empty_archive', 'Für diese Auswahl gibt es noch keine Beiträge.', 'There are no posts for this selection yet.')); ?></p>
                             <a href="<?php echo htmlspecialchars($siteUrl, ENT_QUOTES, 'UTF-8'); ?>/blog"
-                               class="btn-ptc btn-ptc-primary ptc-section-cta--spaced">Alle Artikel anzeigen</a>
+                               class="btn-ptc btn-ptc-primary ptc-section-cta--spaced"><?php echo theme_v4_e(theme_v4_t('Alle Artikel anzeigen', 'Show all articles')); ?></a>
                         <?php else : ?>
                             <p><?php echo theme_v4_e(theme_v4_copy('blog_empty_text', 'Die ersten Artikel erscheinen hier, sobald sie veröffentlicht werden.', 'The first articles will appear here once they are published.')); ?></p>
                         <?php endif; ?>
@@ -178,12 +188,12 @@ $gridClass = $blogLayout === 'list'
 
                 <!-- Suche -->
                 <div class="ptc-blog-sidebar__widget">
-                    <h2 class="ptc-blog-sidebar__title" id="ptc-sidebar-search-title"><span aria-hidden="true">🔍</span> Suche</h2>
+                    <h2 class="ptc-blog-sidebar__title" id="ptc-sidebar-search-title"><span aria-hidden="true">🔍</span> <?php echo theme_v4_e(theme_v4_copy('sidebar_search_heading', 'Suche', 'Search')); ?></h2>
                     <form action="<?php echo theme_v4_e(theme_v4_localized_url('/search')); ?>" method="GET" role="search" aria-labelledby="ptc-sidebar-search-title">
                         <div class="ptc-blog-sidebar__search">
-                            <input type="search" name="q" placeholder="Artikel suchen …" autocomplete="off" aria-label="Suchbegriff"
+                            <input type="search" name="q" placeholder="<?php echo theme_v4_e(theme_v4_t('Artikel suchen …', 'Search articles …')); ?>" autocomplete="off" aria-label="<?php echo theme_v4_e(theme_v4_t('Suchbegriff', 'Search term')); ?>"
                                    value="<?php echo htmlspecialchars(is_string($_GET['q'] ?? null) ? $_GET['q'] : '', ENT_QUOTES, 'UTF-8'); ?>">
-                            <button type="submit" aria-label="Suchen"><span aria-hidden="true">🔍</span></button>
+                            <button type="submit" aria-label="<?php echo theme_v4_e(theme_v4_t('Suchen', 'Search')); ?>"><span aria-hidden="true">🔍</span></button>
                         </div>
                     </form>
                 </div>
@@ -191,7 +201,7 @@ $gridClass = $blogLayout === 'list'
                 <!-- Kategorien -->
                 <?php if (!empty($categories)) : ?>
                 <div class="ptc-blog-sidebar__widget">
-                    <h2 class="ptc-blog-sidebar__title"><span aria-hidden="true">📂</span> Kategorien</h2>
+                    <h2 class="ptc-blog-sidebar__title"><span aria-hidden="true">📂</span> <?php echo theme_v4_e(theme_v4_copy('sidebar_categories_heading', 'Kategorien', 'Categories')); ?></h2>
                     <ul class="ptc-blog-sidebar__list">
                         <?php foreach ($categories as $cat) :
                             $cName  = htmlspecialchars($cat['label'], ENT_QUOTES, 'UTF-8');
@@ -213,7 +223,7 @@ $gridClass = $blogLayout === 'list'
                 <!-- Tags -->
                 <?php if (!empty($tagCloud)) : ?>
                 <div class="ptc-blog-sidebar__widget">
-                    <h2 class="ptc-blog-sidebar__title"><span aria-hidden="true">🏷️</span> Tags</h2>
+                    <h2 class="ptc-blog-sidebar__title"><span aria-hidden="true">🏷️</span> <?php echo theme_v4_e(theme_v4_copy('sidebar_tags_heading', 'Tags', 'Tags')); ?></h2>
                     <div class="ptc-blog-sidebar__tags">
                         <?php foreach ($tagCloud as $cloudTag) :
                             $tEsc    = htmlspecialchars($cloudTag['label'], ENT_QUOTES, 'UTF-8');

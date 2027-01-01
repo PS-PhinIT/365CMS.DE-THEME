@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -46,16 +51,16 @@ $copyrightText = str_replace(
 // Standardlinks: nur Ziele, die als Route oder veröffentlichte Seite existieren (365CMS 4.0.0).
 // /it-experts, /companies, /events und /jobs sind Plugin-/Theme-Ziele ohne Core-Route.
 $tnNetworkLinks = theme_v4_filter_links([
-    ['label' => 'IT-Experten', 'url' => theme_route_url('experts')],
-    ['label' => 'Tech-Unternehmen', 'url' => theme_route_url('companies')],
-    ['label' => 'Tech Events', 'url' => theme_route_url('events')],
-    ['label' => 'IT Jobs', 'url' => theme_route_url('jobs')],
+    ['label' => theme_v4_t('IT-Experten', 'IT experts'), 'url' => theme_route_url('experts')],
+    ['label' => theme_v4_t('Tech-Unternehmen', 'Tech companies'), 'url' => theme_route_url('companies')],
+    ['label' => theme_v4_t('Tech Events', 'Tech events'), 'url' => theme_route_url('events')],
+    ['label' => theme_v4_t('IT Jobs', 'IT jobs'), 'url' => theme_route_url('jobs')],
     // 365CMS 4.2.0: Community-Forum nur bei aktivem Modul (sonst leer und herausgefiltert).
     theme_v4_community_link(null, 'Community-Forum', 'Community forum') ?? ['label' => 'Community', 'url' => ''],
     ['label' => 'Downloads', 'url' => theme_route_url('downloads')],
-    ['label' => 'Wissensdatenbank', 'url' => theme_route_url('kb')],
+    ['label' => theme_v4_t('Wissensdatenbank', 'Knowledge base'), 'url' => theme_route_url('kb')],
     ['label' => 'Newsletter', 'url' => theme_route_url('newsletter')],
-    ['label' => 'Kontakt', 'url' => theme_route_url('contact')],
+    ['label' => theme_v4_t('Kontakt', 'Contact'), 'url' => theme_route_url('contact')],
 ]);
 ob_start();
 theme_nav_menu('footer-nav');
@@ -76,8 +81,8 @@ $tnFooterNav = (string) ob_get_clean();
 
                     <?php if ($showTechLinks) : ?>
                     <?php if ($tnNetworkLinks !== []) : ?>
-                    <nav class="footer-widget" aria-label="Netzwerk">
-                        <h2 class="footer-widget-title">Netzwerk</h2>
+                    <nav class="footer-widget" aria-label="<?php echo theme_v4_e(theme_v4_copy('footer_network_heading', 'Netzwerk', 'Network')); ?>">
+                        <h2 class="footer-widget-title"><?php echo theme_v4_e(theme_v4_copy('footer_network_heading', 'Netzwerk', 'Network')); ?></h2>
                         <ul>
                             <?php foreach ($tnNetworkLinks as $tnLink) : ?>
                             <li><a href="<?php echo tn_html_attr($tnLink['url']); ?>"><?php echo tn_html_attr($tnLink['label']); ?></a></li>
@@ -86,25 +91,25 @@ $tnFooterNav = (string) ob_get_clean();
                     </nav>
                     <?php endif; ?>
 
-                    <nav class="footer-widget" aria-label="Mitglieder">
-                        <h2 class="footer-widget-title">Mitglieder</h2>
+                    <nav class="footer-widget" aria-label="<?php echo theme_v4_e(theme_v4_copy('footer_members_heading', 'Mitglieder', 'Members')); ?>">
+                        <h2 class="footer-widget-title"><?php echo theme_v4_e(theme_v4_copy('footer_members_heading', 'Mitglieder', 'Members')); ?></h2>
                         <ul>
                             <?php if ($tnIsLogged) : ?>
-                                <li><a href="<?php echo tn_html_attr(theme_route_url('member')); ?>">Mein Dashboard</a></li>
-                                <li><a href="<?php echo tn_html_attr(theme_route_url('member/profile')); ?>">Mein Profil</a></li>
+                                <li><a href="<?php echo tn_html_attr(theme_route_url('member')); ?>"><?php echo theme_v4_e(theme_v4_t('Mein Dashboard', 'My dashboard')); ?></a></li>
+                                <li><a href="<?php echo tn_html_attr(theme_route_url('member/profile')); ?>"><?php echo theme_v4_e(theme_v4_t('Mein Profil', 'My profile')); ?></a></li>
                                 <?php // Abmelden als CSRF-geschütztes POST-Formular (vorher GET-Link mit Token in der URL). ?>
-                                <li><?php echo theme_v4_logout_form('Abmelden', 'theme-v4-link-button tn-footer-logout'); ?></li>
+                                <li><?php echo theme_v4_logout_form(theme_v4_t('Abmelden', 'Sign out'), 'theme-v4-link-button tn-footer-logout'); ?></li>
                             <?php else : ?>
-                                <li><a href="<?php echo tn_html_attr(theme_route_url('login')); ?>">Anmelden</a></li>
+                                <li><a href="<?php echo tn_html_attr(theme_route_url('login')); ?>"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?></a></li>
                                 <?php if (theme_v4_registration_enabled()) : ?>
-                                <li><a href="<?php echo tn_html_attr(theme_route_url('register')); ?>">Registrieren</a></li>
+                                <li><a href="<?php echo tn_html_attr(theme_route_url('register')); ?>"><?php echo theme_v4_e(theme_v4_t('Registrieren', 'Sign up')); ?></a></li>
                                 <?php endif; ?>
                             <?php endif; ?>
                         </ul>
                     </nav>
                     <?php endif; ?>
                     <?php if (trim($tnFooterNav) !== '') : ?>
-                    <nav class="footer-widget" aria-label="Footer-Navigation">
+                    <nav class="footer-widget" aria-label="<?php echo theme_v4_e(theme_v4_t('Footer-Navigation', 'Footer navigation')); ?>">
                         <?php echo $tnFooterNav; // theme_nav_menu(): escaped ?>
                     </nav>
                     <?php endif; ?>
@@ -121,7 +126,7 @@ $tnFooterNav = (string) ob_get_clean();
                 theme_nav_menu('footer-legal');
                 $tnLegalNav = (string) ob_get_clean();
                 if (trim($tnLegalNav) !== '') : ?>
-                    <nav class="footer-legal-nav" aria-label="Rechtliche Links">
+                    <nav class="footer-legal-nav" aria-label="<?php echo theme_v4_e(theme_v4_t('Rechtliche Links', 'Legal links')); ?>">
                         <?php echo $tnLegalNav; // theme_nav_menu(): escaped ?>
                     </nav>
                 <?php endif; ?>

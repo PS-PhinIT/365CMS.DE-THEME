@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $posts = isset($posts) && is_array($posts) ? theme_v4_localize_posts($posts, $contentLocale ?? null) : [];
 $currentPage = max(1, (int) ($currentPage ?? 1));
 $totalPages = max(1, (int) ($totalPages ?? 1));
@@ -29,28 +34,28 @@ $title = theme_v4_copy('blog_title', 'Alle Meldungen', 'All news');
 $description = '';
 $ressortClass = '';
 $searchable = false;
-$crumbs = [['label' => 'Startseite', 'url' => rundschau_url('/')]];
+$crumbs = [['label' => theme_v4_t('Startseite', 'Home'), 'url' => rundschau_url('/')]];
 
 if (isset($author) && is_array($author)) {
-    $kicker = 'Autor:in';
-    $title = trim((string) ($author['display_name'] ?? 'Autor:in'));
+    $kicker = theme_v4_t('Autor:in', 'Author');
+    $title = trim((string) ($author['display_name'] ?? theme_v4_t('Autor:in', 'Author')));
     $description = trim((string) ($author['bio'] ?? ''));
 } elseif (isset($category) && is_array($category)) {
-    $kicker = $isOverview ? 'Übersicht' : 'Ressort';
-    $title = trim((string) ($category['name'] ?? 'Ressort'));
+    $kicker = $isOverview ? theme_v4_t('Übersicht', 'Overview') : theme_v4_t('Ressort', 'Section');
+    $title = trim((string) ($category['name'] ?? theme_v4_t('Ressort', 'Section')));
     $description = trim((string) ($category['description'] ?? ''));
     $ressortClass = $isOverview ? '' : rundschau_ressort_class((string) ($category['slug'] ?? ''));
     $searchable = true;
     if (!$isOverview) {
-        $crumbs[] = ['label' => 'Ressorts', 'url' => rundschau_archive_url('category')];
+        $crumbs[] = ['label' => theme_v4_t('Ressorts', 'Sections'), 'url' => rundschau_archive_url('category')];
     }
 } elseif (isset($tag) && is_array($tag)) {
-    $kicker = $isOverview ? 'Übersicht' : 'Thema';
-    $title = trim((string) ($tag['name'] ?? 'Themen'));
+    $kicker = $isOverview ? theme_v4_t('Übersicht', 'Overview') : theme_v4_t('Thema', 'Topic');
+    $title = trim((string) ($tag['name'] ?? theme_v4_t('Themen', 'Topics')));
     $description = trim((string) ($tag['description'] ?? ''));
     $searchable = true;
     if (!$isOverview) {
-        $crumbs[] = ['label' => 'Themen A–Z', 'url' => rundschau_archive_url('tag')];
+        $crumbs[] = ['label' => theme_v4_t('Themen A–Z', 'Topics A–Z'), 'url' => rundschau_archive_url('tag')];
     }
 }
 
@@ -62,7 +67,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
 
 <header class="rs-pagehead <?php echo rundschau_e($ressortClass); ?>">
     <div class="rs-container">
-        <nav class="rs-breadcrumb" aria-label="Brotkrumen">
+        <nav class="rs-breadcrumb" aria-label="<?php echo theme_v4_e(theme_v4_t('Brotkrumen', 'Breadcrumb')); ?>">
             <ol>
                 <?php foreach ($crumbs as $crumb) : ?>
                     <li><a href="<?php echo rundschau_e($crumb['url']); ?>"><?php echo rundschau_e($crumb['label']); ?></a></li>
@@ -83,12 +88,12 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
             </div>
         </div>
         <div class="rs-pagehead__tools">
-            <p class="rs-meta"><?php echo (int) $total; ?> <?php echo $isOverview ? ($total === 1 ? 'Eintrag' : 'Einträge') : ($total === 1 ? 'Meldung' : 'Meldungen'); ?><?php if ($totalPages > 1) : ?> · Seite <?php echo $currentPage; ?> von <?php echo $totalPages; ?><?php endif; ?></p>
+            <p class="rs-meta"><?php echo (int) $total; ?> <?php echo $isOverview ? ($total === 1 ? theme_v4_t('Eintrag', 'entry') : theme_v4_t('Einträge', 'entries')) : ($total === 1 ? theme_v4_t('Meldung', 'news item') : theme_v4_t('Meldungen', 'news items')); ?><?php if ($totalPages > 1) : ?> <?php echo theme_v4_e(theme_v4_t('· Seite', '· page')); ?> <?php echo $currentPage; ?> <?php echo theme_v4_e(theme_v4_t('von', 'of')); ?> <?php echo $totalPages; ?><?php endif; ?></p>
             <?php if ($searchable) : ?>
                 <form class="rs-searchform rs-searchform--compact" method="get" action="<?php echo rundschau_e($formAction); ?>" role="search">
-                    <label for="rs-archive-q" class="rs-visually-hidden">In „<?php echo rundschau_e($title); ?>“ suchen</label>
-                    <input id="rs-archive-q" type="search" name="q" value="<?php echo rundschau_e($archiveQuery); ?>" placeholder="In „<?php echo rundschau_e($title); ?>“ suchen …" maxlength="120">
-                    <button type="submit" class="rs-button" aria-label="Filtern"><?php echo rundschau_icon('search'); ?><span>Filtern</span></button>
+                    <label for="rs-archive-q" class="rs-visually-hidden"><?php echo theme_v4_e(sprintf(theme_v4_t('In „%s“ suchen', 'Search in “%s”'), $title)); ?></label>
+                    <input id="rs-archive-q" type="search" name="q" value="<?php echo rundschau_e($archiveQuery); ?>" placeholder="<?php echo theme_v4_e(sprintf(theme_v4_t('In „%s“ suchen …', 'Search in “%s” …'), $title)); ?>" maxlength="120">
+                    <button type="submit" class="rs-button" aria-label="<?php echo theme_v4_e(theme_v4_t('Filtern', 'Filter')); ?>"><?php echo rundschau_icon('search'); ?><span><?php echo theme_v4_e(theme_v4_t('Filtern', 'Filter')); ?></span></button>
                 </form>
             <?php endif; ?>
         </div>
@@ -99,7 +104,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
     <div class="rs-layout__main">
         <?php if ($isOverview) : ?>
             <?php if ($overviewItems === []) : ?>
-                <p class="rs-empty">Keine Einträge gefunden.</p>
+                <p class="rs-empty"><?php echo theme_v4_e(theme_v4_t('Keine Einträge gefunden.', 'No entries found.')); ?></p>
             <?php else : ?>
                 <ul class="rs-overview">
                     <?php foreach ($overviewItems as $item) :
@@ -116,7 +121,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
                                 <?php if (trim((string) ($item['description'] ?? '')) !== '') : ?>
                                     <span class="rs-overview__text"><?php echo rundschau_e((string) $item['description']); ?></span>
                                 <?php endif; ?>
-                                <span class="rs-overview__count"><?php echo $count; ?> <?php echo $count === 1 ? 'Meldung' : 'Meldungen'; ?></span>
+                                <span class="rs-overview__count"><?php echo $count; ?> <?php echo $count === 1 ? theme_v4_t('Meldung', 'news item') : theme_v4_t('Meldungen', 'news items'); ?></span>
                             </a>
                         </li>
                     <?php endforeach; ?>
@@ -125,7 +130,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
         <?php elseif ($posts === []) : ?>
             <div class="rs-empty">
                 <p><?php echo $archiveQuery !== '' ? 'Keine Meldungen zu „' . rundschau_e($archiveQuery) . '“.' : theme_v4_e(theme_v4_copy('blog_empty', 'In diesem Bereich sind noch keine Meldungen erschienen.', 'No news has been published in this section yet.')); ?></p>
-                <a class="rs-more" href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>">Alle Meldungen<?php echo rundschau_icon('arrow'); ?></a>
+                <a class="rs-more" href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>"><?php echo theme_v4_e(theme_v4_t('Alle Meldungen', 'All news')); ?><?php echo rundschau_icon('arrow'); ?></a>
             </div>
         <?php else : ?>
             <div class="rs-list">
@@ -143,7 +148,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
     </div>
 
     <?php if ($showSidebar && !$isOverview) : ?>
-        <aside class="rs-layout__aside" aria-label="Seitenleiste">
+        <aside class="rs-layout__aside" aria-label="<?php echo theme_v4_e(theme_v4_t('Seitenleiste', 'Sidebar')); ?>">
             <?php if ($popular !== []) : ?>
                 <section class="rs-box rs-box--popular" aria-labelledby="rs-aside-popular">
                     <h2 class="rs-box__title" id="rs-aside-popular"><?php echo rundschau_e(rundschau_text('rs_home', 'popular_heading', 'Meistgelesen')); ?></h2>
@@ -156,7 +161,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
             <?php endif; ?>
             <?php if ($ressorts !== []) : ?>
                 <section class="rs-box" aria-labelledby="rs-aside-ressorts">
-                    <h2 class="rs-box__title" id="rs-aside-ressorts">Ressorts</h2>
+                    <h2 class="rs-box__title" id="rs-aside-ressorts"><?php echo theme_v4_e(theme_v4_t('Ressorts', 'Sections')); ?></h2>
                     <ul class="rs-ressortlist">
                         <?php foreach ($ressorts as $ressort) : ?>
                             <li class="<?php echo rundschau_e(rundschau_ressort_class($ressort['slug'])); ?>"><a href="<?php echo rundschau_e($ressort['url']); ?>"><span><?php echo rundschau_e($ressort['name']); ?></span><span class="rs-ressortlist__count"><?php echo (int) $ressort['total']; ?></span></a></li>

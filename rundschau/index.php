@@ -14,6 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (isset($posts) && is_array($posts)) {
     require __DIR__ . '/blog.php';
     return;
@@ -40,7 +45,7 @@ $ressorts = array_values(array_filter(rundschau_categories(), static fn(array $c
 
 <header class="rs-pagehead">
     <div class="rs-container">
-        <p class="rs-pagehead__kicker">Übersicht</p>
+        <p class="rs-pagehead__kicker"><?php echo theme_v4_e(theme_v4_t('Übersicht', 'Overview')); ?></p>
         <h1 class="rs-pagehead__title"><?php echo rundschau_e(rundschau_site_title()); ?></h1>
         <?php if (rundschau_site_description() !== '') : ?>
             <p class="rs-pagehead__text"><?php echo rundschau_e(rundschau_site_description()); ?></p>
@@ -50,9 +55,9 @@ $ressorts = array_values(array_filter(rundschau_categories(), static fn(array $c
 
 <div class="rs-container rs-layout rs-layout--sidebar">
     <div class="rs-layout__main">
-        <h2 class="rs-section-title"><span>Neueste Meldungen</span></h2>
+        <h2 class="rs-section-title"><span><?php echo theme_v4_e(theme_v4_t('Neueste Meldungen', 'Latest news')); ?></span></h2>
         <?php if ($latest === []) : ?>
-            <p class="rs-empty">Noch keine Meldungen vorhanden.</p>
+            <p class="rs-empty"><?php echo theme_v4_e(theme_v4_t('Noch keine Meldungen vorhanden.', 'No news yet.')); ?></p>
         <?php else : ?>
             <ol class="rs-timeline rs-timeline--wide">
                 <?php foreach ($latest as $item) :
@@ -70,10 +75,10 @@ $ressorts = array_values(array_filter(rundschau_categories(), static fn(array $c
             </ol>
         <?php endif; ?>
     </div>
-    <aside class="rs-layout__aside" aria-label="Ressorts">
+    <aside class="rs-layout__aside" aria-label="<?php echo theme_v4_e(theme_v4_t('Ressorts', 'Sections')); ?>">
         <?php if ($ressorts !== []) : ?>
             <section class="rs-box" aria-labelledby="rs-index-ressorts">
-                <h2 class="rs-box__title" id="rs-index-ressorts">Ressorts</h2>
+                <h2 class="rs-box__title" id="rs-index-ressorts"><?php echo theme_v4_e(theme_v4_t('Ressorts', 'Sections')); ?></h2>
                 <ul class="rs-ressortlist">
                     <?php foreach ($ressorts as $ressort) : ?>
                         <li class="<?php echo rundschau_e(rundschau_ressort_class($ressort['slug'])); ?>"><a href="<?php echo rundschau_e($ressort['url']); ?>"><span><?php echo rundschau_e($ressort['name']); ?></span><span class="rs-ressortlist__count"><?php echo (int) $ressort['total']; ?></span></a></li>

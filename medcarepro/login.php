@@ -17,6 +17,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (theme_is_logged_in()) {
     header('Location: ' . theme_route_url('member'));
     exit;
@@ -62,8 +67,8 @@ $registerUrl   = mc_registration_enabled() ? $safe(theme_route_url('register')) 
                         <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
                     </svg>
                 </span>
-                <h1 class="mc-auth-card__title">Anmelden</h1>
-                <p class="mc-auth-card__lead">Willkommen zurück bei <?php echo $safe(mc_site_title()); ?></p>
+                <h1 class="mc-auth-card__title"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?></h1>
+                <p class="mc-auth-card__lead"><?php echo theme_v4_e(theme_v4_t('Willkommen zurück bei', 'Welcome back to')); ?> <?php echo $safe(mc_site_title()); ?></p>
             </div>
 
             <?php if (!empty($error)) : ?>
@@ -81,7 +86,7 @@ $registerUrl   = mc_registration_enabled() ? $safe(theme_route_url('register')) 
 
                 <div class="mc-form-group">
                     <label for="login-email" class="mc-label">
-                        E-Mail-Adresse oder Benutzername <span class="mc-required" aria-hidden="true">*</span>
+                        <?php echo theme_v4_e(theme_v4_t('E-Mail-Adresse oder Benutzername', 'Email address or username')); ?> <span class="mc-required" aria-hidden="true">*</span>
                     </label>
                     <input id="login-email"
                            type="text"
@@ -93,12 +98,12 @@ $registerUrl   = mc_registration_enabled() ? $safe(theme_route_url('register')) 
                            spellcheck="false"
                            required
                            aria-required="true"
-                           placeholder="ihre@email.de">
+                           placeholder="<?php echo theme_v4_e(theme_v4_t('ihre@email.de', 'you@example.com')); ?>">
                 </div>
 
                 <div class="mc-form-group">
                     <label for="login-password" class="mc-label">
-                        Passwort <span class="mc-required" aria-hidden="true">*</span>
+                        <?php echo theme_v4_e(theme_v4_t('Passwort', 'Password')); ?> <span class="mc-required" aria-hidden="true">*</span>
                     </label>
                     <input id="login-password"
                            type="password"
@@ -107,26 +112,26 @@ $registerUrl   = mc_registration_enabled() ? $safe(theme_route_url('register')) 
                            autocomplete="current-password"
                            required
                            aria-required="true"
-                           placeholder="Ihr Passwort">
+                           placeholder="<?php echo theme_v4_e(theme_v4_t('Ihr Passwort', 'Your password')); ?>">
                 </div>
 
                 <button type="submit" class="mc-btn mc-btn-primary mc-btn-block">
-                    Anmelden
+                    <?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?>
                 </button>
             </form>
 
             <hr class="mc-form-divider">
 
             <div class="mc-form-links">
-                <a href="<?php echo $forgotUrl; ?>">Passwort vergessen?</a>
+                <a href="<?php echo $forgotUrl; ?>"><?php echo theme_v4_e(theme_v4_t('Passwort vergessen?', 'Forgot password?')); ?></a>
                 <?php if ($registerUrl !== '') : ?>
-                <a href="<?php echo $registerUrl; ?>">Jetzt registrieren</a>
+                <a href="<?php echo $registerUrl; ?>"><?php echo theme_v4_e(theme_v4_t('Jetzt registrieren', 'Sign up now')); ?></a>
                 <?php endif; ?>
             </div>
 
             <p class="mc-dsgvo-note">
                 <span aria-hidden="true">🔒</span>
-                Ihre Anmeldedaten werden verschlüsselt übertragen und gemäß DSGVO &amp; § 203 StGB geschützt.
+                <?php echo theme_v4_e(theme_v4_t('Ihre Anmeldedaten werden verschlüsselt übertragen und gemäß DSGVO & § 203 StGB geschützt.', 'Your sign-in details are transmitted encrypted and protected under the GDPR and section 203 of the German Criminal Code.')); ?>
             </p>
         </div>
 

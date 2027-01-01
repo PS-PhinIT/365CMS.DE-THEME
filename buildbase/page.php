@@ -5,6 +5,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 // Der Core übergibt die Seite als Array ($page); 'content' ist bereits gerendertes, sanitiertes HTML.
 // Auch Core-Module rendern über page.php (Downloads, Feeds: `id` 0, ohne weitere Felder).
@@ -21,6 +26,7 @@ $siteUrl = buildbase_safe_url((string) SITE_URL, '/');
                 <?php if (!empty($page->title)) : ?>
                     <h1<?php echo !empty($page->hide_title) ? ' class="theme-v4-sr-only"' : ''; ?>><?php echo $safe((string) $page->title); ?></h1>
                 <?php endif; ?>
+                <?php echo theme_v4_page_intro($page); // Beschreibung, Datum, Bild nach „Seiten“ im Theme-Editor, maskiert ?>
                 <?php if (!empty($page->content)) : ?>
                     <div class="prose" data-photoswipe><?php echo (string) $page->content; // Core-HTML unverändert (bereits bereinigt) ?></div>
                 <?php endif; ?>

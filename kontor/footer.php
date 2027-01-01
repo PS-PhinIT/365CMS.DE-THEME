@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -58,7 +63,7 @@ $services = kontor_services();
                 <p class="kt-footer__tagline"><?php echo kontor_e(kontor_text('footer', 'footer_tagline')); ?></p>
             <?php endif; ?>
             <?php if ($socials !== []) : ?>
-                <ul class="kt-footer__social" aria-label="Soziale Netzwerke">
+                <ul class="kt-footer__social" aria-label="<?php echo theme_v4_e(theme_v4_t('Soziale Netzwerke', 'Social networks')); ?>">
                     <?php foreach ($socials as $social) : ?>
                         <li><a href="<?php echo kontor_e($social['url']); ?>" target="_blank" rel="noopener noreferrer"><?php echo kontor_icon($social['icon']); ?><span class="kt-visually-hidden"><?php echo kontor_e($social['label']); ?></span></a></li>
                     <?php endforeach; ?>
@@ -66,8 +71,8 @@ $services = kontor_services();
             <?php endif; ?>
         </div>
 
-        <nav class="kt-footer__col" aria-label="Unternehmen">
-            <h2 class="kt-footer__title">Unternehmen</h2>
+        <nav class="kt-footer__col" aria-label="<?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Unternehmen', 'Company')); ?>">
+            <h2 class="kt-footer__title"><?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Unternehmen', 'Company')); ?></h2>
             <?php kontor_nav_menu('footer-nav', 'kt-footer__list', kontor_default_menu('footer-nav')); ?>
         </nav>
 
@@ -78,15 +83,15 @@ $services = kontor_services();
         $serviceNav = (string) ob_get_clean();
         ?>
         <?php if ($serviceNav !== '') : // leere Spalte ausblenden ?>
-        <nav class="kt-footer__col" aria-label="Leistungen">
-            <h2 class="kt-footer__title">Leistungen</h2>
+        <nav class="kt-footer__col" aria-label="<?php echo theme_v4_e(theme_v4_copy('footer_services_heading', 'Leistungen', 'Services')); ?>">
+            <h2 class="kt-footer__title"><?php echo theme_v4_e(theme_v4_copy('footer_services_heading', 'Leistungen', 'Services')); ?></h2>
             <?php echo $serviceNav; // bereits escaptes Menü-HTML aus kontor_nav_menu() ?>
         </nav>
         <?php endif; ?>
 
         <?php if ($contact['address'] !== [] || $contact['phone_href'] !== '' || $contact['email_href'] !== '' || $contact['hours'] !== []) : // leere Spalte ausblenden ?>
         <div class="kt-footer__col">
-            <h2 class="kt-footer__title">Kontakt</h2>
+            <h2 class="kt-footer__title"><?php echo theme_v4_e(theme_v4_copy('footer_contact_heading', 'Kontakt', 'Contact')); ?></h2>
             <ul class="kt-contactlist kt-contactlist--footer">
                 <?php if ($contact['address'] !== []) : ?>
                     <li><?php echo kontor_icon('pin'); ?><address><?php echo kontor_e($company); ?><br><?php echo implode('<br>', array_map('kontor_e', $contact['address'])); ?></address></li>
@@ -108,10 +113,10 @@ $services = kontor_services();
     <div class="kt-footer__bottom">
         <div class="kt-container kt-footer__bottom-inner">
             <p><?php echo kontor_e($copyright); ?></p>
-            <nav aria-label="Rechtliche Links">
+            <nav aria-label="<?php echo theme_v4_e(theme_v4_t('Rechtliche Links', 'Legal links')); ?>">
                 <?php kontor_nav_menu('footer-legal', 'kt-footer__legal', kontor_default_menu('footer-legal')); ?>
             </nav>
-            <a class="kt-footer__top" href="#main-content"><?php echo kontor_icon('up'); ?><span>Nach oben</span></a>
+            <a class="kt-footer__top" href="#main-content"><?php echo kontor_icon('up'); ?><span><?php echo theme_v4_e(theme_v4_t('Nach oben', 'Back to top')); ?></span></a>
         </div>
     </div>
 </footer>

@@ -12,6 +12,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (empty($page) || !is_array($page)) {
     if (!headers_sent()) {
         http_response_code(404);
@@ -23,7 +28,7 @@ if (empty($page) || !is_array($page)) {
 // Auch Core-Module rendern über page.php (Downloads, Feeds: `id` 0, `content_updated_at`, sonst keine Felder).
 $pageTitle   = (string) ($page['title']      ?? '');
 $pageContent = (string) ($page['content']    ?? '');
-$updatedAt   = theme_v4_updated_at($page);
+$updatedAt   = theme_v4_flag('pages', 'show_updated', true) ? theme_v4_updated_at($page) : '';
 $isModule    = (int) ($page['id'] ?? 0) === 0;
 ?>
 
@@ -49,6 +54,7 @@ $isModule    = (int) ($page['id'] ?? 0) === 0;
 
 <div class="biz-page-content">
     <div class="biz-container">
+        <?php echo theme_v4_page_intro($page, ['description', 'image']); // nach „Seiten“ im Theme-Editor, maskiert ?>
         <?php if (trim($pageContent) !== '') : ?>
             <div class="biz-prose<?php echo $isModule ? ' biz-prose--module' : ''; ?>" data-photoswipe>
                 <?php

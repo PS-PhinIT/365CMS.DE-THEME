@@ -14,6 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
 
 $heroKicker   = (string) news_config('hero_kicker',   '[ V5.0 DEPLOYED ]');
@@ -58,40 +63,40 @@ $breaking = [
     [
         'badge'    => 'Security',
         'badge_q'  => false,
-        'title'    => 'Multi-Tenant Apps: Zugriff jetzt granular einschränken',
-        'lead'     => 'Ein technischer Leitfaden zur Implementierung von Tenant-Einschränkungen für Drittanbieter-Applikationen in Entra ID.',
+        'title'    => theme_v4_t('Multi-Tenant Apps: Zugriff jetzt granular einschränken', 'Multi-tenant apps: restrict access in detail'),
+        'lead'     => theme_v4_t('Ein technischer Leitfaden zur Implementierung von Tenant-Einschränkungen für Drittanbieter-Applikationen in Entra ID.', 'A technical guide to tenant restrictions for third-party applications in Entra ID.'),
         'date'     => '23. Feb 2026',
-        'read'     => '8 Min Lesezeit',
+        'read'     => '8 ' . theme_v4_t('Min Lesezeit', 'min read'),
         'href'     => '/artikel/multi-tenant-apps-entra-id',
         'img'      => $newsPlaceholderImg,
     ],
     [
         'badge'    => 'PowerShell',
         'badge_q'  => false,
-        'title'    => 'Graph API: User Lifecycle Automatisierung v2.4',
-        'lead'     => 'Vollautomatisches Onboarding inklusive Lizenzzuweisung, Teams-Mitgliedschaft und Willkommens-Mails über das neue Modul.',
+        'title'    => theme_v4_t('Graph API: User Lifecycle Automatisierung v2.4', 'Graph API: user lifecycle automation v2.4'),
+        'lead'     => theme_v4_t('Vollautomatisches Onboarding inklusive Lizenzzuweisung, Teams-Mitgliedschaft und Willkommens-Mails über das neue Modul.', 'Fully automated onboarding including licences, Teams membership and welcome emails with the new module.'),
         'date'     => '21. Feb 2026',
-        'read'     => '12 Min Lesezeit',
+        'read'     => '12 ' . theme_v4_t('Min Lesezeit', 'min read'),
         'href'     => '/artikel/graph-api-user-lifecycle-v24',
         'img'      => $newsPlaceholderImg,
     ],
     [
         'badge'    => 'Compliance',
         'badge_q'  => true,
-        'title'    => 'Purview | DLP Custom Dialoge im neuen Outlook Client',
-        'lead'     => 'Verhindern Sie Datenabfluss durch kontextsensitive Benutzerführung. Ein Blueprint für starke DLP-Policies.',
+        'title'    => theme_v4_t('Purview | DLP Custom Dialoge im neuen Outlook Client', 'Purview | DLP custom dialogs in the new Outlook client'),
+        'lead'     => theme_v4_t('Verhindern Sie Datenabfluss durch kontextsensitive Benutzerführung. Ein Blueprint für starke DLP-Policies.', 'Prevent data leaks with context-sensitive user guidance. A blueprint for strong DLP policies.'),
         'date'     => '18. Feb 2026',
-        'read'     => '6 Min Lesezeit',
+        'read'     => '6 ' . theme_v4_t('Min Lesezeit', 'min read'),
         'href'     => '/artikel/purview-dlp-custom-dialoge',
         'img'      => $newsPlaceholderImg,
     ],
     [
         'badge'    => 'Exchange',
         'badge_q'  => false,
-        'title'    => 'Endgültiger Zeitplan: EWS-Abschaltung Mai 2027',
-        'lead'     => 'Microsoft hat die Deadline für SOAP fixiert. Erfahren Sie, welche Legacy-Systeme Sie jetzt zwingend umstellen müssen.',
+        'title'    => theme_v4_t('Endgültiger Zeitplan: EWS-Abschaltung Mai 2027', 'Final schedule: EWS shutdown in May 2027'),
+        'lead'     => theme_v4_t('Microsoft hat die Deadline für SOAP fixiert. Erfahren Sie, welche Legacy-Systeme Sie jetzt zwingend umstellen müssen.', 'Microsoft has fixed the deadline for SOAP. Find out which legacy systems you have to migrate now.'),
         'date'     => '15. Feb 2026',
-        'read'     => '10 Min Lesezeit',
+        'read'     => '10 ' . theme_v4_t('Min Lesezeit', 'min read'),
         'href'     => '/artikel/ews-abschaltung-mai-2027',
         'img'      => $newsPlaceholderImg,
     ],
@@ -100,7 +105,7 @@ $breaking = [
 $archive = [
     [
         'badge' => 'Intune',
-        'title' => 'App Protection Policies für iOS & Android konfigurieren',
+        'title' => theme_v4_t('App Protection Policies für iOS & Android konfigurieren', 'Configure app protection policies for iOS and Android'),
         'date'  => '12. Feb 2026',
         'kind'  => 'Guide',
         'href'  => '/artikel/intune-app-protection',
@@ -108,7 +113,7 @@ $archive = [
     ],
     [
         'badge' => 'Identity',
-        'title' => 'Defender for Identity: Sensor-Setup in hybriden Umgebungen',
+        'title' => theme_v4_t('Defender for Identity: Sensor-Setup in hybriden Umgebungen', 'Defender for Identity: sensor setup in hybrid environments'),
         'date'  => '08. Feb 2026',
         'kind'  => 'Tutorial',
         'href'  => '/artikel/defender-identity-sensor',
@@ -116,7 +121,7 @@ $archive = [
     ],
     [
         'badge' => 'Azure',
-        'title' => 'Entra ID Connect Health Monitoring und Alerting',
+        'title' => theme_v4_t('Entra ID Connect Health Monitoring und Alerting', 'Entra ID Connect Health monitoring and alerting'),
         'date'  => '05. Feb 2026',
         'kind'  => 'Docs',
         'href'  => '/artikel/entra-connect-health',
@@ -124,7 +129,7 @@ $archive = [
     ],
     [
         'badge' => 'Teams',
-        'title' => 'Teams Governance: Externe Gäste automatisch bereinigen',
+        'title' => theme_v4_t('Teams Governance: Externe Gäste automatisch bereinigen', 'Teams governance: clean up external guests automatically'),
         'date'  => '01. Feb 2026',
         'kind'  => 'Script',
         'href'  => '/artikel/teams-governance-gaeste',
@@ -132,15 +137,15 @@ $archive = [
     ],
     [
         'badge' => 'Hardening',
-        'title' => 'M365 Tenant Hardening: Die Security Baseline 2026',
+        'title' => theme_v4_t('M365 Tenant Hardening: Die Security Baseline 2026', 'M365 tenant hardening: the 2026 security baseline'),
         'date'  => '28. Jan 2026',
-        'kind'  => 'Checkliste',
+        'kind'  => theme_v4_t('Checkliste', 'Checklist'),
         'href'  => '/artikel/m365-hardening-baseline-2026',
         'img'   => $newsPlaceholderImg,
     ],
     [
         'badge' => 'Migration',
-        'title' => 'Modern Auth in Exchange Server 2019 erzwingen',
+        'title' => theme_v4_t('Modern Auth in Exchange Server 2019 erzwingen', 'Enforce modern auth in Exchange Server 2019'),
         'date'  => '22. Jan 2026',
         'kind'  => 'Guide',
         'href'  => '/artikel/modern-auth-exchange-2019',
@@ -148,7 +153,7 @@ $archive = [
     ],
     [
         'badge' => 'Purview',
-        'title' => 'eDiscovery Premium: Analyse von Terabyte-Datensätzen',
+        'title' => theme_v4_t('eDiscovery Premium: Analyse von Terabyte-Datensätzen', 'eDiscovery Premium: analysing terabytes of data'),
         'date'  => '15. Jan 2026',
         'kind'  => 'Deep Dive',
         'href'  => '/artikel/ediscovery-premium-tb',
@@ -156,7 +161,7 @@ $archive = [
     ],
     [
         'badge' => 'Graph',
-        'title' => 'App-Permissions-Audit: Risikoreiche Apps finden (.ps1)',
+        'title' => theme_v4_t('App-Permissions-Audit: Risikoreiche Apps finden (.ps1)', 'App permissions audit: find high-risk apps (.ps1)'),
         'date'  => '10. Jan 2026',
         'kind'  => 'Script',
         'href'  => '/artikel/app-permissions-audit',
@@ -164,7 +169,7 @@ $archive = [
     ],
     [
         'badge' => 'Storage',
-        'title' => 'OneDrive Sync Security: Datenabfluss auf privaten PCs stoppen',
+        'title' => theme_v4_t('OneDrive Sync Security: Datenabfluss auf privaten PCs stoppen', 'OneDrive sync security: stop data leaks on private PCs'),
         'date'  => '02. Jan 2026',
         'kind'  => 'Tutorial',
         'href'  => '/artikel/onedrive-sync-security',
@@ -202,9 +207,9 @@ if (is_array($newsPosts) && $newsPosts !== []) {
             'badge' => trim((string) ($post->category_name ?? '')),
             'title' => trim((string) ($post->title ?? '')),
             'lead'  => theme_v4_excerpt($post, 220, false),
-            'date'  => $ts > 0 ? date('d', $ts) . '. ' . $newsMonths[(int) date('n', $ts)] . ' ' . date('Y', $ts) : '',
-            'read'  => $minutes . ' Min Lesezeit',
-            'kind'  => 'Artikel',
+            'date'  => $ts > 0 && theme_v4_locale() === 'en' ? date('M j, Y', $ts) : ($ts > 0 ? date('d', $ts) . '. ' . $newsMonths[(int) date('n', $ts)] . ' ' . date('Y', $ts) : ''),
+            'read'  => $minutes . ' ' . theme_v4_t('Min Lesezeit', 'min read'),
+            'kind'  => theme_v4_t('Artikel', 'Article'),
             'href'  => theme_post_url($post),
             'img'   => $image !== '' ? $image : $newsPlaceholderImg,
             'sponsored' => theme_v4_sponsored($post), // fertiges HTML des Cores
@@ -217,8 +222,8 @@ if (is_array($newsPosts) && $newsPosts !== []) {
 
 $feedLeft = [
     ['title' => 'Windows Notepad: CVE-2026-20841 patched',         'date' => '23.02.', 'href' => '#'],
-    ['title' => 'Microsoft Edge: Passwort-Änderungen im Sommer',   'date' => '22.02.', 'href' => '#'],
-    ['title' => 'Google beendet Gmailify für externe Konten',      'date' => '21.02.', 'href' => '#'],
+    ['title' => theme_v4_t('Microsoft Edge: Passwort-Änderungen im Sommer', 'Microsoft Edge: password changes in summer'),   'date' => '22.02.', 'href' => '#'],
+    ['title' => theme_v4_t('Google beendet Gmailify für externe Konten', 'Google ends Gmailify for external accounts'),      'date' => '21.02.', 'href' => '#'],
 ];
 
 $feedRight = [
@@ -254,7 +259,7 @@ $feedRight = [
     <h2 class="news-section-hdr">
         <?php echo $safe($breakingHeading); ?>
         <?php if ($showBreakingLive) : ?>
-            <span class="live-dot" aria-label="Live-Inhalte">Live</span>
+            <span class="live-dot" aria-label="<?php echo theme_v4_e(theme_v4_t('Live-Inhalte', 'Live content')); ?>">Live</span>
         <?php endif; ?>
     </h2>
 

@@ -1,10 +1,10 @@
 {
     "name": "Kompass",
     "slug": "kompass",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
-    "tested_up_to": "4.3.8",
+    "tested_up_to": "4.5.1",
     "author": "PHINIT.DE",
     "description": "Barrierearmes Informations- und Service-Portal für Kommunen, Vereine, Verbände, Hilfe-Center und Wissensdatenbanken – Suche im Mittelpunkt, Themenkacheln aus Kategorien, Schnellzugriffe, Hinweisbanner, automatisches Inhaltsverzeichnis, Themen A–Z, Schriftgrößen- und Kontrastumschaltung, Atkinson-Hyperlegible-Typografie.",
     "textdomain": "kompass",
@@ -232,13 +232,26 @@
                 "show_date": {"label": "Datum anzeigen", "type": "checkbox", "default": true},
                 "show_author": {"label": "Autor anzeigen", "type": "checkbox", "default": true},
                 "show_terms": {"label": "Kategorie und Schlagwörter anzeigen", "type": "checkbox", "default": true},
-                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 190, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."}
+                "excerpt_length": {"label": "Länge des Textauszugs in Übersichten (Zeichen)", "type": "number", "default": 190, "min": 0, "max": 600, "step": 10, "description": "0 blendet den Auszug aus."},
+                "card_ratio": {"label": "Bildformat der Karten", "type": "select", "options": {"theme": "Wie im Theme", "16-9": "Breit (16:9)", "3-2": "Foto (3:2)", "4-3": "Klassisch (4:3)", "1-1": "Quadrat (1:1)"}, "default": "theme", "description": "Gilt für die Beitragsbilder in Übersichten und auf der Startseite."},
+                "card_order": {"label": "Reihenfolge in den Karten", "type": "widget_order", "options": {"terms": "Thema", "title": "Titel", "excerpt": "Textauszug", "hidden": "Ausgeblendet"}, "default": "terms title excerpt hidden", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"], "fixed": {"title": [0]}}, "description": "Ziehen Sie eine Angabe unter „Ausgeblendet“, wenn sie nicht erscheinen soll."},
+                "box_order": {"label": "Reihenfolge der Boxen", "type": "widget_order", "options": {"terms": "Kategorie und Schlagwörter", "share": "Teilen", "tools": "Stand, Drucken und PDF", "feedback": "Rückfrage „War diese Seite hilfreich?“", "comments": "Kommentare"}, "default": "terms share tools feedback comments", "zones": {"dividers": []}, "description": "Ausgeschaltete Boxen behalten ihren Platz."},
+                "show_share": {"label": "Teilen anzeigen", "type": "checkbox", "default": false},
+                "share_targets": {"label": "Ziele zum Teilen", "type": "widget_order", "options": {"mail": "E-Mail", "linkedin": "LinkedIn", "xing": "XING", "whatsapp": "WhatsApp", "facebook": "Facebook", "x": "X", "bluesky": "Bluesky", "hidden": "Ausgeblendet"}, "default": "mail linkedin xing whatsapp hidden facebook x bluesky", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"]}, "description": "Einfache Links ohne fremde Skripte. Daten fließen erst beim Anklicken."}
             }
         },
         "home": {
             "label": "Startseite",
             "settings": {
                 "section_order": {"label": "Reihenfolge der Abschnitte", "type": "widget_order", "options": {"quick": "Schnellzugriff", "topics": "Themenbereiche", "news": "Aktuelles und Fragen", "service": "Kontaktbox", "hidden": "Ausgeblendet"}, "default": "quick topics news service hidden", "zones": {"dividers": ["hidden"], "labels": ["Sichtbar", "Ausgeblendet"]}, "description": "Der Kopfbereich steht immer oben."}
+            }
+        },
+        "pages": {
+            "label": "Seiten",
+            "settings": {
+                "show_description": {"label": "Beschreibung unter dem Titel", "type": "checkbox", "default": true, "description": "Die Kurzbeschreibung aus den SEO-Angaben der Seite."},
+                "show_image": {"label": "Seitenbild anzeigen", "type": "checkbox", "default": true},
+                "show_updated": {"label": "Datum der letzten Änderung anzeigen", "type": "checkbox", "default": true}
             }
         },
         "texts": {
@@ -264,7 +277,13 @@
                 "notfound_text": {"label": "Fehlerseite: Text", "type": "textarea", "default": "Die Adresse ist möglicherweise veraltet oder falsch geschrieben. Nutzen Sie die Suche oder einen der Einstiege unten.", "default_en": "The address may be outdated or misspelled. Use the search or one of the links below."},
                 "notfound_button": {"label": "Fehlerseite: Button zur Startseite", "type": "text", "default": "Zur Startseite", "default_en": "Back to home"},
                 "notfound_topics": {"label": "Fehlerseite: Button zu den Themen", "type": "text", "default": "Alle Themen", "default_en": "All topics"},
-                "notfound_quick": {"label": "Fehlerseite: Überschrift der Links", "type": "text", "default": "Häufig genutzt", "default_en": "Frequently used"}
+                "notfound_quick": {"label": "Fehlerseite: Überschrift der Links", "type": "text", "default": "Häufig genutzt", "default_en": "Frequently used"},
+                "home_topics_link": {"label": "Themen: Link", "type": "text", "default": "Alle Themen", "default_en": "All topics"},
+                "home_news_link": {"label": "Aktuelles: Link", "type": "text", "default": "Alle Meldungen", "default_en": "All news"},
+                "post_tags_heading": {"label": "Schlagwörter: Beschriftung", "type": "text", "default": "Stichwörter", "default_en": "Keywords"},
+                "footer_menu_heading": {"label": "Menüspalte: Überschrift", "type": "text", "default": "Service", "default_en": "Service"},
+                "footer_contact_heading": {"label": "Spalte Kontakt: Überschrift", "type": "text", "default": "Kontakt", "default_en": "Contact"},
+                "post_related_heading": {"label": "Ähnliche Beiträge: Überschrift", "type": "text", "default": "Weitere Informationen", "default_en": "More information"}
             }
         }
     }

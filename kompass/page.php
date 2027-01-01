@@ -17,17 +17,24 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 if (!isset($page) || !is_array($page)) {
     require __DIR__ . '/404.php';
     return;
 }
 
 $title = trim((string) ($page['title'] ?? ''));
+// Angaben nach „Seiten“ im Theme-Editor; Ansichten der Core-Module (id 0) bleiben unverändert.
+$isListed = static fn(string $key): bool => (int) ($page['id'] ?? 0) < 1 || theme_v4_flag('pages', $key, true);
 $content = (string) ($page['content'] ?? '');
-$lead = trim((string) ($page['meta_description'] ?? $page['excerpt'] ?? ''));
+$lead = $isListed('show_description') ? trim((string) ($page['meta_description'] ?? $page['excerpt'] ?? '')) : '';
 $hideTitle = !empty($page['hide_title']);
-$image = kompass_media_url($page['featured_image'] ?? '');
-$updated = theme_v4_updated_at($page) ?: (string) ($page['created_at'] ?? '');
+$image = $isListed('show_image') ? kompass_media_url($page['featured_image'] ?? '') : '';
+$updated = $isListed('show_updated') ? (theme_v4_updated_at($page) ?: (string) ($page['created_at'] ?? '')) : '';
 
 $toc = ['html' => $content, 'items' => []];
 if (kompass_flag('layout', 'show_toc', true)) {
@@ -39,9 +46,9 @@ $content = $toc['html'];
 
 <header class="kp-pagehead<?php echo $hideTitle || $title === '' ? ' kp-pagehead--compact' : ''; ?>">
     <div class="kp-container">
-        <nav class="kp-breadcrumb" aria-label="Brotkrumen">
+        <nav class="kp-breadcrumb" aria-label="<?php echo theme_v4_e(theme_v4_t('Brotkrumen', 'Breadcrumb')); ?>">
             <ol>
-                <li><a href="<?php echo kompass_e(kompass_url('/')); ?>">Start</a></li>
+                <li><a href="<?php echo kompass_e(kompass_url('/')); ?>"><?php echo theme_v4_e(theme_v4_t('Start', 'Home')); ?></a></li>
                 <?php if ($title !== '') : ?>
                     <li><span aria-current="page"><?php echo kompass_e($title); ?></span></li>
                 <?php endif; ?>
@@ -76,7 +83,7 @@ $content = $toc['html'];
             <?php if (trim($content) !== '') : ?>
                 <?php echo $content; // Vom Core gerendertes und sanitiertes HTML (Editor.js, Downloads, Feeds) ?>
             <?php else : ?>
-                <p class="kp-empty">Diese Seite hat noch keinen Inhalt.</p>
+                <p class="kp-empty"><?php echo theme_v4_e(theme_v4_t('Diese Seite hat noch keinen Inhalt.', 'This page has no content yet.')); ?></p>
             <?php endif; ?>
         </div>
 

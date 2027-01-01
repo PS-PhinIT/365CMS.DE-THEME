@@ -5,6 +5,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 // Der Core übergibt die Beiträge ($posts, Objekte) samt Pagination-Daten an das Template; Kategorie- und
 // Schlagwort-Archive zusätzlich `$category` bzw. `$tag` (Name, Slug).
@@ -38,13 +43,20 @@ $bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : theme_v4_
                     $excerpt   = theme_v4_list_excerpt($postObj, 220);
                 ?>
                     <article class="bb-card">
+                        <?php theme_v4_card('title'); // Reihenfolge: Theme-Editor, Übersichten ?>
                         <?php echo theme_v4_sponsored($postObj); // Kennzeichnung bezahlter Beiträge, maskiert ?>
                         <h2 class="bb-post-title">
                             <a href="<?php echo $safe($postUrl); ?>"><?php echo $safe($postTitle); ?></a>
                         </h2>
+                        <?php theme_v4_card('excerpt'); ?>
                         <?php if ($excerpt !== '') : ?>
                             <p class="bb-post-excerpt"><?php echo $safe($excerpt); ?></p>
                         <?php endif; ?>
+                        <?php theme_v4_card('meta'); ?>
+                        <?php echo theme_v4_card_meta($postObj); // maskiert ?>
+                        <?php theme_v4_card('image'); ?>
+                        <?php echo theme_v4_card_image($postObj); // maskiert ?>
+                        <?php theme_v4_card(null); ?>
                     </article>
                 <?php endforeach; ?>
             </div>

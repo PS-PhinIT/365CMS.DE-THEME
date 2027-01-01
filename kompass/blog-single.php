@@ -18,6 +18,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
 if (!is_object($post)) {
     require __DIR__ . '/404.php';
@@ -62,10 +67,10 @@ if (count($related) < 3) {
 
 <header class="kp-pagehead kp-pagehead--article">
     <div class="kp-container">
-        <nav class="kp-breadcrumb" aria-label="Brotkrumen">
+        <nav class="kp-breadcrumb" aria-label="<?php echo theme_v4_e(theme_v4_t('Brotkrumen', 'Breadcrumb')); ?>">
             <ol>
-                <li><a href="<?php echo kompass_e(kompass_url('/')); ?>">Start</a></li>
-                <li><a href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>">Aktuelles</a></li>
+                <li><a href="<?php echo kompass_e(kompass_url('/')); ?>"><?php echo theme_v4_e(theme_v4_t('Start', 'Home')); ?></a></li>
+                <li><a href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><?php echo theme_v4_e(theme_v4_t('Aktuelles', 'News')); ?></a></li>
                 <?php if ($categoryName !== '' && $categorySlug !== '') : ?>
                     <li><a href="<?php echo kompass_e(kompass_archive_url('category', $categorySlug)); ?>"><?php echo kompass_e($categoryName); ?></a></li>
                 <?php endif; ?>
@@ -79,17 +84,17 @@ if (count($related) < 3) {
         <?php endif; ?>
         <ul class="kp-meta">
             <?php if ($showDate && kompass_format_date($published) !== '') : ?>
-                <li><?php echo kompass_icon('calendar'); ?><span>Veröffentlicht am <time datetime="<?php echo kompass_e(kompass_format_date($published, 'iso')); ?>"><?php echo kompass_e(kompass_format_date($published)); ?></time></span></li>
+                <li><?php echo kompass_icon('calendar'); ?><span><?php echo theme_v4_e(theme_v4_t('Veröffentlicht am', 'Published on')); ?> <time datetime="<?php echo kompass_e(kompass_format_date($published, 'iso')); ?>"><?php echo kompass_e(kompass_format_date($published)); ?></time></span></li>
             <?php endif; ?>
             <?php if ($showDate && $showUpdated) : ?>
-                <li><?php echo kompass_icon('success'); ?><span>Aktualisiert am <time datetime="<?php echo kompass_e(kompass_format_date($updated, 'iso')); ?>"><?php echo kompass_e(kompass_format_date($updated)); ?></time></span></li>
+                <li><?php echo kompass_icon('success'); ?><span><?php echo theme_v4_e(theme_v4_t('Aktualisiert am', 'Updated on')); ?> <time datetime="<?php echo kompass_e(kompass_format_date($updated, 'iso')); ?>"><?php echo kompass_e(kompass_format_date($updated)); ?></time></span></li>
             <?php endif; ?>
-            <li><?php echo kompass_icon('clock'); ?><span><?php echo $readingTime; ?> Min. Lesezeit</span></li>
+            <li><?php echo kompass_icon('clock'); ?><span><?php echo $readingTime; ?> <?php echo theme_v4_e(theme_v4_t('Min. Lesezeit', 'min read')); ?></span></li>
             <?php if ($showAuthor) : ?>
                 <li><?php echo kompass_icon('people'); ?><span><?php echo kompass_e($authorName); ?></span></li>
             <?php endif; ?>
             <?php if (theme_v4_flag('posts', 'show_terms', true) && $categoryName !== '' && $categorySlug !== '') : ?>
-                <li><?php echo kompass_icon(kompass_topic_icon($categorySlug)); ?><span>Thema: <a href="<?php echo kompass_e(kompass_archive_url('category', $categorySlug)); ?>"><?php echo kompass_e($categoryName); ?></a></span></li>
+                <li><?php echo kompass_icon(kompass_topic_icon($categorySlug)); ?><span><?php echo theme_v4_e(theme_v4_t('Thema:', 'Topic:')); ?> <a href="<?php echo kompass_e(kompass_archive_url('category', $categorySlug)); ?>"><?php echo kompass_e($categoryName); ?></a></span></li>
             <?php endif; ?>
         </ul>
     </div>
@@ -114,9 +119,10 @@ if (count($related) < 3) {
             <?php echo $content; ?>
         </div>
 
+        <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>
         <?php if ($tags !== []) : ?>
             <section class="kp-tagsbox" aria-labelledby="kp-tags-title">
-                <h2 class="kp-tagsbox__title" id="kp-tags-title">Stichwörter</h2>
+                <h2 class="kp-tagsbox__title" id="kp-tags-title"><?php echo theme_v4_e(theme_v4_copy('post_tags_heading', 'Stichwörter', 'Keywords')); ?></h2>
                 <ul class="kp-chips">
                     <?php foreach ($tags as $tagItem) : ?>
                         <li><a class="kp-chip" href="<?php echo kompass_e($tagItem['url']); ?>"><?php echo kompass_e($tagItem['name']); ?></a></li>
@@ -125,9 +131,15 @@ if (count($related) < 3) {
             </section>
         <?php endif; ?>
 
+        <?php theme_v4_box('share'); ?>
+        <?php echo theme_v4_share($post); // maskiert ?>
+        <?php theme_v4_box('tools'); ?>
         <?php kompass_page_tools($showUpdated ? $updated : $published); ?>
+        <?php theme_v4_box('feedback'); ?>
         <?php kompass_feedback($title); ?>
+        <?php theme_v4_box('comments'); ?>
         <?php echo theme_v4_comments($post, theme_v4_flag('article', 'show_comments')); // Kommentare, maskiert ?>
+        <?php theme_v4_box(null); ?>
     </article>
 </div>
 
@@ -135,8 +147,8 @@ if (count($related) < 3) {
     <section class="kp-section kp-section--surface" aria-labelledby="kp-related-title">
         <div class="kp-container">
             <header class="kp-section__head">
-                <h2 class="kp-section__title" id="kp-related-title">Weitere Informationen</h2>
-                <a class="kp-more" href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><span>Alle Meldungen</span><?php echo kompass_icon('arrow'); ?></a>
+                <h2 class="kp-section__title" id="kp-related-title"><?php echo theme_v4_e(theme_v4_copy('post_related_heading', 'Weitere Informationen', 'More information')); ?></h2>
+                <a class="kp-more" href="<?php echo kompass_e(theme_v4_localized_url('/blog')); ?>"><span><?php echo theme_v4_e(theme_v4_t('Alle Meldungen', 'All news')); ?></span><?php echo kompass_icon('arrow'); ?></a>
             </header>
             <ul class="kp-newslist kp-newslist--grid">
                 <?php foreach ($related as $item) : ?>

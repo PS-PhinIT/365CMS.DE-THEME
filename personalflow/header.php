@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Header in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_HEADER_RENDERED')) {
     return;
@@ -81,7 +86,7 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
                 <button id="pfSearchToggle"
                         type="button"
                         class="pf-icon-btn pf-focus-shadow"
-                        aria-label="Suche öffnen"
+                        aria-label="<?php echo theme_v4_e(theme_v4_t('Suche öffnen', 'Open search')); ?>"
                         aria-expanded="false"
                         aria-controls="pfSearchPanel">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -93,18 +98,18 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
             <?php endif; ?>
 
             <?php if ($pfIsLoggedIn) : ?>
-                <a href="<?php echo $pfMemberUrl; ?>" class="pf-btn pf-btn-primary pf-focus-shadow">Mein Bereich</a>
+                <a href="<?php echo $pfMemberUrl; ?>" class="pf-btn pf-btn-primary pf-focus-shadow"><?php echo theme_v4_e(theme_v4_t('Mein Bereich', 'My account')); ?></a>
             <?php else : ?>
-                <a href="<?php echo $pfLoginUrl; ?>"    class="pf-btn pf-btn-ghost pf-focus-shadow">Anmelden</a>
+                <a href="<?php echo $pfLoginUrl; ?>"    class="pf-btn pf-btn-ghost pf-focus-shadow"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?></a>
                 <?php if (theme_v4_registration_enabled()) : ?>
-                <a href="<?php echo $pfRegisterUrl; ?>" class="pf-btn pf-btn-primary pf-focus-shadow">Kostenlos starten</a>
+                <a href="<?php echo $pfRegisterUrl; ?>" class="pf-btn pf-btn-primary pf-focus-shadow"><?php echo theme_v4_e(theme_v4_t('Kostenlos starten', 'Get started for free')); ?></a>
                 <?php endif; ?>
             <?php endif; ?>
 
             <button id="pfMobileToggle"
                     type="button"
                     class="pf-mobile-toggle pf-focus-shadow"
-                    aria-label="Menü öffnen"
+                    aria-label="<?php echo theme_v4_e(theme_v4_t('Menü öffnen', 'Open menu')); ?>"
                     aria-expanded="false"
                     aria-controls="pfMobileDrawer">
                 <span></span><span></span><span></span>
@@ -116,13 +121,13 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
     <div id="pfSearchPanel" class="pf-search-panel" hidden>
         <div class="pf-header-inner pf-search-panel-inner">
             <form role="search" method="get" action="<?php echo $pfSearchUrl; ?>" class="pf-search-form">
-                <label for="pf-search" class="pf-visually-hidden">Suche</label>
+                <label for="pf-search" class="pf-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suche', 'Search')); ?></label>
                 <input id="pf-search"
                        type="search"
                        name="q"
                        placeholder="<?php echo htmlspecialchars($pfSearchPh, ENT_QUOTES, 'UTF-8'); ?>"
                        autocomplete="off">
-                <button type="submit" aria-label="Suchen">
+                <button type="submit" aria-label="<?php echo theme_v4_e(theme_v4_t('Suchen', 'Search')); ?>">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2" focusable="false" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"/>
@@ -133,7 +138,7 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
             <button id="pfSearchClose"
                     type="button"
                     class="pf-icon-btn pf-focus-shadow"
-                    aria-label="Suche schließen"><span aria-hidden="true">✕</span></button>
+                    aria-label="<?php echo theme_v4_e(theme_v4_t('Suche schließen', 'Close search')); ?>"><span aria-hidden="true">✕</span></button>
         </div>
     </div>
     <?php endif; ?>
@@ -147,14 +152,14 @@ $pfSearchPh    = (string) pf_get_setting('header', 'search_placeholder', 'Kandid
     <?php theme_nav_menu('primary-nav', 'mobile'); ?>
     <?php if (!$pfIsLoggedIn) : ?>
         <div class="pf-cta-group pf-mobile-drawer-cta">
-            <a href="<?php echo $pfLoginUrl; ?>"    class="pf-btn pf-btn-ghost">Anmelden</a>
+            <a href="<?php echo $pfLoginUrl; ?>"    class="pf-btn pf-btn-ghost"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?></a>
             <?php if (theme_v4_registration_enabled()) : ?>
-            <a href="<?php echo $pfRegisterUrl; ?>" class="pf-btn pf-btn-primary">Kostenlos starten</a>
+            <a href="<?php echo $pfRegisterUrl; ?>" class="pf-btn pf-btn-primary"><?php echo theme_v4_e(theme_v4_t('Kostenlos starten', 'Get started for free')); ?></a>
             <?php endif; ?>
         </div>
     <?php else : ?>
         <div class="pf-cta-group pf-mobile-drawer-cta">
-            <a href="<?php echo $pfMemberUrl; ?>" class="pf-btn pf-btn-primary">Mein Bereich</a>
+            <a href="<?php echo $pfMemberUrl; ?>" class="pf-btn pf-btn-primary"><?php echo theme_v4_e(theme_v4_t('Mein Bereich', 'My account')); ?></a>
         </div>
     <?php endif; ?>
 </nav>

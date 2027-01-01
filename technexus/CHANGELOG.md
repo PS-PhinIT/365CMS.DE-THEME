@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.6.0 - 2027-01-01
+
+### Neu im Theme-Editor
+
+- Beitragskarten: Bildformat, Reihenfolge der Angaben und was ausgeblendet ist.
+- Unter dem Beitrag: Reihenfolge der Boxen.
+- Teilen einschalten (ab Werk aus), Ziele wählen und ordnen. Es sind einfache Links ohne fremde Skripte.
+- Ähnliche Beiträge unter dem Text (ab Werk aus).
+- Seiten: Beschreibung, Bild und Datum der letzten Änderung ein- und ausblenden.
+- Überschriften der Spalten im Footer.
+- Weitere bisher feste Texte sind einstellbar oder erscheinen auf Englisch übersetzt.
+
+### 365CMS 4.5
+
+- Getestet mit 365CMS 4.5.1 und 4.4.6. Voraussetzungen unverändert: 365CMS 4.0.0 und PHP 8.4.1.
+
+### Hinweise zum Update
+
+- Deutsche Seiten sehen ohne Änderung im Editor aus wie vorher.
+- Jede Vorlage prüft jetzt, ob das Theme vollständig übertragen ist. Beim Upload per FTP erscheint bis dahin ein kurzer Hinweis mit Status 503 statt einer Fehlermeldung.
+- Gemeinsame Schicht 1.7.0.
+
 ## 2.5.0 - 2027-01-01
 
 ### Neuer Theme-Editor

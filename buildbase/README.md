@@ -1,7 +1,7 @@
 # BuildBase Theme
 
-**Version:** 4.5.0
-**Target:** 365CMS 4.0.0 – 4.3.8, PHP 8.4.1+
+**Version:** 4.6.0
+**Target:** 365CMS 4.0.0 – 4.5.1, PHP 8.4.1+
 **Identität:** Bau & Handwerk, Projektabwicklung, Handwerksbetriebe.
 
 ## Fokus
@@ -13,7 +13,7 @@ blau-violetten Verläufe – jede Designentscheidung ist auf das Gewerk abgestim
 
 ## Theme-Editor
 
-Der Theme-Editor (`/admin/theme-editor`) ist in allen Public Themes gleich aufgebaut: links ein kurzes Menü mit den Bereichen Design, Website, Inhalte und Technik, darüber Reiter oder eine Auswahlliste. Deutsch und Englisch lassen sich getrennt pflegen, dazu kommen Vorschau ohne Speichern, Farbpaletten, Verlauf mit „Rückgängig“ sowie Export und Import. Felder stehen in `theme.json` (`customization`), ihre Anordnung in `admin/customizer-schema.php`. Neu sind die Gruppen `content` (Links, Bilder, Zitate, Code, Tabellen), `texts` (Texte von Übersichten, Suche und Fehlerseite), `posts` (Angaben zum Beitrag, Länge der Auszüge) und `home` (Reihenfolge der Startseite). Regeln: [Richtlinie](../DOC/THEME-EDITOR-RICHTLINIE.md).
+Der Theme-Editor (`/admin/theme-editor`) ist in allen Public Themes gleich aufgebaut: links ein kurzes Menü mit den Bereichen Design, Website, Inhalte und Technik, darüber Reiter oder eine Auswahlliste. Deutsch und Englisch lassen sich getrennt pflegen, dazu kommen Vorschau ohne Speichern, Farbpaletten, Verlauf mit „Rückgängig“ sowie Export und Import. Felder stehen in `theme.json` (`customization`), ihre Anordnung in `admin/customizer-schema.php`. Neu sind die Gruppen `content` (Links, Bilder, Zitate, Code, Tabellen), `texts` (Texte von Übersichten, Suche und Fehlerseite), `posts` (Angaben zum Beitrag, Beitragskarten, Boxen unter dem Text, Ziele zum Teilen), `pages` (Angaben auf Seiten) und `home` (Reihenfolge der Startseite). Regeln: [Richtlinie](../DOC/THEME-EDITOR-RICHTLINIE.md).
 
 ## Architektur
 

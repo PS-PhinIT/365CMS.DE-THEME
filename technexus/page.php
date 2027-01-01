@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 
 // Der Core übergibt die Seite als Array ($page); 'content' ist bereits gerendertes, sanitiertes HTML.
 $page = isset($page) && is_array($page) && $page !== [] ? (object) $page : null;
@@ -24,6 +29,7 @@ $page = isset($page) && is_array($page) && $page !== [] ? (object) $page : null;
                 <?php if (trim((string) ($page->title ?? '')) !== '') : ?>
                 <h1 class="page-title<?php echo !empty($page->hide_title) ? ' theme-v4-sr-only' : ''; ?>"><?php echo tn_html_attr((string) $page->title); ?></h1>
                 <?php endif; ?>
+                <?php echo theme_v4_page_intro($page); // Beschreibung, Datum, Bild nach „Seiten“ im Theme-Editor, maskiert ?>
 
                 <?php if (!empty($page->content ?? '')) : ?>
                     <div class="page-body prose">
@@ -33,8 +39,8 @@ $page = isset($page) && is_array($page) && $page !== [] ? (object) $page : null;
             </article>
         <?php else : ?>
             <div class="tech-card tech-card--placeholder">
-                <p>Diese Seite wurde nicht gefunden.</p>
-                <a href="<?php echo tn_html_attr(theme_route_url('home')); ?>" class="btn btn-primary">Zur Startseite</a>
+                <p><?php echo theme_v4_e(theme_v4_t('Diese Seite wurde nicht gefunden.', 'This page could not be found.')); ?></p>
+                <a href="<?php echo tn_html_attr(theme_route_url('home')); ?>" class="btn btn-primary"><?php echo theme_v4_e(theme_v4_t('Zur Startseite', 'Back to home')); ?></a>
             </div>
         <?php endif; ?>
     </div>

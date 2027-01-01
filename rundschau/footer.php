@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Footer in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_FOOTER_RENDERED')) {
     return;
@@ -36,12 +41,12 @@ $ressorts = rundschau_flag('footer', 'show_ressorts', true)
             <?php if ($tagline !== '') : ?>
                 <p><?php echo rundschau_e($tagline); ?></p>
             <?php endif; ?>
-            <a class="rs-footer__rss" href="<?php echo rundschau_e(rundschau_url('/feed')); ?>"><?php echo rundschau_icon('rss'); ?><span>RSS-Feed abonnieren</span></a>
+            <a class="rs-footer__rss" href="<?php echo rundschau_e(rundschau_url('/feed')); ?>"><?php echo rundschau_icon('rss'); ?><span><?php echo theme_v4_e(theme_v4_t('RSS-Feed abonnieren', 'Subscribe to RSS feed')); ?></span></a>
         </div>
 
         <?php if ($ressorts !== []) : ?>
-            <nav class="rs-footer__col" aria-label="Ressorts (Fußbereich)">
-                <h2 class="rs-footer__title">Ressorts</h2>
+            <nav class="rs-footer__col" aria-label="<?php echo theme_v4_e(theme_v4_t('Ressorts (Fußbereich)', 'Sections (footer)')); ?>">
+                <h2 class="rs-footer__title"><?php echo theme_v4_e(theme_v4_copy('footer_sections_heading', 'Ressorts', 'Sections')); ?></h2>
                 <ul class="rs-footer__list">
                     <?php foreach (array_slice($ressorts, 0, 10) as $ressort) : ?>
                         <li><a href="<?php echo rundschau_e($ressort['url']); ?>"><?php echo rundschau_e($ressort['name']); ?></a></li>
@@ -60,8 +65,8 @@ $ressorts = rundschau_flag('footer', 'show_ressorts', true)
         $rsLegalNav = (string) ob_get_clean();
         ?>
         <?php if ($rsHasFooterNav) : ?>
-            <nav class="rs-footer__col" aria-label="Footer-Navigation">
-                <h2 class="rs-footer__title">Service</h2>
+            <nav class="rs-footer__col" aria-label="<?php echo theme_v4_e(theme_v4_t('Footer-Navigation', 'Footer navigation')); ?>">
+                <h2 class="rs-footer__title"><?php echo theme_v4_e(theme_v4_copy('footer_menu_heading', 'Service', 'Service')); ?></h2>
                 <?php echo $rsFooterNav; // rundschau_nav_menu(): escapte Menüliste ?>
             </nav>
         <?php endif; ?>
@@ -71,11 +76,11 @@ $ressorts = rundschau_flag('footer', 'show_ressorts', true)
         <div class="rs-container rs-footer__bottom-inner">
             <p><?php echo rundschau_e($copyright); ?></p>
             <?php if ($rsHasLegalNav) : ?>
-                <nav aria-label="Rechtliche Links">
+                <nav aria-label="<?php echo theme_v4_e(theme_v4_t('Rechtliche Links', 'Legal links')); ?>">
                     <?php echo $rsLegalNav; // rundschau_nav_menu(): escapte Menüliste ?>
                 </nav>
             <?php endif; ?>
-            <a class="rs-footer__top" href="#main-content"><?php echo rundschau_icon('up'); ?><span>Nach oben</span></a>
+            <a class="rs-footer__top" href="#main-content"><?php echo rundschau_icon('up'); ?><span><?php echo theme_v4_e(theme_v4_t('Nach oben', 'Back to top')); ?></span></a>
         </div>
     </div>
 </footer>

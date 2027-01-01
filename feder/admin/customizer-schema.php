@@ -42,9 +42,9 @@ return [
             'contact' => ['title' => 'Kontakt', 'sections' => ['contact' => 'Kontakt']],
         ],
         'Inhalte' => [
-            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'author' => 'Autorenbox']],
-            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'search' => 'Suche']],
-            'pages' => ['title' => 'Seiten', 'sections' => ['notfound' => 'Fehlerseite']],
+            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'boxes' => 'Unter dem Beitrag', 'author' => 'Autorenbox']],
+            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'cards' => 'Karten', 'search' => 'Suche']],
+            'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite']],
         ],
         'Technik' => [
             'code' => ['title' => 'Eigener Code', 'sections' => ['code' => 'Eigener Code', 'services_ext' => 'Externe Dienste']],
@@ -168,12 +168,21 @@ return [
             'groups' => [
                 [
                     'title' => 'Angaben zum Beitrag',
-                    'fields' => ['posts.show_*', 'feder_article.show_reading_time', 'feder_article.show_progress_bar'],
+                    'fields' => ['posts.show_image', 'posts.show_date', 'posts.show_author', 'posts.show_terms', 'feder_article.show_reading_time', 'feder_article.show_progress_bar'],
                 ],
+            ],
+        ],
+        'boxes' => [
+            'title' => 'Unter dem Beitrag',
+            'preview' => 'post',
+            'description' => 'Boxen unter dem Text, Teilen und ähnliche Beiträge.',
+            'groups' => [
                 [
-                    'title' => 'Unter dem Beitrag',
-                    'fields' => ['feder_article.show_share', 'feder_article.show_author_box', 'feder_article.show_post_navigation', 'feder_article.show_comments'],
+                    'title' => 'Boxen',
+                    'description' => 'Alles, was unter dem Text eines Beitrags steht.',
+                    'fields' => ['posts.box_order', 'feder_article.show_author_box', 'feder_article.show_post_navigation', 'feder_article.show_comments'],
                 ],
+                ['title' => 'Teilen', 'toggle' => 'feder_article.show_share', 'fields' => ['posts.share_targets']],
                 ['title' => 'Verwandte Beiträge', 'toggle' => 'feder_article.show_related', 'fields' => ['feder_article.related_heading']],
             ],
         ],
@@ -254,6 +263,23 @@ return [
             'description' => 'Adressen, von denen eigener Code Skripte, Bilder oder Daten laden darf.',
             'groups' => [
                 ['title' => 'Freigaben', 'fields' => ['advanced.tracking_csp_hosts']],
+            ],
+        ],
+        'cards' => [
+            'title' => 'Beitragskarten',
+            'preview' => 'blog',
+            'description' => 'Bildformat und Angaben der Beiträge in Übersichten.',
+            'groups' => [
+                ['title' => 'Bild', 'fields' => ['posts.card_ratio']],
+                ['title' => 'Angaben', 'fields' => ['posts.card_order']],
+            ],
+        ],
+        'pages' => [
+            'title' => 'Seiten',
+            'preview' => 'page',
+            'description' => 'Angaben auf einzelnen Seiten wie „Über uns“.',
+            'groups' => [
+                ['title' => 'Anzeige', 'fields' => ['pages.show_description', 'pages.show_image', 'pages.show_updated']],
             ],
         ],
     ],

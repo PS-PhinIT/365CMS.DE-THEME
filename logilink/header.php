@@ -11,6 +11,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core rendert den Header in ThemeManager::render(); doppelte Einbindung verhindern.
 if (defined('CMS_THEME_HEADER_RENDERED')) {
     return;
@@ -85,20 +90,20 @@ $llIsLoggedIn  = theme_is_logged_in();
                 </a>
             </div>
 
-            <nav id="site-navigation" class="main-navigation" aria-label="Hauptnavigation">
+            <nav id="site-navigation" class="main-navigation" aria-label="<?php echo theme_v4_e(theme_v4_t('Hauptnavigation', 'Main navigation')); ?>">
                 <?php theme_nav_menu('primary-nav', 'desktop'); ?>
             </nav>
 
             <?php if ($llShowTrack) : ?>
                 <form class="ll-tracking-quick" role="search" method="get" action="<?php echo $llTrackUrl; ?>">
-                    <label for="ll-track-input" class="ll-visually-hidden">Sendung verfolgen</label>
+                    <label for="ll-track-input" class="ll-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Sendung verfolgen', 'Track shipment')); ?></label>
                     <input id="ll-track-input"
                            type="search"
                            name="id"
                            placeholder="<?php echo htmlspecialchars($llTrackPh, ENT_QUOTES, 'UTF-8'); ?>"
                            autocomplete="off"
-                           aria-label="Sendungsnummer">
-                    <button type="submit">Verfolgen</button>
+                           aria-label="<?php echo theme_v4_e(theme_v4_t('Sendungsnummer', 'Tracking number')); ?>">
+                    <button type="submit"><?php echo theme_v4_e(theme_v4_t('Verfolgen', 'Track')); ?></button>
                 </form>
             <?php endif; ?>
 
@@ -106,16 +111,16 @@ $llIsLoggedIn  = theme_is_logged_in();
                 <?php if ($llIsLoggedIn) : ?>
                     <a href="<?php echo $llMemberUrl; ?>" class="ll-btn ll-btn-accent">Dashboard</a>
                 <?php else : ?>
-                    <a href="<?php echo $llLoginUrl; ?>"    class="ll-btn ll-btn-outline">Anmelden</a>
+                    <a href="<?php echo $llLoginUrl; ?>"    class="ll-btn ll-btn-outline"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?></a>
                     <?php if (theme_v4_registration_enabled()) : ?>
-                    <a href="<?php echo $llRegisterUrl; ?>" class="ll-btn ll-btn-accent">Kostenlos starten</a>
+                    <a href="<?php echo $llRegisterUrl; ?>" class="ll-btn ll-btn-accent"><?php echo theme_v4_e(theme_v4_t('Kostenlos starten', 'Get started for free')); ?></a>
                     <?php endif; ?>
                 <?php endif; ?>
 
                 <button id="llSearchToggle"
                         type="button"
                         class="ll-search-toggle"
-                        aria-label="Suche öffnen"
+                        aria-label="<?php echo theme_v4_e(theme_v4_t('Suche öffnen', 'Open search')); ?>"
                         aria-expanded="false"
                         aria-controls="llSearchPanel">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -128,7 +133,7 @@ $llIsLoggedIn  = theme_is_logged_in();
                 <button id="llMobileToggle"
                         type="button"
                         class="ll-mobile-toggle"
-                        aria-label="Menü öffnen"
+                        aria-label="<?php echo theme_v4_e(theme_v4_t('Menü öffnen', 'Open menu')); ?>"
                         aria-expanded="false"
                         aria-controls="llMobileDrawer">
                     <span class="line"></span>
@@ -149,13 +154,13 @@ $llIsLoggedIn  = theme_is_logged_in();
             <?php if ($llIsLoggedIn) : ?>
                 <a href="<?php echo $llMemberUrl; ?>" class="ll-btn ll-btn-accent">Dashboard</a>
             <?php else : ?>
-                <a href="<?php echo $llLoginUrl; ?>"    class="ll-btn ll-btn-outline">Anmelden</a>
+                <a href="<?php echo $llLoginUrl; ?>"    class="ll-btn ll-btn-outline"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?></a>
                 <?php if (theme_v4_registration_enabled()) : ?>
-                <a href="<?php echo $llRegisterUrl; ?>" class="ll-btn ll-btn-accent">Kostenlos starten</a>
+                <a href="<?php echo $llRegisterUrl; ?>" class="ll-btn ll-btn-accent"><?php echo theme_v4_e(theme_v4_t('Kostenlos starten', 'Get started for free')); ?></a>
                 <?php endif; ?>
             <?php endif; ?>
             <?php if ($llHasTracking) : ?>
-            <a href="<?php echo $llTrackUrl; ?>" class="ll-btn ll-btn-outline">Sendung verfolgen</a>
+            <a href="<?php echo $llTrackUrl; ?>" class="ll-btn ll-btn-outline"><?php echo theme_v4_e(theme_v4_t('Sendung verfolgen', 'Track shipment')); ?></a>
             <?php endif; ?>
         </div>
     </nav>
@@ -163,14 +168,14 @@ $llIsLoggedIn  = theme_is_logged_in();
     <!-- Mobile/Universal Search Panel -->
     <div id="llSearchPanel" class="ll-search-panel" hidden>
         <form class="ll-search-panel-inner" role="search" method="get" action="<?php echo $llSearchUrl; ?>">
-            <label for="ll-search-input" class="ll-visually-hidden">Suche</label>
+            <label for="ll-search-input" class="ll-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Suche', 'Search')); ?></label>
             <input id="ll-search-input"
                    type="search"
                    name="q"
-                   placeholder="Sendungsnummer oder Suchbegriff …"
+                   placeholder="<?php echo theme_v4_e(theme_v4_t('Sendungsnummer oder Suchbegriff …', 'Tracking number or search term …')); ?>"
                    autocomplete="off">
-            <button type="submit">Suchen</button>
-            <button type="button" class="ll-search-close" id="llSearchClose" aria-label="Suche schließen">Schließen</button>
+            <button type="submit"><?php echo theme_v4_e(theme_v4_t('Suchen', 'Search')); ?></button>
+            <button type="button" class="ll-search-close" id="llSearchClose" aria-label="<?php echo theme_v4_e(theme_v4_t('Suche schließen', 'Close search')); ?>"><?php echo theme_v4_e(theme_v4_t('Schließen', 'Close')); ?></button>
         </form>
     </div>
 

@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $post = isset($post) && is_array($post) ? (object) $post : ($post ?? null);
 if (!is_object($post)) {
     require __DIR__ . '/404.php';
@@ -55,23 +60,19 @@ if (rundschau_flag('rs_article', 'show_related', true)) {
     }
 }
 
-$shareLinks = [
-    ['label' => 'Per E-Mail teilen', 'icon' => 'mail', 'url' => 'mailto:?subject=' . rawurlencode($title) . '&body=' . rawurlencode($permalink)],
-    ['label' => 'Per WhatsApp teilen', 'icon' => 'whatsapp', 'url' => 'https://wa.me/?text=' . rawurlencode($title . ' ' . $permalink)],
-    ['label' => 'Auf LinkedIn teilen', 'icon' => 'linkedin', 'url' => 'https://www.linkedin.com/sharing/share-offsite/?url=' . rawurlencode($permalink)],
-];
+$shareLinks = theme_v4_share_links($title, $permalink);
 ?>
 
 <article class="rs-article <?php echo rundschau_e(rundschau_ressort_class($categorySlug)); ?>" aria-labelledby="rs-article-title">
     <div class="rs-container rs-layout<?php echo $showSidebar ? ' rs-layout--sidebar' : ' rs-layout--narrow'; ?>">
         <div class="rs-layout__main">
-            <nav class="rs-breadcrumb" aria-label="Brotkrumen">
+            <nav class="rs-breadcrumb" aria-label="<?php echo theme_v4_e(theme_v4_t('Brotkrumen', 'Breadcrumb')); ?>">
                 <ol>
-                    <li><a href="<?php echo rundschau_e(rundschau_url('/')); ?>">Startseite</a></li>
+                    <li><a href="<?php echo rundschau_e(rundschau_url('/')); ?>"><?php echo theme_v4_e(theme_v4_t('Startseite', 'Home')); ?></a></li>
                     <?php if ($categoryName !== '') : ?>
                         <li><a href="<?php echo rundschau_e(rundschau_archive_url('category', $categorySlug)); ?>"><?php echo rundschau_e($categoryName); ?></a></li>
                     <?php else : ?>
-                        <li><a href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>">Meldungen</a></li>
+                        <li><a href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>"><?php echo theme_v4_e(theme_v4_t('Meldungen', 'News')); ?></a></li>
                     <?php endif; ?>
                 </ol>
             </nav>
@@ -89,32 +90,36 @@ $shareLinks = [
                 <div class="rs-article__meta">
                     <p class="rs-byline">
                         <?php if ($showAuthor || $authorName === '') : ?>
-                        <span class="rs-byline__avatar" aria-hidden="true"><?php echo rundschau_e(rundschau_initials($authorName !== '' ? $authorName : 'Redaktion')); ?></span>
+                        <span class="rs-byline__avatar" aria-hidden="true"><?php echo rundschau_e(rundschau_initials($authorName !== '' ? $authorName : theme_v4_t('Redaktion', 'Editorial team'))); ?></span>
                         <?php endif; ?>
                         <span class="rs-byline__text">
                             <?php if ($showAuthor) : ?>
-                                <span class="rs-byline__author">Von <?php if ($authorUrl !== '') : ?><a href="<?php echo rundschau_e($authorUrl); ?>" rel="author"><?php echo rundschau_e($authorName); ?></a><?php else : ?><?php echo rundschau_e($authorName); ?><?php endif; ?></span>
+                                <span class="rs-byline__author"><?php echo theme_v4_e(theme_v4_t('Von', 'From')); ?> <?php if ($authorUrl !== '') : ?><a href="<?php echo rundschau_e($authorUrl); ?>" rel="author"><?php echo rundschau_e($authorName); ?></a><?php else : ?><?php echo rundschau_e($authorName); ?><?php endif; ?></span>
                             <?php endif; ?>
                             <span class="rs-byline__date">
                                 <?php if ($showDate) : ?><time datetime="<?php echo rundschau_e(rundschau_format_date($published, 'iso')); ?>"><?php echo rundschau_e(rundschau_format_date($published, 'datetime')); ?></time><?php endif; ?>
 
                                 <?php if ($showDate && $showUpdated) : ?>
-                                    · aktualisiert <time datetime="<?php echo rundschau_e(rundschau_format_date($updated, 'iso')); ?>"><?php echo rundschau_e(rundschau_format_date($updated, 'datetime')); ?></time>
+                                    <?php echo theme_v4_e(theme_v4_t('· aktualisiert', '· updated')); ?> <time datetime="<?php echo rundschau_e(rundschau_format_date($updated, 'iso')); ?>"><?php echo rundschau_e(rundschau_format_date($updated, 'datetime')); ?></time>
                                 <?php endif; ?>
                                 <?php if (rundschau_flag('rs_article', 'show_reading_time', true)) : ?>
-                                    · <?php echo rundschau_reading_time($content); ?> Min. Lesezeit
+                                    · <?php echo rundschau_reading_time($content); ?> <?php echo theme_v4_e(theme_v4_t('Min. Lesezeit', 'min read')); ?>
                                 <?php endif; ?>
                             </span>
                         </span>
                     </p>
 
-                    <?php if (rundschau_flag('rs_article', 'show_share', true)) : ?>
-                        <ul class="rs-share" aria-label="Artikel teilen">
-                            <li><button type="button" class="rs-share__btn" data-rs-copy="<?php echo rundschau_e($permalink); ?>"><?php echo rundschau_icon('link'); ?><span class="rs-visually-hidden" data-rs-copy-label>Link kopieren</span></button></li>
+                    <?php if ($shareLinks !== [] && rundschau_flag('rs_article', 'show_share', true)) : ?>
+                        <ul class="rs-share" aria-label="<?php echo theme_v4_e(theme_v4_t('Artikel teilen', 'Share article')); ?>">
                             <?php foreach ($shareLinks as $share) : ?>
-                                <li><a class="rs-share__btn" href="<?php echo rundschau_e($share['url']); ?>"<?php echo str_starts_with($share['url'], 'http') ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo rundschau_icon($share['icon']); ?><span class="rs-visually-hidden"><?php echo rundschau_e($share['label']); ?></span></a></li>
+                                <?php if ($share['id'] === 'link') : ?>
+                                    <li><button type="button" class="rs-share__btn" data-rs-copy="<?php echo rundschau_e($permalink); ?>"><?php echo rundschau_icon('link'); ?><span class="rs-visually-hidden" data-rs-copy-label><?php echo theme_v4_e(theme_v4_t('Link kopieren', 'Copy link')); ?></span></button></li>
+                                <?php elseif ($share['id'] === 'print') : ?>
+                                    <li><button type="button" class="rs-share__btn" data-rs-print><?php echo rundschau_icon('print'); ?><span class="rs-visually-hidden"><?php echo theme_v4_e(theme_v4_t('Artikel drucken', 'Print article')); ?></span></button></li>
+                                <?php else : ?>
+                                    <li><a class="rs-share__btn" href="<?php echo rundschau_e($share['url']); ?>"<?php echo str_starts_with($share['url'], 'http') ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo rundschau_icon($share['id']) ?: theme_v4_share_icon($share['id']); ?><span class="rs-visually-hidden"><?php echo rundschau_e($share['label']); ?></span></a></li>
+                                <?php endif; ?>
                             <?php endforeach; ?>
-                            <li><button type="button" class="rs-share__btn" data-rs-print><?php echo rundschau_icon('print'); ?><span class="rs-visually-hidden">Artikel drucken</span></button></li>
                         </ul>
                     <?php endif; ?>
                 </div>
@@ -132,9 +137,10 @@ $shareLinks = [
                 <?php echo $content; // vom Core gerendertes, sanitiertes HTML – unverändert ?>
             </div>
 
+            <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>
             <?php if ($tags !== []) : ?>
                 <div class="rs-article__tags">
-                    <h2 class="rs-article__tags-title">Themen</h2>
+                    <h2 class="rs-article__tags-title"><?php echo theme_v4_e(theme_v4_copy('post_tags_heading', 'Themen', 'Topics')); ?></h2>
                     <ul class="rs-chips">
                         <?php foreach ($tags as $tagItem) : ?>
                             <li><a class="rs-chip" href="<?php echo rundschau_e($tagItem['url']); ?>"><?php echo rundschau_e($tagItem['name']); ?></a></li>
@@ -142,15 +148,17 @@ $shareLinks = [
                     </ul>
                 </div>
             <?php endif; ?>
+            <?php theme_v4_box('comments'); ?>
             <?php echo theme_v4_comments($post, theme_v4_flag('rs_article', 'show_comments')); // Kommentare, maskiert ?>
+            <?php theme_v4_box(null); ?>
         </div>
 
         <?php if ($showSidebar) : ?>
-            <aside class="rs-layout__aside" aria-label="Seitenleiste">
+            <aside class="rs-layout__aside" aria-label="<?php echo theme_v4_e(theme_v4_t('Seitenleiste', 'Sidebar')); ?>">
                 <div class="rs-sticky">
                     <?php if ($sameRessort !== []) : ?>
                         <section class="rs-box" aria-labelledby="rs-aside-ressort">
-                            <h2 class="rs-box__title" id="rs-aside-ressort">Mehr aus <?php echo rundschau_e($categoryName !== '' ? $categoryName : 'diesem Ressort'); ?></h2>
+                            <h2 class="rs-box__title" id="rs-aside-ressort"><?php echo theme_v4_e(theme_v4_t('Mehr aus', 'More from')); ?> <?php echo rundschau_e($categoryName !== '' ? $categoryName : 'diesem Ressort'); ?></h2>
                             <ul class="rs-plainlist">
                                 <?php foreach ($sameRessort as $item) : ?>
                                     <li><?php rundschau_teaser($item, 'compact', 'h3'); ?></li>

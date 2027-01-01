@@ -16,6 +16,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $siteUrl   = ptc_site_url();
 $siteTitle = ptc_site_title();
 $logoUrl   = theme_v4_site_logo(ptc_safe_url((string) ptc_customizer_get('header', 'logo_url', '')));
@@ -49,8 +54,8 @@ $forgotUrl     = $siteUrl . '/forgot-password';
                         <path d="M10 12h5v3h-5zM10 17h5v3h-5zM10 22h5v3h-5zM17 12h9v3h-9zM17 17h7v3h-7zM17 22h5v3h-5z" fill="var(--color-accent)"/>
                     </svg>
                 <?php endif; ?>
-                <h1 class="ptc-auth-title">Anmelden</h1>
-                <p>Melde dich mit deinem Konto an</p>
+                <h1 class="ptc-auth-title"><?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?></h1>
+                <p><?php echo theme_v4_e(theme_v4_t('Melde dich mit deinem Konto an', 'Sign in with your account')); ?></p>
             </div>
 
             <!-- Flash Messages (Texte des Cores, neutral formuliert) -->
@@ -74,7 +79,7 @@ $forgotUrl     = $siteUrl . '/forgot-password';
                 <?php endif; ?>
 
                 <div class="ptc-form-group">
-                    <label class="ptc-form-label" for="username">Benutzername oder E-Mail</label>
+                    <label class="ptc-form-label" for="username"><?php echo theme_v4_e(theme_v4_t('Benutzername oder E-Mail', 'Username or email')); ?></label>
                     <input class="ptc-form-control"
                            type="text"
                            id="username"
@@ -85,7 +90,7 @@ $forgotUrl     = $siteUrl . '/forgot-password';
                 </div>
 
                 <div class="ptc-form-group">
-                    <label class="ptc-form-label" for="password">Passwort</label>
+                    <label class="ptc-form-label" for="password"><?php echo theme_v4_e(theme_v4_t('Passwort', 'Password')); ?></label>
                     <input class="ptc-form-control"
                            type="password"
                            id="password"
@@ -96,24 +101,24 @@ $forgotUrl     = $siteUrl . '/forgot-password';
 
                 <div class="ptc-form-group ptc-form-checkbox">
                     <input type="checkbox" id="remember" name="remember" value="1">
-                    <label for="remember">Angemeldet bleiben</label>
+                    <label for="remember"><?php echo theme_v4_e(theme_v4_t('Angemeldet bleiben', 'Keep me signed in')); ?></label>
                 </div>
 
                 <button type="submit" class="btn-ptc btn-ptc-accent ptc-auth-submit">
-                    Anmelden
+                    <?php echo theme_v4_e(theme_v4_t('Anmelden', 'Sign in')); ?>
                 </button>
             </form>
 
             <!-- Footer Links -->
             <div class="ptc-auth-footer">
-                <p><a href="<?php echo htmlspecialchars($forgotUrl, ENT_QUOTES, 'UTF-8'); ?>">Passwort vergessen?</a></p>
+                <p><a href="<?php echo htmlspecialchars($forgotUrl, ENT_QUOTES, 'UTF-8'); ?>"><?php echo theme_v4_e(theme_v4_t('Passwort vergessen?', 'Forgot password?')); ?></a></p>
                 <?php if (theme_v4_registration_enabled()) : ?>
-                <p>Noch kein Konto?
-                    <a href="<?php echo htmlspecialchars($siteUrl . '/register', ENT_QUOTES, 'UTF-8'); ?>">Jetzt registrieren</a>
+                <p><?php echo theme_v4_e(theme_v4_t('Noch kein Konto?', 'No account yet?')); ?>
+                    <a href="<?php echo htmlspecialchars($siteUrl . '/register', ENT_QUOTES, 'UTF-8'); ?>"><?php echo theme_v4_e(theme_v4_t('Jetzt registrieren', 'Sign up now')); ?></a>
                 </p>
                 <?php endif; ?>
                 <p>
-                    <a href="<?php echo htmlspecialchars($siteUrl . '/', ENT_QUOTES, 'UTF-8'); ?>"><span aria-hidden="true">←</span> Zurück zur Startseite</a>
+                    <a href="<?php echo htmlspecialchars($siteUrl . '/', ENT_QUOTES, 'UTF-8'); ?>"><span aria-hidden="true">←</span> <?php echo theme_v4_e(theme_v4_t('Zurück zur Startseite', 'Back to home')); ?></a>
                 </p>
             </div>
 

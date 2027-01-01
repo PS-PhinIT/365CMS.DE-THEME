@@ -267,6 +267,9 @@ namespace {
         }
     }
     preg_match_all("/theme_v4_copy\(\s*'([a-z0-9_]+)',\s*'((?:[^'\\\\]|\\\\.)*)',\s*'((?:[^'\\\\]|\\\\.)*)'/", $source, $copies, PREG_SET_ORDER);
+    // Die gemeinsame Box „Ähnliche Beiträge“ braucht ihren Text nur in Themes, die sie ausgeben.
+    $usesRelated = str_contains((string) file_get_contents(ABSPATH . 'blog-single.php'), 'theme_v4_related(');
+    $copies = array_values(array_filter($copies, static fn(array $copy): bool => $usesRelated || $copy[1] !== 'related_heading' || isset($config['texts']['sections']['related_heading'])));
     foreach ($copies as [, $key, $de, $en]) {
         $field = $config['texts']['sections'][$key] ?? [];
         check(($field['default'] ?? null) === stripslashes($de) && ($field['default_en'] ?? null) === stripslashes($en), 'Text in Template und theme.json weicht ab: ' . $key);
@@ -385,9 +388,41 @@ namespace {
         }
     }
 
+    // Karten und Boxen: Jeder Eintrag steht in der Vorlage, jede Vorlage kennt nur Einträge aus theme.json
+    require_once ABSPATH . 'includes/cms-v4-compat.php';
+    require_once ABSPATH . 'includes/cms-v4-content.php';
+    $templates = preg_replace('#function theme_v4_(?:card|box)\(.*?\n    }#s', '', $source);
+    foreach (['card' => 'card_order', 'box' => 'box_order'] as $helper => $key) {
+        $ids = array_diff(array_map('strval', array_keys($config['posts']['sections'][$key]['options'])), ['hidden']);
+        preg_match_all("/theme_v4_" . $helper . "\('([a-z]+)'\)/", $templates, $found);
+        $used = array_values(array_unique($found[1]));
+        check(array_diff($ids, $used) === [] && array_diff($used, $ids) === [], 'posts.' . $key . ' und Vorlage weichen ab: ' . implode(' ', array_merge(array_diff($ids, $used), array_diff($used, $ids))));
+        check(substr_count($templates, 'theme_v4_' . $helper . '(null)') === 1, 'theme_v4_' . $helper . '(null) fehlt oder steht doppelt');
+    }
+    // Karten innerhalb eines Abschnitts der Startseite: zwei Reihenfolgen gleichzeitig, Ausgeblendetes fehlt
+    $GLOBALS['stored'] = ['posts' => ['card_order' => 'excerpt title hidden ' . implode(' ', array_diff(array_keys($config['posts']['sections']['card_order']['options']), ['excerpt', 'title', 'hidden']))]];
+    ob_start();
+    theme_v4_section('test');
+    foreach (['A', 'B'] as $card) {
+        foreach (['title', 'excerpt', 'meta', 'terms'] as $id) {
+            theme_v4_card($id);
+            echo $card, $id, ' ';
+        }
+        theme_v4_card(null);
+    }
+    theme_v4_section(null);
+    $cards = trim((string) ob_get_clean());
+    $known = array_map('strval', array_keys($config['posts']['sections']['card_order']['options']));
+    $rest = static fn(string $card): string => implode('', array_map(static fn(string $id): string => ' ' . $card . $id, array_diff(['meta', 'terms'], $known)));
+    check($cards === 'Aexcerpt Atitle' . $rest('A') . ' Bexcerpt Btitle' . $rest('B'), 'Reihenfolge in den Karten: ' . $cards);
+    $GLOBALS['stored'] = ['posts' => ['share_targets' => 'x mail hidden linkedin', 'card_ratio' => '4-3']];
+    check(array_column(theme_v4_share_links('A & B', 'https://example.org/a?b=1'), 'id') === ['x', 'mail', ...array_diff(theme_editor_order('posts', 'share_targets'), ['x', 'mail'])], 'Ziele zum Teilen in der gewählten Reihenfolge');
+    check(str_contains(theme_v4_share_links('A & B', 'https://example.org/a?b=1')[0]['url'], 'text=A%20%26%20B&url=https%3A%2F%2Fexample.org%2Fa%3Fb%3D1'), 'Titel und Adresse werden beim Teilen maskiert');
+    check(str_contains(theme_editor_card_css('.y'), 'aspect-ratio:4/3'), 'Bildformat erreicht das CSS');
+
     // Inhaltsstile: ohne Anpassung keine Ausgabe
     $GLOBALS['stored'] = [];
-    check(theme_editor_content_css('.x') === '', 'Ohne Anpassung kein zusätzliches CSS');
+    check(theme_editor_content_css('.x') . theme_editor_card_css('.y') === '', 'Ohne Anpassung kein zusätzliches CSS');
     $GLOBALS['stored'] = ['content' => ['link_color' => '#123456', 'table_striped' => '1', 'quote_color' => 'red;}']];
     check(str_contains(theme_editor_content_css('.x'), 'color:#123456') && !str_contains(theme_editor_content_css('.x'), 'red'), 'Nur gültige Farben erreichen das CSS');
 

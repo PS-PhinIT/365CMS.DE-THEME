@@ -49,9 +49,9 @@ return [
             'contact' => ['title' => 'Kontakt', 'sections' => ['contact' => 'Kontakt']],
         ],
         'Inhalte' => [
-            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge']],
-            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'search' => 'Suche']],
-            'pages' => ['title' => 'Seiten', 'sections' => ['notfound' => 'Fehlerseite']],
+            'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'boxes' => 'Unter dem Beitrag']],
+            'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'cards' => 'Karten', 'search' => 'Suche']],
+            'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite']],
         ],
         'Technik' => [
             'code' => ['title' => 'Eigener Code', 'sections' => ['code' => 'Eigener Code', 'services_ext' => 'Externe Dienste']],
@@ -130,6 +130,12 @@ return [
             'groups' => [
                 ['title' => 'Texte', 'strip' => ['Footer-'], 'fields' => ['footer.footer_text', 'footer.copyright_text']],
                 [
+                    'title' => 'Überschriften der Spalten',
+                    'strip' => ['Spalte ', ': Überschrift'],
+                    'description' => 'Spalten ohne Links erscheinen nicht.',
+                    'fields' => ['texts.footer_menu_heading', 'texts.footer_service_heading', 'texts.footer_account_heading'],
+                ],
+                [
                     'title' => 'Farben',
                     'strip' => ['Footer-'],
                     'fields' => ['footer.footer_bg_color', 'footer.footer_text_color', 'footer.footer_link_color'],
@@ -164,6 +170,7 @@ return [
             'description' => 'Überschrift und Beschriftungen der Status.',
             'groups' => [
                 ['title' => 'Inhalt', 'strip' => ['Status-Label: '], 'fields' => ['logistics_tracking.*']],
+                ['title' => 'Weitere Texte', 'fields' => ['texts.home_status_eyebrow', 'texts.home_status_text']],
             ],
         ],
         'stats' => [
@@ -174,6 +181,10 @@ return [
                 ['title' => 'Beispielinhalte', 'fields' => ['logistics_content.show_demo_content']],
                 ['title' => 'Darstellung', 'fields' => ['layout.enable_dashboard_mode', 'layout.kpi_columns']],
                 ['title' => 'Beschriftungen', 'strip' => ['KPI: '], 'fields' => ['logistics_content.kpi_*']],
+                [
+                    'title' => 'Weitere Texte',
+                    'fields' => ['texts.home_shipments_eyebrow', 'texts.home_shipments_heading', 'texts.home_shipments_text', 'texts.home_stats_eyebrow', 'texts.home_stats_heading', 'texts.home_stats_text'],
+                ],
             ],
         ],
         'services' => [
@@ -184,6 +195,10 @@ return [
                 [
                     'title' => 'Texte',
                     'fields' => ['logistics_content.services_section_title', 'logistics_content.network_section_title', 'logistics_content.capacity_*'],
+                ],
+                [
+                    'title' => 'Weitere Texte',
+                    'fields' => ['texts.home_services_eyebrow', 'texts.home_services_text', 'texts.home_service_1_title', 'texts.home_service_1_text', 'texts.home_service_2_title', 'texts.home_service_2_text', 'texts.home_service_3_title', 'texts.home_service_3_text', 'texts.home_service_4_title', 'texts.home_service_4_text', 'texts.home_capacity_eyebrow', 'texts.home_capacity_text', 'texts.home_partners_eyebrow', 'texts.home_partners_text'],
                 ],
             ],
         ],
@@ -208,8 +223,26 @@ return [
             'preview' => 'post',
             'description' => 'Aufbau einzelner Beiträge.',
             'groups' => [
-                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_*']],
-                ['title' => 'Unter dem Beitrag', 'fields' => ['article.*']],
+                ['title' => 'Angaben zum Beitrag', 'fields' => ['posts.show_image', 'posts.show_date', 'posts.show_author', 'posts.show_terms']],
+            ],
+        ],
+        'boxes' => [
+            'title' => 'Unter dem Beitrag',
+            'preview' => 'post',
+            'description' => 'Boxen unter dem Text, Teilen und ähnliche Beiträge.',
+            'groups' => [
+                [
+                    'title' => 'Boxen',
+                    'description' => 'Alles, was unter dem Text eines Beitrags steht.',
+                    'fields' => ['posts.box_order', 'posts.show_back', 'article.show_comments'],
+                ],
+                ['title' => 'Teilen', 'toggle' => 'posts.show_share', 'fields' => ['posts.share_targets']],
+                [
+                    'title' => 'Ähnliche Beiträge',
+                    'toggle' => 'posts.show_related',
+                    'strip' => ['Ähnliche Beiträge: '],
+                    'fields' => ['texts.related_heading'],
+                ],
             ],
         ],
         'archive' => [
@@ -282,14 +315,31 @@ return [
                 ['title' => 'Freigaben', 'fields' => ['advanced.tracking_csp_hosts']],
             ],
         ],
+        'cards' => [
+            'title' => 'Beitragskarten',
+            'preview' => 'blog',
+            'description' => 'Bildformat und Angaben der Beiträge in Übersichten.',
+            'groups' => [
+                ['title' => 'Bild', 'fields' => ['posts.card_ratio']],
+                ['title' => 'Angaben', 'fields' => ['posts.card_order']],
+            ],
+        ],
+        'pages' => [
+            'title' => 'Seiten',
+            'preview' => 'page',
+            'description' => 'Angaben auf einzelnen Seiten wie „Über uns“.',
+            'groups' => [
+                ['title' => 'Anzeige', 'fields' => ['pages.show_description', 'pages.show_image', 'pages.show_updated']],
+            ],
+        ],
     ],
     'aliases' => [
         'logistics_hero' => 'hero',
         'logistics_tracking' => 'status',
         'logistics_content' => 'stats',
-        'article' => 'posts',
+        'article' => 'boxes',
         'advanced' => 'code',
-        'texts' => 'archive',
+        'texts' => 'footer',
     ],
     'contrast' => [
         'colors.text_color' => 'colors.bg_color',

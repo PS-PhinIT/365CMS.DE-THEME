@@ -5,6 +5,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 // Der Core übergibt die Seite als Array ($page); 'content' ist bereits gerendertes, sanitiertes HTML.
 $page        = isset($page) && is_array($page) ? $page : [];
 $pageTitle   = trim((string) ($page['title'] ?? ''));
@@ -22,6 +27,7 @@ $t           = static fn(string $de, string $en): string => theme_v4_t($de, $en,
                         <h1 class="ac-page-title<?php echo !empty($page['hide_title']) ? ' theme-v4-sr-only' : ''; ?>"><?php echo $safe($pageTitle); ?></h1>
                     </header>
                 <?php endif; ?>
+                <?php echo theme_v4_page_intro($page); // Beschreibung, Datum, Bild nach „Seiten“ im Theme-Editor, maskiert ?>
                 <?php if (trim($pageContent) !== '') : ?>
                     <div class="ac-page-body" data-photoswipe>
                         <?php echo $pageContent; ?>

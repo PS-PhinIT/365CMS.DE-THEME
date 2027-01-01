@@ -21,6 +21,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+    headers_sent() || http_response_code(503);
+    exit('Die Website wird gerade aktualisiert.');
+}
+
 $rsLocale        = theme_v4_locale($contentLocale ?? null);
 $contactForm     = isset($contactForm) && is_array($contactForm) ? $contactForm : null;
 $contactFormHtml = isset($contactFormHtml) ? (string) $contactFormHtml : '';
@@ -48,7 +53,7 @@ $rsPhoneHref = isset($rsContact['contact_phone']) ? rundschau_safe_url('tel:' . 
 
 <header class="rs-pagehead">
     <div class="rs-container">
-        <nav class="rs-breadcrumb" aria-label="Brotkrumen">
+        <nav class="rs-breadcrumb" aria-label="<?php echo theme_v4_e(theme_v4_t('Brotkrumen', 'Breadcrumb')); ?>">
             <ol>
                 <li><a href="<?php echo rundschau_e(rundschau_url('/')); ?>"><?php echo rundschau_e(theme_v4_t('Startseite', 'Home', $rsLocale)); ?></a></li>
                 <li><span aria-current="page"><?php echo rundschau_e($rsHeading); ?></span></li>

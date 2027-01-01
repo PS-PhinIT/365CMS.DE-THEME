@@ -1,10 +1,10 @@
 {
     "name": "PTC – Personalvermittlung & Schulungen",
     "slug": "PTC",
-    "version": "4.5.0",
+    "version": "4.6.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
-    "tested_up_to": "4.3.8",
+    "tested_up_to": "4.5.1",
     "author": "PHINIT.DE",
     "description": "Branchentheme für Personalvermittlung und berufliche Weiterbildung. Vertrauen, Kompetenz, Entwicklung – anpassbar über zentrale Design-Tokens.",
     "tags": [
@@ -1895,6 +1895,96 @@
                     "max": 600,
                     "step": 10,
                     "description": "0 blendet den Auszug aus."
+                },
+                "card_ratio": {
+                    "label": "Bildformat der Karten",
+                    "type": "select",
+                    "options": {
+                        "theme": "Wie im Theme",
+                        "16-9": "Breit (16:9)",
+                        "3-2": "Foto (3:2)",
+                        "4-3": "Klassisch (4:3)",
+                        "1-1": "Quadrat (1:1)"
+                    },
+                    "default": "theme",
+                    "description": "Gilt für die Beitragsbilder in Übersichten und auf der Startseite."
+                },
+                "card_order": {
+                    "label": "Reihenfolge in den Karten",
+                    "type": "widget_order",
+                    "options": {
+                        "title": "Titel",
+                        "terms": "Kategorie und Schlagwörter",
+                        "excerpt": "Textauszug",
+                        "meta": "Datum, Autor und Link",
+                        "hidden": "Ausgeblendet"
+                    },
+                    "default": "title terms excerpt meta hidden",
+                    "zones": {
+                        "dividers": [
+                            "hidden"
+                        ],
+                        "labels": [
+                            "Sichtbar",
+                            "Ausgeblendet"
+                        ],
+                        "fixed": {
+                            "title": [
+                                0
+                            ]
+                        }
+                    },
+                    "description": "Ziehen Sie eine Angabe unter „Ausgeblendet“, wenn sie nicht erscheinen soll."
+                },
+                "box_order": {
+                    "label": "Reihenfolge der Boxen",
+                    "type": "widget_order",
+                    "options": {
+                        "terms": "Kategorie und Schlagwörter",
+                        "share": "Teilen",
+                        "back": "Zurück zur Übersicht",
+                        "comments": "Kommentare"
+                    },
+                    "default": "terms share back comments",
+                    "zones": {
+                        "dividers": []
+                    },
+                    "description": "Ausgeschaltete Boxen behalten ihren Platz."
+                },
+                "show_share": {
+                    "label": "Teilen anzeigen",
+                    "type": "checkbox",
+                    "default": false
+                },
+                "share_targets": {
+                    "label": "Ziele zum Teilen",
+                    "type": "widget_order",
+                    "options": {
+                        "mail": "E-Mail",
+                        "linkedin": "LinkedIn",
+                        "xing": "XING",
+                        "whatsapp": "WhatsApp",
+                        "facebook": "Facebook",
+                        "x": "X",
+                        "bluesky": "Bluesky",
+                        "hidden": "Ausgeblendet"
+                    },
+                    "default": "mail linkedin xing whatsapp hidden facebook x bluesky",
+                    "zones": {
+                        "dividers": [
+                            "hidden"
+                        ],
+                        "labels": [
+                            "Sichtbar",
+                            "Ausgeblendet"
+                        ]
+                    },
+                    "description": "Einfache Links ohne fremde Skripte. Daten fließen erst beim Anklicken."
+                },
+                "show_back": {
+                    "label": "Link zurück zur Übersicht anzeigen",
+                    "type": "checkbox",
+                    "default": true
                 }
             }
         },
@@ -1923,6 +2013,17 @@
                         }
                     },
                     "description": "Der Kopfbereich steht immer oben."
+                }
+            }
+        },
+        "pages": {
+            "label": "Seiten",
+            "settings": {
+                "show_description": {
+                    "label": "Beschreibung unter dem Titel",
+                    "type": "checkbox",
+                    "default": false,
+                    "description": "Die Kurzbeschreibung aus den SEO-Angaben der Seite."
                 }
             }
         },
@@ -2007,6 +2108,60 @@
                     "type": "text",
                     "default": "Zur Startseite",
                     "default_en": "Back to home"
+                },
+                "related_heading": {
+                    "label": "Ähnliche Beiträge: Überschrift",
+                    "type": "text",
+                    "default": "Ähnliche Beiträge",
+                    "default_en": "Related posts"
+                },
+                "post_tags_heading": {
+                    "label": "Schlagwörter: Beschriftung",
+                    "type": "text",
+                    "default": "Tags:",
+                    "default_en": "Tags:"
+                },
+                "post_back_link": {
+                    "label": "Zurück-Link",
+                    "type": "text",
+                    "default": "← Zurück zum Blog",
+                    "default_en": "← Back to the blog"
+                },
+                "sidebar_search_heading": {
+                    "label": "Seitenleiste: Suche",
+                    "type": "text",
+                    "default": "Suche",
+                    "default_en": "Search"
+                },
+                "sidebar_categories_heading": {
+                    "label": "Seitenleiste: Kategorien",
+                    "type": "text",
+                    "default": "Kategorien",
+                    "default_en": "Categories"
+                },
+                "sidebar_tags_heading": {
+                    "label": "Seitenleiste: Schlagwörter",
+                    "type": "text",
+                    "default": "Tags",
+                    "default_en": "Tags"
+                },
+                "footer_menu_heading": {
+                    "label": "Menüspalte: Überschrift",
+                    "type": "text",
+                    "default": "Navigation",
+                    "default_en": "Navigation"
+                },
+                "footer_contact_heading": {
+                    "label": "Spalte Kontakt: Überschrift",
+                    "type": "text",
+                    "default": "Kontakt",
+                    "default_en": "Contact"
+                },
+                "footer_services_heading": {
+                    "label": "Spalte Dienstleistungen: Überschrift",
+                    "type": "text",
+                    "default": "Dienstleistungen",
+                    "default_en": "Services"
                 },
                 "pipeline_tag": {
                     "label": "Ablauf: Zeile über dem Titel",

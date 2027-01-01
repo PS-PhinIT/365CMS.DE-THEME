@@ -4,7 +4,7 @@ declare(strict_types=1);
 /**
  * Gestaltung der Inhalte und eigener Code aus dem Theme-Editor, in allen Public Themes identisch.
  *
- * `theme_editor_boot('.prose')` verbindet beides mit dem Theme. Ohne Anpassung entsteht keine Ausgabe; die Vorgaben stehen
+ * `theme_editor_boot('.prose', '.karte__bild')` verbindet beides mit dem Theme. Ohne Anpassung entsteht keine Ausgabe; die Vorgaben stehen
  * im Stylesheet des Themes.
  *
  * @package Theme_Editor
@@ -64,6 +64,17 @@ if (!function_exists('theme_editor_content_css')) {
     }
 }
 
+if (!function_exists('theme_editor_card_css')) {
+    /** Bildformat der Beitragskarten. `$media` ist der Selektor des Rahmens um das Bild, mehrere mit Komma getrennt. Steht das Bild neben dem Text, setzt das Theme `--theme-v4-card-media-align: flex-start`. */
+    function theme_editor_card_css(string $media): string
+    {
+        $ratio = ['16-9' => '16/9', '3-2' => '3/2', '4-3' => '4/3', '1-1' => '1/1'][(string) theme_editor_value('posts', 'card_ratio', 'theme')] ?? '';
+
+        return $ratio === '' ? '' : ':root :is(' . $media . '){flex-grow:0;flex-shrink:0;align-self:var(--theme-v4-card-media-align,auto);height:auto;min-height:0;max-height:none;aspect-ratio:' . $ratio . '}'
+            . ':root :is(' . $media . ') img{width:100%;height:100%;min-height:0;aspect-ratio:' . $ratio . ';object-fit:cover}';
+    }
+}
+
 if (!function_exists('theme_editor_code')) {
     /** Zusatzcode aus dem Theme-Editor; `<script>` und `<style>` bekommen die CSP-Nonce. */
     function theme_editor_code(string $key): string
@@ -98,15 +109,15 @@ if (!function_exists('theme_editor_allow_hosts')) {
 
 if (!function_exists('theme_editor_boot')) {
     /** Verbindet Inhaltsstile, Vorschau und, wenn das Theme die Felder hat, eigenen Code mit den Hooks des Cores. */
-    function theme_editor_boot(string $prose): void
+    function theme_editor_boot(string $prose, string $cardMedia = '.theme-v4-card-image'): void
     {
         if (theme_v4_is_member_area()) {
             return;
         }
 
         \CMS\Hooks::addAction('cms_before_route', 'theme_editor_preview_send_headers', 1);
-        \CMS\Hooks::addAction('head', static function () use ($prose): void {
-            $css = theme_editor_content_css($prose);
+        \CMS\Hooks::addAction('head', static function () use ($prose, $cardMedia): void {
+            $css = theme_editor_content_css($prose) . theme_editor_card_css($cardMedia);
             if ($css !== '') {
                 echo '<style id="theme-editor-content"' . theme_csp_nonce_attr() . '>' . $css . '</style>' . "\n";
             }
