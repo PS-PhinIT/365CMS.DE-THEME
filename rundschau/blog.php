@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -133,6 +133,10 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
                 <a class="rs-more" href="<?php echo rundschau_e(theme_v4_localized_url('/blog')); ?>"><?php echo theme_v4_e(theme_v4_t('Alle Meldungen', 'All news')); ?><?php echo rundschau_icon('arrow'); ?></a>
             </div>
         <?php else : ?>
+            <?php $archivePosts = theme_v4_archive_posts($posts); // Darstellung aus dem Theme-Editor ?>
+            <?php if ($archivePosts !== '') : ?>
+            <?php echo $archivePosts; // maskiert ?>
+            <?php else : ?>
             <div class="rs-list">
                 <?php foreach ($posts as $index => $item) :
                     $item = is_array($item) ? (object) $item : $item;
@@ -142,6 +146,7 @@ $authorAvatar = isset($author) && is_array($author) ? rundschau_media_url($autho
                     rundschau_teaser($item, $index === 0 && $currentPage === 1 && $archiveQuery === '' ? 'lead' : 'row', 'h2');
                 endforeach; ?>
             </div>
+            <?php endif; ?>
         <?php endif; ?>
 
         <?php rundschau_pagination($currentPage, $totalPages); ?>

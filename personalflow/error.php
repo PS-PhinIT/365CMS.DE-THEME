@@ -29,6 +29,24 @@ $pfHome     = theme_v4_site_url() . '/';
 $pfBack     = $pfError['standalone'] ? '' : theme_v4_safe_back_url();
 $pfVersion  = defined('PERSONALFLOW_THEME_VERSION') ? PERSONALFLOW_THEME_VERSION : '2.0.0';
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$pfError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $pfError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $pfLocale) . ' ' . $pfError['code'],
+    'title' => $pfTitle,
+    'text' => [$pfMessage, $pfError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuche es in etwa ' . max(1, (int) ceil($pfError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($pfError['retry_after'] / 60)) . ' minute(s).',
+        $pfLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $pfLocale), 'url' => $pfHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $pfLocale), 'url' => $pfBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($pfError['standalone']) {
     $pfThemeUrl = theme_v4_theme_url(__DIR__);
     theme_v4_standalone_open(
@@ -40,7 +58,7 @@ if ($pfError['standalone']) {
 }
 // Ohne pf-reveal: Die eigenständige Seite lädt kein navigation.js, die Karte bliebe sonst unsichtbar.
 ?>
-<main id="main" class="pf-main pf-error-shell">
+<main id="main" class="pf-main pf-page-shell">
     <div class="pf-container theme-v4-error">
         <div class="pf-error-card">
             <p class="pf-error-code pf-error-code--system" aria-hidden="true"><?php echo (int) $pfError['code']; ?></p>

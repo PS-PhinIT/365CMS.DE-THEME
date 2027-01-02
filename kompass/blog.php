@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -200,6 +200,10 @@ if ($isOverview && ($isTag || ($isCategory && $topics === []))) {
             <p class="kp-archive__count">
                 <?php echo (int) $total; ?> <?php echo $total === 1 ? theme_v4_t('Eintrag', 'entry') : theme_v4_t('Einträge', 'entries'); ?><?php if ($archiveQuery !== '') : ?> <?php echo theme_v4_e(sprintf(theme_v4_t('zu „%s“', 'for “%s”'), $archiveQuery)); ?><?php endif; ?><?php if ($totalPages > 1) : ?> <?php echo theme_v4_e(theme_v4_t('· Seite', '· page')); ?> <?php echo $currentPage; ?> <?php echo theme_v4_e(theme_v4_t('von', 'of')); ?> <?php echo $totalPages; ?><?php endif; ?>
             </p>
+            <?php $archivePosts = theme_v4_archive_posts($posts); // Darstellung aus dem Theme-Editor ?>
+            <?php if ($archivePosts !== '') : ?>
+            <?php echo $archivePosts; // maskiert ?>
+            <?php else : ?>
             <ul class="kp-newslist kp-newslist--archive">
                 <?php foreach ($posts as $item) :
                     $item = is_array($item) ? (object) $item : $item;
@@ -208,6 +212,7 @@ if ($isOverview && ($isTag || ($isCategory && $topics === []))) {
                     }
                 endforeach; ?>
             </ul>
+            <?php endif; ?>
         <?php endif; ?>
 
         <?php // Die Themenübersicht zeigt immer alle Themen; Blättern führte auf dieselbe Seite. ?>

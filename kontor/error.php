@@ -33,6 +33,24 @@ $ktHome     = theme_v4_site_url() . '/';
 $ktBack     = $ktError['standalone'] ? '' : theme_v4_safe_back_url();
 $ktVersion  = defined('KONTOR_THEME_VERSION') ? (string) KONTOR_THEME_VERSION : '2.0.0';
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$ktError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $ktError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $ktLocale) . ' ' . $ktError['code'],
+    'title' => $ktTitle,
+    'text' => [$ktMessage, $ktError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuchen Sie es in etwa ' . max(1, (int) ceil($ktError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($ktError['retry_after'] / 60)) . ' minute(s).',
+        $ktLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $ktLocale), 'url' => $ktHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $ktLocale), 'url' => $ktBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($ktError['standalone']) {
     $ktThemeUrl = theme_v4_theme_url(__DIR__);
     theme_v4_standalone_open(

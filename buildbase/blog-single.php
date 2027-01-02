@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -54,9 +54,9 @@ $metaParts   = array_values(array_filter([$postDate, $postAuthor, $postCat], sta
                     <figure class="cms-post-image"><?php echo theme_v4_img($postImage, $postTitle, ['lcp' => true, 'item' => $post, 'sizes' => '(max-width: 860px) 100vw, 860px']); ?></figure>
                 <?php endif; ?>
                 <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
-                <?php if (trim($postContent) !== '') : ?>
+                <?php if (trim($postContent) !== '' || theme_v4_locked_notice((array) $post) !== '') : ?>
                     <div class="prose" data-photoswipe>
-                        <?php echo $postContent; // Core-HTML unverändert (bereits bereinigt) ?>
+                        <?php echo theme_v4_content($post, $postContent); // Core-HTML unverändert (bereits bereinigt) ?>
                     </div>
                 <?php endif; ?>
                 <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>

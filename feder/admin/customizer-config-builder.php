@@ -215,6 +215,18 @@ function theme_editor_preview_pages(string $locale): array
     }
 
     try {
+        $site = rtrim((string) SITE_URL, '/');
+        if (class_exists('\\CMS\\Services\\Cookies\\CookiePage')) {
+            $pages['cookies'] = ['label' => 'Cookies und Dienste', 'url' => $site . \CMS\Services\Cookies\CookiePage::path($locale)];
+        }
+        if (class_exists('\\CMS\\Services\\PublicUpload\\UploadPage') && \CMS\Services\PublicUpload\UploadPage::isEnabled()) {
+            $pages['upload'] = ['label' => 'Upload-Seite', 'url' => $site . \CMS\Services\PublicUpload\UploadPage::path($locale)];
+        }
+    } catch (\Throwable) {
+        // Ohne lesbare Einstellungen bleiben diese Seiten ohne Vorschau.
+    }
+
+    try {
         $db = \CMS\Database::instance();
         $prefix = $db->getPrefix();
         $post = (array) ($db->get_row(
@@ -222,6 +234,9 @@ function theme_editor_preview_pages(string $locale): array
         ) ?? []);
         if ($post !== []) {
             $pages['post'] = ['label' => 'Neuester Beitrag', 'url' => theme_editor_post_url($post, $base)];
+            if (function_exists('cms_content_access')) {
+                $pages['locked'] = ['label' => 'Gesperrter Beitrag (Beispiel)', 'url' => $pages['post']['url'] . (str_contains($pages['post']['url'], '?') ? '&' : '?') . 'theme_locked=1'];
+            }
         }
         $slug = (string) (((array) ($db->get_row("SELECT slug FROM {$prefix}pages WHERE status = 'published' AND slug <> '' ORDER BY id LIMIT 1") ?? []))['slug'] ?? '');
         if ($slug !== '') {

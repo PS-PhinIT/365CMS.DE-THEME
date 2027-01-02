@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -80,8 +80,8 @@ $content = $toc['html'];
         <?php endif; ?>
 
         <div class="kp-prose entry-content<?php echo $hasToc ? ' kp-prose--own-toc' : ''; ?>" data-photoswipe>
-            <?php if (trim($content) !== '') : ?>
-                <?php echo $content; // Vom Core gerendertes und sanitiertes HTML (Editor.js, Downloads, Feeds) ?>
+            <?php if (trim($content) !== '' || theme_v4_locked_notice((array) $page) !== '') : ?>
+                <?php echo theme_v4_content($page, $content); // Vom Core gerendertes und sanitiertes HTML (Editor.js, Downloads, Feeds) ?>
             <?php else : ?>
                 <p class="kp-empty"><?php echo theme_v4_e(theme_v4_t('Diese Seite hat noch keinen Inhalt.', 'This page has no content yet.')); ?></p>
             <?php endif; ?>

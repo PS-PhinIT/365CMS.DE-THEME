@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -61,12 +61,12 @@ $isModulePage   = (int) ($page['id'] ?? 0) === 0; // Core-Modul: volle Inhaltsbr
 
 <div class="ptc-page-content">
     <div class="ptc-container">
-        <?php if (trim($pageContent) !== '') : ?>
+        <?php if (trim($pageContent) !== '' || theme_v4_locked_notice((array) $page) !== '') : ?>
             <div class="ptc-prose<?php echo $isModulePage ? ' ptc-prose--module' : ' ptc-prose--constrained'; ?> sun-editor-editable" data-photoswipe>
                 <?php
                 // Vom Core gerendertes und bereinigtes HTML (Editor.js, Downloads, Feeds, Formulare) – unverändert
                 // ausgeben. Das frühere strip_tags() entfernte u. a. <picture>, <form>, <button> und <svg>.
-                echo $pageContent;
+                echo theme_v4_content($page, $pageContent);
                 ?>
             </div>
         <?php else : ?>

@@ -31,7 +31,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('THEME_V4_COMPAT_VERSION')) {
-    define('THEME_V4_COMPAT_VERSION', '1.7.0');
+    define('THEME_V4_COMPAT_VERSION', '1.8.0');
 }
 
 // ── Basis ────────────────────────────────────────────────────────────────────

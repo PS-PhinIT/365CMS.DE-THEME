@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -35,6 +35,10 @@ $bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : theme_v4_
             <?php echo $listingHtml; // maskiert ?>
             <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
         <?php elseif ($posts !== []) : ?>
+            <?php $archivePosts = theme_v4_archive_posts($posts); // Darstellung aus dem Theme-Editor ?>
+            <?php if ($archivePosts !== '') : ?>
+            <?php echo $archivePosts; // maskiert ?>
+            <?php else : ?>
             <div class="bb-grid">
                 <?php foreach ($posts as $post) :
                     $postObj   = is_array($post) ? (object) $post : $post;
@@ -60,6 +64,7 @@ $bbTitle  = $listing['title'] !== '' ? $bbPrefix . $listing['title'] : theme_v4_
                     </article>
                 <?php endforeach; ?>
             </div>
+            <?php endif; ?>
 
             <?php echo $pagination; // maskiert ?>
         <?php else : ?>

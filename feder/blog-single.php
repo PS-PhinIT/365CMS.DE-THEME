@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -107,7 +107,7 @@ $shareLinks = theme_v4_share_links($title, $permalink);
     <?php $sponsoredNotice = theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
     <?php if ($sponsoredNotice !== '') : ?><div class="fdr-measure"><?php echo $sponsoredNotice; ?></div><?php endif; ?>
     <div class="fdr-prose entry-content fdr-measure<?php echo $dropcap ? ' fdr-prose--dropcap' : ''; ?>" data-photoswipe data-fdr-article-body>
-        <?php echo $content; ?>
+        <?php echo theme_v4_content($post, $content); ?>
     </div>
 
     <footer class="fdr-article__footer fdr-measure">

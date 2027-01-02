@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -113,6 +113,10 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
                 <p><a class="fdr-link-arrow" href="<?php echo feder_e(theme_v4_localized_url('/blog')); ?>"><?php echo feder_e(feder_t('Zu allen Texten', 'Go to all posts')); ?><?php echo feder_icon('arrow'); ?></a></p>
             </div>
         <?php else : ?>
+            <?php $archivePosts = theme_v4_archive_posts($posts); // Darstellung aus dem Theme-Editor ?>
+            <?php if ($archivePosts !== '') : ?>
+            <?php echo $archivePosts; // maskiert ?>
+            <?php else : ?>
             <ol class="fdr-cards">
                 <?php foreach ($posts as $item) :
                     $item = is_array($item) ? (object) $item : $item;
@@ -158,6 +162,7 @@ $formAction = (string) (parse_url(theme_v4_site_url(theme_v4_request_path()), PH
                     </li>
                 <?php endforeach; ?>
             </ol>
+            <?php endif; ?>
         <?php endif; ?>
     </section>
 <?php endif; ?>

@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -123,6 +123,10 @@ $searchable = isset($category) || isset($tag);
         </div>
     <?php else : ?>
         <p class="kt-archive__count"><?php echo (int) $total; ?> <?php echo $total === 1 ? theme_v4_t('Beitrag', 'post') : theme_v4_t('Beiträge', 'posts'); ?><?php if ($totalPages > 1) : ?> <?php echo theme_v4_e(theme_v4_t('· Seite', '· page')); ?> <?php echo $currentPage; ?> <?php echo theme_v4_e(theme_v4_t('von', 'of')); ?> <?php echo $totalPages; ?><?php endif; ?></p>
+        <?php $archivePosts = theme_v4_archive_posts($posts); // Darstellung aus dem Theme-Editor ?>
+        <?php if ($archivePosts !== '') : ?>
+        <?php echo $archivePosts; // maskiert ?>
+        <?php else : ?>
         <div class="kt-postgrid">
             <?php foreach ($posts as $item) :
                 $item = is_array($item) ? (object) $item : $item;
@@ -131,6 +135,7 @@ $searchable = isset($category) || isset($tag);
                 }
             endforeach; ?>
         </div>
+        <?php endif; ?>
     <?php endif; ?>
 
     <?php kontor_pagination($currentPage, $totalPages); ?>

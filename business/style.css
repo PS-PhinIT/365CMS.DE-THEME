@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Editorial B2B / Corporate Landing Theme – Deep-Slate-Anker, deliberater Kupfer-Gold-Akzent, redaktionelle Whitespace-Disziplin und Rule-Line-Typografie. Für IT-Beratung, Consultancies und seriöse Dienstleister.
-Version: 4.6.0
+Version: 4.7.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.5.1
+Tested up to: 4.6.0
 License: GPL-2.0-or-later
 Text Domain: biz-theme
 Tags: business, corporate, consulting, b2b, landing, editorial
@@ -930,7 +930,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .biz-page-content { padding: 4rem 0; }
 
-.biz-prose { max-width: 780px; }
+.biz-prose,
+.biz-measure,
+.biz-error-wrap { max-width: 780px; }
 .biz-prose h1, .biz-prose h2, .biz-prose h3, .biz-prose h4 {
     color: var(--biz-ink);
     font-weight: 700;
@@ -957,8 +959,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Error / 404 layout */
 .biz-error-wrap {
-    text-align: center;
-    padding: 5rem 0;
+    padding: 2rem 0;
 }
 .biz-error-icon {
     font-size: 5rem;
@@ -973,13 +974,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 .biz-error-text {
     color: var(--biz-text-mute);
-    margin: 0 auto 2.5rem;
-    max-width: 440px;
+    margin: 0 0 1.5rem;
 }
 .biz-error-actions {
     display: flex;
     gap: 1rem;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
 }
 .biz-error-wrap-narrow { text-align: center; padding: 4rem 0; }

@@ -29,6 +29,24 @@ $tnHome     = theme_v4_site_url() . '/';
 $tnBack     = $tnError['standalone'] ? '' : theme_v4_safe_back_url();
 $tnVersion  = defined('TECHNEXUS_THEME_VERSION') ? TECHNEXUS_THEME_VERSION : '2.0.0';
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$tnError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $tnError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $tnLocale) . ' ' . $tnError['code'],
+    'title' => $tnTitle,
+    'text' => [$tnMessage, $tnError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuche es in etwa ' . max(1, (int) ceil($tnError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($tnError['retry_after'] / 60)) . ' minute(s).',
+        $tnLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $tnLocale), 'url' => $tnHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $tnLocale), 'url' => $tnBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($tnError['standalone']) {
     $tnThemeUrl = theme_v4_theme_url(__DIR__);
     theme_v4_standalone_open(
@@ -40,7 +58,7 @@ if ($tnError['standalone']) {
 }
 ?>
 <main id="main" class="site-main error-page tn-section">
-    <div class="container tn-error-layout theme-v4-error">
+    <div class="container container--narrow theme-v4-error">
         <div class="tech-card tn-error-card">
             <p class="tn-error-code tn-error-code--system" aria-hidden="true"><?php echo (int) $tnError['code']; ?></p>
             <h1><?php echo theme_v4_e($tnTitle); ?></h1>

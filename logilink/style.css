@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Logistik & Transport Theme – operative Klarheit, Status-System, Tracking-ID-Typografie. Für Speditionen, Kurierdienste, Lagerdienstleister und Last-Mile-Operatoren.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.5.1
+Tested up to: 4.6.0
 License: GPL-2.0-or-later
 Text Domain: logilink
 Tags: logistik, transport, tracking, dashboard, status-system, responsive
@@ -1276,18 +1276,9 @@ body.has-dashboard-mode .ll-kpi-card .ll-kpi-number { font-size: 1.625rem; }
 .ll-prose ul, .ll-prose ol { padding-left: 1.5rem; margin: 0.875rem 0; }
 .ll-prose h2, .ll-prose h3 { margin: 1.5rem 0 0.625rem; }
 
-.ll-error-wrap {
-    min-height: 60vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 0;
-}
 .ll-error-card {
     text-align: center;
     padding: 3rem 2rem;
-    max-width: 520px;
-    width: 100%;
 }
 .ll-error-code {
     font-family: var(--ll-font-mono);

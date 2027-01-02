@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -116,7 +116,7 @@ if (count($related) < 3) {
 
         <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
         <div class="kp-prose entry-content<?php echo $hasToc ? ' kp-prose--own-toc' : ''; ?>" data-photoswipe>
-            <?php echo $content; ?>
+            <?php echo theme_v4_content($post, $content); ?>
         </div>
 
         <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>

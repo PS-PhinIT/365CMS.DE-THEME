@@ -51,7 +51,7 @@ return [
         'Inhalte' => [
             'posts' => ['title' => 'Beiträge', 'sections' => ['posts' => 'Beiträge', 'boxes' => 'Unter dem Beitrag']],
             'archives' => ['title' => 'Übersichten', 'sections' => ['archive' => 'Blog & Archive', 'cards' => 'Karten', 'search' => 'Suche']],
-            'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite']],
+            'pages' => ['title' => 'Seiten', 'sections' => ['pages' => 'Seiten', 'notfound' => 'Fehlerseite', 'cookies' => 'Cookies und Dienste', 'upload' => 'Upload-Seite', 'locked' => 'Gesperrte Inhalte']],
         ],
         'Technik' => [
             'code' => ['title' => 'Eigener Code', 'sections' => ['code' => 'Eigener Code']],
@@ -464,13 +464,43 @@ return [
         'notfound' => [
             'title' => 'Fehlerseite',
             'preview' => 'notfound',
-            'description' => 'Erscheint, wenn eine Adresse nicht existiert.',
+            'description' => 'Erscheint, wenn eine Adresse nicht existiert. Das Layout gilt auch für andere Fehler.',
             'groups' => [
+                ['title' => 'Layout', 'fields' => ['notfound.layout']],
                 [
                     'title' => 'Texte',
                     'strip' => ['Fehlerseite: '],
                     'fields' => ['texts.notfound_eyebrow', 'texts.notfound_title', 'texts.notfound_heading', 'texts.notfound_text', 'texts.notfound_button'],
                 ],
+                [
+                    'title' => 'Artikelvorschläge',
+                    'strip' => ['Fehlerseite: '],
+                    'fields' => ['notfound.posts', 'texts.notfound_posts', 'notfound.posts_layout', 'notfound.posts_count'],
+                ],
+            ],
+        ],
+        'cookies' => [
+            'title' => 'Cookies und Dienste',
+            'preview' => 'cookies',
+            'description' => 'Seite des CMS ab 365CMS 4.5.2. Titel und Texte stehen in den Cookie-Einstellungen des CMS.',
+            'groups' => [
+                ['title' => 'Layout', 'fields' => ['syspages.cookies_list']],
+            ],
+        ],
+        'upload' => [
+            'title' => 'Upload-Seite',
+            'preview' => 'upload',
+            'description' => 'Öffentliche Upload-Seite ab 365CMS 4.5.2. Die Vorschau zeigt sie, sobald sie im CMS eingeschaltet ist.',
+            'groups' => [
+                ['title' => 'Layout', 'fields' => ['syspages.upload_layout', 'syspages.upload_drop']],
+            ],
+        ],
+        'locked' => [
+            'title' => 'Gesperrte Inhalte',
+            'preview' => 'locked',
+            'description' => 'Hinweis anstelle eines Textes, den nur bestimmte Mitglieder lesen dürfen (ab 365CMS 4.6.1).',
+            'groups' => [
+                ['title' => 'Hinweis', 'fields' => ['syspages.locked_style', 'syspages.locked_icon', 'syspages.locked_title']],
             ],
         ],
         'code' => [
@@ -493,8 +523,9 @@ return [
         'cards' => [
             'title' => 'Beitragskarten',
             'preview' => 'blog',
-            'description' => 'Bildformat und Angaben der Beiträge in Übersichten.',
+            'description' => 'Darstellung, Bildformat und Angaben der Beiträge in Übersichten.',
             'groups' => [
+                ['title' => 'Layout', 'fields' => ['posts.archive_layout']],
                 ['title' => 'Bild', 'fields' => ['posts.card_ratio']],
                 ['title' => 'Angaben', 'fields' => ['posts.card_order']],
             ],

@@ -1,7 +1,7 @@
 # CMS Newspaper Theme
 
-**Version:** 2.6.0
-**Ziel:** 365CMS 4.0.0 – 4.5.1 · PHP 8.4.1+
+**Version:** 2.7.0
+**Ziel:** 365CMS 4.0.0 – 4.6.0 · PHP 8.4.1+
 **Slug:** `cms-newspaper` (Marketplace), Theme-Ordner `newspaper`
 **Text-Domain:** `cms-newspaper`
 

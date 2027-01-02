@@ -27,6 +27,24 @@ $bbMessage  = $bbError['message'] !== '' ? $bbError['message'] : $bbDefaults['me
 $bbHome     = theme_v4_site_url() . '/';
 $bbBack     = $bbError['standalone'] ? '' : theme_v4_safe_back_url();
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$bbError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $bbError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $bbLocale) . ' ' . $bbError['code'],
+    'title' => $bbTitle,
+    'text' => [$bbMessage, $bbError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuchen Sie es in etwa ' . max(1, (int) ceil($bbError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($bbError['retry_after'] / 60)) . ' minute(s).',
+        $bbLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $bbLocale), 'url' => $bbHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $bbLocale), 'url' => $bbBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($bbError['standalone']) {
     $bbVersion  = defined('BUILDBASE_THEME_VERSION') ? BUILDBASE_THEME_VERSION : '4.0.0';
     $bbThemeUrl = theme_v4_theme_url(__DIR__);
@@ -41,7 +59,8 @@ if ($bbError['standalone']) {
     );
 }
 ?>
-<main id="main" class="bb-main bb-error-screen">
+<main id="main" class="bb-main bb-page-section">
+    <div class="bb-container bb-container--narrow">
     <div class="bb-card bb-error-card theme-v4-error">
         <p class="bb-error-code bb-error-code--system theme-v4-error__code" aria-hidden="true"><?php echo (int) $bbError['code']; ?></p>
         <h1 class="bb-error-title"><?php echo theme_v4_e($bbTitle); ?></h1>
@@ -59,6 +78,7 @@ if ($bbError['standalone']) {
             <a href="<?php echo theme_v4_e($bbBack); ?>" class="bb-btn bb-btn-outline"><?php echo theme_v4_e(theme_v4_t('Zurück', 'Back', $bbLocale)); ?></a>
             <?php endif; ?>
         </div>
+    </div>
     </div>
 </main>
 <?php

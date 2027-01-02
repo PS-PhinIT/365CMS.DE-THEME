@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Editoriales News-/Magazin-Theme – Broadsheet-Typografie, Ink-Schwarz mit sparsam eingesetztem Signal-Rot, Rule-Lines statt Card-Shadows. Für IT-News, Magazine und redaktionelle Portale.
-Version: 2.6.0
+Version: 2.7.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.5.1
+Tested up to: 4.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: cms-newspaper
@@ -917,7 +917,9 @@ p { color: var(--news-ink-mid); }
 
 .news-page-content { padding: 3rem 0; }
 
-.news-prose { max-width: 68ch; }
+.news-prose,
+.news-measure,
+.news-error-wrap { max-width: 68ch; }
 .news-prose h1,
 .news-prose h2,
 .news-prose h3,
@@ -951,10 +953,7 @@ p { color: var(--news-ink-mid); }
 
 /* Error layouts */
 .news-error-wrap {
-    text-align: center;
-    padding: 3rem 0 2rem;
-    max-width: 56ch;
-    margin: 0 auto;
+    padding: 1rem 0 0;
 }
 .news-error-code {
     font-family: var(--news-font-display);
@@ -977,14 +976,14 @@ p { color: var(--news-ink-mid); }
 }
 .news-error-text {
     color: var(--news-ink-mid);
-    margin: 0 auto 2rem;
+    margin: 0 0 1.5rem;
     font-size: 1rem;
     line-height: 1.6;
 }
 .news-error-actions {
     display: flex;
     gap: 0.75rem;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
 }
 .news-actions-row {

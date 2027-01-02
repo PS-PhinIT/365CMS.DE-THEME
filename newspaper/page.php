@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -58,12 +58,12 @@ $safe = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8'
 <div class="news-page-content">
     <div class="news-container">
         <?php echo theme_v4_page_intro($page, ['description', 'image']); // nach „Seiten“ im Theme-Editor, maskiert ?>
-        <?php if (trim($pageContent) !== '') : ?>
+        <?php if (trim($pageContent) !== '' || theme_v4_locked_notice((array) $page) !== '') : ?>
             <div class="news-prose" data-photoswipe>
                 <?php
                 // Vom Core gerendertes, sanitiertes HTML unverändert ausgeben. Bisher filterte strip_tags() u. a.
                 // <form>, <button>, <picture>, <svg> und <nav> heraus und zerlegte damit Downloads, Feeds und Formulare.
-                echo $pageContent;
+                echo theme_v4_content($page, $pageContent);
                 ?>
             </div>
         <?php else : ?>
