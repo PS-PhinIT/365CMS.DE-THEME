@@ -1,7 +1,7 @@
 {
   "name": "Academy365",
   "slug": "academy365",
-  "version": "4.7.0",
+  "version": "4.8.0",
   "requires_cms": "4.0.0",
   "tested_up_to": "4.6.0",
   "requires_php": "8.4.1",
@@ -227,6 +227,15 @@
           "min": 800,
           "max": 1920,
           "step": 1
+        },
+        "page_width": {
+          "label": "Inhalt von Seiten, Beiträgen und Fehlerseiten",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "So breit wie die Website",
+            "text": "Schmalere Textspalte"
+          }
         },
         "content_padding": {
           "label": "Content-Padding (rem)",

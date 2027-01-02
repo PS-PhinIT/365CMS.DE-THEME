@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Editoriales News-/Magazin-Theme – Broadsheet-Typografie, Ink-Schwarz mit sparsam eingesetztem Signal-Rot, Rule-Lines statt Card-Shadows. Für IT-News, Magazine und redaktionelle Portale.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -919,7 +919,7 @@ p { color: var(--news-ink-mid); }
 
 .news-prose,
 .news-measure,
-.news-error-wrap { max-width: 68ch; }
+.news-error-wrap { max-width: var(--tv4-page-width, none); }
 .news-prose h1,
 .news-prose h2,
 .news-prose h3,
@@ -1249,6 +1249,7 @@ form[role="search"] input[type="search"] { flex: 1 1 260px; min-width: 0; paddin
     --tv4-hero-start:    var(--news-ink);
     --tv4-hero-end:      #1a1b1c;
     --tv4-max:           var(--news-max-width);
+    --tv4-text-width: 68ch; /* schmalere Textspalte aus dem Theme-Editor */
 }
 
 /* Rahmen der Core-Module (Breite wie .news-container; der Header ist sticky, nicht fixed) */

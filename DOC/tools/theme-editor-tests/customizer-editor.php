@@ -439,6 +439,11 @@ namespace {
         }
     }
 
+    // Breite des Inhalts: volle Breite in der Vorgabe, schmalere Textspalte als Auswahl
+    $themeCss = (string) file_get_contents(ABSPATH . 'style.css');
+    check(($config['layout']['sections']['page_width']['default'] ?? null) === '' && isset($config['layout']['sections']['page_width']['options']['text']), 'layout.page_width fehlt');
+    check(str_contains($themeCss, 'var(--tv4-page-width, ') && preg_match('/--tv4-text-width: [^;]+;/', $themeCss) === 1, 'style.css folgt layout.page_width nicht');
+
     // Karten innerhalb eines Abschnitts der Startseite: zwei Reihenfolgen gleichzeitig, Ausgeblendetes fehlt
     $GLOBALS['stored'] = ['posts' => ['card_order' => 'excerpt title hidden ' . implode(' ', array_diff(array_keys($config['posts']['sections']['card_order']['options']), ['excerpt', 'title', 'hidden']))]];
     ob_start();

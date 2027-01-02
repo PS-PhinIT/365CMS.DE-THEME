@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Barrierearmes Informations- und Service-Portal für Kommunen, Vereine, Verbände, Hilfe-Center und Wissensdatenbanken – Suche im Mittelpunkt, Themenkacheln, Schnellzugriffe, Hinweisbanner, Inhaltsverzeichnis, Themen A–Z, Schriftgrößen- und Kontrastumschaltung.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -1430,13 +1430,13 @@ address {
 
 .kp-layout {
     display: grid;
-    grid-template-columns: minmax(0, 48rem);
+    grid-template-columns: minmax(0, var(--tv4-page-width, 1fr));
     gap: 3rem;
     padding-block: 2.5rem 3.5rem;
 }
 
 .kp-layout--toc {
-    grid-template-columns: 16rem minmax(0, 48rem);
+    grid-template-columns: 16rem minmax(0, var(--tv4-page-width, 1fr));
 }
 
 .kp-sticky {
@@ -1885,7 +1885,7 @@ address {
 
 /* 404 & Seitenübersicht */
 .kp-notfound {
-    max-width: 48rem;
+    max-width: var(--tv4-page-width, none);
     padding-block: 1.5rem 1rem;
 }
 
@@ -2712,6 +2712,7 @@ address {
     --tv4-hero-start: var(--kp-brand-dark);
     --tv4-hero-end: var(--kp-brand);
     --tv4-max: var(--kp-container);
+    --tv4-text-width: 48rem; /* schmalere Textspalte aus dem Theme-Editor */
 }
 
 :root[data-contrast="high"] {
@@ -2746,5 +2747,5 @@ body.error-standalone .kp-main {
 
 /* Fehlerseite und Artikelvorschläge: so breit wie der Text der Seiten */
 .kp-measure {
-    max-width: 48rem;
+    max-width: var(--tv4-page-width, none);
 }

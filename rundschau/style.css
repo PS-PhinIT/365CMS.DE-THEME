@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Datengetriebenes Nachrichtenportal für Lokal-, Fach- und Vereinsnachrichten – Top-Themen, Nachrichten-Ticker, Meistgelesen, automatische Ressort-Blöcke mit Ressortfarben, Petrol-Palette mit Signal-Orange und kräftiger Archivo-Typografie.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -1393,7 +1393,7 @@ textarea {
 
 .rs-layout--narrow .rs-layout__main {
     width: 100%;
-    max-width: 48rem;
+    max-width: var(--tv4-page-width, none);
     margin-inline: auto;
 }
 
@@ -1597,7 +1597,7 @@ textarea {
 .rs-article__head,
 .rs-prose,
 .rs-article__tags {
-    max-width: 46rem;
+    max-width: var(--tv4-page-width, none);
 }
 
 .rs-article__title {
@@ -2339,6 +2339,7 @@ textarea {
     --tv4-hero-start: var(--rs-brand-dark);
     --tv4-hero-end: var(--rs-brand);
     --tv4-max: var(--rs-container);
+    --tv4-text-width: 46rem; /* schmalere Textspalte aus dem Theme-Editor */
 }
 
 /* Rahmen der Core-Module: Breite wie .rs-container (die Ressort-Leiste ist sticky, nicht fixed) */
@@ -2384,6 +2385,6 @@ body.error-standalone .rs-pagehead {
 /* Fehlerseite und Artikelvorschläge: so breit wie der Text der Seiten */
 .rs-pagehead__narrow > * {
     width: 100%;
-    max-width: 48rem;
+    max-width: var(--tv4-page-width, none);
     margin-inline: auto;
 }

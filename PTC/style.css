@@ -4,7 +4,7 @@ Theme URI: https://365cms.de/themes/ptc
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Branchentheme für Personalvermittlung und berufliche Weiterbildung. Vertrauen, Kompetenz, Entwicklung – zentral per Design-Tokens anpassbar.
-Version: 4.7.0
+Version: 4.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -2930,6 +2930,7 @@ h1, h2, h3, h4, h5, h6 {
     --tv4-hero-start:     var(--color-primary);
     --tv4-hero-end:       var(--color-primary-hover);
     --tv4-max:            var(--layout-container, 1240px);
+    --tv4-text-width: var(--article-max-width, 820px); /* schmalere Textspalte aus dem Theme-Editor */
 }
 
 /* Core-Module (Knowledgebase, Newsletter) im Theme-Rahmen; header.php öffnet <main>, .ptc-content
@@ -2999,4 +3000,9 @@ h1, h2, h3, h4, h5, h6 {
     .ptc-header .ptc-logo { flex: 0 1 auto; min-width: 0; margin-right: auto; }
     .ptc-header .ptc-logo-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ptc-mobile-toggle { flex-shrink: 0; }
+}
+
+/* Breite des Inhalts von Seiten, Beiträgen und Fehlerseiten */
+:is(.ptc-article, .ptc-prose--constrained) {
+    --article-max-width: var(--tv4-page-width, none);
 }

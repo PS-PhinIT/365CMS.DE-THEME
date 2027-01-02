@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Medizinisches Praxis-Theme – ruhige, vertrauensvolle Identität für Arztpraxen, Kliniken, Therapeuten und Pflegedienste. DSGVO- & § 203 StGB-Posture, WCAG 2.2 AA, editoriale Serif-Akzente.
-Version: 2.8.0
+Version: 2.9.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -1222,7 +1222,7 @@ html.mc-high-contrast .cms-consent-button--primary { background: var(--mc-primar
 
 /* Blog single */
 .mc-blog-single { padding: var(--mc-space-xl) 0; }
-.mc-blog-single__container { max-width: 820px; }
+.mc-blog-single__container { max-width: var(--tv4-page-width, var(--tv4-max)); }
 .mc-breadcrumb {
     font-size: var(--mc-font-sm);
     color: var(--mc-text-mute);
@@ -1292,7 +1292,7 @@ html.mc-high-contrast .cms-consent-button--primary { background: var(--mc-primar
 
 /* Page */
 .mc-page { padding: var(--mc-space-2xl) 0; }
-.mc-page__container { max-width: 820px; }
+.mc-page__container { max-width: var(--tv4-page-width, var(--tv4-max)); }
 .mc-page__article { padding: 2rem; }
 .mc-page__title {
     font-family: var(--mc-font-heading);
@@ -1642,6 +1642,7 @@ html.mc-high-contrast .cms-consent-button--primary { background: var(--mc-primar
     --tv4-hero-start:    var(--mc-primary-ink);
     --tv4-hero-end:      var(--mc-primary);
     --tv4-max:           var(--mc-max-width);
+    --tv4-text-width: 820px; /* schmalere Textspalte aus dem Theme-Editor */
 }
 
 /* Rahmen der Core-Module: Breite wie .mc-container; der fixe Header wird über padding-top am body ausgeglichen */

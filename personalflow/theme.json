@@ -1,7 +1,7 @@
 {
   "name": "PersonalFlow",
   "slug": "personalflow",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
   "tested_up_to": "4.6.0",
@@ -294,6 +294,15 @@
           "min": 960,
           "max": 1600,
           "step": 1
+        },
+        "page_width": {
+          "label": "Inhalt von Seiten, Beiträgen und Fehlerseiten",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "So breit wie die Website",
+            "text": "Schmalere Textspalte"
+          }
         },
         "border_radius": {
           "label": "Eckenradius (px)",

@@ -1,7 +1,7 @@
 {
   "name": "TechNexus",
   "slug": "technexus",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
   "tested_up_to": "4.6.0",
@@ -218,6 +218,15 @@
           "max": 1920,
           "description": "Maximale Breite des Inhaltsbereichs",
           "step": 1
+        },
+        "page_width": {
+          "label": "Inhalt von Seiten, Beiträgen und Fehlerseiten",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "So breit wie die Website",
+            "text": "Schmalere Textspalte"
+          }
         },
         "content_padding": {
           "label": "Content-Padding (rem)",

@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('PERSONALFLOW_THEME_VERSION')) {
-    define('PERSONALFLOW_THEME_VERSION', '2.8.0');
+    define('PERSONALFLOW_THEME_VERSION', '2.9.0');
 }
 
 if (!defined('PERSONALFLOW_THEME_SLUG')) {

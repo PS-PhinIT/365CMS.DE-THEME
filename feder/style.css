@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Lesefokussiertes Blog-Theme für Autor:innen, Essays und persönliche Blogs – Serifen-Typografie (Fraunces + Literata), Papier-Palette mit Bordeaux-Akzent, Hell-/Dunkelmodus, Lesefortschritt, Autorenbox und verwandte Beiträge.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -2217,6 +2217,7 @@ button[type="submit"]:not([class]) {
     --tv4-hero-start: var(--fdr-accent-hover);
     --tv4-hero-end: var(--fdr-accent);
     --tv4-max: var(--fdr-wide);
+    --tv4-text-width: var(--fdr-measure); /* schmalere Textspalte aus dem Theme-Editor */
 }
 
 :root[data-theme="dark"] {
@@ -2268,4 +2269,9 @@ body.error-standalone .fdr-main {
 /* Fehlerseite: Abstand zwischen Suche und Button */
 .fdr-notfound .fdr-searchform + p {
     margin-top: 1.5rem;
+}
+
+/* Seiten, Beiträge und Fehlerseiten sind so breit wie die Übersichten, außer der Theme-Editor wählt die Lesespalte. */
+:is(.fdr-page, .fdr-article, .fdr-notfound) {
+    --fdr-measure: var(--tv4-page-width, var(--fdr-wide));
 }

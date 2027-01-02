@@ -87,7 +87,7 @@ return [
             'groups' => [
                 [
                     'title' => 'Aufbau',
-                    'fields' => ['layout.container_width', 'layout.content_padding', 'layout.border_radius', 'layout.section_spacing', 'layout.enable_grid_background'],
+                    'fields' => ['layout.container_width', 'layout.page_width', 'layout.content_padding', 'layout.border_radius', 'layout.section_spacing', 'layout.enable_grid_background'],
                 ],
                 ['title' => 'Dunkles Design', 'fields' => ['advanced.enable_dark_mode_toggle', 'advanced.prefers_dark_mode']],
             ],
