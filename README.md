@@ -25,19 +25,19 @@ Dreizehn kostenlose Themes für [365CMS](https://365cms.de), von der Arztpraxis 
 
 | Theme | Slug | Version | Für | Dunkelmodus |
 |---|---|---|---|---|
-| [Academy365](academy365/) | `academy365` | 4.7.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
-| [BuildBase](buildbase/) | `buildbase` | 4.7.0 | Bauunternehmen, Architekten, Handwerk | nein |
-| [Business Presentation](business/) | `business` | 4.7.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
-| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.7.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
-| [Feder](feder/) | `feder` | 2.7.0 | Autor:innen, Essays, persönliche Blogs | ja |
-| [Kompass](kompass/) | `kompass` | 2.7.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
-| [Kontor](kontor/) | `kontor` | 2.7.0 | Mittelstand, Kanzleien, Beratungen | nein |
-| [LogiLink](logilink/) | `logilink` | 2.8.0 | Speditionen, Kurierdienste, Logistik | nein |
-| [MedCare Pro](medcarepro/) | `medcarepro` | 2.8.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
-| [PersonalFlow](personalflow/) | `personalflow` | 2.8.0 | Personalagenturen, Recruiting, Karriereportale | nein |
-| [PTC](PTC/) | `PTC` | 4.7.0 | Personalvermittlung und berufliche Weiterbildung | nein |
-| [Rundschau](rundschau/) | `rundschau` | 2.7.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
-| [TechNexus](technexus/) | `technexus` | 2.7.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
+| [Academy365](academy365/) | `academy365` | 4.8.0 | Weiterbildungsinstitute, Hochschulen, E-Learning | nein |
+| [BuildBase](buildbase/) | `buildbase` | 4.8.0 | Bauunternehmen, Architekten, Handwerk | nein |
+| [Business Presentation](business/) | `business` | 4.8.0 | IT-Beratung, B2B-Dienstleister, Consultancies | nein |
+| [CMS Newspaper](newspaper/) | `cms-newspaper` | 2.8.0 | Tech- und IT-News, Magazine, redaktionelle Portale | nein |
+| [Feder](feder/) | `feder` | 2.8.0 | Autor:innen, Essays, persönliche Blogs | ja |
+| [Kompass](kompass/) | `kompass` | 2.8.0 | Kommunen, Vereine, Verbände, Hilfe-Center | nein |
+| [Kontor](kontor/) | `kontor` | 2.8.0 | Mittelstand, Kanzleien, Beratungen | nein |
+| [LogiLink](logilink/) | `logilink` | 2.9.0 | Speditionen, Kurierdienste, Logistik | nein |
+| [MedCare Pro](medcarepro/) | `medcarepro` | 2.9.0 | Arztpraxen, Kliniken, Therapie, Pflege | nein |
+| [PersonalFlow](personalflow/) | `personalflow` | 2.9.0 | Personalagenturen, Recruiting, Karriereportale | nein |
+| [PTC](PTC/) | `PTC` | 4.8.0 | Personalvermittlung und berufliche Weiterbildung | nein |
+| [Rundschau](rundschau/) | `rundschau` | 2.8.0 | Lokal-, Fach- und Vereinsnachrichten | nein |
+| [TechNexus](technexus/) | `technexus` | 2.8.0 | IT-Dienstleister, Softwarehäuser, Tech-Hubs | ja |
 
 Der Ordner `newspaper/` installiert sich unter dem Slug `cms-newspaper`. Maßgeblich für Core, Katalog und Updater ist der Slug.
 

@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://365cms.de
 Description: Bildung & Weiterbildung Theme. Violett als Lern-Identität, Gold als Zertifikat-Akzent, dunkles Indigo als Wissenstiefe.
-Version: 4.7.0
+Version: 4.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -620,6 +620,7 @@ form[role="search"] input[type="search"] { flex: 1 1 260px; min-width: 0; paddin
     --tv4-hero-start:     var(--hero-depth);
     --tv4-hero-end:       var(--hero-brand);
     --tv4-max:            var(--container-max, 1240px);
+    --tv4-text-width: 48rem; /* schmalere Textspalte aus dem Theme-Editor */
 }
 .ac-site-footer .ac-footer-heading { font-size: 1rem; letter-spacing: .01em; }
 .theme-v4-module { max-width: var(--container-max, 1240px); margin-inline: auto; padding: 2rem var(--content-padding, 1.5rem) 3rem; }
@@ -634,3 +635,6 @@ form[role="search"] input[type="search"] { flex: 1 1 260px; min-width: 0; paddin
     font-family: var(--font-ui); font-size: var(--font-xs); font-weight: 600; letter-spacing: .02em;
     color: var(--muted-color); background: var(--bg-secondary); text-transform: none;
 }
+
+/* Breite des Inhalts von Seiten, Beiträgen und Fehlerseiten */
+:is(.ac-page-article, .ac-error-page, .ac-page-content .theme-v4-errorpage, .ac-page-content .theme-v4-suggest) { max-width: var(--tv4-page-width, none); margin-inline: auto; }

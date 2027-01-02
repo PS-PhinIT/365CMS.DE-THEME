@@ -1,6 +1,6 @@
 # TechNexus Theme
 
-**Version:** 2.7.0  
+**Version:** 2.8.0  
 **Ziel:** 365CMS 4.0.0 – 4.6.0 · PHP 8.4.1+  
 **Slug:** `technexus`  
 **Text-Domain:** `technexus`

@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('RUNDSCHAU_THEME_VERSION')) {
-    define('RUNDSCHAU_THEME_VERSION', '2.7.0');
+    define('RUNDSCHAU_THEME_VERSION', '2.8.0');
 }
 
 // 365CMS 4.x: header.php öffnet <main id="main-content">; Module und Fehlerseiten setzen kein zweites <main>.

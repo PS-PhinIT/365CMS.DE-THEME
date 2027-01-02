@@ -1,7 +1,7 @@
 {
     "name": "Rundschau",
     "slug": "rundschau",
-    "version": "2.7.0",
+    "version": "2.8.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
     "tested_up_to": "4.6.0",
@@ -81,6 +81,7 @@
             "label": "Layout",
             "settings": {
                 "container_width": {"label": "Maximale Seitenbreite (px)", "type": "number", "default": 1280, "min": 1080, "max": 1480, "step": 1},
+                "page_width": {"label": "Inhalt von Seiten, Beiträgen und Fehlerseiten", "type": "select", "default": "", "options": {"": "So breit wie die Website", "text": "Schmalere Textspalte"}},
                 "border_radius": {"label": "Eckenradius für Bilder & Kästen (px)", "type": "number", "default": 4, "min": 0, "max": 14, "step": 1},
                 "show_sidebar": {"label": "Seitenleiste in Archiven & Artikeln", "type": "checkbox", "default": true}
             }

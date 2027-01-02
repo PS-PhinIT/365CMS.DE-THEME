@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: HR- & Personalvermittlungs-Theme – warmes Amber-Anker-System, redaktionelle Klarheit, semantische Pipeline-Status-Tokens (Beworben → Screening → Interview → Angebot → Eingestellt). Für Personalagenturen, Recruiting-Plattformen und Karriere-Portale.
-Version: 2.8.0
+Version: 2.9.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -806,7 +806,7 @@ body.no-header-shadow .pf-site-header.scrolled { box-shadow: none; }
 /* ================================================================
    13. Forms / Prose
    ================================================================ */
-.pf-prose-wrap { max-width: 64ch; margin: 0 auto; }
+.pf-prose-wrap { max-width: var(--tv4-page-width, none); margin: 0 auto; }
 .pf-prose h2 { margin-top: 1.6em; margin-bottom: .6em; }
 .pf-prose h3 { margin-top: 1.4em; margin-bottom: .5em; }
 .pf-prose p, .pf-prose li { margin-bottom: 1em; }
@@ -849,7 +849,7 @@ body.no-header-shadow .pf-site-header.scrolled { box-shadow: none; }
     padding: var(--pf-space-2xl) 1rem;
 }
 .pf-error-card {
-    max-width: 64ch; margin-inline: auto;
+    max-width: var(--tv4-page-width, none); margin-inline: auto;
     text-align: center;
     padding: 2.5rem 2rem;
     background: var(--pf-surface);
@@ -1005,6 +1005,7 @@ html.pf-js .pf-reveal.is-visible { opacity: 1; transform: translateY(0); }
     --tv4-hero-start:     var(--pf-primary);
     --tv4-hero-end:       var(--pf-primary-hover);
     --tv4-max:            var(--pf-max-width);
+    --tv4-text-width: 64ch; /* schmalere Textspalte aus dem Theme-Editor */
 }
 .pf-footer-widget .pf-footer-heading { line-height: 1.3; }
 /* Core-Module (Knowledgebase, Newsletter) im Theme-Rahmen; der fixe Header ist über body padding-top abgezogen */

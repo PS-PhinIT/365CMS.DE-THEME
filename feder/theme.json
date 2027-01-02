@@ -1,7 +1,7 @@
 {
     "name": "Feder",
     "slug": "feder",
-    "version": "2.7.0",
+    "version": "2.8.0",
     "requires_cms": "4.0.0",
     "requires_php": "8.4.1",
     "tested_up_to": "4.6.0",
@@ -87,6 +87,7 @@
             "settings": {
                 "content_width": {"label": "Breite der Lesespalte (px)", "type": "number", "default": 690, "min": 580, "max": 820, "step": 1},
                 "wide_width": {"label": "Breite für Bilder & Übersichten (px)", "type": "number", "default": 1120, "min": 900, "max": 1320, "step": 1},
+                "page_width": {"label": "Inhalt von Seiten, Beiträgen und Fehlerseiten", "type": "select", "default": "", "options": {"": "So breit wie die Website", "text": "Schmalere Textspalte"}, "description": "Die Textspalte ist so breit wie unter „Breite der Lesespalte“ eingestellt."},
                 "border_radius": {"label": "Eckenradius (px)", "type": "number", "default": 6, "min": 0, "max": 18, "step": 1}
             }
         },

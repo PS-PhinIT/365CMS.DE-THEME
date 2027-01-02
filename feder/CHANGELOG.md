@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0 - 2027-01-02
+
+- **Breite:** Seiten, Beiträge und Fehlerseiten, auch „Cookies und Dienste“ und die Upload-Seite, sind so breit wie die Breite aus dem Theme-Editor. Bisher hatte der Inhalt eine eigene, schmalere Breite. Eine Seitenleiste bleibt bestehen.
+- **Theme-Editor:** Neue Einstellung „Inhalt von Seiten, Beiträgen und Fehlerseiten“ bei den Breiten. „Schmalere Textspalte“ stellt die bisherige Spalte wieder her.
+- Die „Breite der Lesespalte“ gilt für Seiten, Beiträge und Fehlerseiten nur noch mit „Schmalere Textspalte“, für Übersichten weiterhin immer.
+
 ## 2.7.0 - 2027-01-02
 
 ### Neu im Theme-Editor

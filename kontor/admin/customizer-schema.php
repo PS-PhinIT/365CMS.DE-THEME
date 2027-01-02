@@ -88,7 +88,7 @@ return [
             'preview' => '/',
             'description' => 'Breiten, Abstände und Ecken.',
             'groups' => [
-                ['title' => 'Aufbau', 'fields' => ['layout.container_width', 'layout.border_radius', 'layout.page_sidebar']],
+                ['title' => 'Aufbau', 'fields' => ['layout.container_width', 'layout.page_width', 'layout.border_radius', 'layout.page_sidebar']],
             ],
         ],
         'header' => [

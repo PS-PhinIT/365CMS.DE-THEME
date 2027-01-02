@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Editorial B2B / Corporate Landing Theme – Deep-Slate-Anker, deliberater Kupfer-Gold-Akzent, redaktionelle Whitespace-Disziplin und Rule-Line-Typografie. Für IT-Beratung, Consultancies und seriöse Dienstleister.
-Version: 4.7.0
+Version: 4.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -932,7 +932,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .biz-prose,
 .biz-measure,
-.biz-error-wrap { max-width: 780px; }
+.biz-error-wrap { max-width: var(--tv4-page-width, none); }
 .biz-prose h1, .biz-prose h2, .biz-prose h3, .biz-prose h4 {
     color: var(--biz-ink);
     font-weight: 700;
@@ -1096,6 +1096,7 @@ form[role="search"] input[type="search"] { flex: 1 1 260px; min-width: 0; paddin
     --tv4-hero-start:     var(--biz-ink);
     --tv4-hero-end:       var(--biz-ink-soft);
     --tv4-max:            var(--biz-max-width, 1200px);
+    --tv4-text-width: 780px; /* schmalere Textspalte aus dem Theme-Editor */
 }
 
 /* Core-Module (Knowledgebase, Newsletter) im Theme-Rahmen; header.php öffnet <main>, der Header ist sticky. */

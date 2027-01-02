@@ -3,7 +3,7 @@
   "name": "TechNexus",
   "type": "theme",
   "license": "free",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "min_cms_version": "4.0.0",
   "min_php": "8.4.1",
   "requires_php": "8.4.1",
@@ -11,6 +11,7 @@
   "download_url": "",
   "checksum_sha256": "",
   "changelog": {
+    "2.8.0": "Seiten, Beiträge und Fehlerseiten sind jetzt so breit wie die Breite aus dem Theme-Editor. Im Theme-Editor lässt sich stattdessen eine schmalere Textspalte wählen.",
     "2.7.0": "Vorlagen im Theme-Editor: sechs für Fehlerseiten, je sechs für Artikelvorschläge und Beitragsübersichten, fünf für „Cookies und Dienste“, sechs für die Upload-Seite und fünf für den Hinweis bei gesperrten Inhalten. Fehlerseiten sind jetzt so breit wie die Seiten und schlagen neue Beiträge vor. Beiträge mit Zugriffsregel (365CMS ab 4.6.1) zeigen den Hinweis des CMS statt einer leeren Seite. Getestet mit 365CMS 4.6.0. Gemeinsame Schicht 1.8.0.",
     "2.6.0": "Theme-Editor erweitert: Bildformat und Reihenfolge der Angaben in Beitragskarten, Reihenfolge der Boxen unter dem Beitrag, Ziele zum Teilen, Angaben auf Seiten, Überschriften im Footer. Mehr Texte auf Englisch. Jede Vorlage fängt ein halb übertragenes Update ab. Getestet mit 365CMS 4.5.1. Deutsche Seiten sehen ohne Anpassung aus wie vorher. Gemeinsame Schicht 1.7.0.",
     "2.5.0": "Neuer Theme-Editor: kurzes Menü mit Reitern, Suche, Vorschau ohne Speichern, Deutsch und Englisch getrennt, Farbpaletten, Verlauf, Export und Import. Neu einstellbar: Reihenfolge der Startseite, Texte von Übersichten, Suche und Fehlerseite, Länge der Auszüge, Angaben im Beitrag und Gestaltung der Inhalte. Englische Seiten zeigen diese Texte jetzt auf Englisch. Deutsche Seiten sehen ohne Anpassung aus wie vorher, gespeicherte Einstellungen gelten weiter. Gemeinsame Schicht 1.6.0.",

@@ -209,6 +209,8 @@ Feste Texte in Vorlagen sind nur für Bedienhinweise zulässig (etwa „Nächste
 
 Die Notseiten bei schweren Fehlern und Wartung bleiben ohne Einstellungen: Sie müssen auch ohne Datenbank erscheinen.
 
+**Breite der Seiten:** Der Inhalt von Seiten und Beiträgen **muss** in der Vorgabe so breit sein wie die eingestellte Breite der Website, abzüglich Seitenleiste oder Inhaltsverzeichnis. Eine schmalere Textspalte ist nur als Auswahl zulässig. In den Public Themes ist das `layout.page_width`: Die `style.css` setzt `max-width: var(--tv4-page-width, var(--tv4-max))` oder innerhalb eines Containers `var(--tv4-page-width, none)` und nennt die Textspalte in `--tv4-text-width`.
+
 **Breite der Fehlerseiten:** Ihr Inhalt samt Artikelvorschlägen **muss** so breit sein wie der Inhalt der Seiten und der dafür eingestellten Breite folgen. Eine eigene, feste Breite ist nicht zulässig.
 
 ## 6. Speichern, Sprachen, frühere Vorgaben
@@ -325,6 +327,7 @@ Die Public Themes sind seit 01.01.2027 umgestellt. Für ein neues oder fremdes T
 - [ ] Jedes neue Feld hat eine Wirkung, eine Vorgabe und einen Platz im Schema
 - [ ] Neue Seite unter einem vorhandenen Menüpunkt, sonst Begründung im Pull Request
 - [ ] Neue Seite oder Liste mit 4 bis 6 Vorlagen, jede in hell, dunkel und mobil geprüft
+- [ ] Seiten und Beiträge so breit wie die eingestellte Breite der Website
 - [ ] Fehlerseiten so breit wie die Seiten, auch bei geänderter Breite
 - [ ] Oberflächentexte mit `default_en`
 - [ ] Gespeicherte Werte der Vorversion gelten weiter

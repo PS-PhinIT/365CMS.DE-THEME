@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: IT & Tech Hub Theme – Präzise, technisch, vertrauenswürdig. Charcoal-Oberflächen mit elektrischem Cyan-Akzent, JetBrains Mono nur für Code/Meta.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -158,7 +158,7 @@ select:focus-visible {
     padding: 0 var(--container-padding);
 }
 
-.container--narrow { max-width: 52rem; }
+.container--narrow { max-width: var(--tv4-page-width, var(--tv4-max)); }
 
 .tn-section { padding: var(--tn-section-pad) 0; }
 .tn-section--muted { background: var(--bg-secondary); }
@@ -585,7 +585,7 @@ body.tn-card-hover-none .tech-card:hover { transform: none; }
 
 .page-title { margin-bottom: var(--spacing-md); }
 
-.prose { max-width: 65ch; }
+.prose { max-width: var(--tv4-page-width, none); }
 .prose :where(p, li, dd, td, blockquote) a:not([class]) { text-decoration: underline; text-underline-offset: 0.15em; }
 .prose p + p { margin-top: 1rem; }
 
@@ -762,6 +762,7 @@ body.tn-card-hover-none .tech-card:hover { transform: none; }
     --tv4-hero-start:     var(--hero-grad-start);
     --tv4-hero-end:       var(--hero-grad-end);
     --tv4-max:            var(--container-max-width);
+    --tv4-text-width: 52rem; /* schmalere Textspalte aus dem Theme-Editor */
 }
 :root[data-theme="dark"] {
     --tv4-link:           var(--link-color);

@@ -117,7 +117,8 @@ if (!function_exists('theme_editor_boot')) {
 
         \CMS\Hooks::addAction('cms_before_route', 'theme_editor_preview_send_headers', 1);
         \CMS\Hooks::addAction('head', static function () use ($prose, $cardMedia): void {
-            $css = theme_editor_content_css($prose) . theme_editor_card_css($cardMedia);
+            $css = theme_editor_content_css($prose) . theme_editor_card_css($cardMedia)
+                . (theme_editor_value('layout', 'page_width', '') === 'text' ? ':root{--tv4-page-width:var(--tv4-text-width)}' : '');
             if ($css !== '') {
                 echo '<style id="theme-editor-content"' . theme_csp_nonce_attr() . '>' . $css . '</style>' . "\n";
             }

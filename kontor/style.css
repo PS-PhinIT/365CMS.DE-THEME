@@ -4,7 +4,7 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Business-Theme für Mittelstand, Kanzleien, Beratungen und Dienstleister – Tannengrün mit Mint-Akzent, Manrope-Typografie, vollständig pflegbare Startseite (Hero, Leistungen, Über uns, Kennzahlen, Ablauf, Referenz, FAQ, Aktuelles, Kontakt-CTA) und seriöse Unterseiten mit Kontaktkarte.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
 Tested up to: 4.6.0
@@ -1555,7 +1555,7 @@ address {
 
 .kt-content--narrow .kt-content__main {
     width: 100%;
-    max-width: 50rem;
+    max-width: var(--tv4-page-width, none);
     margin-inline: auto;
 }
 
@@ -1850,7 +1850,7 @@ address {
     align-items: center;
     justify-content: space-between;
     gap: 1rem 2rem;
-    max-width: 46rem;
+    max-width: var(--tv4-page-width, none);
     margin-top: 2.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--kt-border);
@@ -1899,7 +1899,7 @@ address {
 
 .kt-notfound__inner {
     position: relative;
-    max-width: 50rem;
+    max-width: var(--tv4-page-width, var(--tv4-max));
 }
 
 .kt-notfound__code {
@@ -1924,7 +1924,7 @@ address {
    7. Lesetext (Seiten & Beiträge)
    ========================================================================== */
 .kt-prose {
-    max-width: 46rem;
+    max-width: var(--tv4-page-width, none);
     color: var(--kt-text);
     font-size: 1.06rem;
     line-height: 1.75;
@@ -2547,6 +2547,7 @@ address {
     --tv4-hero-start: var(--kt-ink);
     --tv4-hero-end: var(--kt-primary);
     --tv4-max: var(--kt-container);
+    --tv4-text-width: 46rem; /* schmalere Textspalte aus dem Theme-Editor */
 }
 
 /* Core-Module (Knowledgebase, Newsletter) im Kontor-Rahmen. Der Header ist sticky (nicht fixiert) und
@@ -2573,6 +2574,6 @@ body.error-standalone .kt-main {
 
 /* Fehlerseite und Artikelvorschläge: so breit wie der Text der Seiten */
 .kt-measure {
-    max-width: 50rem;
+    max-width: var(--tv4-page-width, none);
     margin-inline: auto;
 }

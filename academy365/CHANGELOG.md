@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.8.0 - 2027-01-02
+
+- **Theme-Editor:** Neue Einstellung „Inhalt von Seiten, Beiträgen und Fehlerseiten“ bei den Breiten. „Schmalere Textspalte“ begrenzt den Text auf 768 Pixel.
+- Der Inhalt war hier schon so breit wie die Website, neu ist die Wahl einer schmaleren Textspalte.
+
 ## 4.7.0 - 2027-01-02
 
 ### Neu im Theme-Editor

@@ -90,7 +90,7 @@ return [
             'groups' => [
                 [
                     'title' => 'Aufbau',
-                    'fields' => ['layout.container_width', 'layout.content_padding', 'layout.border_radius', 'layout.section_spacing'],
+                    'fields' => ['layout.container_width', 'layout.page_width', 'layout.content_padding', 'layout.border_radius', 'layout.section_spacing'],
                 ],
             ],
         ],

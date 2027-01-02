@@ -114,7 +114,7 @@ return [
             'groups' => [
                 [
                     'title' => 'Aufbau',
-                    'fields' => ['layout.container_width', 'layout.content_padding', 'layout.border_radius', 'layout.section_spacing', 'layout.enable_sticky_header'],
+                    'fields' => ['layout.container_width', 'layout.page_width', 'layout.content_padding', 'layout.border_radius', 'layout.section_spacing', 'layout.enable_sticky_header'],
                 ],
             ],
         ],
