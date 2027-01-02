@@ -1,8 +1,8 @@
 # Richtlinie: Theme-Editor
 
-Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 01.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.1.
+Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 02.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.1, die Regeln zu Vorlagen und Seiten des CMS mit `cms-phinit` und `cms-showcase` unter 4.6.0.
 
-**Vorlage zum Übernehmen:** Für Themes in diesem Repository ist es `kontor/`, der Editor ist dort wie in allen 13 Public Themes derselbe ([Abschnitt 2](#2-dateien-und-zuständigkeiten)). Für eigenständige Themes ist es `cms-showcase` (ab 1.14.0). Beispiele für viele Seiten unter einem Menüpunkt, Beitragsvorlagen und Downloads zeigt `cms-phinit` (ab 1.28.0).
+**Vorlage zum Übernehmen:** Für Themes in diesem Repository ist es `kontor/`, der Editor ist dort wie in allen 13 Public Themes derselbe ([Abschnitt 2](#2-dateien-und-zuständigkeiten)). Für eigenständige Themes ist es `cms-showcase` (ab 1.14.0). Beispiele für viele Seiten unter einem Menüpunkt, Beitragsvorlagen und Downloads zeigt `cms-phinit` (ab 1.28.0), Vorlagen für Fehlerseiten und Seiten des CMS zeigen `cms-phinit` (ab 1.33.0) und `cms-showcase` (ab 1.15.0).
 
 **Muss**, **soll** und **kann** sind wörtlich gemeint: Muss gilt immer, von Soll wird nur mit Begründung im Changelog des Themes abgewichen.
 
@@ -110,7 +110,7 @@ Suche, Filter „Angepasst“, darunter höchstens 18 Menüpunkte in vier Bereic
 | | Startseite | Aufbau, danach die Abschnitte in der Reihenfolge der Website |
 | Inhalte | Beiträge | Aufbau, Unter dem Beitrag, Seitenleiste, Artikelinhalt |
 | | Beitragsvorlagen | Auswahlliste, ein Eintrag je Vorlage |
-| | Seiten | Seiten, Fehlerseiten |
+| | Seiten | Seiten, Cookies & Dienste, Upload-Seite, Gesperrte Inhalte, Fehlerseiten |
 | | Übersichten | Liste, Karten, Artikel-Archiv, Kategorien, Schlagwörter, Suche, Autoren & Sitemap |
 | | Boxen | Bei Beiträgen, Bei Seiten, Inhalte, Gestaltung, Autor & Dienstleistung |
 | | Downloads | Übersicht, Detailseite, Weiterleitung, Farben |
@@ -128,6 +128,17 @@ Suche, Filter „Angepasst“, darunter höchstens 18 Menüpunkte in vier Bereic
 4. **Eine Seite: weder Reiter noch Auswahlliste.** Der Menüpunkt darf dann so heißen wie die Seite („Kontakt“).
 5. **Aufbau einer Seite mit Layouts:** zuerst „Layout“ (Layout, Seitentitel, Breite), dann Inhalt mit Schaltern, dann Texte. Farben, die für mehrere Seiten gelten, bekommen einen eigenen Reiter „Farben“.
 6. **Felder, die nur bei einer bestimmten Auswahl wirken,** nennen sie in der `theme.json` mit `when` und sind sonst ausgeblendet.
+
+### Vorlagen
+
+Gilt für neue und überarbeitete Seiten; vorhandene stellt ein Theme um, wenn es sie das nächste Mal ändert.
+
+- Kann eine Seite oder Liste unterschiedlich aussehen, **soll** der Theme-Editor 4 bis 6 fertige Vorlagen als `select` anbieten. Das betrifft mindestens Übersichten, Artikelvorschläge, Fehlerseiten, „Cookies und Dienste“, Upload-Seite und gesperrte Inhalte.
+- Vorlagen unterscheiden sich im Aufbau, nicht nur in einer Farbe. Der Name beschreibt, was man sieht („Große Zahl links, Text rechts“), nicht „Variante 2“.
+- Die gewählte Vorlage wird als Klasse ausgegeben und im PHP gegen eine feste Liste geprüft. Unbekannte Werte ergeben die Vorgabe.
+- Das HTML ist für alle Vorlagen gleich, den Unterschied macht das CSS. So bleiben Reihenfolge und Überschriften für Screenreader gleich.
+- Jede Vorlage ist in hell, dunkel und bei 390 Pixeln geprüft. Auf schmalen Bildschirmen werden mehrere Spalten zu einer.
+- Ein Test vergleicht die Auswahl in der `theme.json` mit der Liste im PHP und dem CSS.
 
 ### Verhalten
 
@@ -187,6 +198,8 @@ Was ein Theme zeigt, **muss** sich auch einstellen lassen. Mindestens:
 | Übersichten | Titel und Texte von Blog, Kategorie, Schlagwort, Autor, Suche und 404, Karten oder Liste |
 | Beiträge | Angaben unter dem Titel, Boxen unter dem Text mit Reihenfolge, Ziele zum Teilen, weitere Beiträge |
 | Seiten | Beschreibung, Bild, Datum der letzten Änderung |
+| Fehlerseiten | Layout und Texte der Seite 404, Artikelvorschläge mit Schalter, Anzahl, Überschrift und Darstellung |
+| Seiten des CMS | „Cookies und Dienste“, Upload-Seite und Hinweis bei gesperrten Inhalten: Vorlage, Breite, Farben in hell und dunkel, falls das Theme sie gestaltet |
 | Inhalte | Links, Bilder, Zitate, Code, Tabellen |
 | Downloads | Layout von Übersicht, Detailseite und Weiterleitung, sichtbare Angaben, Texte der Weiterleitung, Farben, falls das Theme die Download-Seiten des Cores gestaltet |
 | Forum | Titel, Text, Farben, falls das Theme eigene Vorlagen für das Modul Community hat |
@@ -194,7 +207,9 @@ Was ein Theme zeigt, **muss** sich auch einstellen lassen. Mindestens:
 
 Feste Texte in Vorlagen sind nur für Bedienhinweise zulässig (etwa „Nächste Seite“), dann in Deutsch und Englisch.
 
-Die Seiten für Serverfehler und Wartung bleiben ohne Einstellungen: Sie müssen auch ohne Datenbank erscheinen.
+Die Notseiten bei schweren Fehlern und Wartung bleiben ohne Einstellungen: Sie müssen auch ohne Datenbank erscheinen.
+
+**Breite der Fehlerseiten:** Ihr Inhalt samt Artikelvorschlägen **muss** so breit sein wie der Inhalt der Seiten und der dafür eingestellten Breite folgen. Eine eigene, feste Breite ist nicht zulässig.
 
 ## 6. Speichern, Sprachen, frühere Vorgaben
 
@@ -302,6 +317,8 @@ Die Public Themes sind seit 01.01.2027 umgestellt. Für ein neues oder fremdes T
 - [ ] Website ohne Anpassung unverändert
 - [ ] Jedes neue Feld hat eine Wirkung, eine Vorgabe und einen Platz im Schema
 - [ ] Neue Seite unter einem vorhandenen Menüpunkt, sonst Begründung im Pull Request
+- [ ] Neue Seite oder Liste mit 4 bis 6 Vorlagen, jede in hell, dunkel und mobil geprüft
+- [ ] Fehlerseiten so breit wie die Seiten, auch bei geänderter Breite
 - [ ] Oberflächentexte mit `default_en`
 - [ ] Gespeicherte Werte der Vorversion gelten weiter
 - [ ] Prüfung auf dem Server, Maskierung bei der Ausgabe
@@ -309,3 +326,4 @@ Die Public Themes sind seit 01.01.2027 umgestellt. Für ein neues oder fremdes T
 - [ ] Mobil, dunkles Design und Tastatur geprüft
 - [ ] FTP-Zwischenstände ohne Abbruch
 - [ ] README, Changelog und Version aktualisiert
+- [ ] Bei `cms-showcase` auch die öffentlichen Texte auf aktuellem Stand: „Was ist neu?“, Ankündigung, Funktionen, Fragen
