@@ -1,10 +1,10 @@
 {
   "name": "CMS Newspaper",
   "slug": "cms-newspaper",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "requires_cms": "4.0.0",
   "requires_php": "8.4.1",
-  "tested_up_to": "4.5.1",
+  "tested_up_to": "4.6.0",
   "author": "PHINIT.DE",
   "description": "Editoriales News-Portal-Theme – Broadsheet-Typografie (Playfair Display + Source Sans 3 + IBM Plex Mono), Ink-Schwarz mit Signal-Rot, Rule-Lines statt Card-Shadows. Für Tech-/IT-News, Magazine und redaktionelle Portale.",
   "textdomain": "cms-newspaper",
@@ -634,6 +634,20 @@
           "default": "theme",
           "description": "Gilt für die Beitragsbilder in Übersichten und auf der Startseite. Wirkt erst, wenn das Beitragsbild unter „Angaben“ sichtbar ist."
         },
+        "archive_layout": {
+          "label": "Darstellung der Beiträge",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "Karten des Themes",
+            "grid": "Karten mit Bild",
+            "overlay": "Titel auf dem Bild",
+            "feature": "Erster Beitrag groß, übrige als Liste",
+            "list": "Liste mit Bild links",
+            "lines": "Nummerierte Liste ohne Bilder"
+          },
+          "description": "Gilt für Blog, Kategorien und Schlagwörter."
+        },
         "card_order": {
           "label": "Reihenfolge in den Karten",
           "type": "widget_order",
@@ -768,6 +782,115 @@
         }
       }
     },
+    "notfound": {
+      "label": "Fehlerseite",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "Gestaltung des Themes",
+            "split": "Große Zahl links, Text rechts",
+            "left": "Linksbündig mit Farbstreifen",
+            "card": "Karte, zentriert",
+            "band": "Fläche in der Hauptfarbe",
+            "plain": "Schlicht ohne Fläche"
+          },
+          "description": "Gilt für alle Fehlerseiten außer der Notseite bei Wartung oder schwerem Fehler. Alle Vorlagen sind so breit wie die Seiten."
+        },
+        "posts": {
+          "label": "Artikelvorschläge anzeigen",
+          "type": "checkbox",
+          "default": true
+        },
+        "posts_count": {
+          "label": "Anzahl der Vorschläge",
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 9,
+          "step": 1
+        },
+        "posts_layout": {
+          "label": "Darstellung der Vorschläge",
+          "type": "select",
+          "default": "grid",
+          "options": {
+            "grid": "Karten mit Bild",
+            "overlay": "Titel auf dem Bild",
+            "feature": "Erster Beitrag groß, übrige als Liste",
+            "compact": "Kompakte Karten, Bild links",
+            "list": "Liste mit Bild links",
+            "lines": "Nummerierte Liste ohne Bilder"
+          }
+        }
+      }
+    },
+    "syspages": {
+      "label": "Seiten des CMS",
+      "settings": {
+        "cookies_list": {
+          "label": "Darstellung der Liste",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "Tabelle mit Linien",
+            "zebra": "Tabelle, jede zweite Zeile getönt",
+            "cards": "Karte je Eintrag",
+            "grid": "Tabelle mit Gitter",
+            "sections": "Jeder Abschnitt als Karte"
+          }
+        },
+        "upload_layout": {
+          "label": "Layout",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "Einspaltig",
+            "card": "Formular in einer Karte",
+            "split": "Dateien links, Angaben rechts",
+            "center": "Große Ablagefläche, zentriert",
+            "lines": "Felder nur mit Linie",
+            "filled": "Getönte Felder"
+          }
+        },
+        "upload_drop": {
+          "label": "Feld für Dateien",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "Gestrichelter Rahmen",
+            "solid": "Durchgezogener Rahmen",
+            "filled": "Getönte Fläche",
+            "accent": "Getönt in der Hauptfarbe"
+          }
+        },
+        "locked_style": {
+          "label": "Aufbau",
+          "type": "select",
+          "default": "",
+          "options": {
+            "": "Kasten mit Streifen links",
+            "center": "Zentrierter Kasten",
+            "row": "Text links, Knöpfe rechts",
+            "accent": "Fläche in der Hauptfarbe",
+            "plain": "Ohne Fläche"
+          }
+        },
+        "locked_icon": {
+          "label": "Schloss anzeigen",
+          "type": "checkbox",
+          "default": true
+        },
+        "locked_title": {
+          "label": "Überschrift",
+          "type": "text",
+          "default": "",
+          "description": "Leer: keine Überschrift. Text und Knopf des Hinweises stehen im CMS in der Zugriffsregel."
+        }
+      }
+    },
     "texts": {
       "label": "Texte der Seiten",
       "description": "Texte von Übersichten, Suche und Fehlerseite in beiden Sprachen.",
@@ -843,6 +966,12 @@
           "type": "textarea",
           "default": "Möglicherweise wurde der Artikel umbenannt, archiviert oder es liegt ein Tippfehler in der URL vor. Nutzen Sie die Themen-Schnellnavigation oder kehren Sie zur Startseite zurück.",
           "default_en": "The article may have been renamed or archived, or the URL contains a typo. Use the topic navigation or return to the home page."
+        },
+        "notfound_posts": {
+          "label": "Fehlerseite: Überschrift der Artikelvorschläge",
+          "type": "text",
+          "default": "Neueste Beiträge",
+          "default_en": "Latest posts"
         },
         "notfound_button": {
           "label": "Fehlerseite: Button zur Startseite",

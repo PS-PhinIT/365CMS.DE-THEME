@@ -29,6 +29,24 @@ $bizMessage  = $bizError['message'] !== '' ? $bizError['message'] : $bizDefaults
 $bizHome     = theme_v4_site_url() . '/';
 $bizBack     = $bizError['standalone'] ? '' : theme_v4_safe_back_url();
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$bizError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $bizError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $bizLocale) . ' ' . $bizError['code'],
+    'title' => $bizTitle,
+    'text' => [$bizMessage, $bizError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuchen Sie es in etwa ' . max(1, (int) ceil($bizError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($bizError['retry_after'] / 60)) . ' minute(s).',
+        $bizLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $bizLocale), 'url' => $bizHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $bizLocale), 'url' => $bizBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($bizError['standalone']) {
     $bizVersion  = defined('BUSINESS_THEME_VERSION') ? BUSINESS_THEME_VERSION : '4.0.0';
     $bizThemeUrl = theme_v4_theme_url(__DIR__);

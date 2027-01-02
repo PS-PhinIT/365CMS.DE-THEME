@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -42,6 +42,10 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
             <?php echo $listingHtml; // maskiert ?>
             <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
         <?php elseif ($posts !== []) : ?>
+        <?php $archivePosts = theme_v4_archive_posts($posts); // Darstellung aus dem Theme-Editor ?>
+        <?php if ($archivePosts !== '') : ?>
+        <?php echo $archivePosts; // maskiert ?>
+        <?php else : ?>
         <div class="biz-grid">
             <?php foreach ($posts as $item) :
                 $item    = is_array($item) ? (object) $item : $item;
@@ -68,6 +72,7 @@ $archiveTitle = $listing['title'] !== '' ? ($listing['kind'] === 'tag' ? '#' : '
                 </article>
             <?php endforeach; ?>
         </div>
+        <?php endif; ?>
         <?php echo $pagination; // maskiert ?>
         <?php else : ?>
             <p class="biz-prose-empty"><?php echo $safe(theme_v4_copy('blog_empty', 'Noch keine Beiträge vorhanden.', 'No posts yet.')); ?></p>

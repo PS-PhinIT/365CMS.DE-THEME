@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -105,6 +105,10 @@ $gridClass = $blogLayout === 'list'
                     <?php echo $listingHtml; // maskiert ?>
                     <?php echo $pagination; // Übersichten blättern ab 18 Einträgen, maskiert ?>
                 <?php elseif ($posts !== []) : ?>
+                    <?php $archivePosts = theme_v4_archive_posts($posts); // Darstellung aus dem Theme-Editor ?>
+                    <?php if ($archivePosts !== '') : ?>
+                    <?php echo $archivePosts; // maskiert ?>
+                    <?php else : ?>
                     <div class="<?php echo $gridClass; ?>">
                         <?php foreach ($posts as $post) :
                             $p         = (array) $post;
@@ -162,6 +166,7 @@ $gridClass = $blogLayout === 'list'
                         </article>
                         <?php endforeach; ?>
                     </div>
+                    <?php endif; ?>
 
                     <!-- Paginierung -->
                     <?php echo $pagination; // maskiert ?>

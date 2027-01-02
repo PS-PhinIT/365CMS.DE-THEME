@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.7.0 - 2027-01-02
+
+### Neu im Theme-Editor
+
+- Fehlerseite: sechs Layouts, darunter „Große Zahl links, Text rechts“, „Karte, zentriert“ und „Fläche in der Hauptfarbe“. Das Layout gilt auch für andere Fehler innerhalb der Website.
+- Artikelvorschläge auf der Fehlerseite: ein- und ausschalten, Anzahl, Überschrift und sechs Darstellungen.
+- Beitragsübersichten: Karten des Themes oder fünf weitere Darstellungen, zum Beispiel „Titel auf dem Bild“ oder „Nummerierte Liste ohne Bilder“.
+- „Cookies und Dienste“: fünf Darstellungen der Liste.
+- Upload-Seite: sechs Layouts und vier Rahmen für das Feld mit den Dateien.
+- Gesperrte Inhalte: fünf Vorlagen, Schloss und eigene Überschrift. Die Vorschau zeigt ein Beispiel.
+
+### Geändert
+
+- Der Inhalt der Fehlerseite samt Vorschlägen ist so breit wie der Inhalt der Seiten.
+- Die Vorschläge haben weiterhin die Überschrift „Zuletzt erschienen“ und stehen jetzt als nummerierte Liste unter dem Button.
+- Cookie- und Upload-Seite verwenden die Hauptfarbe des Themes für ihren Knopf.
+- Beiträge mit Zugriffsregel (365CMS ab 4.6.1): In Listen bleibt gesperrter Text weg, im Beitrag steht der Hinweis des CMS.
+
+### Hinweise zum Update
+
+- Getestet mit 365CMS 4.6.0. Voraussetzungen unverändert: 365CMS 4.0.0 und PHP 8.4.1.
+- Ohne Auswahl im Theme-Editor behalten alle Ansichten außer der Fehlerseite ihr bisheriges Layout.
+- Neue gemeinsame Datei `includes/cms-v4-templates.php`. Gemeinsame Schicht 1.8.0.
+
 ## 2.6.0 - 2027-01-01
 
 ### Neu im Theme-Editor

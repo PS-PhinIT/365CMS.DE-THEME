@@ -33,6 +33,24 @@ $fdrHome     = theme_v4_site_url() . '/';
 $fdrBack     = $fdrError['standalone'] ? '' : theme_v4_safe_back_url();
 $fdrVersion  = defined('FEDER_THEME_VERSION') ? (string) FEDER_THEME_VERSION : '2.1.2';
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$fdrError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $fdrError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $fdrLocale) . ' ' . $fdrError['code'],
+    'title' => $fdrTitle,
+    'text' => [$fdrMessage, $fdrError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuchen Sie es in etwa ' . max(1, (int) ceil($fdrError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($fdrError['retry_after'] / 60)) . ' minute(s).',
+        $fdrLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $fdrLocale), 'url' => $fdrHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $fdrLocale), 'url' => $fdrBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($fdrError['standalone']) {
     $fdrThemeUrl = theme_v4_theme_url(__DIR__);
     theme_v4_standalone_open(

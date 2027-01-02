@@ -1,6 +1,6 @@
 # Richtlinie: Theme-Editor
 
-Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 02.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.1, die Regeln zu Vorlagen und Seiten des CMS mit `cms-phinit` und `cms-showcase` unter 4.6.0.
+Gilt für alle Themes in diesem Repository sowie für `cms-phinit` und `cms-showcase` im Repository [365CMS.DE-PhinIT_THEME](https://github.com/PS-PhinIT/365CMS.DE-PhinIT_THEME). Stand: 02.01.2027, geprüft mit 365CMS 4.4.6 und 4.5.1, die Regeln zu Vorlagen und Seiten des CMS unter 4.6.0.
 
 **Vorlage zum Übernehmen:** Für Themes in diesem Repository ist es `kontor/`, der Editor ist dort wie in allen 13 Public Themes derselbe ([Abschnitt 2](#2-dateien-und-zuständigkeiten)). Für eigenständige Themes ist es `cms-showcase` (ab 1.14.0). Beispiele für viele Seiten unter einem Menüpunkt, Beitragsvorlagen und Downloads zeigt `cms-phinit` (ab 1.28.0), Vorlagen für Fehlerseiten und Seiten des CMS zeigen `cms-phinit` (ab 1.33.0) und `cms-showcase` (ab 1.15.0).
 
@@ -230,7 +230,7 @@ Die Notseiten bei schweren Fehlern und Wartung bleiben ohne Einstellungen: Sie m
 - **Abfragen:** Zusätzliche Daten nur laden, wenn eine Einstellung sie braucht. Anzahlen sind nach oben begrenzt.
 - **Reihenfolge:** Unbekannte und doppelte Einträge entfallen. Neue Einträge eines Updates erscheinen, auch wenn die gespeicherte Reihenfolge sie nicht kennt.
 
-Gemeinsame Bausteine der Public Themes (`includes/cms-v4-content.php`, `includes/customizer-styles.php`):
+Gemeinsame Bausteine der Public Themes (`includes/cms-v4-content.php`, `includes/cms-v4-templates.php`, `includes/customizer-styles.php`):
 
 | Baustein | Felder | Verwendung in der Vorlage |
 |---|---|---|
@@ -241,8 +241,15 @@ Gemeinsame Bausteine der Public Themes (`includes/cms-v4-content.php`, `includes
 | `theme_v4_share()`, `theme_v4_share_links()` | `posts.show_share`, `posts.share_targets` | Fertige Leiste oder nur die Ziele für eine eigene Gestaltung |
 | `theme_v4_related()` | `posts.show_related`, `texts.related_heading` | Ähnliche Beiträge derselben Kategorie |
 | `theme_v4_page_intro()` | `pages.show_description`, `pages.show_image`, `pages.show_updated` | Unter dem Titel einer Seite |
+| `theme_v4_frame($auf, $zu)` | – | In `functions.php`: Rahmen der Seiten. Fehlerseite und Vorschläge übernehmen damit deren Breite. |
+| `theme_v4_error_page($angaben, $überschrift)` | `notfound.layout` | In `404.php` und `error.php` vor der eigenen Gestaltung. `false` heißt: Das Theme rendert selbst. |
+| `theme_v4_notfound_posts($überschrift)` | `notfound.posts`, `notfound.posts_count`, `notfound.posts_layout` | In der eigenen Gestaltung der `404.php`, innerhalb der Seitenbreite |
+| `theme_v4_archive_posts($posts)` | `posts.archive_layout` | In Übersichten vor den eigenen Karten. Leer heißt: Karten des Themes. |
+| `theme_v4_content($zeile, $html)` | `syspages.*` | Um den Text in `page.php` und `blog-single.php`: Vorlagen für die Seiten des CMS, Hinweis bei gesperrten Inhalten |
 
-Kennungen in der Vorlage und Optionen in der `theme.json` müssen übereinstimmen; der Test prüft das.
+Kennungen in der Vorlage und Optionen in der `theme.json` müssen übereinstimmen, und jede Auswahl braucht eine eigene Gestaltung im CSS; der Test prüft beides.
+
+Die gemeinsamen Vorlagen nehmen Farben aus der Token-Brücke `--tv4-*` und die Breite aus dem Rahmen der Seiten. Eigene Farb- und Breitenfelder für diese Ansichten gibt es in den Public Themes deshalb nicht.
 
 ## 8. Vorschau, Verlauf, Export und Import
 

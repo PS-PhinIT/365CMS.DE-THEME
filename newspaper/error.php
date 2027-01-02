@@ -31,6 +31,24 @@ $newsHome     = theme_v4_site_url() . '/';
 $newsBack     = $newsError['standalone'] ? '' : theme_v4_safe_back_url();
 $newsVersion  = defined('CMSNEWSPAPER_THEME_VERSION') ? (string) CMSNEWSPAPER_THEME_VERSION : '2.0.0';
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$newsError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $newsError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $newsLocale) . ' ' . $newsError['code'],
+    'title' => $newsTitle,
+    'text' => [$newsMessage, $newsError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuchen Sie es in etwa ' . max(1, (int) ceil($newsError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($newsError['retry_after'] / 60)) . ' minute(s).',
+        $newsLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $newsLocale), 'url' => $newsHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $newsLocale), 'url' => $newsBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($newsError['standalone']) {
     $newsThemeUrl = theme_v4_theme_url(__DIR__);
     theme_v4_standalone_open(

@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -49,6 +49,10 @@ $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $post
             <?php if ($listingHtml !== '') : ?>
             <?php echo $listingHtml; // maskiert ?>
             <?php elseif ($posts !== []) : ?>
+            <?php $archivePosts = theme_v4_archive_posts($posts); // Darstellung aus dem Theme-Editor ?>
+            <?php if ($archivePosts !== '') : ?>
+            <?php echo $archivePosts; // maskiert ?>
+            <?php else : ?>
             <div class="mc-grid mc-grid--blog">
                 <?php foreach ($posts as $p) :
                     $p        = is_array($p) ? (object) $p : $p;
@@ -99,6 +103,7 @@ $posts       = theme_v4_localize_posts(isset($posts) && is_array($posts) ? $post
                 </article>
                 <?php endforeach; ?>
             </div><!-- /.mc-grid -->
+            <?php endif; ?>
 
             <?php else : ?>
             <div class="mc-card mc-empty-state">

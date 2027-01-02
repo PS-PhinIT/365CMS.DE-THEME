@@ -399,6 +399,46 @@ namespace {
         check(array_diff($ids, $used) === [] && array_diff($used, $ids) === [], 'posts.' . $key . ' und Vorlage weichen ab: ' . implode(' ', array_merge(array_diff($ids, $used), array_diff($used, $ids))));
         check(substr_count($templates, 'theme_v4_' . $helper . '(null)') === 1, 'theme_v4_' . $helper . '(null) fehlt oder steht doppelt');
     }
+    // Vorlagen: Jede Auswahl im Theme-Editor kennt auch das PHP, und jede hat eine eigene Gestaltung
+    $templateSource = (string) file_get_contents(ABSPATH . 'includes/cms-v4-templates.php');
+    $templateCss = (string) file_get_contents(ABSPATH . 'css/cms-v4.css');
+    foreach ([
+        ['notfound', 'layout', '.theme-v4-errorpage--', "theme_v4_template('notfound', 'layout', ["],
+        ['notfound', 'posts_layout', '.theme-v4-posts--', "theme_v4_template('notfound', 'posts_layout', ["],
+        ['posts', 'archive_layout', '.theme-v4-posts--', "theme_v4_template('posts', 'archive_layout', ["],
+        ['syspages', 'locked_style', '.cms-access-notice--', "theme_v4_template('syspages', 'locked_style', ["],
+        ['syspages', 'cookies_list', '.theme-v4-core--', "\$class('cookies_list', '', ["],
+        ['syspages', 'upload_layout', '.theme-v4-core--form-', "\$class('upload_layout', 'form-', ["],
+        ['syspages', 'upload_drop', '.theme-v4-core--drop-', "\$class('upload_drop', 'drop-', ["],
+    ] as [$group, $key, $prefix, $call]) {
+        $options = array_values(array_filter(array_map('strval', array_keys($config[$group]['sections'][$key]['options']))));
+        $start = strpos($templateSource, $call);
+        check($start !== false, 'Vorlage wird nicht gelesen: ' . $group . '.' . $key);
+        preg_match_all("/'([a-z]+)'/", (string) strtok(substr($templateSource, $start + strlen($call)), ']'), $known);
+        check(array_diff($options, $known[1]) === [] && array_diff($known[1], $options) === [], 'Auswahl und PHP weichen ab: ' . $group . '.' . $key);
+        foreach (array_diff($options, ['grid']) as $option) {
+            check(str_contains($templateCss, $prefix . $option), 'Vorlage ohne Gestaltung: ' . $group . '.' . $key . ' ' . $option);
+        }
+    }
+    $GLOBALS['stored'] = ['notfound' => ['layout' => 'split'], 'syspages' => ['cookies_list' => 'cards', 'upload_layout' => '"><script>']];
+    $errorPage = ['code' => 404, 'title' => '<b>', 'text' => ['a & b', ''], 'links' => [['label' => 'Start', 'url' => '/?a=1&b=2']]];
+    theme_v4_frame('<main>', '</main>');
+    ob_start();
+    $rendered = theme_v4_error_page($errorPage);
+    $errorHtml = (string) ob_get_clean();
+    check($rendered && str_starts_with($errorHtml, '<main><section class="theme-v4-errorpage theme-v4-errorpage--split">') && str_ends_with($errorHtml, '</section></main>'), 'Fehlerseite steht im Rahmen der Seiten');
+    check(str_contains($errorHtml, '&lt;b&gt;') && str_contains($errorHtml, 'a &amp; b') && str_contains($errorHtml, '/?a=1&amp;b=2') && !str_contains($errorHtml, '<b>'), 'Angaben der Fehlerseite werden maskiert');
+    check(theme_v4_content(['id' => 1], '<div class="cms-cookie-page">x</div>') === '<div class="theme-v4-core theme-v4-core--cards"><div class="cms-cookie-page">x</div></div>', 'Cookies und Dienste erhält die Vorlage');
+    check(theme_v4_content(null, '<div class="cms-upload">x</div>') === '<div class="theme-v4-core"><div class="cms-upload">x</div></div>', 'Unbekannte Vorlagen werden verworfen');
+    check(theme_v4_content(['id' => 1], '<p>Text</p>') === '<p>Text</p>', 'Andere Inhalte bleiben unverändert');
+    $GLOBALS['stored'] = [];
+    check(!theme_v4_error_page($errorPage), 'Ohne Auswahl gilt die Gestaltung des Themes');
+    foreach (['404.php' => ['theme_v4_error_page(', 'theme_v4_notfound_posts('], 'error.php' => ['theme_v4_error_page('], 'page.php' => ['theme_v4_content('], 'blog-single.php' => ['theme_v4_content('], 'functions.php' => ['theme_v4_frame(']] as $file => $calls) {
+        foreach ($calls as $call) {
+            check(str_contains((string) file_get_contents(ABSPATH . $file), $call), $file . ' ruft ' . $call . ') nicht auf');
+        }
+    }
+
     // Karten innerhalb eines Abschnitts der Startseite: zwei Reihenfolgen gleichzeitig, Ausgeblendetes fehlt
     $GLOBALS['stored'] = ['posts' => ['card_order' => 'excerpt title hidden ' . implode(' ', array_diff(array_keys($config['posts']['sections']['card_order']['options']), ['excerpt', 'title', 'hidden']))]];
     ob_start();

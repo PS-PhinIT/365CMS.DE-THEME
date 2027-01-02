@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -88,7 +88,7 @@ $recent = $showSidebar ? kontor_get_posts(['limit' => 4, 'exclude' => [$postId]]
 
         <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
         <div class="kt-prose entry-content" data-photoswipe>
-            <?php echo $content; ?>
+            <?php echo theme_v4_content($post, $content); ?>
         </div>
 
         <?php theme_v4_box('footer'); // Reihenfolge: Theme-Editor, Beiträge ?>

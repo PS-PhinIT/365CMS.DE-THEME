@@ -27,6 +27,24 @@ $acHome     = theme_v4_site_url() . '/';
 $acBack     = $acError['standalone'] ? '' : theme_v4_safe_back_url();
 $acVersion  = defined('ACADEMY365_THEME_VERSION') ? ACADEMY365_THEME_VERSION : '4.0.0';
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$acError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $acError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $acLocale) . ' ' . $acError['code'],
+    'title' => $acTitle,
+    'text' => [$acMessage, $acError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuche es in etwa ' . max(1, (int) ceil($acError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($acError['retry_after'] / 60)) . ' minute(s).',
+        $acLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $acLocale), 'url' => $acHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $acLocale), 'url' => $acBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($acError['standalone']) {
     $acThemeUrl = theme_v4_theme_url(__DIR__);
     theme_v4_standalone_open(
@@ -37,8 +55,8 @@ if ($acError['standalone']) {
     );
 }
 ?>
-<main id="main" class="ac-main-content" <?php echo $acError['standalone'] ? '' : 'role="main"'; ?>>
-    <div class="ac-container ac-error-page theme-v4-error">
+<main id="main" class="ac-main-content ac-page-content" <?php echo $acError['standalone'] ? '' : 'role="main"'; ?>>
+    <div class="ac-container"><div class="ac-error-page theme-v4-error">
         <p class="ac-error-code theme-v4-error__code" aria-hidden="true"><?php echo (int) $acError['code']; ?></p>
         <h1><?php echo theme_v4_e($acTitle); ?></h1>
         <p class="ac-muted theme-v4-error__message"><?php echo theme_v4_e($acMessage); ?></p>
@@ -55,7 +73,7 @@ if ($acError['standalone']) {
             <a href="<?php echo theme_v4_e($acBack); ?>" class="ac-btn ac-btn-ghost"><?php echo theme_v4_e(theme_v4_t('Zurück', 'Back', $acLocale)); ?></a>
             <?php endif; ?>
         </div>
-    </div>
+    </div></div>
 </main>
 <?php
 if ($acError['standalone']) {

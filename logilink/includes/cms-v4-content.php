@@ -1,6 +1,6 @@
 <?php
 /**
- * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.7.0, Ergänzung zu cms-v4-compat.php).
+ * 365CMS 4.3.x – gemeinsame Inhaltshelfer der öffentlichen Themes (Kit 1.8.0, Ergänzung zu cms-v4-compat.php).
  *
  * Die Datei ist in allen Public Themes identisch und wird von cms-v4-compat.php geladen. Sie setzt den Datenvertrag des
  * Core-ThemeRouters für Listen, Suche und Beiträge einmal um, statt ihn in jedem Theme einzeln nachzubauen:
@@ -18,6 +18,7 @@
  *  - Konto:      theme_v4_registration_enabled()
  *  - Legacy:     theme_v4_register_auth_fallback() leitet /login, /register, /forgot-password auf die Core-Seiten um, wenn
  *                das Theme im Modus `auth_slug_mode = legacy` keine eigene Vorlage hat
+ *  - Vorlagen:   cms-v4-templates.php (Fehlerseite, Artikelvorschläge, Übersichten, Seiten des CMS, gesperrte Inhalte)
  *  - Landmark:   theme_v4_register_main_landmark() ergänzt `<main>` auf Seiten, die der Core ohne Theme-Vorlage ausgibt
  *
  * Alle Rückgaben mit HTML sind bereits maskiert; URLs und Klartext-Rückgaben maskiert der Aufrufer.
@@ -85,7 +86,7 @@ if (!function_exists('theme_v4_localize_posts')) {
             }
         }
 
-        return $result;
+        return theme_v4_access_rows($result);
     }
 }
 
@@ -1483,3 +1484,5 @@ if (!function_exists('theme_v4_register_auth_fallback')) {
         }, 0);
     }
 }
+
+require_once __DIR__ . '/cms-v4-templates.php';

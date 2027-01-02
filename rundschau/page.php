@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -64,8 +64,8 @@ $updated = $isListed('show_updated') ? ((string) ($page['content_updated_at'] ??
         <?php endif; ?>
 
         <div class="rs-prose entry-content" data-photoswipe>
-            <?php if (trim($content) !== '') : ?>
-                <?php echo $content; // vom Core gerendertes, sanitiertes HTML – unverändert ?>
+            <?php if (trim($content) !== '' || theme_v4_locked_notice((array) $page) !== '') : ?>
+                <?php echo theme_v4_content($page, $content); // vom Core gerendertes, sanitiertes HTML – unverändert ?>
             <?php else : ?>
                 <p class="rs-empty"><?php echo theme_v4_e(theme_v4_t('Diese Seite hat noch keinen Inhalt.', 'This page has no content yet.')); ?></p>
             <?php endif; ?>

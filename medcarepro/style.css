@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Medizinisches Praxis-Theme – ruhige, vertrauensvolle Identität für Arztpraxen, Kliniken, Therapeuten und Pflegedienste. DSGVO- & § 203 StGB-Posture, WCAG 2.2 AA, editoriale Serif-Akzente.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.5.1
+Tested up to: 4.6.0
 License: GPL-2.0-or-later
 Text Domain: medcarepro
 Tags: medizin, gesundheit, arzt, klinik, dsgvo, barrierefrei, cms
@@ -1133,14 +1133,7 @@ html.mc-high-contrast .cms-consent-button--primary { background: var(--mc-primar
 /* ================================================================
    17. Status pages (404 / error)
    ================================================================ */
-.mc-status-page {
-    display: flex; align-items: center; justify-content: center;
-    min-height: 60vh;
-    padding: var(--mc-space-2xl) 0;
-}
-.mc-status-page__container { width: 100%; }
 .mc-status-card {
-    max-width: 520px; margin: 0 auto;
     padding: 3rem 2rem;
     text-align: center;
 }

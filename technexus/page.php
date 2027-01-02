@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -31,9 +31,9 @@ $page = isset($page) && is_array($page) && $page !== [] ? (object) $page : null;
                 <?php endif; ?>
                 <?php echo theme_v4_page_intro($page); // Beschreibung, Datum, Bild nach „Seiten“ im Theme-Editor, maskiert ?>
 
-                <?php if (!empty($page->content ?? '')) : ?>
+                <?php if (!empty($page->content) || theme_v4_locked_notice((array) $page) !== '') : ?>
                     <div class="page-body prose">
-                        <?php echo (string) $page->content; ?>
+                        <?php echo theme_v4_content($page, (string) $page->content); ?>
                     </div>
                 <?php endif; ?>
             </article>

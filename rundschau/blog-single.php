@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -134,7 +134,7 @@ $shareLinks = theme_v4_share_links($title, $permalink);
 
             <?php echo theme_v4_sponsored($post, 'notice'); // Kennzeichnung bezahlter Beiträge, maskiert ?>
             <div class="rs-prose entry-content" data-photoswipe>
-                <?php echo $content; // vom Core gerendertes, sanitiertes HTML – unverändert ?>
+                <?php echo theme_v4_content($post, $content); // vom Core gerendertes, sanitiertes HTML – unverändert ?>
             </div>
 
             <?php theme_v4_box('terms'); // Reihenfolge: Theme-Editor, Beiträge ?>

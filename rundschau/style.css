@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: Datengetriebenes Nachrichtenportal für Lokal-, Fach- und Vereinsnachrichten – Top-Themen, Nachrichten-Ticker, Meistgelesen, automatische Ressort-Blöcke mit Ressortfarben, Petrol-Palette mit Signal-Orange und kräftiger Archivo-Typografie.
-Version: 2.6.0
+Version: 2.7.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.5.1
+Tested up to: 4.6.0
 License: GPL-2.0-or-later
 Text Domain: rundschau
 Tags: news, nachrichten, magazin, portal, zeitung, ressorts, ticker, responsive
@@ -1347,9 +1347,6 @@ textarea {
     margin-top: 1.25rem;
 }
 
-.rs-pagehead--error .rs-pagehead__title {
-    max-width: 40rem;
-}
 
 .rs-breadcrumb ol {
     display: flex;
@@ -2382,4 +2379,11 @@ body.error-standalone .rs-pagehead {
     display: flex;
     flex: 1 1 auto;
     align-items: center;
+}
+
+/* Fehlerseite und Artikelvorschläge: so breit wie der Text der Seiten */
+.rs-pagehead__narrow > * {
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
 }

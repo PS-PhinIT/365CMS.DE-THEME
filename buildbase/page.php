@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -27,8 +27,8 @@ $siteUrl = buildbase_safe_url((string) SITE_URL, '/');
                     <h1<?php echo !empty($page->hide_title) ? ' class="theme-v4-sr-only"' : ''; ?>><?php echo $safe((string) $page->title); ?></h1>
                 <?php endif; ?>
                 <?php echo theme_v4_page_intro($page); // Beschreibung, Datum, Bild nach „Seiten“ im Theme-Editor, maskiert ?>
-                <?php if (!empty($page->content)) : ?>
-                    <div class="prose" data-photoswipe><?php echo (string) $page->content; // Core-HTML unverändert (bereits bereinigt) ?></div>
+                <?php if (!empty($page->content) || theme_v4_locked_notice((array) $page) !== '') : ?>
+                    <div class="prose" data-photoswipe><?php echo theme_v4_content($page, (string) $page->content); // Core-HTML unverändert (bereits bereinigt) ?></div>
                 <?php endif; ?>
             </article>
         <?php else : ?>

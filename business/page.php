@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!function_exists('theme_v4_page_intro')) { // Update noch nicht vollständig übertragen
+if (!function_exists('theme_v4_content')) { // Update noch nicht vollständig übertragen
     headers_sent() || http_response_code(503);
     exit('Die Website wird gerade aktualisiert.');
 }
@@ -55,12 +55,12 @@ $isModule    = (int) ($page['id'] ?? 0) === 0;
 <div class="biz-page-content">
     <div class="biz-container">
         <?php echo theme_v4_page_intro($page, ['description', 'image']); // nach „Seiten“ im Theme-Editor, maskiert ?>
-        <?php if (trim($pageContent) !== '') : ?>
+        <?php if (trim($pageContent) !== '' || theme_v4_locked_notice((array) $page) !== '') : ?>
             <div class="biz-prose<?php echo $isModule ? ' biz-prose--module' : ''; ?>" data-photoswipe>
                 <?php
                 // Vom Core gerendertes und bereinigtes HTML (Editor.js, Downloads, Feeds, Formulare) unverändert
                 // ausgeben; der frühere Theme-Filter entfernte u. a. <picture>, <form>, <button>, <svg> und style.
-                echo $pageContent;
+                echo theme_v4_content($page, $pageContent);
                 ?>
             </div>
         <?php else : ?>

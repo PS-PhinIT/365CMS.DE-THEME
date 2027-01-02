@@ -28,6 +28,24 @@ $ptcMessage  = $ptcError['message'] !== '' ? $ptcError['message'] : $ptcDefaults
 $ptcHome     = theme_v4_site_url() . '/';
 $ptcBack     = $ptcError['standalone'] ? '' : theme_v4_safe_back_url();
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$ptcError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $ptcError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $ptcLocale) . ' ' . $ptcError['code'],
+    'title' => $ptcTitle,
+    'text' => [$ptcMessage, $ptcError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuche es in etwa ' . max(1, (int) ceil($ptcError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($ptcError['retry_after'] / 60)) . ' minute(s).',
+        $ptcLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $ptcLocale), 'url' => $ptcHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $ptcLocale), 'url' => $ptcBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($ptcError['standalone']) {
     $ptcVersion  = defined('PTC_THEME_VERSION') ? PTC_THEME_VERSION : '4.0.0';
     $ptcThemeUrl = theme_v4_theme_url(__DIR__);
@@ -51,7 +69,7 @@ if ($ptcError['standalone']) {
 </section>
 
 <div class="ptc-page-content">
-    <div class="ptc-container ptc-center-block theme-v4-error">
+    <div class="ptc-container"><div class="ptc-prose--constrained ptc-center-block theme-v4-error">
         <p class="ptc-text-muted theme-v4-error__message"><?php echo theme_v4_e($ptcMessage); ?></p>
         <?php if ($ptcError['retry_after'] > 0) : ?>
         <p class="theme-v4-error__retry"><?php echo theme_v4_e(theme_v4_t(
@@ -66,7 +84,7 @@ if ($ptcError['standalone']) {
             <a href="<?php echo theme_v4_e($ptcBack); ?>" class="btn-ptc btn-ptc-ghost btn-ptc-lg"><?php echo theme_v4_e(theme_v4_t('Zurück', 'Back', $ptcLocale)); ?></a>
             <?php endif; ?>
         </div>
-    </div>
+    </div></div>
 </div>
 <?php
 if ($ptcError['standalone']) {

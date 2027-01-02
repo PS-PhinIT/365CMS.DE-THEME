@@ -29,6 +29,24 @@ $llHome     = theme_v4_site_url() . '/';
 $llBack     = $llError['standalone'] ? '' : theme_v4_safe_back_url();
 $llVersion  = defined('LOGILINK_THEME_VERSION') ? LOGILINK_THEME_VERSION : '2.0.0';
 
+// Innerhalb der Website gilt die Vorlage aus dem Theme-Editor; Wartung und schwere Fehler bleiben ohne Datenbank.
+if (!$llError['standalone'] && function_exists('theme_v4_error_page') && theme_v4_error_page([
+    'code' => $llError['code'],
+    'eyebrow' => theme_v4_t('Fehler', 'Error', $llLocale) . ' ' . $llError['code'],
+    'title' => $llTitle,
+    'text' => [$llMessage, $llError['retry_after'] > 0 ? theme_v4_t(
+        'Bitte versuche es in etwa ' . max(1, (int) ceil($llError['retry_after'] / 60)) . ' Minute(n) erneut.',
+        'Please try again in about ' . max(1, (int) ceil($llError['retry_after'] / 60)) . ' minute(s).',
+        $llLocale
+    ) : ''],
+    'links' => array_values(array_filter([
+        ['label' => theme_v4_t('Zur Startseite', 'Back to home', $llLocale), 'url' => $llHome],
+        ['label' => theme_v4_t('Zurück', 'Back', $llLocale), 'url' => $llBack],
+    ], static fn(array $link): bool => $link['url'] !== '')),
+])) {
+    return;
+}
+
 if ($llError['standalone']) {
     $llThemeUrl = theme_v4_theme_url(__DIR__);
     theme_v4_standalone_open(
@@ -39,7 +57,7 @@ if ($llError['standalone']) {
     );
 }
 ?>
-<main id="main" class="ll-main ll-error-wrap">
+<main id="main" class="ll-main ll-prose-wrap">
     <div class="ll-container theme-v4-error">
         <div class="ll-card ll-error-card">
             <p class="ll-error-code ll-error-code--alert" aria-hidden="true"><?php echo (int) $llError['code']; ?></p>

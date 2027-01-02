@@ -4,10 +4,10 @@ Theme URI: https://365cms.de
 Author: PHINIT.DE
 Author URI: https://phinit.de
 Description: HR- & Personalvermittlungs-Theme – warmes Amber-Anker-System, redaktionelle Klarheit, semantische Pipeline-Status-Tokens (Beworben → Screening → Interview → Angebot → Eingestellt). Für Personalagenturen, Recruiting-Plattformen und Karriere-Portale.
-Version: 2.7.0
+Version: 2.8.0
 Requires PHP: 8.4.1
 Requires CMS: 4.0.0
-Tested up to: 4.5.1
+Tested up to: 4.6.0
 License: GPL-2.0-or-later
 Text Domain: personalflow
 Tags: hr, recruitment, jobs, careers, applicant-tracking, pipeline, warm, editorial, cms
@@ -849,7 +849,7 @@ body.no-header-shadow .pf-site-header.scrolled { box-shadow: none; }
     padding: var(--pf-space-2xl) 1rem;
 }
 .pf-error-card {
-    max-width: 540px;
+    max-width: 64ch; margin-inline: auto;
     text-align: center;
     padding: 2.5rem 2rem;
     background: var(--pf-surface);

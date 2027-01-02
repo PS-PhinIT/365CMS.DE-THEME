@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('TECHNEXUS_THEME_VERSION')) {
-    define('TECHNEXUS_THEME_VERSION', '2.6.0');
+    define('TECHNEXUS_THEME_VERSION', '2.7.0');
 }
 
 if (!defined('TECHNEXUS_THEME_SLUG')) {
@@ -31,13 +31,18 @@ if (!defined('THEME_V4_MAIN_ID')) {
 require_once __DIR__ . '/includes/cms-v4-compat.php';
 
 // Halb übertragenes Update per FTP: Ohne die passende gemeinsame Schicht zeigen die Vorlagen einen Hinweis statt abzubrechen.
-if (!function_exists('theme_v4_page_intro') && PHP_SAPI !== 'cli') {
+if (!function_exists('theme_v4_content') && PHP_SAPI !== 'cli') {
     if (!headers_sent()) {
         http_response_code(503);
         header('Retry-After: 60');
         header('Content-Type: text/html; charset=UTF-8');
     }
     exit('<!DOCTYPE html><html lang="de"><meta charset="UTF-8"><title>Wartung</title><p>Die Website wird gerade aktualisiert. Bitte in einer Minute neu laden.</p></html>');
+}
+
+// Rahmen der Seiten: Fehlerseite und Artikelvorschläge sind dadurch so breit wie die Seiten.
+if (function_exists('theme_v4_frame')) {
+    theme_v4_frame('<main id="main" class="site-main tn-section"><div class="container container--narrow">', '</div></main>');
 }
 
 if (!function_exists('tn_css_color')) {
